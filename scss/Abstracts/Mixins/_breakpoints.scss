@@ -11,7 +11,7 @@
 @use "sass:list";
 @use "sass:map";
 
-@use "../../Abstracts/variables" as *;
+@use "../variables" as *;
 
 // Name of the next breakpoint, or null for the last breakpoint.
 //

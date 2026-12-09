@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alert basic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap-basic.css">
+
+    <style>
+
+        .Alert {
+            /*init*/
+            --ls-alert-bg: var(--ls-bg-hue);
+            --ls-alert-color: var(--ls-fg-hue);
+            --ls-alert-icon-color: hsla(var(--ls-bg-accent-hsl), .5);
+
+            --ls-alert-border-color: hsla(var(--ls-bg-accent-hsl), .5);
+            --ls-alert-border: 1px solid var(--ls-alert-border-color);
+        }
+
+        .Alert {
+            position: relative;
+            display: block;
+            overflow: hidden;
+
+            color: var(--ls-alert-color);
+            background-color: var(--ls-alert-bg);
+
+            text-align: left;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+            margin-right: auto !important;
+            margin-left: auto !important;
+            margin-bottom: .75rem;
+            /*padding: 1.25rem 1.125rem;*/
+            padding: 1.25rem 1.25rem 1.25rem 1rem;
+
+            border: none;
+            border-radius: .5rem;
+            box-shadow: 0 1px 3px hsla(var(--ls-shadow-hsl), .12), 0 1px 2px hsla(var(--ls-shadow-hsl), .24);
+
+
+            .Alert-text {
+                .Alert-heading {
+                    display: block;
+                    color: inherit;
+
+                    text-align: left;
+                    margin: 0 0.5rem 0 0;
+                }
+            }
+
+            .Alert-icon {
+                color: var(--ls-alert-icon-color);
+                font-size: 160%;
+
+                filter: drop-shadow(0 0 hsla(var(--ls-bg-accent-hsl), .25));
+                margin-right: .5rem;
+            }
+        }
+
+        .Alert-pill {
+            border-radius: 50rem 0 50rem 50rem !important;
+        }
+
+        .Alert-outline {
+            --ls-alert-outline-bg: inherit;
+            --ls-alert-outline-color: inherit;
+            --ls-alert-outline-border-color: var(--ls-bg-accent);
+
+            color: var(--ls-alert-outline-color);
+            background-color: var(--ls-alert-outline-bg);
+
+            border: var(--ls-alert-border);
+            border-color: var(--ls-alert-outline-border-color);
+
+            padding: 1.188rem 1.120rem;
+
+            .Alert-icon {
+                color: var(--ls-alert-outline-icon-color);
+            }
+        }
+
+        .Alert-dismissible {
+            .Countdown {
+                position: absolute;
+                padding: 0.05rem 0.25rem 0.05rem;
+                font-size: 0.75em;
+
+                top: 0;
+                right: 0;
+
+                color: inherit;
+                background-color: inherit;
+
+                border-left: 1px solid var(--ls-alert-border-color);
+                border-bottom: 1px solid var(--ls-alert-border-color);
+            }
+
+            .Btn-close {
+                position: absolute;
+                padding: 0.5rem;
+                font-size: 0.375em;
+
+                top: calc(50% - 12px);
+                right: 0.5rem;
+
+                z-index: auto;
+            }
+
+            .Progress {
+                position: absolute;
+
+                width: 100%;
+                left: 0;
+                bottom: 0;
+
+                border: none;
+
+                .Progress-bar {
+                    color: var(--ls-alert-color);
+                    background-color: var(--ls-alert-border-color);
+                }
+            }
+        }
+
+        .Alert-blurry {
+            --ls-alert-bg-hsl: 0deg, 0%, 100%;
+
+            background: hsla(var(--ls-alert-bg-hsl), 0.7);
+            backdrop-filter: blur(12px);
+
+            border: solid var(--ls-alert-border-color);
+            border-width: 0 0 0 6px;
+        }
+
+    </style>
+    <style>
+        .Theme-light, :root {
+            --ls-contrast-hsl: 0deg, 0%, 0%;
+            --ls-bg-hue-hsl: 220deg, 27%, 98%;
+            --ls-bg-hue: hsl(220, 27%, 98%);
+            --ls-fg-hue: hsl(0, 0%, 0%);
+            --ls-bg-accent-hsl: 250deg, 53%, 54%;
+            --ls-bg-accent: hsl(250, 53%, 54%);
+            --ls-fg-accent: hsl(0, 0%, 100%);
+            --ls-fg-default: hsl(0, 0%, 0%);
+            --ls-fg-muted: hsl(213, 11%, 69%);
+            --ls-fg-link: hsl(250, 53%, 54%);
+            --ls-bg-body: #f9fafb;
+            --ls-bg-surface: hsl(0, 0%, 100%);
+            --ls-bg-secondary: #fcfcfd;
+            --ls-bg-foremost: #f5f7f9;
+            --ls-bg-header: #eff1f6;
+            --ls-bg-sub-header: #e8ecf2;
+            --ls-border-hsl: 220deg, 27%, 88%;
+            --ls-shadow-hsl: 240deg, 7%, 18%;
+            --ls-gradient: linear-gradient(180deg, hsla(0, 0%, 100%, 0.15), hsla(0, 0%, 100%, 0));
+            color-scheme: light;
+        }
+
+        /*Themes*/
+        .Alert-primary {
+            --ls-alert-bg-hsl: 250deg, 53%, 66%;
+            --ls-alert-bg: #8879d6;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: #e1def5;
+            --ls-alert-border-color: #8173cb;
+            --ls-alert-outline-bg: #efedfa;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #8879d6;
+            --ls-alert-outline-border-color: #4935ac;
+        }
+
+        .Alert-primary:not(.Alert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .Alert-secondary {
+            --ls-alert-bg-hsl: 220deg, 10%, 76%;
+            --ls-alert-bg: #bcc0c8;
+            --ls-alert-color: hsl(0, 0%, 0%);
+            --ls-alert-icon-color: #eeeff1;
+            --ls-alert-border-color: #b3b6be;
+            --ls-alert-outline-bg: #f6f7f8;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #bcc0c8;
+            --ls-alert-outline-border-color: #89919f;
+        }
+
+        .Alert-secondary:not(.Alert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .Alert-success {
+            --ls-alert-bg-hsl: 138deg, 29%, 47%;
+            --ls-alert-bg: #559a6a;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: #d5e6da;
+            --ls-alert-border-color: #519265;
+            --ls-alert-outline-bg: #e8f2eb;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #559a6a;
+            --ls-alert-outline-border-color: #124e24;
+        }
+
+        .Alert-success:not(.Alert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .Alert-info {
+            --ls-alert-bg-hsl: 196deg, 73%, 68%;
+            --ls-alert-bg: #70c8e9;
+            --ls-alert-color: hsl(0, 0%, 0%);
+            --ls-alert-icon-color: #dbf1fa;
+            --ls-alert-border-color: #6abedd;
+            --ls-alert-outline-bg: #ecf8fc;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #70c8e9;
+            --ls-alert-outline-border-color: #1f9ed1;
+        }
+
+        .Alert-info:not(.Alert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .Alert-warning {
+            --ls-alert-bg-hsl: 42deg, 96%, 67%;
+            --ls-alert-bg: #fccb5a;
+            --ls-alert-color: hsl(0, 0%, 0%);
+            --ls-alert-icon-color: #fef2d6;
+            --ls-alert-border-color: #efc156;
+            --ls-alert-outline-bg: #fff8e9;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #fccb5a;
+            --ls-alert-outline-border-color: #e6a205;
+        }
+
+        .Alert-warning:not(.Alert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .Alert-danger {
+            --ls-alert-bg-hsl: 356deg, 58%, 60%;
+            --ls-alert-bg: #d55f66;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: #f5d7d9;
+            --ls-alert-border-color: #ca5a61;
+            --ls-alert-outline-bg: #f9eaeb;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #d55f66;
+            --ls-alert-outline-border-color: #9d2028;
+        }
+
+        .Alert-danger:not(.Alert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .Alert-light {
+            --ls-alert-bg-hsl: 240deg, 14%, 99%;
+            --ls-alert-bg: #fbfbfc;
+            --ls-alert-color: hsl(0, 0%, 0%);
+            --ls-alert-icon-color: #fefefe;
+            --ls-alert-border-color: #eeeeef;
+            --ls-alert-outline-bg: #fefeff;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #fbfbfc;
+            --ls-alert-outline-border-color: #d8dee9;
+        }
+
+        .Alert-dark {
+            --ls-alert-bg-hsl: 216deg, 3%, 37%;
+            --ls-alert-bg: #5c5e61;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: #d6d7d8;
+            --ls-alert-border-color: #57595c;
+            --ls-alert-outline-bg: #e9eaea;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #5c5e61;
+            --ls-alert-outline-border-color: #0e0f11;
+        }
+
+        .Alert-dark:not(.Alert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .Alert-night {
+            --ls-alert-bg-hsl: 0deg, 0%, 30%;
+            --ls-alert-bg: #4d4d4d;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: lightgray;
+            --ls-alert-border-color: #494949;
+            --ls-alert-outline-bg: #e7e7e7;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #4d4d4d;
+            --ls-alert-outline-border-color: black;
+        }
+
+        .Alert-night:not(.Alert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .Bg-gradient {
+            background-image: var(--ls-gradient) !important;
+        }
+
+        .Btn-close {
+            display: inline-block;
+            box-sizing: content-box;
+            width: 1em;
+            height: 1em;
+            color: inherit;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23.17 23.17'%3E%3Crect fill='currentColor' x='-4' y='10.2' width='31.17' height='2.77' rx='1' transform='translate(-4.8 11.58) rotate(-45)'/%3E%3Crect fill='currentColor' x='10.2' y='-4' width='2.77' height='31.17' rx='1' transform='translate(-4.8 11.58) rotate(-45)'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            background-clip: inherit;
+            padding: .25em;
+            opacity: .5;
+            border: 0;
+            border-radius: .25rem;
+        }
+
+        .Progress {
+            --ls-progress-height: .75rem;
+            --ls-progress-font-size: .75rem;
+            --ls-progress-bg: #eee;
+            --ls-progress-border-radius: .25rem;
+            --ls-progress-box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), .12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), .24);
+            --ls-progress-bar-color: var(--ls-fg-accent);
+            --ls-progress-bar-bg: var(--ls-bg-accent);
+            --ls-progress-bar-transition: width .6s ease;
+            display: flex;
+            overflow: hidden;
+            height: var(--ls-progress-height);
+            font-family: var(--ls-font-sans-serif);
+            font-size: var(--ls-progress-font-size);
+            background-color: var(--ls-progress-bg);
+            border-radius: var(--ls-progress-border-radius);
+        }
+
+        .Progress-bar {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            justify-content: center;
+            text-align: center;
+            white-space: nowrap;
+            color: var(--ls-progress-bar-color);
+            background-color: var(--ls-progress-bar-bg);
+            transition: var(--ls-progress-bar-transition);
+        }
+    </style>
+</head>
+<body>
+
+<div class="Container MT-5">
+
+    <div class="Row MB-2">
+        <div class="Col-12 Col-lg-6">
+            <div class="Border P-2">
+                <p>Additional Content</p>
+                <div class="Alert Alert-success" role="alert">
+                    <div class="Alert-text">
+                        <h5 class="Alert-heading">Well done!</h5>
+                        <p>Aww yeah, you successfully read this important alert message. This example text is going to
+                            run a bit longer so that you can see how spacing within an alert works with this kind of
+                            content.</p>
+                        <hr>
+                        <p class="MB-0">Whenever you need to, be sure to use margin utilities to keep things nice and
+                            tidy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="Col-12 Col-lg-6">
+            <div class="Border P-2">
+                <p>Additional Content</p>
+                <div class="Alert Alert-danger" role="alert">
+                    <div class="Alert-text">
+                        <h5 class="Alert-heading">Danger!</h5>
+                        <span>A simple Danger alert—check it out!</span>
+                    </div>
+                </div>
+                <div class="Alert Alert-danger D-flex Align-items-center" role="alert">
+                    <div class="Alert-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                    <div class="Alert-text">
+                        <h5 class="Alert-heading">Danger!</h5>
+                        <span>A simple Danger alert—check it out!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Basic</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Outline</h4></div>
+        <div class="Col-12 Col-lg-6" id="Basic"></div>
+        <div class="Col-12 Col-lg-6" id="Outline"></div>
+    </div>
+
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Gradient</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Pill</h4></div>
+        <div class="Col-12 Col-lg-6" id="Gradient"></div>
+        <div class="Col-12 Col-lg-6" id="Pill"></div>
+    </div>
+
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Icon Fa</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Icon Html</h4></div>
+        <div class="Col-12 Col-lg-6" id="IconFa"></div>
+        <div class="Col-12 Col-lg-6" id="IconHtml"></div>
+    </div>
+
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Dismissible</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>With Header</h4></div>
+        <div class="Col-12 Col-lg-6" id="Dismissible"></div>
+        <div class="Col-12 Col-lg-6" id="DismissibleHeader"></div>
+    </div>
+
+    <div class="Row MB-4 P-5"
+             style="background: url('https://source.unsplash.com/random/1800x1800?sig=2')">
+        <div class="Col-12 Col-lg-6 Bg-light"><h4>Blurry</h4></div>
+        <div class="Col-12 Col-lg-6 Bg-light"><h4>Blurry & Dismissible</h4></div>
+        <div class="Col-12 Col-lg-6 P-5" id="Blurry"></div>
+        <div class="Col-12 Col-lg-6 P-5" id="BlurryDismissible"></div>
+    </div>
+
+</div>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<script>
+    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
+    const Themes = ['Success', 'Info', 'Warning', 'Danger'];
+
+    const IconsFa = {
+        'None': `<i class="fa-solid fa-bell"></i>`,
+        'Success': `<i class="fa-solid fa-check"></i>`,
+        'Info': `<i class="fa-solid fa-circle-info"></i>`,
+        'Warning': `<i class="fa-solid fa-circle-exclamation"></i>`,
+        'Danger': `<i class="fa-solid fa-circle-xmark"></i>`,
+    };
+
+    const IconsHTML = {
+        'None': `<span>🔔</span>`,
+        'Success': `<span>✓</span>`,
+        'Info': `<span>ℹ</span>`,
+        'Warning': `<span>⚠</span>`,
+        'Danger': `<span>✕</span>`,
+    };
+
+    const Basic = document.getElementById("Basic");
+    const Outline = document.getElementById("Outline");
+    const Gradient = document.getElementById("Gradient");
+    const Pill = document.getElementById("Pill");
+
+    const IconFa = document.getElementById("IconFa");
+    const IconHtml = document.getElementById("IconHtml");
+
+    const Dismissible = document.getElementById("Dismissible");
+    const DismissibleHeader = document.getElementById("DismissibleHeader");
+    const Blurry = document.getElementById("Blurry");
+    const BlurryDismissible = document.getElementById("BlurryDismissible");
+
+
+    let alertBasic = `
+<div class="Alert" role="alert">
+  <div class="Alert-text">A simple alert—check it out!</div>
+</div>
+`;
+    let alertOutline = `
+<div class="Alert Alert-outline" role="alert">
+  <div class="Alert-text">A simple alert with \`.Alert-outline\` class.</div>
+</div>
+`;
+    let alertGradient = `
+<div class="Alert Bg-gradient" role="alert">
+  <div class="Alert-text">A simple alert with \`.Bg-gradient\` class.</div>
+</div>
+`;
+    let alertPill = `
+<div class="Alert Alert-pill" role="alert">
+  <div class="Alert-text">A simple alert with \`.Alert-pill\` class.</div>
+</div>
+`;
+
+    let alertIconFa = `
+<div class="Alert D-flex Align-items-center" role="alert">
+  <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
+  <div class="Alert-text">An example alert with an icon</div>
+</div>
+`;
+    let alertIconHtml = `
+<div class="Alert D-flex Align-items-center" role="alert">
+  <div class="Alert-icon"><span>🔔</span></div>
+  <div class="Alert-text">An example alert with an icon</div>
+</div>
+`;
+
+    let alertDismissible = `
+<div class="Alert Alert-dismissible D-flex Align-items-center" role="alert">
+    <div class="Alert-icon"><span>🔔</span></div>
+    <div class="Alert-text">A simple alert—check it out!</div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+    let alertDismissibleHeader = `
+<div class="Alert Alert-dismissible D-flex Align-items-center" role="alert">
+    <div class="Alert-icon"><span>🔔</span></div>
+    <div class="Alert-text">
+        <div class="Alert-heading FW-bolder FS-6">Regular!</div>
+        <span>A simple alert—check it out!</span>
+    </div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+
+    let alertBlurry = `
+<div class="Alert Alert-blurry D-flex Align-items-center" role="alert">
+  <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
+  <div class="Alert-text">A simple alert with \`.Alert-blurry\` class.</div>
+</div>
+`;
+    let alertBlurryDismissible = `
+<div class="Alert Alert-blurry Alert-dismissible D-flex Align-items-center" role="alert">
+    <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
+    <div class="Alert-text">A simple alert with \`.Alert-blurry\` class.</div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+
+
+    Colors.forEach(theme => {
+        alertBasic += `
+<div class="Alert Alert-${theme.toLowerCase()}" role="alert">
+  <div class="Alert-text">A simple ${theme} alert—check it out!</div>
+</div>
+`;
+        alertOutline += `
+<div class="Alert Alert-outline Alert-${theme.toLowerCase()}" role="alert">
+  <div class="Alert-text">A simple ${theme} alert with \`.Alert-outline\` class.</div>
+</div>
+`;
+        alertGradient += `
+<div class="Alert Bg-gradient Alert-${theme.toLowerCase()}" role="alert">
+  <div class="Alert-text">A simple ${theme} alert with \`.Bg-gradient\` class.</div>
+</div>
+`;
+        alertPill += `
+<div class="Alert Alert-pill Alert-${theme.toLowerCase()}" role="alert">
+  <div class="Alert-text">A simple ${theme} alert with \`.Alert-pill\` class.</div>
+</div>
+`;
+    });
+    Themes.forEach(theme => {
+        alertIconFa += `
+<div class="Alert Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsFa[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+<div class="Alert Alert-outline Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsFa[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+<div class="Alert Alert-pill Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsFa[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+`;
+        alertIconHtml += `
+<div class="Alert Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsHTML[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+<div class="Alert Alert-outline Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsHTML[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+<div class="Alert Alert-pill Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsHTML[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+`;
+
+        alertDismissible += `
+<div class="Alert Alert-dismissible Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+    <div class="Alert-icon">${IconsHTML[theme]}</div>
+    <div class="Alert-text">A simple ${theme} alert—check it out!</div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+        alertDismissibleHeader += `
+<div class="Alert Alert-dismissible Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+    <div class="Alert-icon">${IconsHTML[theme]}</div>
+    <div class="Alert-text">
+        <div class="Alert-heading FW-bolder FS-6">${theme}</div>
+        <span>A simple ${theme} alert—check it out!</span>
+    </div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+
+        alertBlurry += `
+<div class="Alert Alert-blurry Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsFa[theme]}</div>
+  <div class="Alert-text">A simple ${theme} alert with \`.Alert-blurry\` class.</div>
+</div>
+`;
+        alertBlurryDismissible += `
+<div class="Alert Alert-blurry Alert-dismissible Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+    <div class="Alert-icon">${IconsFa[theme]}</i></div>
+    <div class="Alert-text">A simple ${theme} alert with \`.Alert-blurry\` class.</div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+    });
+
+
+    Basic.innerHTML = alertBasic;
+    Outline.innerHTML = alertOutline;
+    Gradient.innerHTML = alertGradient;
+    Pill.innerHTML = alertPill;
+
+    IconFa.innerHTML = alertIconFa;
+    IconHtml.innerHTML = alertIconHtml;
+
+    Dismissible.innerHTML = alertDismissible;
+    DismissibleHeader.innerHTML = alertDismissibleHeader;
+
+    Blurry.innerHTML = alertBlurry;
+    BlurryDismissible.innerHTML = alertBlurryDismissible;
+</script>
+
+</body>
+</html>
+
+
+

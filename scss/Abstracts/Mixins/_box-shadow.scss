@@ -1,6 +1,6 @@
 @use "sass:list";
 
-@use "../../Abstracts/variables" as *;
+@use "../variables" as *;
 
 @mixin Box-shadow($shadow...) {
   @if $Enable-shadows {

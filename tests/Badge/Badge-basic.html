@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Badge Basic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap-basic.css">
+
+    <style>
+        .Badge {
+            --ls-badge-font-size: .75em;
+            --ls-badge-font-weight: 700;
+            --ls-badge-line-height: 1;
+
+            --ls-badge-bg: var(--ls-bg-hue);
+            --ls-badge-color: var(--ls-fg-hue);
+            --ls-badge-border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+            --ls-badge-border-radius: 0;
+
+            --ls-badge-margin: 0rem;
+            --ls-badge-padding: 0.35rem .65rem;
+
+            position: relative;
+            display: inline-block;
+
+            align-items: center;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+
+            font-size: var(--ls-badge-font-size);
+            font-weight: var(--ls-badge-font-weight);
+            line-height: var(--ls-badge-line-height);
+
+            color: var(--ls-badge-color);
+            background-color: var(--ls-badge-bg);
+            border: 1px solid var(--ls-badge-border-color);
+            border-radius: var(--ls-badge-border-radius);
+
+            margin: var(--ls-badge-margin);
+            padding: var(--ls-badge-padding);
+
+            &:empty {
+                display: none; /*Empty badges collapse automatically*/
+            }
+        }
+
+
+        /*
+         * Badge-outline
+         */
+        .Badge-outline {
+            --ls-badge-bg: inherit;
+            --ls-badge-color: inherit;
+
+            background-color: transparent;
+            color: var(--ls-badge-bg);
+            border: 1px solid var(--ls-badge-border-color);
+        }
+
+        /*
+         * Badge-rounded
+         */
+        .Badge-rounded {
+            --ls-badge-border-radius: 2rem;
+            /*border-radius: 2rem;*/
+        }
+
+
+    </style>
+
+    <style>
+        .Badge-primary {
+            --ls-badge-bg: #8879d6;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #5644b4;
+        }
+
+        .Badge-secondary {
+            --ls-badge-bg: #bcc0c8;
+            --ls-badge-color: hsl(0, 0%, 0%);
+            --ls-badge-border-color: #aeb3bd;
+        }
+
+        .Badge-success {
+            --ls-badge-bg: #559a6a;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #196c32;
+        }
+
+        .Badge-info {
+            --ls-badge-bg: #70c8e9;
+            --ls-badge-color: hsl(0, 0%, 0%);
+            --ls-badge-border-color: #53bce5;
+        }
+
+        .Badge-warning {
+            --ls-badge-bg: #fccb5a;
+            --ls-badge-color: hsl(0, 0%, 0%);
+            --ls-badge-border-color: #fbc139;
+        }
+
+        .Badge-danger {
+            --ls-badge-bg: #d55f66;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #b3252e;
+        }
+
+        .Badge-light {
+            --ls-badge-bg: #fbfbfc;
+            --ls-badge-color: hsl(0, 0%, 0%);
+            --ls-badge-border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+        }
+
+        .Badge-dark {
+            --ls-badge-bg: #5c5e61;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #222428;
+        }
+
+        .Badge-night {
+            --ls-badge-bg: #4d4d4d;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #101010;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="Container MT-5">
+
+    <div class="Row MB-4">
+        <div class="Col-12"><h4>Colors</h4></div>
+        <div class="Col-12" id="Colors"></div>
+        <div class="Col-12 Col-lg-6"><h4>Basic</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Outline</h4></div>
+        <div class="Col-12 Col-lg-6" id="Basic"></div>
+        <div class="Col-12 Col-lg-6" id="Outline"></div>
+    </div>
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Rounded</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Rounded Outline</h4></div>
+        <div class="Col-12 Col-lg-6" id="Rounded"></div>
+        <div class="Col-12 Col-lg-6" id="RoundedOutline"></div>
+    </div>
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>With Icon</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Sizes</h4></div>
+        <div class="Col-12 Col-lg-6" id="Icon"></div>
+        <div class="Col-12 Col-lg-6">
+            <h1>Example heading <span class="Badge Badge-primary">New</span></h1>
+            <h2>Example heading <span class="Badge Badge-primary">New</span></h2>
+            <h3>Example heading <span class="Badge Badge-primary">New</span></h3>
+            <h4>Example heading <span class="Badge Badge-primary">New</span></h4>
+            <h5>Example heading <span class="Badge Badge-primary">New</span></h5>
+            <h6>Example heading <span class="Badge Badge-primary">New</span></h6>
+        </div>
+    </div>
+
+</div>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<script>
+    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark', 'Night'];
+    const Themes = ['Success', 'Info', 'Warning', 'Danger'];
+    const Variants = ['Badge-outline', 'Badge-rounded', 'Badge-rounded Badge-outline'];
+
+    const divColors = document.getElementById("Colors");
+
+    const divBasic = document.getElementById("Basic");
+    const divOutline = document.getElementById("Outline");
+
+    const divRounded = document.getElementById("Rounded");
+    const divRoundedOutline = document.getElementById("RoundedOutline");
+
+    const divIcon = document.getElementById("Icon");
+
+    let badgeColors = `<span class="Badge">None</span>`;
+
+    let badgeBasic = `<span class="Badge">None</span>`;
+    let badgeOutline = `<span class="Badge Badge-outline">None</span>`;
+    let badgeRounded = `<span class="Badge Badge-rounded">None</span>`;
+    let badgeRoundedOutline = `<span class="Badge Badge-rounded Badge-outline">None</span>`;
+
+    let badgeIcon = ``;
+
+
+    Variants.forEach(type => {
+        badgeIcon += `
+<div class="Badge Badge-success ${type}">
+    <i class="fa-solid fa-check ME-2"></i>Success
+</div>
+<div class="Badge Badge-success ${type}">
+    Success<i class="fa-solid fa-check MS-2"></i>
+</div>
+<br><br>
+`;
+    });
+
+    Colors.forEach(theme => {
+        badgeColors += `
+<span class="Badge Badge-${theme.toLowerCase()}">${theme}</span>
+`;
+    });
+    Themes.forEach(theme => {
+        badgeBasic += `
+<span class="Badge Badge-${theme.toLowerCase()}">${theme}</span>
+`;
+        badgeOutline += `
+<span class="Badge Badge-outline Badge-${theme.toLowerCase()}">${theme}</span>
+`;
+        badgeRounded += `
+<span class="Badge Badge-rounded Badge-${theme.toLowerCase()}">${theme}</span>
+`;
+        badgeRoundedOutline += `
+<span class="Badge Badge-rounded Badge-outline Badge-${theme.toLowerCase()}">${theme}</span>
+`;
+
+    });
+
+    divColors.innerHTML = badgeColors;
+
+    divBasic.innerHTML = badgeBasic;
+    divOutline.innerHTML = badgeOutline;
+    divRounded.innerHTML = badgeRounded;
+    divRoundedOutline.innerHTML = badgeRoundedOutline;
+
+    divIcon.innerHTML = badgeIcon;
+
+</script>
+</body>
+</html>

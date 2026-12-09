@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alert Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+
+</head>
+<body>
+
+<div class="Container MT-5">
+
+    <div class="Row MB-2">
+        <div class="Col-12 Col-lg-6">
+            <div class="Border P-2">
+                <p>Additional Content</p>
+                <div class="Alert Alert-success" role="alert">
+                    <div class="Alert-text">
+                        <h5 class="Alert-heading">Well done!</h5>
+                        <p>Aww yeah, you successfully read this important alert message. This example text is going to
+                            run a bit longer so that you can see how spacing within an alert works with this kind of
+                            content.</p>
+                        <hr>
+                        <p class="MB-0">Whenever you need to, be sure to use margin utilities to keep things nice and
+                            tidy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="Col-12 Col-lg-6">
+            <div class="Border P-2">
+                <p>Additional Content</p>
+                <div class="Alert Alert-danger" role="alert">
+                    <div class="Alert-text">
+                        <h5 class="Alert-heading">Danger!</h5>
+                        <span>A simple Danger alert—check it out!</span>
+                    </div>
+                </div>
+                <div class="Alert Alert-danger D-flex Align-items-center" role="alert">
+                    <div class="Alert-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                    <div class="Alert-text">
+                        <h5 class="Alert-heading">Danger!</h5>
+                        <span>A simple Danger alert—check it out!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Basic</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Outline</h4></div>
+        <div class="Col-12 Col-lg-6" id="Basic"></div>
+        <div class="Col-12 Col-lg-6" id="Outline"></div>
+    </div>
+
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Gradient</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Pill</h4></div>
+        <div class="Col-12 Col-lg-6" id="Gradient"></div>
+        <div class="Col-12 Col-lg-6" id="Pill"></div>
+    </div>
+
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Icon Fa</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Icon Html</h4></div>
+        <div class="Col-12 Col-lg-6" id="IconFa"></div>
+        <div class="Col-12 Col-lg-6" id="IconHtml"></div>
+    </div>
+
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Dismissible</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>With Header</h4></div>
+        <div class="Col-12 Col-lg-6" id="Dismissible"></div>
+        <div class="Col-12 Col-lg-6" id="DismissibleHeader"></div>
+    </div>
+
+    <div class="Row MB-4 P-5"
+         style="background: url('https://source.unsplash.com/random/1800x1800?sig=2')">
+        <div class="Col-12 Col-lg-6 Bg-light"><h4>Blurry</h4></div>
+        <div class="Col-12 Col-lg-6 Bg-light"><h4>Blurry & Dismissible</h4></div>
+        <div class="Col-12 Col-lg-6 P-5" id="Blurry"></div>
+        <div class="Col-12 Col-lg-6 P-5" id="BlurryDismissible"></div>
+    </div>
+
+</div>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<script>
+    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
+    const Themes = ['Success', 'Info', 'Warning', 'Danger'];
+
+    const IconsFa = {
+        'None': `<i class="fa-solid fa-bell"></i>`,
+        'Success': `<i class="fa-solid fa-check"></i>`,
+        'Info': `<i class="fa-solid fa-circle-info"></i>`,
+        'Warning': `<i class="fa-solid fa-circle-exclamation"></i>`,
+        'Danger': `<i class="fa-solid fa-circle-xmark"></i>`,
+    };
+
+    const IconsHTML = {
+        'None': `<span>🔔</span>`,
+        'Success': `<span>✓</span>`,
+        'Info': `<span>ℹ</span>`,
+        'Warning': `<span>⚠</span>`,
+        'Danger': `<span>✕</span>`,
+    };
+
+    const Basic = document.getElementById("Basic");
+    const Outline = document.getElementById("Outline");
+    const Gradient = document.getElementById("Gradient");
+    const Pill = document.getElementById("Pill");
+
+    const IconFa = document.getElementById("IconFa");
+    const IconHtml = document.getElementById("IconHtml");
+
+    const Dismissible = document.getElementById("Dismissible");
+    const DismissibleHeader = document.getElementById("DismissibleHeader");
+    const Blurry = document.getElementById("Blurry");
+    const BlurryDismissible = document.getElementById("BlurryDismissible");
+
+
+    let alertBasic = `
+<div class="Alert" role="alert">
+  <div class="Alert-text">A simple alert—check it out!</div>
+</div>
+`;
+    let alertOutline = `
+<div class="Alert Alert-outline" role="alert">
+  <div class="Alert-text">A simple alert with \`.Alert-outline\` class.</div>
+</div>
+`;
+    let alertGradient = `
+<div class="Alert Bg-gradient" role="alert">
+  <div class="Alert-text">A simple alert with \`.Bg-gradient\` class.</div>
+</div>
+`;
+    let alertPill = `
+<div class="Alert Alert-pill" role="alert">
+  <div class="Alert-text">A simple alert with \`.Alert-pill\` class.</div>
+</div>
+`;
+
+    let alertIconFa = `
+<div class="Alert D-flex Align-items-center" role="alert">
+  <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
+  <div class="Alert-text">An example alert with an icon</div>
+</div>
+`;
+    let alertIconHtml = `
+<div class="Alert D-flex Align-items-center" role="alert">
+  <div class="Alert-icon"><span>🔔</span></div>
+  <div class="Alert-text">An example alert with an icon</div>
+</div>
+`;
+
+    let alertDismissible = `
+<div class="Alert Alert-dismissible D-flex Align-items-center" role="alert">
+    <div class="Alert-icon"><span>🔔</span></div>
+    <div class="Alert-text">A simple alert—check it out!</div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+    let alertDismissibleHeader = `
+<div class="Alert Alert-dismissible D-flex Align-items-center" role="alert">
+    <div class="Alert-icon"><span>🔔</span></div>
+    <div class="Alert-text">
+        <div class="Alert-heading FW-bolder FS-6">Regular!</div>
+        <span>A simple alert—check it out!</span>
+    </div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+
+    let alertBlurry = `
+<div class="Alert Alert-blurry D-flex Align-items-center" role="alert">
+  <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
+  <div class="Alert-text">An example alert with an icon</div>
+</div>
+`;
+    let alertBlurryDismissible = `
+<div class="Alert Alert-blurry Alert-dismissible D-flex Align-items-center" role="alert">
+    <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
+    <div class="Alert-text">A simple alert—check it out!</div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+
+
+    Colors.forEach(theme => {
+        alertBasic += `
+<div class="Alert Alert-${theme.toLowerCase()}" role="alert">
+  <div class="Alert-text">A simple ${theme} alert—check it out!</div>
+</div>
+`;
+        alertOutline += `
+<div class="Alert Alert-outline Alert-${theme.toLowerCase()}" role="alert">
+  <div class="Alert-text">A simple ${theme} alert with \`.Alert-outline\` class.</div>
+</div>
+`;
+        alertGradient += `
+<div class="Alert Bg-gradient Alert-${theme.toLowerCase()}" role="alert">
+  <div class="Alert-text">A simple ${theme} alert with \`.Bg-gradient\` class.</div>
+</div>
+`;
+        alertPill += `
+<div class="Alert Alert-pill Alert-${theme.toLowerCase()}" role="alert">
+  <div class="Alert-text">A simple ${theme} alert with \`.Alert-pill\` class.</div>
+</div>
+`;
+    });
+    Themes.forEach(theme => {
+        alertIconFa += `
+<div class="Alert Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsFa[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+<div class="Alert Alert-outline Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsFa[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+<div class="Alert Alert-pill Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsFa[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+`;
+        alertIconHtml += `
+<div class="Alert Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsHTML[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+<div class="Alert Alert-outline Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsHTML[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+<div class="Alert Alert-pill Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsHTML[theme]}</div>
+  <div class="Alert-text">An example ${theme} alert with an icon</div>
+</div>
+`;
+
+        alertDismissible += `
+<div class="Alert Alert-dismissible Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+    <div class="Alert-icon">${IconsHTML[theme]}</div>
+    <div class="Alert-text">A simple ${theme} alert—check it out!</div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+        alertDismissibleHeader += `
+<div class="Alert Alert-dismissible Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+    <div class="Alert-icon">${IconsHTML[theme]}</div>
+    <div class="Alert-text">
+        <div class="Alert-heading FW-bolder FS-6">${theme}</div>
+        <span>A simple ${theme} alert—check it out!</span>
+    </div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+
+        alertBlurry += `
+<div class="Alert Alert-blurry Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+  <div class="Alert-icon">${IconsFa[theme]}</div>
+  <div class="Alert-text">An example alert with an icon</div>
+</div>
+`;
+        alertBlurryDismissible += `
+<div class="Alert Alert-blurry Alert-dismissible Alert-${theme.toLowerCase()} D-flex Align-items-center" role="alert">
+    <div class="Alert-icon">${IconsFa[theme]}</i></div>
+    <div class="Alert-text">A simple alert—check it out!</div>
+    <div>
+        <div class="Countdown">00:00</div>
+        <button class="Btn-close"></button>
+        <div class="Progress" style="height: 3px;">
+            <span class="Progress-bar W-66"></span>
+        </div>
+    </div>
+</div>
+`;
+    });
+
+
+    Basic.innerHTML = alertBasic;
+    Outline.innerHTML = alertOutline;
+    Gradient.innerHTML = alertGradient;
+    Pill.innerHTML = alertPill;
+
+    IconFa.innerHTML = alertIconFa;
+    IconHtml.innerHTML = alertIconHtml;
+
+    Dismissible.innerHTML = alertDismissible;
+    DismissibleHeader.innerHTML = alertDismissibleHeader;
+
+    Blurry.innerHTML = alertBlurry;
+    BlurryDismissible.innerHTML = alertBlurryDismissible;
+</script>
+
+</body>
+</html>

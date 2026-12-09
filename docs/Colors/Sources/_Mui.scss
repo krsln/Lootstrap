@@ -1,0 +1,53 @@
+/*
+// https://next.mui.com/material-ui/customization/palette/
+//
+// 2024.03 V6
+*/
+
+
+/*@formatter:off*/
+// on light theme
+$mui-l-main-Primary        : #1976d2;
+$mui-l-main-Secondary      : #9c27b0;
+$mui-l-main-Success        : #2e7d32;
+$mui-l-main-Error          : #d32f2f;
+$mui-l-main-Warning        : #ed6c02;
+$mui-l-main-Info           : #0288d1;
+
+$mui-l-light-Primary        : #42a5f5;
+$mui-l-light-Secondary      : #ba68c8;
+$mui-l-light-Success        : #4caf50;
+$mui-l-light-Error          : #ef5350;
+$mui-l-light-Warning        : #ff9800;
+$mui-l-light-Info           : #03a9f4;
+
+$mui-l-dark-Primary        : #1565c0;
+$mui-l-dark-Secondary      : #7b1fa2;
+$mui-l-dark-Success        : #1b5e20; // mix($mui-l-main-Success,black,58%)}; // #1b491d
+$mui-l-dark-Error          : #c62828;
+$mui-l-dark-Warning        : #e65100;
+$mui-l-dark-Info           : #01579b;
+
+// on dark theme
+$mui-d-main-Primary        : #90caf9;
+$mui-d-main-Secondary      : #ce93d8;
+$mui-d-main-Success        : #66bb6a;
+$mui-d-main-Error          : #f44336;
+$mui-d-main-Warning        : #ffa726;
+$mui-d-main-Info           : #29b6f6;
+
+$mui-d-light-Primary        : #e3f2fd;
+$mui-d-light-Secondary      : #f3e5f5;
+$mui-d-light-Success        : #81c784;
+$mui-d-light-Error          : #e57373;
+$mui-d-light-Warning        : #ffb74d;
+$mui-d-light-Info           : #4fc3f7;
+
+$mui-d-dark-Primary        : #42a5f5;
+$mui-d-dark-Secondary      : #ab47bc;
+$mui-d-dark-Success        : #388e3c;
+$mui-d-dark-Error          : #d32f2f;
+$mui-d-dark-Warning        : #f57c00;
+$mui-d-dark-Info           : #0288d1;
+
+/*@formatter:on*/

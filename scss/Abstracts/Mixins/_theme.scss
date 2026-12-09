@@ -6,8 +6,8 @@
 @use "sass:color";
 @use "sass:list";
 
-@use "../../Abstracts/config" as *;
-@use "../../Abstracts/variables" as *;
+@use "../config" as *;
+@use "../variables" as *;
 
 @use "../Functions/color-customized" as *;
 @use "../Functions/color" as *;

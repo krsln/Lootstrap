@@ -1,0 +1,98 @@
+/*
+// https://primer.style/foundations/color/overview#color-roles
+// https://primer.style/foundations/primitives/color
+// https://primer.style/foundations/css-utilities/colors#background
+// 2024.03 | 2022.02
+*/
+
+// Color modifiers | We use the following values to modify the color variant:
+// - default  - The default color variant for a given token. Example: fgColor-default
+// - muted    - The secondary color variant for a given token. Example: fgColor-muted
+// - emphasis - The opposite of "muted", emphasis is a stronger color variant. Example: bgColor-accent-emphasis
+
+/*@formatter:off*/
+
+// light theme
+$bgColor-muted      : #f6f8fa;
+$bgColor-emphasis   : #24292f;
+$bgColor-disabled   : #eaeef2b3;
+
+//$bgColor-neutral-muted     : #afb8c133;
+//$bgColor-accent-muted      : #ddf4ff;
+//$bgColor-success-muted     : #dafbe1;
+//$bgColor-attention-muted   : #fff8c5;
+//$bgColor-severe-muted      : #fff1e5;
+//$bgColor-danger-muted      : #ffebe9;
+//$bgColor-open-muted        : #dafbe1;
+//$bgColor-closed-muted      : #ffebe9;
+//$bgColor-done-muted        : #fbefff;
+//$bgColor-sponsors-muted    : #ffeff7;
+
+$bgColor-neutral-emphasis     : #6e7781;
+$bgColor-accent-emphasis      : #0969da;
+$bgColor-success-emphasis     : #1f883d;
+$bgColor-attention-emphasis   : #9a6700;
+$bgColor-severe-emphasis      : #bc4c00;
+$bgColor-danger-emphasis      : #cf222e;
+$bgColor-open-emphasis        : #1f883d;
+$bgColor-closed-emphasis      : #cf222e;
+$bgColor-done-emphasis        : #8250df;
+$bgColor-sponsors-emphasis    : #bf3989;
+
+
+$pr-Primary    : $bgColor-done-emphasis;      // (#8250df) // Done
+$pr-Secondary  : $bgColor-sponsors-emphasis;  // (#bf3989) // Sponsors
+$pr-Success    : $bgColor-success-emphasis;   // (#1f883d) // success
+$pr-Danger     : $bgColor-danger-emphasis;    // (#cf222e) // closed
+$pr-Warning    : $bgColor-attention-emphasis; // (#9a6700) // Attention
+$pr-Info       : $bgColor-accent-emphasis;    // (#0969da) // accent
+$pr-Light      : $bgColor-muted;
+$pr-Dark       : $bgColor-emphasis;
+
+
+$pr-2022-Success    : #2da44e; // (#2da44e) // success-emphasis
+$pr-2022-Warning    : #bf8700; // (#bf8700) // attention-emphasis
+
+
+
+// *********************************************************
+
+// dark theme     #0d1117
+$bgColor-dark-muted      : #161b22;
+$bgColor-dark-emphasis   : #6e7681;
+$bgColor-dark-disabled   : #21262db3;
+
+//$bgColor-dark-neutral-muted     : #6e768166;
+//$bgColor-dark-accent-muted      : #388bfd1a;
+//$bgColor-dark-success-muted     : #2ea04326;
+//$bgColor-dark-attention-muted   : #bb800926;
+//$bgColor-dark-severe-muted      : #db6d281a;
+//$bgColor-dark-danger-muted      : #f851491a;
+//$bgColor-dark-open-muted        : #2ea0431a;
+//$bgColor-dark-closed-muted      : #f8514926;
+//$bgColor-dark-done-muted        : #a371f726;
+//$bgColor-dark-sponsors-muted    : #db61a21a;
+
+$bgColor-dark-neutral-emphasis     : #6e7681;
+$bgColor-dark-accent-emphasis      : #1f6feb;
+$bgColor-dark-success-emphasis     : #238636;
+$bgColor-dark-attention-emphasis   : #9e6a03;
+$bgColor-dark-severe-emphasis      : #bd561d;
+$bgColor-dark-danger-emphasis      : #da3633;
+$bgColor-dark-open-emphasis        : #238636;
+$bgColor-dark-closed-emphasis      : #da3633;
+$bgColor-dark-done-emphasis        : #8957e5;
+$bgColor-dark-sponsors-emphasis    : #bf4b8a;
+
+
+$pr-dark-Primary    : $bgColor-dark-done-emphasis;      // (#8250df) // Done
+$pr-dark-Secondary  : $bgColor-dark-sponsors-emphasis;  // (#bf3989) // Sponsors
+$pr-dark-Success    : $bgColor-dark-success-emphasis;   // (#1f883d) // success
+$pr-dark-Danger     : $bgColor-dark-danger-emphasis;    // (#cf222e) // closed
+$pr-dark-Warning    : $bgColor-dark-attention-emphasis; // (#9a6700) // Attention
+$pr-dark-Info       : $bgColor-dark-accent-emphasis;    // (#0969da) // accent
+$pr-dark-Light      : $bgColor-dark-muted;
+$pr-dark-Dark       : $bgColor-dark-emphasis;
+
+
+/*@formatter:on*/

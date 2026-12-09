@@ -1,0 +1,36 @@
+/*
+// https://mdbootstrap.com/docs/standard/content-styles/colors/
+// 2024.03 | 2022.02
+*/
+
+/*@formatter:off*/
+$mdb-2024-Primary        : rgb(59, 113, 202);  // (#3B71CA)
+$mdb-2024-Secondary      : rgb(159, 166, 178); // (#9FA6B2)
+$mdb-2024-Success        : rgb(20, 164, 77);   // (#14A44D
+$mdb-2024-Danger         : rgb(220, 76, 100);  // (#DC4C64)
+$mdb-2024-Warning        : rgb(228, 161, 27);  // (#E4A11B)
+$mdb-2024-Info           : rgb(84, 180, 211);  // (#54B4D3)
+$mdb-2024-Light          : rgb(251, 251, 251); // (#FBFBFB)
+$mdb-2024-Dark           : rgb(51, 45, 45);    // (#332D2D)
+
+$mdb-2022-Primary       : rgb(18, 102, 241);  // (#1266F1)
+$mdb-2022-Secondary     : rgb(178, 60, 253);  // (#B23CFD)
+$mdb-2022-Success       : rgb(0, 183, 74);    // (#00B74A)
+$mdb-2022-Danger        : rgb(249, 49, 84);   // (#F93154)
+$mdb-2022-Warning       : rgb(255, 169, 0);   // (#FFA900)
+$mdb-2022-Info          : rgb(57, 192, 237);  // (#39C0ED)
+$mdb-2022-Light         : rgb(251, 251, 251); // (#FBFBFB)
+$mdb-2022-Dark          : rgb(38, 38, 38);    // (#262626)
+
+// Result
+$mdb-mixed-Primary      :  mix($mdb-2024-Primary,   $mdb-2022-Primary,    50%);
+$mdb-mixed-Secondary    :  mix($mdb-2024-Secondary, $mdb-2022-Secondary,  100%);
+$mdb-mixed-Success      :  mix($mdb-2024-Success,   $mdb-2022-Success,    50%);
+$mdb-mixed-Danger       :  mix($mdb-2024-Danger,    $mdb-2022-Danger,     50%);
+$mdb-mixed-Warning      :  mix($mdb-2024-Warning,   $mdb-2022-Warning,    50%);
+$mdb-mixed-Info         :  mix($mdb-2024-Info,      $mdb-2022-Info,       50%);
+
+$mdb-mixed-Light        :  mix($mdb-2024-Light,     $mdb-2022-Light,      50%);
+$mdb-mixed-Dark         :  mix($mdb-2024-Dark,      $mdb-2022-Dark,       50%);
+
+/*@formatter:on*/

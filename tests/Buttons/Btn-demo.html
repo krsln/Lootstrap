@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Btn Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+</head>
+<body>
+
+<div class="Container MT-5">
+
+    <div class="Row MB-4">
+        <div class="Col-12"><h4>States</h4>rest,hover,disabled,pressed,focus</div>
+        <div class="Col-12">
+            <button type="button" class="Btn Btn-primary"><span class="Label">Default</span></button>
+            <button type="button" class="Btn Btn-primary Hover"><span class="Label">Hover</span></button>
+            <button type="button" class="Btn Btn-primary Disabled"><span class="Label">Disabled</span></button>
+            <button type="button" class="Btn Btn-primary Active"><span class="Label">Active</span></button>
+            <button type="button" class="Btn Btn-primary Focus"><span class="Label">Focus</span></button>
+            <br>
+            <button type="button" class="Btn Btn-outline Btn-primary"><span class="Label">Outline</span></button>
+            <button type="button" class="Btn Btn-outline Btn-primary Hover"><span class="Label">Hover</span></button>
+            <button type="button" class="Btn Btn-outline Btn-primary Disabled"><span class="Label">Disabled</span>
+            </button>
+            <button type="button" class="Btn Btn-outline Btn-primary Active"><span class="Label">Active</span></button>
+            <button type="button" class="Btn Btn-outline Btn-primary Focus"><span class="Label">Focus</span></button>
+            <br>
+            <button type="button" class="Btn Btn-text Btn-primary" style="width: 105px"><span class="Label">Text</span></button>
+            <button type="button" class="Btn Btn-text Btn-primary Hover"><span class="Label">Hover</span></button>
+            <button type="button" class="Btn Btn-text Btn-primary Disabled"><span class="Label">Disabled</span></button>
+            <button type="button" class="Btn Btn-text Btn-primary Active"><span class="Label">Active</span></button>
+            <button type="button" class="Btn Btn-text Btn-primary Focus"><span class="Label">Focus</span></button>
+        </div>
+        <div class="Col-12"><h4>Colors</h4></div>
+        <div class="Col-12" id="Colors"></div>
+        <div class="Col-12 Col-lg-6"><h4>Basic</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Outline</h4></div>
+        <div class="Col-12 Col-lg-6" id="Basic"></div>
+        <div class="Col-12 Col-lg-6" id="Outline"></div>
+    </div>
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Rounded</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Rounded Outline</h4></div>
+        <div class="Col-12 Col-lg-6" id="Rounded"></div>
+        <div class="Col-12 Col-lg-6" id="RoundedOutline"></div>
+    </div>
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Text</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Badges & Links</h4></div>
+        <div class="Col-12 Col-lg-6" id="Text"></div>
+        <div class="Col-12 Col-lg-6" id="Badges">
+            <a class="Btn Btn-ripple Btn-outline Btn-primary" role="button">
+                <span class="Icon ME-2"><i class="fa-solid fa-users"></i></span>
+                <span class="Label">Messages</span>
+                <span class="Badge Bg-danger MS-2">8</span>
+            </a>
+
+            <a class="Btn Btn-link"><span class="Label">Link</span></a>
+            <button type="button" class="Btn Btn-link"><span class="Label">Link</span></button>
+        </div>
+    </div>
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Icon only</h4></div>
+        <div class="Col-12 Col-lg-6"><h4>Sizes</h4></div>
+        <div class="Col-12 Col-lg-6" id="IconOnly"></div>
+        <div class="Col-12 Col-lg-6" id="Sizes"></div>
+    </div>
+    <div class="Row MB-4">
+        <div class="Col-12 Col-lg-6"><h4>Ripple Effect</h4></div>
+        <div class="Col-12 Col-lg-6"><h4></h4></div>
+        <div class="Col-12 Col-lg-6" id="RippleEffect"></div>
+        <div class="Col-12 Col-lg-6" id="">
+
+            <button type="button" class="Btn Btn-danger Btn-icon"><i class="fa-solid fa-scissors"></i></button>
+            <button type="button" class="Btn Btn-outline-success Btn-icon"><i class="fa-solid fa-copy"></i></button>
+            <button type="button" class="Btn Btn-dark Btn-icon"><i class="fa-solid fa-paste"></i></button>
+
+
+        </div>
+    </div>
+
+</div>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<script>
+    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark', 'Night'];
+    const Themes = ['Success', 'Info', 'Warning', 'Danger'];
+    const Variants = ['Btn-outline', 'Btn-rounded', 'Btn-rounded Btn-outline', 'Btn-text', 'Btn-text Btn-rounded',];
+
+    const divColors = document.getElementById("Colors");
+
+    const divBasic = document.getElementById("Basic");
+    const divOutline = document.getElementById("Outline");
+
+    const divRounded = document.getElementById("Rounded");
+    const divRoundedOutline = document.getElementById("RoundedOutline");
+
+    const divText = document.getElementById("Text");
+    const divIconOnly = document.getElementById("IconOnly");
+    const divSizes = document.getElementById("Sizes");
+    const divRippleEffect = document.getElementById("RippleEffect");
+
+    let btnColors = `<button type="button" class="Btn"><span class="Label">None</span></button>`;
+    let btnRippleEffect = `<button type="button" class="Btn Btn-ripple"><span class="Label">None</span></button>`;
+
+    let btnBasic = `<button type="button" class="Btn"><span class="Label">None</span></button>`;
+    let btnBasic_ = `<button type="button" class="Btn" disabled><span class="Label">None</span></button>`;
+    let btnOutline = `<button type="button" class="Btn Btn-outline"><span class="Label">None</span></button>`;
+    let btnOutline_ = `<button type="button" class="Btn Btn-outline" disabled><span class="Label">None</span></button>`;
+    let btnRounded = `<button type="button" class="Btn Btn-rounded"><span class="Label">None</span></button>`;
+    let btnRoundedOutline = `<button type="button" class="Btn Btn-rounded Btn-outline"><span class="Label">None</span></button>`;
+    let btnText = `<button type="button" class="Btn Btn-text"><span class="Label">None</span></button>`;
+
+    let btnIconOnly = `
+<button type="button" class="Btn Btn-icon Btn-primary">
+    <span class="Icon"><i class="fa-solid fa-check"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon Btn-secondary">
+    <span class="Icon"><i class="fa-solid fa-bookmark"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon Btn-success">
+    <span class="Icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon Btn-info">
+    <span class="Icon"><i class="fa-solid fa-user"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon Btn-warning">
+    <span class="Icon"><i class="fa-solid fa-bell"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon Btn-primary">
+    <span class="Icon"><i class="fa-solid fa-heart"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon Btn-danger">
+    <span class="Icon"><i class="fa-solid fa-x"></i></span>
+</button>
+`;
+    let btnSizes = `
+<button type="button" class="Btn Btn-icon Btn-primary Btn-sm">
+    <span class="Icon"><i class="fa-solid fa-check"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon Btn-primary">
+    <span class="Icon"><i class="fa-solid fa-check"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon Btn-primary Btn-lg">
+    <span class="Icon"><i class="fa-solid fa-check"></i></span>
+</button>
+<button type="button" class="Btn Btn-sm"><span class="Label">None</span></button>
+<button type="button" class="Btn"><span class="Label">None</span></button>
+<button type="button" class="Btn Btn-lg"><span class="Label">None</span></button>
+`;
+
+
+    Variants.forEach(type => {
+        btnIconOnly += `<br>
+<button type="button" class="Btn Btn-icon ${type} Btn-primary">
+    <span class="Icon"><i class="fa-solid fa-check"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon ${type} Btn-secondary">
+    <span class="Icon"><i class="fa-solid fa-bookmark"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon ${type} Btn-success">
+    <span class="Icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon ${type} Btn-info">
+    <span class="Icon"><i class="fa-solid fa-user"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon ${type} Btn-warning">
+    <span class="Icon"><i class="fa-solid fa-bell"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon ${type} Btn-primary">
+    <span class="Icon"><i class="fa-solid fa-heart"></i></span>
+</button>
+<button type="button" class="Btn Btn-icon ${type} Btn-danger">
+    <span class="Icon"><i class="fa-solid fa-x"></i></span>
+</button>
+`;
+        btnSizes += `<br>
+<button type="button" class="Btn Btn-success ${type} Btn-sm">
+    <span class="Icon ME-2"><i class="fa-solid fa-check"></i></span>
+    <span class="Label">Success</span>
+</button>
+<button type="button" class="Btn Btn-success ${type}">
+    <span class="Icon ME-2"><i class="fa-solid fa-check"></i></span>
+    <span class="Label">Success</span>
+</button>
+<button type="button" class="Btn Btn-success ${type}">
+    <span class="Label">Success</span>
+    <span class="Icon MS-2"><i class="fa-solid fa-check"></i></span>
+</button>
+<button type="button" class="Btn Btn-success ${type} Btn-lg">
+    <span class="Icon ME-2"><i class="fa-solid fa-check"></i></span>
+    <span class="Label">Success</span>
+</button>
+`;
+    });
+
+    Colors.forEach(theme => {
+        btnColors += `
+<button type="button" class="Btn Btn-${theme.toLowerCase()}"><span class="Label">${theme}</span></button>
+`;
+        btnRippleEffect += `
+<button type="button" class="Btn Btn-ripple Btn-${theme.toLowerCase()}"><span class="Label">${theme}</span></button>
+`;
+    });
+    Themes.forEach(theme => {
+        btnBasic += `
+<button type="button" class="Btn Btn-${theme.toLowerCase()}"><span class="Label">${theme}</span></button>
+`;
+        btnBasic_ += `
+<button type="button" class="Btn Btn-${theme.toLowerCase()}" disabled><span class="Label">${theme}</span></button>
+`;
+        btnOutline += `
+<button type="button" class="Btn Btn-outline Btn-${theme.toLowerCase()}"><span class="Label">${theme}</span></button>
+`;
+        btnOutline_ += `
+<button type="button" class="Btn Btn-outline Btn-${theme.toLowerCase()}" disabled><span class="Label">${theme}</span></button>
+`;
+
+        btnRounded += `
+<button type="button" class="Btn Btn-rounded Btn-${theme.toLowerCase()}"><span class="Label">${theme}</span></button>
+`;
+        btnRoundedOutline += `
+<button type="button" class="Btn Btn-rounded Btn-outline Btn-${theme.toLowerCase()}"><span class="Label">${theme}</span></button>
+`;
+        btnText += `
+<button type="button" class="Btn Btn-text Btn-${theme.toLowerCase()}"><span class="Label">${theme}</span></button>
+`;
+
+    });
+
+    divColors.innerHTML = btnColors;
+
+    divBasic.innerHTML = btnBasic + '<br>' + btnBasic_;
+    divOutline.innerHTML = btnOutline + '<br>' + btnOutline_;
+    divRounded.innerHTML = btnRounded;
+    divRoundedOutline.innerHTML = btnRoundedOutline;
+    divText.innerHTML = btnText;
+
+    divIconOnly.innerHTML = btnIconOnly;
+    divSizes.innerHTML = btnSizes;
+    divRippleEffect.innerHTML = btnRippleEffect;
+
+</script>
+
+
+<!--<script type="text/javascript" src="../../javascript/src/Btn-ripple.js"></script>-->
+<script type="text/javascript" src="../../dist/js/lootstrap.js"></script>
+<script>
+    // let impulses = document.querySelectorAll('.Btn-ripple');
+    // let impulseAll = Array.from(impulses);
+    //
+    // impulseAll.forEach(Impulse.install);
+
+</script>
+</body>
+</html>

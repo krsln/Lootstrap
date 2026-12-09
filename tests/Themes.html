@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Themes</title>
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+
+    <style>
+        body {
+            background-color: white;
+            min-height: 1500px;
+        }
+
+        .Div-env {
+            border: 1px dashed black;
+            color: var(--ls-fg-default);
+        }
+
+        /*@formatter:off*/
+        /*Theme Color > Tc*/
+        .Tc-hue{background-color: var(--ls-bg-hue) !important;}
+        .Tc-accent{
+            color: var(--ls-fg-accent) !important;
+            background-color: var(--ls-bg-accent) !important;
+        }
+
+        .Tc-Link{
+            color: var(--ls-fg-link) !important;
+            text-decoration: none;
+        }
+        .Tc-muted{color: var(--ls-fg-muted) !important;}
+
+        .Tc-body{background-color: var(--ls-bg-body) !important;}
+        .Tc-surface{background-color: var(--ls-bg-surface) !important;}
+        .Tc-secondary{background-color: var(--ls-bg-secondary) !important;}
+        .Tc-foremost{background-color: var(--ls-bg-foremost) !important;}
+
+        .Tc-header{background-color: var(--ls-bg-header) !important;}
+        .Tc-sub-header{background-color: var(--ls-bg-sub-header) !important;}
+
+        .Tc-border{border: 1px solid hsla(var(--ls-border-hsl), 1);}
+        .Tc-divider{border: 1px solid hsla(var(--ls-border-hsl), .5);}
+
+        /*@formatter:on*/
+    </style>
+</head>
+<body>
+
+<div class="Container MT-3">
+    <div class="Row G-1">
+        <div class="Col-12">
+            <div class="Card Card-body">
+                <h4 class="Card-title">Themes</h4>
+
+                <div class="D-flex Bg-white MY-1 P-1 Border Theme-light">
+                    <div class="Square Border Tc-hue">
+                        <div class="Centered">Hue</div>
+                    </div>
+                    <div class="Square Border Tc-accent">
+                        <div class="Centered">Accent</div>
+                    </div>
+                    <div class="Square Border Tc-body">
+                        <div class="Centered">Body</div>
+                    </div>
+                    <div class="Square Border Tc-surface">
+                        <div class="Centered">Surface</div>
+                    </div>
+                    <div class="Square Border Tc-secondary">
+                        <div class="Centered">Secondary</div>
+                    </div>
+                    <div class="Square Border Tc-foremost">
+                        <div class="Centered">Foremost</div>
+                    </div>
+                    <div class="Square Border Tc-header">
+                        <div class="Centered">Header</div>
+                    </div>
+                    <div class="Square Border Tc-sub-header">
+                        <div class="Centered">SubHeader</div>
+                    </div>
+                </div>
+                <div class="D-flex Bg-white MY-1 P-1 Border Fg-white Theme-dark">
+                    <div class="Square Border Tc-hue">
+                        <div class="Centered">Hue</div>
+                    </div>
+                    <div class="Square Border Tc-accent">
+                        <div class="Centered">Accent</div>
+                    </div>
+                    <div class="Square Border Tc-body">
+                        <div class="Centered">Body</div>
+                    </div>
+                    <div class="Square Border Tc-surface">
+                        <div class="Centered">Surface</div>
+                    </div>
+                    <div class="Square Border Tc-secondary">
+                        <div class="Centered">Secondary</div>
+                    </div>
+                    <div class="Square Border Tc-foremost">
+                        <div class="Centered">Foremost</div>
+                    </div>
+                    <div class="Square Border Tc-header">
+                        <div class="Centered">Header</div>
+                    </div>
+                    <div class="Square Border Tc-sub-header">
+                        <div class="Centered">SubHeader</div>
+                    </div>
+                </div>
+                <div class="D-flex Bg-white MY-1 P-1 Border Fg-white Theme-night">
+                    <div class="Square Border Tc-hue">
+                        <div class="Centered">Hue</div>
+                    </div>
+                    <div class="Square Border Tc-accent">
+                        <div class="Centered">Accent</div>
+                    </div>
+                    <div class="Square Border Tc-body">
+                        <div class="Centered">Body</div>
+                    </div>
+                    <div class="Square Border Tc-surface">
+                        <div class="Centered">Surface</div>
+                    </div>
+                    <div class="Square Border Tc-secondary">
+                        <div class="Centered">Secondary</div>
+                    </div>
+                    <div class="Square Border Tc-foremost">
+                        <div class="Centered">Foremost</div>
+                    </div>
+                    <div class="Square Border Tc-header">
+                        <div class="Centered">Header</div>
+                    </div>
+                    <div class="Square Border Tc-sub-header">
+                        <div class="Centered">SubHeader</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="Col-12 Col-lg-4 Theme-light">
+            <div class="Div-env P-5">
+                <div class="Tc-surface Tc-border">
+                    <div class="Tc-header Tc-body P-2">
+                        <h4>Header <span class="Tc-muted">Header</span></h4>
+                        <div>
+                            <span class="Tc-accent P-2">Accent</span>
+
+                            <button class="Btn Tc-surface">Surface</button>
+                            <button class="Btn Tc-secondary">Secondary</button>
+                            <button class="Btn Tc-foremost">Foremost</button>
+                        </div>
+                    </div>
+                    <div class="P-2">
+                        <p>Surface</p>
+                        <a class="Tc-Link">link button</a>
+
+                        <hr class="Tc-divider MB-0">
+                    </div>
+                    <div class="D-flex Justify-content-center P-3">
+                        <div class="Tc-secondary Tc-border" style="width: 70%; height: 250px">
+                            <div class="Tc-sub-header P-2">
+                                Sub Header
+                            </div>
+                            <p class="P-2">Secondary</p>
+                            <div class="Tc-foremost Tc-border P-2 M-5" style="width: 50%; height: 50px">
+                                Foremost
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="Col-12 Col-lg-4 Theme-dark">
+            <div class="Div-env Tc-body P-5">
+                <div class="Tc-surface Tc-border">
+                    <div class="Tc-header P-2">
+                        <h4>Header <span class="Tc-muted">Header</span></h4>
+                        <div>
+                            <span class="Tc-accent P-2">Accent</span>
+
+                            <button class="Btn Tc-surface">Surface</button>
+                            <button class="Btn Tc-secondary">Secondary</button>
+                            <button class="Btn Tc-foremost">Foremost</button>
+                        </div>
+                    </div>
+                    <div class="P-2">
+                        <p>Surface</p>
+                        <a class="Tc-Link">link button</a>
+
+                        <hr class="Tc-divider MB-0">
+                    </div>
+                    <div class="D-flex Justify-content-center P-3">
+                        <div class="Tc-secondary Tc-border" style="width: 70%; height: 250px">
+                            <div class="Tc-sub-header P-2">
+                                Sub Header
+                            </div>
+                            <p class="P-2">Secondary</p>
+                            <div class="Tc-foremost Tc-border P-2 M-5" style="width: 50%; height: 50px">
+                                Foremost
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="Col-12 Col-lg-4 Theme-night">
+            <div class="Div-env Tc-body P-5">
+                <div class="Tc-surface Tc-border">
+                    <div class="Tc-header P-2">
+                        <h4>Header <span class="Tc-muted">Header</span></h4>
+                        <div>
+                            <span class="Tc-accent P-2">Accent</span>
+
+                            <button class="Btn Tc-surface">Surface</button>
+                            <button class="Btn Tc-secondary">Secondary</button>
+                            <button class="Btn Tc-foremost">Foremost</button>
+                        </div>
+                    </div>
+                    <div class="P-2">
+                        <p>Surface</p>
+                        <a class="Tc-Link">link button</a>
+
+                        <hr class="Tc-divider MB-0">
+                    </div>
+                    <div class="D-flex Justify-content-center P-3">
+                        <div class="Tc-secondary Tc-border" style="width: 70%; height: 250px">
+                            <div class="Tc-sub-header P-2">
+                                Sub Header
+                            </div>
+                            <p class="P-2">Secondary</p>
+                            <div class="Tc-foremost Tc-border P-2 M-5" style="width: 50%; height: 50px">
+                                Foremost
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
