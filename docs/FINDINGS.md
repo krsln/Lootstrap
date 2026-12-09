@@ -1,38 +1,59 @@
-<!-- GENERATED FILE - DO NOT EDIT. Run `npm run findings:index` to regenerate. -->
+# Findings
 
-# Findings Register
+Verified issues in the library source. **Scope: `scss/` and `javascript/` only.** Build, packaging, documentation and
+repository hygiene are handled through normal changes and are not tracked here.
 
-Single index of all tracked findings for this repository. Each finding lives in its own file under
-[`docs/findings/items/`](findings/items/). Process, severity definitions and lifecycle are described in
-[`docs/findings/README.md`](findings/README.md).
+## Rules
 
-## Open findings by severity
+- A finding states what is wrong, where, and how it was verified. Unverified suspicions are not recorded.
+- IDs are `F-SCSS-NNN` and `F-JS-NNN`, sequential and never reused.
+- When a finding is fixed, delete its section in the same change and mention the ID in the commit message.
+  Git history is the record of resolved findings.
+- Keep this file current: add, update or remove entries in the same change that affects them.
 
-| critical | high | medium | low | info |
-|----------|------|--------|-----|------|
-| 0        | 0    | 4      | 3   | 1    |
+## Summary
 
-Total: **13** (open: 8, closed: 5)
+| ID         | Title                                                   | Severity | Area  |
+|------------|---------------------------------------------------------|----------|-------|
+| F-SCSS-001 | Deprecated `color.opacity()` used in `Opaque()`         | medium   | scss/ |
+| F-SCSS-002 | Form partials in `Forms/ToDo` are excluded from output  | medium   | scss/ |
+| F-SCSS-003 | TODO markers without a description or owner             | low      | scss/ |
 
-## Open
+Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
+No findings are open for `javascript/`.
 
-| ID                                         | Title                                                     | Severity | Category           | Status | Updated    |
-|--------------------------------------------|-----------------------------------------------------------|----------|--------------------|--------|------------|
-| [F-DOC-001](findings/items/F-DOC-001.md)   | CHANGELOG is years behind the package version             | medium   | Documentation      | open   | 2026-12-09 |
-| [F-REPO-001](findings/items/F-REPO-001.md) | dist/ is git-ignored but its files are tracked            | medium   | Repository Hygiene | open   | 2026-12-09 |
-| [F-SCSS-001](findings/items/F-SCSS-001.md) | Deprecated color.opacity() used in Opaque()               | medium   | SCSS Source        | open   | 2026-12-09 |
-| [F-SCSS-002](findings/items/F-SCSS-002.md) | Form partials in Forms/ToDo are excluded from the build   | medium   | SCSS Source        | open   | 2026-12-09 |
-| [F-DOC-002](findings/items/F-DOC-002.md)   | scss/lootstrap.md contains outdated and unrelated content | low      | Documentation      | open   | 2026-12-09 |
-| [F-REPO-002](findings/items/F-REPO-002.md) | Empty firstCommit.deleteMe file at the repository root    | low      | Repository Hygiene | open   | 2026-12-09 |
-| [F-SCSS-003](findings/items/F-SCSS-003.md) | Untracked TODO markers in SCSS sources                    | low      | SCSS Source        | open   | 2026-12-09 |
-| [F-DEP-002](findings/items/F-DEP-002.md)   | package-lock.json is git-ignored and was removed          | info     | Dependencies       | open   | 2026-12-09 |
+## scss/
 
-## Closed
+### F-SCSS-001 — Deprecated `color.opacity()` used in `Opaque()`
 
-| ID                                       | Title                                                                | Severity | Category        | Status   | Updated    |
-|------------------------------------------|----------------------------------------------------------------------|----------|-----------------|----------|------------|
-| [F-BLD-001](findings/items/F-BLD-001.md) | npm scripts reference build files that do not exist                  | high     | Build & Release | resolved | 2026-12-09 |
-| [F-BLD-002](findings/items/F-BLD-002.md) | Published package omits dist/js although main and module point to it | medium   | Build & Release | resolved | 2026-12-09 |
-| [F-BLD-004](findings/items/F-BLD-004.md) | css-compile emits index.scss forwarders into dist/css                | medium   | Build & Release | resolved | 2026-12-09 |
-| [F-BLD-003](findings/items/F-BLD-003.md) | Stale hard-coded banner comment in build/Header.js                   | low      | Build & Release | resolved | 2026-12-09 |
-| [F-DEP-001](findings/items/F-DEP-001.md) | JavaScript build dependencies are unused                             | low      | Dependencies    | resolved | 2026-12-09 |
+- Severity: medium
+- Location: `scss/Abstracts/Functions/_color.scss:35` (called from `scss/Structure/Components/_alert.scss:173`)
+- Verified: `npx sass scss/lootstrap.scss` prints `DEPRECATION WARNING [color-opacity]`. It is the only warning in the build.
+- Impact: Dart Sass removes deprecated functions in a future major version, which turns the warning into a build failure.
+- Fix: replace `color.opacity($foreground)` with `color.channel($foreground, "alpha")` and confirm the compiled CSS is unchanged.
+
+### F-SCSS-002 — Form partials in `Forms/ToDo` are excluded from output
+
+- Severity: medium
+- Location: `scss/Structure/Forms/index.scss:2-3`, `scss/Structure/Forms/ToDo/_input-fields.scss`
+- Verified: the `@forward` lines for `ToDo/form-check` and `ToDo/input-fields` are commented out (`// TODO: uncomment`), and
+  `_input-fields.scss` still has open cases (empty input, input with and without placeholder).
+- Impact: these styles never reach the compiled CSS, so the form components they describe are not available.
+- Fix: finish and enable them, or move them out of `scss/` so the source tree only contains what is built.
+
+### F-SCSS-003 — TODO markers without a description or owner
+
+- Severity: low
+- Location:
+  - `scss/Structure/Utils/_custom.scss:6` (Bg-gradient)
+  - `scss/Structure/Components/Buttons/_btn.scss:245` (Btn-link)
+  - `scss/Structure/Components/_card.scss:174` (empty `TODO: ...`)
+  - `scss/Structure/Components/_calendar.scss:15` (no description)
+  - `scss/Abstracts/_structural-variables.scss:24`, `scss/Abstracts/Mixins/_theme.scss:26` (commented-out code)
+- Verified: `grep -rn TODO scss`.
+- Impact: planned work is invisible outside these files, and the empty ones cannot be acted on.
+- Fix: turn the meaningful ones into entries here, delete or rewrite the rest.
+
+## javascript/
+
+None.
