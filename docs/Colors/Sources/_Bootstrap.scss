@@ -41,16 +41,16 @@ $bs-5: (
 
 /*@formatter:off*/
 
-$bs-Primary    : rgb(0, 135, 254);   // (#0087FE)
-$bs-Accent     : rgb(119, 64, 255);  // (#7740FF)
-$bs-Secondary  : rgb(171, 178, 184); // (#ABB2B8)
-$bs-Success    : rgb(0, 177, 90);    // (#00B15A)
-$bs-Danger     : rgb(230, 40, 69);   // (#E62845)
-$bs-Warning    : rgb(255, 201, 0);   // (#FFC900)
-$bs-Info       : rgb(0, 180, 248);   // (#00B4F8)
+$bs-6-Primary    : rgb(0, 135, 254);   // (#0087FE)
+$bs-6-Accent     : rgb(119, 64, 255);  // (#7740FF)
+$bs-6-Secondary  : rgb(171, 178, 184); // (#ABB2B8)
+$bs-6-Success    : rgb(0, 177, 90);    // (#00B15A)
+$bs-6-Danger     : rgb(230, 40, 69);   // (#E62845)
+$bs-6-Warning    : rgb(255, 201, 0);   // (#FFC900)
+$bs-6-Info       : rgb(0, 180, 248);   // (#00B4F8)
 
-$bs-Light      : rgb(248, 249, 250);  // (#f8f9fa) # not exist anymore
-$bs-Dark       : rgb(33, 37, 41);     // (#212529) # not exist anymore
+$bs-6-Light      : rgb(248, 249, 250);  // (#f8f9fa) # not exist anymore
+$bs-6-Dark       : rgb(33, 37, 41);     // (#212529) # not exist anymore
 
 $primary	   : oklch(60% .24 240); // var(--bs-blue-500)	Main brand color for primary actions
 $accent	       : oklch(56% .26 288); // var(--bs-indigo-500) Complementary brand color option
@@ -62,12 +62,12 @@ $inverse	   : color-mix(in oklch, --bs-black 64%, oklch(60% .02 245)); // var(--
 $secondary	   : color-mix(in oklch, --bs-white 40%, oklch(60% .02 245)); // var(--bs-gray-300)	Less prominent actions and states
 
 $bs-6: (
-        "Primary"      : $bs-Primary,
-        "Secondary"    : $bs-Secondary,
-        "Success"      : $bs-Success,
-        "Danger"       : $bs-Danger,
-        "Warning"      : $bs-Warning,
-        "Info"         : $bs-Info,
+        "Primary"      : $bs-6-Primary,
+        "Secondary"    : $bs-6-Secondary,
+        "Success"      : $bs-6-Success,
+        "Danger"       : $bs-6-Danger,
+        "Warning"      : $bs-6-Warning,
+        "Info"         : $bs-6-Info,
         "Light"        : null,
         "Dark"         : null,
 ) !default;

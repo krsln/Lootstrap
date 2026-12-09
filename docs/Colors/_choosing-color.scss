@@ -36,13 +36,13 @@ $ls-2024-03: (
 ) !default;
 
 // 2022.02
-$ls-2022-02-Primary    : hsl(217, 96%, 52%) !default;  // #0F69FA  based $bs-Primary
-$ls-2022-02-Secondary  : hsl(208,7%,46%) !default;     // #6D767E  based $bs-Secondary
-$ls-2022-02-Success    : hsl(150, 67%, 35%) !default;  // #1D9559  based $bs-Success
+$ls-2022-02-Primary    : hsl(217, 96%, 52%) !default;  // #0F69FA  based $bs-5-Primary
+$ls-2022-02-Secondary  : hsl(208,7%,46%) !default;     // #6D767E  based $bs-5-Secondary
+$ls-2022-02-Success    : hsl(150, 67%, 35%) !default;  // #1D9559  based $bs-5-Success
 $ls-2022-02-Danger     : hsl(354,66%,54%) !default;    // #D73C4C  based mixed
 $ls-2022-02-Warning    : hsl(45, 100%, 45%) !default;  // #E6AC00  based mixed
-$ls-2022-02-Info       : hsl(195, 90%, 55%) !default;  // #25C0F4  based mixed $bs-Info / $mdb-Info
-$ls-2022-02-Light      : hsl(0, 0%, 98%) !default;     // #FAFAFA  based $mdb-Light    => Shade(white, 2%); // #fafafa
+$ls-2022-02-Info       : hsl(195, 90%, 55%) !default;  // #25C0F4  based mixed $bs-5-Info / $mdb-2022-Info
+$ls-2022-02-Light      : hsl(0, 0%, 98%) !default;     // #FAFAFA  based $mdb-2022-Light    => Shade(white, 2%); // #fafafa
 $ls-2022-02-Dark       : hsl(240, 7%, 18%) !default;   // #2B2B31  based mixed         => mix(Tint(blue, 15%), Tint(black, 17%), 3%); // #2b2b31
 $ls-2022-02-Night      : hsl(0, 0%, 7%) !default;      // #121212                      => Tint(black, 7%); // #121212
 
@@ -60,14 +60,14 @@ $ls-2022-02: (
 // ********************************************************** //
 
 // STEP 1 => mix (bootstrap + mdBootstrap)
-$mixed-Primary    : color.mix($bs-Primary,    $mdb-mixed-Primary,   50%);
-$mixed-Secondary  : color.mix($bs-Secondary,  $mdb-mixed-Secondary, 10%);
-$mixed-Success    : color.mix($bs-Success,    $mdb-mixed-Success,   50%);
-$mixed-Danger     : color.mix($bs-Danger,     $mdb-mixed-Danger,    50%);
-$mixed-Warning    : color.mix($bs-Warning,    $mdb-mixed-Warning,   50%);
-$mixed-Info       : color.mix($bs-Info,       $mdb-mixed-Info,      50%);
-$mixed-Light      : color.mix($bs-Light ,     $mdb-mixed-Light ,    50%);
-$mixed-Dark       : color.mix($bs-Dark,       $mdb-mixed-Dark,      50%);
+$mixed-Primary    : color.mix($bs-6-Primary,    $mdb-mixed-Primary,   50%);
+$mixed-Secondary  : color.mix($bs-6-Secondary,  $mdb-mixed-Secondary, 10%);
+$mixed-Success    : color.mix($bs-6-Success,    $mdb-mixed-Success,   50%);
+$mixed-Danger     : color.mix($bs-6-Danger,     $mdb-mixed-Danger,    50%);
+$mixed-Warning    : color.mix($bs-6-Warning,    $mdb-mixed-Warning,   50%);
+$mixed-Info       : color.mix($bs-6-Info,       $mdb-mixed-Info,      50%);
+$mixed-Light      : color.mix($bs-6-Light ,     $mdb-mixed-Light ,    50%);
+$mixed-Dark       : color.mix($bs-6-Dark,       $mdb-mixed-Dark,      50%);
 
 // STEP | add little => MUI
 $mixed-Primary    : color.mix($mixed-Primary    , $mui-l-main-Primary,     50%);
