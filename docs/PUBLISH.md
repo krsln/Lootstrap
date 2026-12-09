@@ -22,6 +22,10 @@ npm whoami
 npm view {{package}} versions
 npm view @qrsln/lootstrap versions
 
+# check
+npm run dist
+npm pack --dry-run
+
 npm publish --tag beta --access public  
 npm publish --access public  
 

@@ -66,6 +66,7 @@
   "license": "MIT",
   "files": [
     "dist/css",
+    "dist/js",
     "scss/**/*.scss"
   ],
   "bugs": {
