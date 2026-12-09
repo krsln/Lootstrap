@@ -1,8 +1,8 @@
 @charset "UTF-8";
 /*!
-  * Compiled on: 2026-03-19
+  * Compiled on: 2026-12-09
   *
-  * Lootstrap v26.3.19 (https://krsln.github.io/Lootstrap/Overview)
+  * Lootstrap v26.12.9-beta.0 (https://krsln.github.io/Lootstrap/Overview)
   * Copyright 2019-2026 Qrsln
   * Licensed under MIT (https://github.com/krsln/Lootstrap/blob/master/LICENSE)
   */
@@ -3796,7 +3796,7 @@ progress {
   clear: both
 }
 .Placeholder-paragraph .Placeholder:last-child {
-  width: 71%
+  width: 72%
 }
 .Placeholder-paragraph .Placeholder:nth-child(1n) {
   animation-delay: .7s
@@ -3832,16 +3832,16 @@ progress {
   background-color: transparent
 }
 .Placeholder-textual .Placeholder:nth-child(1n) {
-  background-image: linear-gradient(90deg,currentColor 22%,transparent calc(22% + 1px),transparent calc(22% + 6px),currentColor calc(22% + 6px),currentColor 65%,transparent calc(65% + 1px),transparent calc(65% + 6px),currentColor calc(65% + 6px),currentColor 83%,transparent calc(83% + 1px),transparent calc(83% + 6px),currentColor calc(83% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 26%,transparent calc(26% + 1px),transparent calc(26% + 6px),currentColor calc(26% + 6px),currentColor 70%,transparent calc(70% + 1px),transparent calc(70% + 6px),currentColor calc(70% + 6px),currentColor 86%,transparent calc(86% + 1px),transparent calc(86% + 6px),currentColor calc(86% + 6px),currentColor)
 }
 .Placeholder-textual .Placeholder:nth-child(2n) {
-  background-image: linear-gradient(90deg,currentColor 6%,transparent calc(6% + 1px),transparent calc(6% + 6px),currentColor calc(6% + 6px),currentColor 78%,transparent calc(78% + 1px),transparent calc(78% + 6px),currentColor calc(78% + 6px),currentColor 85%,transparent calc(85% + 1px),transparent calc(85% + 6px),currentColor calc(85% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 10%,transparent calc(10% + 1px),transparent calc(10% + 6px),currentColor calc(10% + 6px),currentColor 74%,transparent calc(74% + 1px),transparent calc(74% + 6px),currentColor calc(74% + 6px),currentColor 85%,transparent calc(85% + 1px),transparent calc(85% + 6px),currentColor calc(85% + 6px),currentColor)
 }
 .Placeholder-textual .Placeholder:nth-child(3n) {
-  background-image: linear-gradient(90deg,currentColor 26%,transparent calc(26% + 1px),transparent calc(26% + 6px),currentColor calc(26% + 6px),currentColor 73%,transparent calc(73% + 1px),transparent calc(73% + 6px),currentColor calc(73% + 6px),currentColor 83%,transparent calc(83% + 1px),transparent calc(83% + 6px),currentColor calc(83% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 26%,transparent calc(26% + 1px),transparent calc(26% + 6px),currentColor calc(26% + 6px),currentColor 59%,transparent calc(59% + 1px),transparent calc(59% + 6px),currentColor calc(59% + 6px),currentColor 80%,transparent calc(80% + 1px),transparent calc(80% + 6px),currentColor calc(80% + 6px),currentColor)
 }
 .Placeholder-textual .Placeholder:nth-child(4n) {
-  background-image: linear-gradient(90deg,currentColor 6%,transparent calc(6% + 1px),transparent calc(6% + 6px),currentColor calc(6% + 6px),currentColor 59%,transparent calc(59% + 1px),transparent calc(59% + 6px),currentColor calc(59% + 6px),currentColor 80%,transparent calc(80% + 1px),transparent calc(80% + 6px),currentColor calc(80% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 5%,transparent calc(5% + 1px),transparent calc(5% + 6px),currentColor calc(5% + 6px),currentColor 58%,transparent calc(58% + 1px),transparent calc(58% + 6px),currentColor calc(58% + 6px),currentColor 80%,transparent calc(80% + 1px),transparent calc(80% + 6px),currentColor calc(80% + 6px),currentColor)
 }
 .Placeholder-xs,
 .Placeholder-xs .Placeholder {

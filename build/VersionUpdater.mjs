@@ -51,5 +51,7 @@ console.log('New Version \t', newVer, '\t', newBeta);
 // # in package.json to 1.0.2
 // npm version 1.0.2
 // execSync("npm version " + newVer); // for npm live
-execSync("npm version " + newVer + newBeta); // for npm beta
-// execSync("npm version " + newVer + newBeta + " --no-git-tag-version");
+// execSync("npm version " + newVer + newBeta); // for npm beta
+
+// # beta
+execSync("npm version " + newVer + newBeta + " --no-git-tag-version");

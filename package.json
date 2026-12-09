@@ -1,6 +1,6 @@
 {
   "name": "@qrsln/lootstrap",
-  "version": "26.3.19",
+  "version": "26.12.9-beta.0",
   "scripts": {
     "/************        Pre~        ************/": " --- Start --- ",
     "Clean-dist": "rimraf dist/css dist/css",
