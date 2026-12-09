@@ -2,7 +2,7 @@
 # Findings Register
 
 Single index of all tracked findings for this repository. Each finding lives in its own file under
-[`docs/findings/items/`](findings/items). Process, severity definitions and lifecycle are described in
+[`docs/findings/items/`](findings/items/). Process, severity definitions and lifecycle are described in
 [`docs/findings/README.md`](findings/README.md).
 
 ## Open findings by severity
