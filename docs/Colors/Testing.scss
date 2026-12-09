@@ -1,31 +1,46 @@
+@use "sass:list";
+
 @use 'choosing-color' as *;
+@use "Sources/Bootstrap" as *;
+@use "Sources/MDBootstrap" as *;
+@use 'Sources/Mui' as *;
+@use 'Sources/Primer'as *;
+
 
 /*@formatter:off*/
 
-.Test-Lootstrap-test{
-  .Primary  {color: white; background-color: $new-Primary;}
-  .Secondary{color: black; background-color: $new-Secondary;}
-  .Success  {color: white; background-color: $new-Success;}
-  .Danger   {color: white; background-color: $new-Danger;}
-  .Warning  {color: black; background-color: $new-Warning;}
-  .Info     {color: black; background-color: $new-Info;}
-  .Light    {color: black; background-color: $new-Light;}
-  .Dark     {color: white; background-color: $new-Dark;}
+@mixin Test-Colors($colors) {
+  @each $name, $color in $colors {
+    @if $color != null {
+      .#{$name} {
+        @if list.index(("Primary", "Success", "Danger", "Dark"), $name) {
+          color: white;
+        } @else {
+          color: black;
+        }
+
+        background-color: $color;
+      }
+    }
+  }
 }
 
-.Test-Lootstrap-2024{
-  .Primary  {color: white; background-color: $ls-2024-3-Primary;}
-  .Secondary{color: black; background-color: $ls-2024-3-Secondary;}
-  .Success  {color: white; background-color: $ls-2024-3-Success;}
-  .Danger   {color: white; background-color: $ls-2024-3-Danger;}
-  .Warning  {color: black; background-color: $ls-2024-3-Warning;}
-  .Info     {color: black; background-color: $ls-2024-3-Info;}
-  .Light    {color: black; background-color: $ls-2024-3-Light;}
-  .Dark     {color: white; background-color: $ls-2024-3-Dark;}
-}
+.Test-Lootstrap-test { @include Test-Colors($ls-new); }
+.Test-Lootstrap-2024 { @include Test-Colors($ls-2024-03); }
+.Test-Lootstrap-2022 { @include Test-Colors($ls-2022-02); }
+
+// ****************************************************************
 
 
+.Test-Bootstrap-5 { @include Test-Colors($bs-5); }
+.Test-Bootstrap { @include Test-Colors($bs-6); }
 
+.Test-MDBootstrap { @include Test-Colors($mdb-2024); }
+.Test-MDBootstrap-2022 { @include Test-Colors($mdb-2022); }
 
+.Test-Mui { @include Test-Colors($mui-l-main); }
+
+.Test-Primer-light { @include Test-Colors($primer-bgColor); }
+.Test-Primer-dark { @include Test-Colors($primer-bgColor-dark); }
 
 /*@formatter:on*/

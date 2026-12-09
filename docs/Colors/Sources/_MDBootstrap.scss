@@ -15,6 +15,17 @@ $mdb-2024-Info           : rgb(84, 180, 211);  // (#54B4D3)
 $mdb-2024-Light          : rgb(251, 251, 251); // (#FBFBFB)
 $mdb-2024-Dark           : rgb(51, 45, 45);    // (#332D2D)
 
+$mdb-2024: (
+        "Primary"      : $mdb-2024-Primary,
+        "Secondary"    : $mdb-2024-Secondary,
+        "Success"      : $mdb-2024-Success,
+        "Danger"       : $mdb-2024-Danger,
+        "Warning"      : $mdb-2024-Warning,
+        "Info"         : $mdb-2024-Info,
+        "Light"        : $mdb-2024-Light,
+        "Dark"         : $mdb-2024-Dark,
+) !default;
+
 $mdb-2022-Primary       : rgb(18, 102, 241);  // (#1266F1)
 $mdb-2022-Secondary     : rgb(178, 60, 253);  // (#B23CFD)
 $mdb-2022-Success       : rgb(0, 183, 74);    // (#00B74A)
@@ -23,6 +34,17 @@ $mdb-2022-Warning       : rgb(255, 169, 0);   // (#FFA900)
 $mdb-2022-Info          : rgb(57, 192, 237);  // (#39C0ED)
 $mdb-2022-Light         : rgb(251, 251, 251); // (#FBFBFB)
 $mdb-2022-Dark          : rgb(38, 38, 38);    // (#262626)
+
+$mdb-2022: (
+        "Primary"      : $mdb-2022-Primary,
+        "Secondary"    : $mdb-2022-Secondary,
+        "Success"      : $mdb-2022-Success,
+        "Danger"       : $mdb-2022-Danger,
+        "Warning"      : $mdb-2022-Warning,
+        "Info"         : $mdb-2022-Info,
+        "Light"        : $mdb-2022-Light,
+        "Dark"         : $mdb-2022-Dark,
+) !default;
 
 // Result
 $mdb-mixed-Primary      :  color.mix($mdb-2024-Primary,   $mdb-2022-Primary,    50%);

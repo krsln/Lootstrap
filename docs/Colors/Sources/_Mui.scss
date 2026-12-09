@@ -50,4 +50,15 @@ $mui-d-dark-Error          : #d32f2f;
 $mui-d-dark-Warning        : #f57c00;
 $mui-d-dark-Info           : #0288d1;
 
+$mui-l-main: (
+        "Primary"      : $mui-l-main-Primary,
+        "Secondary"    : $mui-l-main-Secondary,
+        "Success"      : $mui-l-main-Success,
+        "Danger"       : $mui-l-main-Error,
+        "Warning"      : $mui-l-main-Warning,
+        "Info"         : $mui-l-main-Info,
+        "Light"        : null,
+        "Dark"         : null,
+) !default;
+
 /*@formatter:on*/

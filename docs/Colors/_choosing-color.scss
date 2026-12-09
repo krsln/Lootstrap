@@ -11,28 +11,51 @@
 // 2022.02
 */
 
+
 /*@formatter:off*/
-// 2024 edition :p
-$ls-2024-3-Primary    : hsl(250, 53%, 54%) !default; // #604cc8 based on #624ec9;
-$ls-2024-3-Secondary  : hsl(219, 10%, 68%) !default; // #a5abb6 based on #a4aab5;
-$ls-2024-3-Success    : hsl(138, 62%, 29%) !default; // #1c7838 based on #1c7837;
-$ls-2024-3-Danger     : hsl(356, 66%, 47%) !default; // #c72933 based on #c72933;
-$ls-2024-3-Warning    : hsl(42, 96%, 56%)  !default; // #fbba23 based on #fabb23;
-$ls-2024-3-Info       : hsl(197, 74%, 57%) !default; // #40b5e2 based on #42b6e3;
-$ls-2024-3-Light      : hsl(220, 27%, 98%) !default; // #f9f9fb based on #f8f9fb;
-$ls-2024-3-Dark       : hsl(214, 8%, 16%)  !default; // #26282c based on #26292d;
-$ls-2024-3-Night      : hsl(0, 0%, 7%)     !default; // #121212
+// 2024.03.27
+$ls-2024-03-Primary    : hsl(250, 53%, 54%) !default; // #604cc8 based on #624ec9;
+$ls-2024-03-Secondary  : hsl(219, 10%, 68%) !default; // #a5abb6 based on #a4aab5;
+$ls-2024-03-Success    : hsl(138, 62%, 29%) !default; // #1c7838 based on #1c7837;
+$ls-2024-03-Danger     : hsl(356, 66%, 47%) !default; // #c72933 based on #c72933;
+$ls-2024-03-Warning    : hsl(42, 96%, 56%)  !default; // #fbba23 based on #fabb23;
+$ls-2024-03-Info       : hsl(197, 74%, 57%) !default; // #40b5e2 based on #42b6e3;
+$ls-2024-03-Light      : hsl(220, 27%, 98%) !default; // #f9f9fb based on #f8f9fb;
+$ls-2024-03-Dark       : hsl(214, 8%, 16%)  !default; // #26282c based on #26292d;
+$ls-2024-03-Night      : hsl(0, 0%, 7%)     !default; // #121212
 
+$ls-2024-03: (
+        "Primary"      : $ls-2024-03-Primary,
+        "Secondary"    : $ls-2024-03-Secondary,
+        "Success"      : $ls-2024-03-Success,
+        "Danger"       : $ls-2024-03-Danger,
+        "Warning"      : $ls-2024-03-Warning,
+        "Info"         : $ls-2024-03-Info,
+        "Light"        : $ls-2024-03-Light,
+        "Dark"         : $ls-2024-03-Dark,
+) !default;
 
-$ls-2022-2-Primary    : hsl(217, 96%, 52%) !default;  // #0F69FA  based $bs-Primary
-$ls-2022-2-Secondary  : hsl(208,7%,46%) !default;     // #6D767E  based $bs-Secondary
-$ls-2022-2-Success    : hsl(150, 67%, 35%) !default;  // #1D9559  based $bs-Success
-$ls-2022-2-Danger     : hsl(354,66%,54%) !default;    // #D73C4C  based mixed
-$ls-2022-2-Warning    : hsl(45, 100%, 45%) !default;  // #E6AC00  based mixed
-$ls-2022-2-Info       : hsl(195, 90%, 55%) !default;  // #25C0F4  based mixed $bs-Info / $mdb-Info
-$ls-2022-2-Light      : hsl(0, 0%, 98%) !default;     // #FAFAFA  based $mdb-Light    => Shade(white, 2%); // #fafafa
-$ls-2022-2-Dark       : hsl(240, 7%, 18%) !default;   // #2B2B31  based mixed         => mix(Tint(blue, 15%), Tint(black, 17%), 3%); // #2b2b31
-$ls-2022-2-Night      : hsl(0, 0%, 7%) !default;      // #121212                      => Tint(black, 7%); // #121212
+// 2022.02
+$ls-2022-02-Primary    : hsl(217, 96%, 52%) !default;  // #0F69FA  based $bs-Primary
+$ls-2022-02-Secondary  : hsl(208,7%,46%) !default;     // #6D767E  based $bs-Secondary
+$ls-2022-02-Success    : hsl(150, 67%, 35%) !default;  // #1D9559  based $bs-Success
+$ls-2022-02-Danger     : hsl(354,66%,54%) !default;    // #D73C4C  based mixed
+$ls-2022-02-Warning    : hsl(45, 100%, 45%) !default;  // #E6AC00  based mixed
+$ls-2022-02-Info       : hsl(195, 90%, 55%) !default;  // #25C0F4  based mixed $bs-Info / $mdb-Info
+$ls-2022-02-Light      : hsl(0, 0%, 98%) !default;     // #FAFAFA  based $mdb-Light    => Shade(white, 2%); // #fafafa
+$ls-2022-02-Dark       : hsl(240, 7%, 18%) !default;   // #2B2B31  based mixed         => mix(Tint(blue, 15%), Tint(black, 17%), 3%); // #2b2b31
+$ls-2022-02-Night      : hsl(0, 0%, 7%) !default;      // #121212                      => Tint(black, 7%); // #121212
+
+$ls-2022-02: (
+        "Primary"      : $ls-2022-02-Primary,
+        "Secondary"    : $ls-2022-02-Secondary,
+        "Success"      : $ls-2022-02-Success,
+        "Danger"       : $ls-2022-02-Danger,
+        "Warning"      : $ls-2022-02-Warning,
+        "Info"         : $ls-2022-02-Info,
+        "Light"        : $ls-2022-02-Light,
+        "Dark"         : $ls-2022-02-Dark,
+) !default;
 
 // ********************************************************** //
 
@@ -74,14 +97,16 @@ $mixed-Warning    : color.mix($mixed-Warning    , white,   90%);
 $mixed-Info       : color.mix($mixed-Info       , white,   81%);
 
 
-$new-Primary    : $mixed-Primary;
-$new-Secondary  : $mixed-Secondary;
-$new-Success    : $mixed-Success;
-$new-Danger     : $mixed-Danger;
-$new-Warning    : $mixed-Warning;
-$new-Info       : $mixed-Info;
-$new-Light      : $mixed-Light;
-$new-Dark       : $mixed-Dark;
+$ls-new: (
+        "Primary"      : $mixed-Primary,
+        "Secondary"    : $mixed-Secondary,
+        "Success"      : $mixed-Success,
+        "Danger"       : $mixed-Danger,
+        "Warning"      : $mixed-Warning,
+        "Info"         : $mixed-Info,
+        "Light"        : $mixed-Light,
+        "Dark"         : $mixed-Dark,
+) !default;
 
 
 // 2024.03.27
@@ -94,96 +119,6 @@ $result-Info       : #42b6e3;
 $result-Light      : #f8f9fb;
 $result-Dark       : #26292d;
 
-
-
-.Test-Lootstrap-2022{
-  .Primary  {color: white; background-color: $ls-2022-2-Primary;}
-  .Secondary{color: black; background-color: $ls-2022-2-Secondary;}
-  .Success  {color: white; background-color: $ls-2022-2-Success;}
-  .Danger   {color: white; background-color: $ls-2022-2-Danger;}
-  .Warning  {color: black; background-color: $ls-2022-2-Warning;}
-  .Info     {color: black; background-color: $ls-2022-2-Info;}
-  .Light    {color: black; background-color: $ls-2022-2-Light;}
-  .Dark     {color: white; background-color: $ls-2022-2-Dark;}
-}
-
-
-
-.Test-Bootstrap-5{
-  .Primary  {color: white; background-color: $bs-5-Primary;}
-  .Secondary{color: white; background-color: $bs-5-Secondary;}
-  .Success  {color: white; background-color: $bs-5-Success;}
-  .Danger   {color: white; background-color: $bs-5-Danger;}
-  .Warning  {color: white; background-color: $bs-5-Warning;}
-  .Info     {color: white; background-color: $bs-5-Info;}
-  .Light    {color: black; background-color: $bs-5-Light;}
-  .Dark     {color: white; background-color: $bs-5-Dark;}
-}
-
-.Test-Bootstrap{
-  .Primary  {color: white; background-color: $bs-Primary;}
-  .Secondary{color: white; background-color: $bs-Secondary;}
-  .Success  {color: white; background-color: $bs-Success;}
-  .Danger   {color: white; background-color: $bs-Danger;}
-  .Warning  {color: white; background-color: $bs-Warning;}
-  .Info     {color: white; background-color: $bs-Info;}
-}
-
-
-.Test-MDBootstrap {
-  .Primary  {color: white; background-color: $mdb-2024-Primary;}
-  .Secondary{color: white; background-color: $mdb-2024-Secondary;}
-  .Success  {color: white; background-color: $mdb-2024-Success;}
-  .Danger   {color: white; background-color: $mdb-2024-Danger;}
-  .Warning  {color: white; background-color: $mdb-2024-Warning;}
-  .Info     {color: white; background-color: $mdb-2024-Info;}
-  .Light    {color: black; background-color: $mdb-2024-Light;}
-  .Dark     {color: white; background-color: $mdb-2024-Dark;}
-}
-
-.Test-MDBootstrap-2022 {
-  .Primary  {color: white; background-color: $mdb-2022-Primary;}
-  .Secondary{color: white; background-color: $mdb-2022-Secondary;}
-  .Success  {color: white; background-color: $mdb-2022-Success;}
-  .Danger   {color: white; background-color: $mdb-2022-Danger;}
-  .Warning  {color: white; background-color: $mdb-2022-Warning;}
-  .Info     {color: white; background-color: $mdb-2022-Info;}
-  .Light    {color: black; background-color: $mdb-2022-Light;}
-  .Dark     {color: white; background-color: $mdb-2022-Dark;}
-}
-
-.Test-Mui {
-  .Primary  {color: white; background-color: $mui-l-main-Primary;}
-  .Secondary{color: white; background-color: $mui-l-main-Secondary;}
-  .Success  {color: white; background-color: $mui-l-main-Success;}
-  .Danger   {color: white; background-color: $mui-l-main-Error;}
-  .Warning  {color: white; background-color: $mui-l-main-Warning;}
-  .Info     {color: white; background-color: $mui-l-main-Info;}
-  //.Light    {color: black; background-color: $mui-l-main-Light;}
-  //.Dark     {color: white; background-color: $mui-l-main-Dark;}
-}
-
-.Test-Primer-light {
-  .Primary  {color: white; background-color: $bgColor-done-emphasis;}
-  .Secondary{color: white; background-color: $bgColor-sponsors-emphasis;}
-  .Success  {color: white; background-color: $bgColor-success-emphasis;}
-  .Danger   {color: white; background-color: $bgColor-danger-emphasis;}
-  .Warning  {color: white; background-color: $bgColor-attention-emphasis;}
-  .Info     {color: white; background-color: $bgColor-accent-emphasis;}
-  .Light    {color: black; background-color: $bgColor-muted;}
-  .Dark     {color: white; background-color: $bgColor-emphasis;}
-}
-
-.Test-Primer-dark {
-  .Primary  {color: white; background-color: $bgColor-dark-done-emphasis;}
-  .Secondary{color: white; background-color: $bgColor-dark-sponsors-emphasis;}
-  .Success  {color: white; background-color: $bgColor-dark-success-emphasis;}
-  .Danger   {color: white; background-color: $bgColor-dark-danger-emphasis;}
-  .Warning  {color: white; background-color: $bgColor-dark-attention-emphasis;}
-  .Info     {color: white; background-color: $bgColor-dark-accent-emphasis;}
-  .Light    {color: white; background-color: $bgColor-dark-muted;}
-  .Dark     {color: white; background-color: $bgColor-dark-emphasis;}
-}
 
 //$new-Light: hsl(0, 0%, 98%) !default;
 //$new-Dark: hsl(240, 8%, 16%) !default;

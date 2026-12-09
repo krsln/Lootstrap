@@ -21,6 +21,16 @@ $bs-5-Info       : rgb(13, 202, 240);   // (#0dcaf0)
 $bs-5-Light      : rgb(248, 249, 250);  // (#f8f9fa)
 $bs-5-Dark       : rgb(33, 37, 41);     // (#212529)
 
+$bs-5: (
+        "Primary"      : $bs-5-Primary,
+        "Secondary"    : $bs-5-Secondary,
+        "Success"      : $bs-5-Success,
+        "Danger"       : $bs-5-Danger,
+        "Warning"      : $bs-5-Warning,
+        "Info"         : $bs-5-Info,
+        "Light"        : $bs-5-Light,
+        "Dark"         : $bs-5-Dark,
+) !default;
 /*@formatter:on*/
 
 
@@ -50,5 +60,16 @@ $warning	   : oklch(88% .24 88); // var(--bs-yellow-500)	Cautionary messages and
 $info	       : oklch(69% .22 220); // var(--bs-cyan-500)	Informational messages and neutral states
 $inverse	   : color-mix(in oklch, --bs-black 64%, oklch(60% .02 245)); // var(--bs-gray-900)	High contrast by inverting foreground and background
 $secondary	   : color-mix(in oklch, --bs-white 40%, oklch(60% .02 245)); // var(--bs-gray-300)	Less prominent actions and states
+
+$bs-6: (
+        "Primary"      : $bs-Primary,
+        "Secondary"    : $bs-Secondary,
+        "Success"      : $bs-Success,
+        "Danger"       : $bs-Danger,
+        "Warning"      : $bs-Warning,
+        "Info"         : $bs-Info,
+        "Light"        : null,
+        "Dark"         : null,
+) !default;
 
 /*@formatter:on*/

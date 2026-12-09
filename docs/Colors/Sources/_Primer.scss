@@ -96,4 +96,26 @@ $pr-dark-Light      : $bgColor-dark-muted;
 $pr-dark-Dark       : $bgColor-dark-emphasis;
 
 
+$primer-bgColor: (
+        "Primary"      : $bgColor-done-emphasis,
+        "Secondary"    : $bgColor-sponsors-emphasis,
+        "Success"      : $bgColor-success-emphasis,
+        "Danger"       : $bgColor-danger-emphasis,
+        "Warning"      : $bgColor-attention-emphasis,
+        "Info"         : $bgColor-accent-emphasis,
+        "Light"        : $bgColor-muted,
+        "Dark"         : $bgColor-emphasis,
+) !default;
+
+$primer-bgColor-dark: (
+        "Primary"      : $bgColor-dark-done-emphasis,
+        "Secondary"    : $bgColor-dark-sponsors-emphasis,
+        "Success"      : $bgColor-dark-success-emphasis,
+        "Danger"       : $bgColor-dark-danger-emphasis,
+        "Warning"      : $bgColor-dark-attention-emphasis,
+        "Info"         : $bgColor-dark-accent-emphasis,
+        "Light"        : $bgColor-dark-muted,
+        "Dark"         : $bgColor-dark-emphasis,
+) !default;
+
 /*@formatter:on*/
