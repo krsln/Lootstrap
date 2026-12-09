@@ -1,6 +1,38 @@
 /*
+// https://getbootstrap.com/docs/versions/
+*/
+
+/*
+// https://getbootstrap.com/docs/6.0/customize/theme/
+// 2026.12
+*/
+
+/*@formatter:off*/
+
+$bs-Primary    : rgb(0, 135, 254);   // (#0087FE)
+$bs-Accent     : rgb(119, 64, 255);  // (#7740FF)
+$bs-Secondary  : rgb(171, 178, 184); // (#ABB2B8)
+$bs-Success    : rgb(0, 177, 90);    // (#00B15A)
+$bs-Danger     : rgb(230, 40, 69);   // (#E62845)
+$bs-Warning    : rgb(255, 201, 0);   // (#FFC900)
+$bs-Info       : rgb(0, 180, 248);   // (#00B4F8)
+
+$primary	   : oklch(60% .24 240); // var(--bs-blue-500)	Main brand color for primary actions
+$accent	       : oklch(56% .26 288); // var(--bs-indigo-500) Complementary brand color option
+$success       : oklch(64% .22 160); // var(--bs-green-500)	Positive actions and successful states
+$danger	       : oklch(60% .22 20); // var(--bs-red-500)	Destructive actions and error states
+$warning	   : oklch(88% .24 88); // var(--bs-yellow-500)	Cautionary messages and states
+$info	       : oklch(69% .22 220); // var(--bs-cyan-500)	Informational messages and neutral states
+$inverse	   : color-mix(in oklch, --bs-black 64%, oklch(60% .02 245)); // var(--bs-gray-900)	High contrast by inverting foreground and background
+$secondary	   : color-mix(in oklch, --bs-white 40%, oklch(60% .02 245)); // var(--bs-gray-300)	Less prominent actions and states
+
+/*@formatter:on*/
+
+/*
 // https://getbootstrap.com/docs/5.0/customize/color/
-// 2024.03 | 2022.02
+// https://getbootstrap.com/docs/5.2/customize/color/
+// https://getbootstrap.com/docs/5.3/customize/color/
+// 2026.12 | 2024.03 | 2022.02
 */
 
 /*@formatter:off*/
