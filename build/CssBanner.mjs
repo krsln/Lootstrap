@@ -2,10 +2,10 @@ import fs from 'node:fs/promises';
 import Banner from "./Banner.mjs";
 
 /*!
-  * Compiled on: 2021-07-30
+  * Compiled on: YYYY-MM-DD
   *
-  * Lootstrap v21.7.30-beta.0 (https://krsln.github.io/Lootstrap/Overview)
-  * Copyright 2019-2021 Qrsln
+  * Lootstrap <version> (https://krsln.github.io/Lootstrap/Overview)
+  * Copyright 2019-<year> <author>
   * Licensed under MIT (https://github.com/krsln/Lootstrap/blob/master/LICENSE)
   */
 
