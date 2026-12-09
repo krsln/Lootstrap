@@ -1,27 +1,39 @@
 /*
+// https://getbootstrap.com/docs/versions/
+*/
+/*
 // https://getbootstrap.com/docs/5.0/customize/color/
-// 2024.03 | 2022.02
+// https://getbootstrap.com/docs/5.2/customize/color/
+// https://getbootstrap.com/docs/5.3/customize/color/
+// 2026.12 | 2024.03 | 2022.02
+*/
+/*@formatter:off*/
+/*@formatter:on*/
+/*
+// https://getbootstrap.com/docs/6.0/customize/theme/
+// 2026.12
 */
 /*@formatter:off*/
 /*@formatter:on*/
 /*
 // https://mdbootstrap.com/docs/standard/content-styles/colors/
-// 2024.03 | 2022.02
+// 2026.12 | 2024.03 | 2022.02
 */
 /*@formatter:off*/
 /*@formatter:on*/
 /*
 // https://next.mui.com/material-ui/customization/palette/
 //
-// 2024.03 V6
+// 2026.12 v10alpha | 2024.03 V6
 */
 /*@formatter:off*/
 /*@formatter:on*/
 /*
 // https://primer.style/foundations/color/overview#color-roles
-// https://primer.style/foundations/primitives/color
 // https://primer.style/foundations/css-utilities/colors#background
-// 2024.03 | 2022.02
+//
+// https://primer.style/foundations/primitives/color
+// 2026.12 | 2024.03 | 2022.02
 */
 /*@formatter:off*/
 /*@formatter:on*/
@@ -30,74 +42,6 @@
 // 2022.02
 */
 /*@formatter:off*/
-/*@formatter:on*/
-/*@formatter:off*/
-.Test-Lootstrap-test .Primary {
-  color: white;
-  background-color: #624ec9;
-}
-.Test-Lootstrap-test .Secondary {
-  color: black;
-  background-color: #a4aab5;
-}
-.Test-Lootstrap-test .Success {
-  color: white;
-  background-color: #1c7837;
-}
-.Test-Lootstrap-test .Danger {
-  color: white;
-  background-color: #c72933;
-}
-.Test-Lootstrap-test .Warning {
-  color: black;
-  background-color: #fabb23;
-}
-.Test-Lootstrap-test .Info {
-  color: black;
-  background-color: #42b6e3;
-}
-.Test-Lootstrap-test .Light {
-  color: black;
-  background-color: #f8f9fb;
-}
-.Test-Lootstrap-test .Dark {
-  color: white;
-  background-color: #26292d;
-}
-
-.Test-Lootstrap-2024 .Primary {
-  color: white;
-  background-color: hsl(250, 53%, 54%);
-}
-.Test-Lootstrap-2024 .Secondary {
-  color: black;
-  background-color: hsl(219, 10%, 68%);
-}
-.Test-Lootstrap-2024 .Success {
-  color: white;
-  background-color: hsl(138, 62%, 29%);
-}
-.Test-Lootstrap-2024 .Danger {
-  color: white;
-  background-color: hsl(356, 66%, 47%);
-}
-.Test-Lootstrap-2024 .Warning {
-  color: black;
-  background-color: hsl(42, 96%, 56%);
-}
-.Test-Lootstrap-2024 .Info {
-  color: black;
-  background-color: hsl(197, 74%, 57%);
-}
-.Test-Lootstrap-2024 .Light {
-  color: black;
-  background-color: hsl(220, 27%, 98%);
-}
-.Test-Lootstrap-2024 .Dark {
-  color: white;
-  background-color: hsl(214, 8%, 16%);
-}
-
 .Test-Lootstrap-2022 .Primary {
   color: white;
   background-color: hsl(217, 96%, 52%);
@@ -131,37 +75,62 @@
   background-color: hsl(240, 7%, 18%);
 }
 
-.Test-Bootstrap .Primary {
+.Test-Bootstrap-5 .Primary {
   color: white;
   background-color: rgb(13, 110, 253);
 }
-.Test-Bootstrap .Secondary {
+.Test-Bootstrap-5 .Secondary {
   color: white;
   background-color: rgb(108, 117, 125);
 }
-.Test-Bootstrap .Success {
+.Test-Bootstrap-5 .Success {
   color: white;
   background-color: rgb(25, 135, 84);
 }
-.Test-Bootstrap .Danger {
+.Test-Bootstrap-5 .Danger {
   color: white;
   background-color: rgb(220, 53, 69);
 }
-.Test-Bootstrap .Warning {
+.Test-Bootstrap-5 .Warning {
   color: white;
   background-color: rgb(255, 193, 7);
 }
-.Test-Bootstrap .Info {
+.Test-Bootstrap-5 .Info {
   color: white;
   background-color: rgb(13, 202, 240);
 }
-.Test-Bootstrap .Light {
+.Test-Bootstrap-5 .Light {
   color: black;
   background-color: rgb(248, 249, 250);
 }
-.Test-Bootstrap .Dark {
+.Test-Bootstrap-5 .Dark {
   color: white;
   background-color: rgb(33, 37, 41);
+}
+
+.Test-Bootstrap .Primary {
+  color: white;
+  background-color: rgb(0, 135, 254);
+}
+.Test-Bootstrap .Secondary {
+  color: white;
+  background-color: rgb(171, 178, 184);
+}
+.Test-Bootstrap .Success {
+  color: white;
+  background-color: rgb(0, 177, 90);
+}
+.Test-Bootstrap .Danger {
+  color: white;
+  background-color: rgb(230, 40, 69);
+}
+.Test-Bootstrap .Warning {
+  color: white;
+  background-color: rgb(255, 201, 0);
+}
+.Test-Bootstrap .Info {
+  color: white;
+  background-color: rgb(0, 180, 248);
 }
 
 .Test-MDBootstrap .Primary {
@@ -319,6 +288,74 @@
 .Test-Primer-dark .Dark {
   color: white;
   background-color: #6e7681;
+}
+
+/*@formatter:on*/
+/*@formatter:off*/
+.Test-Lootstrap-test .Primary {
+  color: white;
+  background-color: rgb(97.5825, 79.1325, 200.8575);
+}
+.Test-Lootstrap-test .Secondary {
+  color: black;
+  background-color: rgb(169.68, 175.98, 186.24);
+}
+.Test-Lootstrap-test .Success {
+  color: white;
+  background-color: rgb(24.5775, 124.464375, 55.408125);
+}
+.Test-Lootstrap-test .Danger {
+  color: white;
+  background-color: rgb(199.310625, 38.653125, 51.03375);
+}
+.Test-Lootstrap-test .Warning {
+  color: black;
+  background-color: rgb(248.925, 190.2, 31.575);
+}
+.Test-Lootstrap-test .Info {
+  color: black;
+  background-color: rgb(63.53625, 177.645, 228.675);
+}
+.Test-Lootstrap-test .Light {
+  color: black;
+  background-color: rgb(247.75, 249, 250.25);
+}
+.Test-Lootstrap-test .Dark {
+  color: white;
+  background-color: rgb(37.375, 40.125, 44.125);
+}
+
+.Test-Lootstrap-2024 .Primary {
+  color: white;
+  background-color: hsl(250, 53%, 54%);
+}
+.Test-Lootstrap-2024 .Secondary {
+  color: black;
+  background-color: hsl(219, 10%, 68%);
+}
+.Test-Lootstrap-2024 .Success {
+  color: white;
+  background-color: hsl(138, 62%, 29%);
+}
+.Test-Lootstrap-2024 .Danger {
+  color: white;
+  background-color: hsl(356, 66%, 47%);
+}
+.Test-Lootstrap-2024 .Warning {
+  color: black;
+  background-color: hsl(42, 96%, 56%);
+}
+.Test-Lootstrap-2024 .Info {
+  color: black;
+  background-color: hsl(197, 74%, 57%);
+}
+.Test-Lootstrap-2024 .Light {
+  color: black;
+  background-color: hsl(220, 27%, 98%);
+}
+.Test-Lootstrap-2024 .Dark {
+  color: white;
+  background-color: hsl(214, 8%, 16%);
 }
 
 /*@formatter:on*/

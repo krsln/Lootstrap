@@ -11,15 +11,15 @@
 
 /*@formatter:off*/
 
-$bs-Primary    : rgb(13, 110, 253);   // (#0d6efd)
-$bs-Secondary  : rgb(108, 117, 125);  // (#6c757d)
-$bs-Success    : rgb(25, 135, 84);    // (#198754)
-$bs-Danger     : rgb(220, 53, 69);    // (#dc3545)
-$bs-Warning    : rgb(255, 193, 7);    // (#ffc107)
-$bs-Info       : rgb(13, 202, 240);   // (#0dcaf0)
+$bs-5-Primary    : rgb(13, 110, 253);   // (#0d6efd)
+$bs-5-Secondary  : rgb(108, 117, 125);  // (#6c757d)
+$bs-5-Success    : rgb(25, 135, 84);    // (#198754)
+$bs-5-Danger     : rgb(220, 53, 69);    // (#dc3545)
+$bs-5-Warning    : rgb(255, 193, 7);    // (#ffc107)
+$bs-5-Info       : rgb(13, 202, 240);   // (#0dcaf0)
 
-$bs-Light      : rgb(248, 249, 250);  // (#f8f9fa)
-$bs-Dark       : rgb(33, 37, 41);     // (#212529)
+$bs-5-Light      : rgb(248, 249, 250);  // (#f8f9fa)
+$bs-5-Dark       : rgb(33, 37, 41);     // (#212529)
 
 /*@formatter:on*/
 
@@ -38,6 +38,9 @@ $bs-Success    : rgb(0, 177, 90);    // (#00B15A)
 $bs-Danger     : rgb(230, 40, 69);   // (#E62845)
 $bs-Warning    : rgb(255, 201, 0);   // (#FFC900)
 $bs-Info       : rgb(0, 180, 248);   // (#00B4F8)
+
+$bs-Light      : rgb(248, 249, 250);  // (#f8f9fa) # not exist anymore
+$bs-Dark       : rgb(33, 37, 41);     // (#212529) # not exist anymore
 
 $primary	   : oklch(60% .24 240); // var(--bs-blue-500)	Main brand color for primary actions
 $accent	       : oklch(56% .26 288); // var(--bs-indigo-500) Complementary brand color option

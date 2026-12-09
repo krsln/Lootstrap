@@ -1,4 +1,4 @@
-@import 'choosing-color';
+@use 'choosing-color' as *;
 
 /*@formatter:off*/
 
@@ -23,89 +23,6 @@
   .Light    {color: black; background-color: $ls-2024-3-Light;}
   .Dark     {color: white; background-color: $ls-2024-3-Dark;}
 }
-
-.Test-Lootstrap-2022{
-  .Primary  {color: white; background-color: $ls-2022-2-Primary;}
-  .Secondary{color: black; background-color: $ls-2022-2-Secondary;}
-  .Success  {color: white; background-color: $ls-2022-2-Success;}
-  .Danger   {color: white; background-color: $ls-2022-2-Danger;}
-  .Warning  {color: black; background-color: $ls-2022-2-Warning;}
-  .Info     {color: black; background-color: $ls-2022-2-Info;}
-  .Light    {color: black; background-color: $ls-2022-2-Light;}
-  .Dark     {color: white; background-color: $ls-2022-2-Dark;}
-}
-
-
-
-.Test-Bootstrap{
-  .Primary  {color: white; background-color: $bs-Primary;}
-  .Secondary{color: white; background-color: $bs-Secondary;}
-  .Success  {color: white; background-color: $bs-Success;}
-  .Danger   {color: white; background-color: $bs-Danger;}
-  .Warning  {color: white; background-color: $bs-Warning;}
-  .Info     {color: white; background-color: $bs-Info;}
-  .Light    {color: black; background-color: $bs-Light;}
-  .Dark     {color: white; background-color: $bs-Dark;}
-}
-
-
-
-.Test-MDBootstrap {
-  .Primary  {color: white; background-color: $mdb-2024-Primary;}
-  .Secondary{color: white; background-color: $mdb-2024-Secondary;}
-  .Success  {color: white; background-color: $mdb-2024-Success;}
-  .Danger   {color: white; background-color: $mdb-2024-Danger;}
-  .Warning  {color: white; background-color: $mdb-2024-Warning;}
-  .Info     {color: white; background-color: $mdb-2024-Info;}
-  .Light    {color: black; background-color: $mdb-2024-Light;}
-  .Dark     {color: white; background-color: $mdb-2024-Dark;}
-}
-
-.Test-MDBootstrap-2022 {
-  .Primary  {color: white; background-color: $mdb-2022-Primary;}
-  .Secondary{color: white; background-color: $mdb-2022-Secondary;}
-  .Success  {color: white; background-color: $mdb-2022-Success;}
-  .Danger   {color: white; background-color: $mdb-2022-Danger;}
-  .Warning  {color: white; background-color: $mdb-2022-Warning;}
-  .Info     {color: white; background-color: $mdb-2022-Info;}
-  .Light    {color: black; background-color: $mdb-2022-Light;}
-  .Dark     {color: white; background-color: $mdb-2022-Dark;}
-}
-
-.Test-Mui {
-  .Primary  {color: white; background-color: $mui-l-main-Primary;}
-  .Secondary{color: white; background-color: $mui-l-main-Secondary;}
-  .Success  {color: white; background-color: $mui-l-main-Success;}
-  .Danger   {color: white; background-color: $mui-l-main-Error;}
-  .Warning  {color: white; background-color: $mui-l-main-Warning;}
-  .Info     {color: white; background-color: $mui-l-main-Info;}
-  //.Light    {color: black; background-color: $mui-l-main-Light;}
-  //.Dark     {color: white; background-color: $mui-l-main-Dark;}
-}
-
-.Test-Primer-light {
-  .Primary  {color: white; background-color: $bgColor-done-emphasis;}
-  .Secondary{color: white; background-color: $bgColor-sponsors-emphasis;}
-  .Success  {color: white; background-color: $bgColor-success-emphasis;}
-  .Danger   {color: white; background-color: $bgColor-danger-emphasis;}
-  .Warning  {color: white; background-color: $bgColor-attention-emphasis;}
-  .Info     {color: white; background-color: $bgColor-accent-emphasis;}
-  .Light    {color: black; background-color: $bgColor-muted;}
-  .Dark     {color: white; background-color: $bgColor-emphasis;}
-}
-
-.Test-Primer-dark {
-  .Primary  {color: white; background-color: $bgColor-dark-done-emphasis;}
-  .Secondary{color: white; background-color: $bgColor-dark-sponsors-emphasis;}
-  .Success  {color: white; background-color: $bgColor-dark-success-emphasis;}
-  .Danger   {color: white; background-color: $bgColor-dark-danger-emphasis;}
-  .Warning  {color: white; background-color: $bgColor-dark-attention-emphasis;}
-  .Info     {color: white; background-color: $bgColor-dark-accent-emphasis;}
-  .Light    {color: white; background-color: $bgColor-dark-muted;}
-  .Dark     {color: white; background-color: $bgColor-dark-emphasis;}
-}
-
-
 
 
 

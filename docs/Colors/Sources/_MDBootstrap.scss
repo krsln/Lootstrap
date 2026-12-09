@@ -1,3 +1,5 @@
+@use "sass:color";
+
 /*
 // https://mdbootstrap.com/docs/standard/content-styles/colors/
 // 2026.12 | 2024.03 | 2022.02
@@ -23,14 +25,14 @@ $mdb-2022-Light         : rgb(251, 251, 251); // (#FBFBFB)
 $mdb-2022-Dark          : rgb(38, 38, 38);    // (#262626)
 
 // Result
-$mdb-mixed-Primary      :  mix($mdb-2024-Primary,   $mdb-2022-Primary,    50%);
-$mdb-mixed-Secondary    :  mix($mdb-2024-Secondary, $mdb-2022-Secondary,  100%);
-$mdb-mixed-Success      :  mix($mdb-2024-Success,   $mdb-2022-Success,    50%);
-$mdb-mixed-Danger       :  mix($mdb-2024-Danger,    $mdb-2022-Danger,     50%);
-$mdb-mixed-Warning      :  mix($mdb-2024-Warning,   $mdb-2022-Warning,    50%);
-$mdb-mixed-Info         :  mix($mdb-2024-Info,      $mdb-2022-Info,       50%);
+$mdb-mixed-Primary      :  color.mix($mdb-2024-Primary,   $mdb-2022-Primary,    50%);
+$mdb-mixed-Secondary    :  color.mix($mdb-2024-Secondary, $mdb-2022-Secondary,  100%);
+$mdb-mixed-Success      :  color.mix($mdb-2024-Success,   $mdb-2022-Success,    50%);
+$mdb-mixed-Danger       :  color.mix($mdb-2024-Danger,    $mdb-2022-Danger,     50%);
+$mdb-mixed-Warning      :  color.mix($mdb-2024-Warning,   $mdb-2022-Warning,    50%);
+$mdb-mixed-Info         :  color.mix($mdb-2024-Info,      $mdb-2022-Info,       50%);
 
-$mdb-mixed-Light        :  mix($mdb-2024-Light,     $mdb-2022-Light,      50%);
-$mdb-mixed-Dark         :  mix($mdb-2024-Dark,      $mdb-2022-Dark,       50%);
+$mdb-mixed-Light        :  color.mix($mdb-2024-Light,     $mdb-2022-Light,      50%);
+$mdb-mixed-Dark         :  color.mix($mdb-2024-Dark,      $mdb-2022-Dark,       50%);
 
 /*@formatter:on*/

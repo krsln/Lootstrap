@@ -1,7 +1,10 @@
-@import "Sources/Bootstrap";
-@import "Sources/MDBootstrap";
-@import "Sources/Mui";
-@import "Sources/Primer";
+@use "sass:color";
+@use "sass:math";
+
+@use "Sources/Bootstrap" as *;
+@use "Sources/MDBootstrap" as *;
+@use 'Sources/Mui' as *;
+@use 'Sources/Primer'as *;
 
 /*
 // Theming
@@ -34,41 +37,41 @@ $ls-2022-2-Night      : hsl(0, 0%, 7%) !default;      // #121212                
 // ********************************************************** //
 
 // STEP 1 => mix (bootstrap + mdBootstrap)
-$mixed-Primary    : mix($bs-Primary,    $mdb-mixed-Primary,   50%);
-$mixed-Secondary  : mix($bs-Secondary,  $mdb-mixed-Secondary, 10%);
-$mixed-Success    : mix($bs-Success,    $mdb-mixed-Success,   50%);
-$mixed-Danger     : mix($bs-Danger,     $mdb-mixed-Danger,    50%);
-$mixed-Warning    : mix($bs-Warning,    $mdb-mixed-Warning,   50%);
-$mixed-Info       : mix($bs-Info,       $mdb-mixed-Info,      50%);
-$mixed-Light      : mix($bs-Light ,     $mdb-mixed-Light ,    50%);
-$mixed-Dark       : mix($bs-Dark,       $mdb-mixed-Dark,      50%);
+$mixed-Primary    : color.mix($bs-Primary,    $mdb-mixed-Primary,   50%);
+$mixed-Secondary  : color.mix($bs-Secondary,  $mdb-mixed-Secondary, 10%);
+$mixed-Success    : color.mix($bs-Success,    $mdb-mixed-Success,   50%);
+$mixed-Danger     : color.mix($bs-Danger,     $mdb-mixed-Danger,    50%);
+$mixed-Warning    : color.mix($bs-Warning,    $mdb-mixed-Warning,   50%);
+$mixed-Info       : color.mix($bs-Info,       $mdb-mixed-Info,      50%);
+$mixed-Light      : color.mix($bs-Light ,     $mdb-mixed-Light ,    50%);
+$mixed-Dark       : color.mix($bs-Dark,       $mdb-mixed-Dark,      50%);
 
 // STEP | add little => MUI
-$mixed-Primary    : mix($mixed-Primary    , $mui-l-main-Primary,     50%);
-//$mixed-Secondary  : mix($mixed-Secondary  , $mui-l-main-Secondary,   50%);
-$mixed-Success    : mix($mixed-Success    , $mui-l-main-Success,     50%);
-$mixed-Danger     : mix($mixed-Danger     , $mui-l-main-Error,       50%);
-//$mixed-Warning    : mix($mixed-Warning    , $mui-l-main-Warning,     75%);
-$mixed-Info       : mix($mixed-Info       , $mui-l-main-Info,        50%);
+$mixed-Primary    : color.mix($mixed-Primary    , $mui-l-main-Primary,     50%);
+//$mixed-Secondary  : color.mix($mixed-Secondary  , $mui-l-main-Secondary,   50%);
+$mixed-Success    : color.mix($mixed-Success    , $mui-l-main-Success,     50%);
+$mixed-Danger     : color.mix($mixed-Danger     , $mui-l-main-Error,       50%);
+//$mixed-Warning    : color.mix($mixed-Warning    , $mui-l-main-Warning,     75%);
+$mixed-Info       : color.mix($mixed-Info       , $mui-l-main-Info,        50%);
 
 // STEP | add little =>  Prime
-$mixed-Primary    : mix($mixed-Primary    , $pr-Primary,     20%);
-//$mixed-Secondary  : mix($mixed-Secondary  , $pr-Secondary,   50%);
-$mixed-Success    : mix($mixed-Success    , $pr-Success,     50%);
-$mixed-Danger     : mix($mixed-Danger     , $pr-Danger,      50%);
-//$mixed-Warning    : mix($mixed-Warning    , $pr-Warning,     75%);
-//$mixed-Info       : mix($mixed-Info       , $pr-Info,        50%);
-$mixed-Light      : mix($mixed-Light      , $pr-Light ,      50%);
-$mixed-Dark       : mix($mixed-Dark       , $pr-Dark,        50%);
+$mixed-Primary    : color.mix($mixed-Primary    , $pr-Primary,     20%);
+//$mixed-Secondary  : color.mix($mixed-Secondary  , $pr-Secondary,   50%);
+$mixed-Success    : color.mix($mixed-Success    , $pr-Success,     50%);
+$mixed-Danger     : color.mix($mixed-Danger     , $pr-Danger,      50%);
+//$mixed-Warning    : color.mix($mixed-Warning    , $pr-Warning,     75%);
+//$mixed-Info       : color.mix($mixed-Info       , $pr-Info,        50%);
+$mixed-Light      : color.mix($mixed-Light      , $pr-Light ,      50%);
+$mixed-Dark       : color.mix($mixed-Dark       , $pr-Dark,        50%);
 
 
 // Fixation
-$mixed-Primary    : mix($mixed-Primary    , black,   90%);
-$mixed-Secondary  : mix($mixed-Secondary  , white,   90%);
-$mixed-Success    : mix($mixed-Success    , black,   87%);
-$mixed-Danger     : mix($mixed-Danger     , black,   93%);
-$mixed-Warning    : mix($mixed-Warning    , white,   90%);
-$mixed-Info       : mix($mixed-Info       , white,   81%);
+$mixed-Primary    : color.mix($mixed-Primary    , black,   90%);
+$mixed-Secondary  : color.mix($mixed-Secondary  , white,   90%);
+$mixed-Success    : color.mix($mixed-Success    , black,   87%);
+$mixed-Danger     : color.mix($mixed-Danger     , black,   93%);
+$mixed-Warning    : color.mix($mixed-Warning    , white,   90%);
+$mixed-Info       : color.mix($mixed-Info       , white,   81%);
 
 
 $new-Primary    : $mixed-Primary;
@@ -91,6 +94,96 @@ $result-Info       : #42b6e3;
 $result-Light      : #f8f9fb;
 $result-Dark       : #26292d;
 
+
+
+.Test-Lootstrap-2022{
+  .Primary  {color: white; background-color: $ls-2022-2-Primary;}
+  .Secondary{color: black; background-color: $ls-2022-2-Secondary;}
+  .Success  {color: white; background-color: $ls-2022-2-Success;}
+  .Danger   {color: white; background-color: $ls-2022-2-Danger;}
+  .Warning  {color: black; background-color: $ls-2022-2-Warning;}
+  .Info     {color: black; background-color: $ls-2022-2-Info;}
+  .Light    {color: black; background-color: $ls-2022-2-Light;}
+  .Dark     {color: white; background-color: $ls-2022-2-Dark;}
+}
+
+
+
+.Test-Bootstrap-5{
+  .Primary  {color: white; background-color: $bs-5-Primary;}
+  .Secondary{color: white; background-color: $bs-5-Secondary;}
+  .Success  {color: white; background-color: $bs-5-Success;}
+  .Danger   {color: white; background-color: $bs-5-Danger;}
+  .Warning  {color: white; background-color: $bs-5-Warning;}
+  .Info     {color: white; background-color: $bs-5-Info;}
+  .Light    {color: black; background-color: $bs-5-Light;}
+  .Dark     {color: white; background-color: $bs-5-Dark;}
+}
+
+.Test-Bootstrap{
+  .Primary  {color: white; background-color: $bs-Primary;}
+  .Secondary{color: white; background-color: $bs-Secondary;}
+  .Success  {color: white; background-color: $bs-Success;}
+  .Danger   {color: white; background-color: $bs-Danger;}
+  .Warning  {color: white; background-color: $bs-Warning;}
+  .Info     {color: white; background-color: $bs-Info;}
+}
+
+
+.Test-MDBootstrap {
+  .Primary  {color: white; background-color: $mdb-2024-Primary;}
+  .Secondary{color: white; background-color: $mdb-2024-Secondary;}
+  .Success  {color: white; background-color: $mdb-2024-Success;}
+  .Danger   {color: white; background-color: $mdb-2024-Danger;}
+  .Warning  {color: white; background-color: $mdb-2024-Warning;}
+  .Info     {color: white; background-color: $mdb-2024-Info;}
+  .Light    {color: black; background-color: $mdb-2024-Light;}
+  .Dark     {color: white; background-color: $mdb-2024-Dark;}
+}
+
+.Test-MDBootstrap-2022 {
+  .Primary  {color: white; background-color: $mdb-2022-Primary;}
+  .Secondary{color: white; background-color: $mdb-2022-Secondary;}
+  .Success  {color: white; background-color: $mdb-2022-Success;}
+  .Danger   {color: white; background-color: $mdb-2022-Danger;}
+  .Warning  {color: white; background-color: $mdb-2022-Warning;}
+  .Info     {color: white; background-color: $mdb-2022-Info;}
+  .Light    {color: black; background-color: $mdb-2022-Light;}
+  .Dark     {color: white; background-color: $mdb-2022-Dark;}
+}
+
+.Test-Mui {
+  .Primary  {color: white; background-color: $mui-l-main-Primary;}
+  .Secondary{color: white; background-color: $mui-l-main-Secondary;}
+  .Success  {color: white; background-color: $mui-l-main-Success;}
+  .Danger   {color: white; background-color: $mui-l-main-Error;}
+  .Warning  {color: white; background-color: $mui-l-main-Warning;}
+  .Info     {color: white; background-color: $mui-l-main-Info;}
+  //.Light    {color: black; background-color: $mui-l-main-Light;}
+  //.Dark     {color: white; background-color: $mui-l-main-Dark;}
+}
+
+.Test-Primer-light {
+  .Primary  {color: white; background-color: $bgColor-done-emphasis;}
+  .Secondary{color: white; background-color: $bgColor-sponsors-emphasis;}
+  .Success  {color: white; background-color: $bgColor-success-emphasis;}
+  .Danger   {color: white; background-color: $bgColor-danger-emphasis;}
+  .Warning  {color: white; background-color: $bgColor-attention-emphasis;}
+  .Info     {color: white; background-color: $bgColor-accent-emphasis;}
+  .Light    {color: black; background-color: $bgColor-muted;}
+  .Dark     {color: white; background-color: $bgColor-emphasis;}
+}
+
+.Test-Primer-dark {
+  .Primary  {color: white; background-color: $bgColor-dark-done-emphasis;}
+  .Secondary{color: white; background-color: $bgColor-dark-sponsors-emphasis;}
+  .Success  {color: white; background-color: $bgColor-dark-success-emphasis;}
+  .Danger   {color: white; background-color: $bgColor-dark-danger-emphasis;}
+  .Warning  {color: white; background-color: $bgColor-dark-attention-emphasis;}
+  .Info     {color: white; background-color: $bgColor-dark-accent-emphasis;}
+  .Light    {color: white; background-color: $bgColor-dark-muted;}
+  .Dark     {color: white; background-color: $bgColor-dark-emphasis;}
+}
 
 //$new-Light: hsl(0, 0%, 98%) !default;
 //$new-Dark: hsl(240, 8%, 16%) !default;

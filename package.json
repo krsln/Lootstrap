@@ -33,7 +33,7 @@
     "sass:Watch": "sass --watch scss/lootstrap.scss:dist/css/lootstrap.css scss/lootstrap-basic.scss:dist/css/lootstrap-basic.css",
     "/************        Test        ************/": " --- End --- ",
     "testTODO": "",
-    "sass:Watch-Color": "sass  --watch Docs/Colors/:Tests/Colors/",
+    "sass:Watch-Color": "sass  --watch docs/Colors/:tests/Colors/",
     "/************        Findings        ************/": " --- End --- ",
     "findings:new": "node scripts/findings.mjs new",
     "findings:index": "node scripts/findings.mjs index",
