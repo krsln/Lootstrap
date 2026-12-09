@@ -3796,7 +3796,7 @@ progress {
   clear: both
 }
 .Placeholder-paragraph .Placeholder:last-child {
-  width: 72%
+  width: 66%
 }
 .Placeholder-paragraph .Placeholder:nth-child(1n) {
   animation-delay: .7s
@@ -3832,16 +3832,16 @@ progress {
   background-color: transparent
 }
 .Placeholder-textual .Placeholder:nth-child(1n) {
-  background-image: linear-gradient(90deg,currentColor 30%,transparent calc(30% + 1px),transparent calc(30% + 6px),currentColor calc(30% + 6px),currentColor 63%,transparent calc(63% + 1px),transparent calc(63% + 6px),currentColor calc(63% + 6px),currentColor 81%,transparent calc(81% + 1px),transparent calc(81% + 6px),currentColor calc(81% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 21%,transparent calc(21% + 1px),transparent calc(21% + 6px),currentColor calc(21% + 6px),currentColor 70%,transparent calc(70% + 1px),transparent calc(70% + 6px),currentColor calc(70% + 6px),currentColor 88%,transparent calc(88% + 1px),transparent calc(88% + 6px),currentColor calc(88% + 6px),currentColor)
 }
 .Placeholder-textual .Placeholder:nth-child(2n) {
-  background-image: linear-gradient(90deg,currentColor 26%,transparent calc(26% + 1px),transparent calc(26% + 6px),currentColor calc(26% + 6px),currentColor 60%,transparent calc(60% + 1px),transparent calc(60% + 6px),currentColor calc(60% + 6px),currentColor 80%,transparent calc(80% + 1px),transparent calc(80% + 6px),currentColor calc(80% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 29%,transparent calc(29% + 1px),transparent calc(29% + 6px),currentColor calc(29% + 6px),currentColor 58%,transparent calc(58% + 1px),transparent calc(58% + 6px),currentColor calc(58% + 6px),currentColor 79%,transparent calc(79% + 1px),transparent calc(79% + 6px),currentColor calc(79% + 6px),currentColor)
 }
 .Placeholder-textual .Placeholder:nth-child(3n) {
-  background-image: linear-gradient(90deg,currentColor 24%,transparent calc(24% + 1px),transparent calc(24% + 6px),currentColor calc(24% + 6px),currentColor 45%,transparent calc(45% + 1px),transparent calc(45% + 6px),currentColor calc(45% + 6px),currentColor 76%,transparent calc(76% + 1px),transparent calc(76% + 6px),currentColor calc(76% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 18%,transparent calc(18% + 1px),transparent calc(18% + 6px),currentColor calc(18% + 6px),currentColor 47%,transparent calc(47% + 1px),transparent calc(47% + 6px),currentColor calc(47% + 6px),currentColor 73%,transparent calc(73% + 1px),transparent calc(73% + 6px),currentColor calc(73% + 6px),currentColor)
 }
 .Placeholder-textual .Placeholder:nth-child(4n) {
-  background-image: linear-gradient(90deg,currentColor 27%,transparent calc(27% + 1px),transparent calc(27% + 6px),currentColor calc(27% + 6px),currentColor 54%,transparent calc(54% + 1px),transparent calc(54% + 6px),currentColor calc(54% + 6px),currentColor 78%,transparent calc(78% + 1px),transparent calc(78% + 6px),currentColor calc(78% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 16%,transparent calc(16% + 1px),transparent calc(16% + 6px),currentColor calc(16% + 6px),currentColor 60%,transparent calc(60% + 1px),transparent calc(60% + 6px),currentColor calc(60% + 6px),currentColor 80%,transparent calc(80% + 1px),transparent calc(80% + 6px),currentColor calc(80% + 6px),currentColor)
 }
 .Placeholder-xs,
 .Placeholder-xs .Placeholder {

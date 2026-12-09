@@ -29,10 +29,29 @@
   }
 }
 
+
 // Return opaque color
-// Usage  => Opaque(#fff, rgba(0, 0, 0, .5)) => #808080
+// Usage => Opaque(#fff, rgba(0, 0, 0, .5))  => rgb(128, 128, 128)
+// Usage => Opaque(#fff, hsla(0, 0%, 0%, .5)) => rgb(128, 128, 128)
 @function Opaque($background, $foreground) {
-  @return color.mix(rgba($foreground, 1), $background, color.opacity($foreground) * 100%);
+  @return Composite($foreground, $background);
+}
+
+@function Composite($fg, $bg) {
+  $fg-a: color.channel($fg, "alpha", $space: rgb);
+  $bg-a: color.channel($bg, "alpha", $space: rgb);
+
+  $out-a: $fg-a + $bg-a * (1 - $fg-a);
+
+  @if $out-a == 0 {
+    @return rgba(0, 0, 0, 0);
+  }
+
+  $r: math.div(color.channel($fg, "red", $space: rgb) * $fg-a + color.channel($bg, "red", $space: rgb) * $bg-a * (1 - $fg-a), $out-a);
+  $g: math.div(color.channel($fg, "green", $space: rgb) * $fg-a + color.channel($bg, "green", $space: rgb) * $bg-a * (1 - $fg-a), $out-a);
+  $b: math.div(color.channel($fg, "blue", $space: rgb) * $fg-a + color.channel($bg, "blue", $space: rgb) * $bg-a * (1 - $fg-a), $out-a);
+
+  @return color.change(rgb($r, $g, $b), $alpha: $out-a);
 }
 
 /// Usage  => --warning-rgb: #{hexToRGB($Warning)};
