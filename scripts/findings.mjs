@@ -155,12 +155,19 @@ function validate(findings) {
 const cell = (s) => String(s).replace(/\|/g, '\\|');
 const sevRank = (s) => SEVERITIES.indexOf(s);
 
+/** Renders a Markdown table with padded columns (stable under common Markdown formatters). */
+function mdTable(headers, rows) {
+    const widths = headers.map((h, i) => Math.max(3, h.length, ...rows.map((r) => r[i].length)));
+    const line = (cells) => `| ${cells.map((c, i) => c.padEnd(widths[i])).join(' | ')} |`;
+    return [line(headers), `|${widths.map((w) => '-'.repeat(w + 2)).join('|')}|`, ...rows.map(line)].join('\n') + '\n';
+}
+
 function table(rows) {
     if (rows.length === 0) return '_None._\n';
-    const head = '| ID | Title | Severity | Category | Status | Updated |\n|----|-------|----------|----------|--------|---------|\n';
-    return head + rows.map(({meta: m}) =>
-        `| [${m.id}](findings/items/${m.id}.md) | ${cell(m.title)} | ${m.severity} | ${CATEGORIES[m.category]} | ${m.status} | ${m.updated} |`
-    ).join('\n') + '\n';
+    return mdTable(
+        ['ID', 'Title', 'Severity', 'Category', 'Status', 'Updated'],
+        rows.map(({meta: m}) => [`[${m.id}](findings/items/${m.id}.md)`, cell(m.title), m.severity, CATEGORIES[m.category], m.status, m.updated])
+    );
 }
 
 function buildRegister(findings) {
@@ -170,9 +177,10 @@ function buildRegister(findings) {
     const closed = valid.filter((f) => CLOSED_STATUSES.includes(f.meta.status)).sort(byOrder);
 
     const count = (pred) => valid.filter(pred).length;
-    const sevRow = SEVERITIES.map((s) => count((f) => f.meta.severity === s && OPEN_STATUSES.includes(f.meta.status))).join(' | ');
+    const sevRow = SEVERITIES.map((s) => String(count((f) => f.meta.severity === s && OPEN_STATUSES.includes(f.meta.status))));
 
     return `<!-- GENERATED FILE - DO NOT EDIT. Run \`npm run findings:index\` to regenerate. -->
+
 # Findings Register
 
 Single index of all tracked findings for this repository. Each finding lives in its own file under
@@ -181,10 +189,7 @@ Single index of all tracked findings for this repository. Each finding lives in 
 
 ## Open findings by severity
 
-| ${SEVERITIES.join(' | ')} |
-|${SEVERITIES.map(() => '---').join('|')}|
-| ${sevRow} |
-
+${mdTable(SEVERITIES, [sevRow])}
 Total: **${valid.length}** (open: ${open.length}, closed: ${closed.length})
 
 ## Open
