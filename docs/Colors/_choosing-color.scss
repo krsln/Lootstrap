@@ -52,12 +52,12 @@ $mixed-Danger     : color.mix($mixed-Danger     , black,   93%);
 $mixed-Warning    : color.mix($mixed-Warning    , white,   90%);
 $mixed-Info       : color.mix($mixed-Info       , white,   81%);
 
-$mixed-Primary    : Round-RGB(color.mix($mixed-Primary, black, 90%));
-$mixed-Secondary  : Round-RGB(color.mix($mixed-Secondary, white, 90%));
-$mixed-Success    : Round-RGB(color.mix($mixed-Success, black, 87%));
-$mixed-Danger     : Round-RGB(color.mix($mixed-Danger, black, 93%));
-$mixed-Warning    : Round-RGB(color.mix($mixed-Warning, white, 90%));
-$mixed-Info       : Round-RGB(color.mix($mixed-Info, white, 81%));
+$mixed-Primary    : Color-Round-RGB(color.mix($mixed-Primary, black, 90%));
+$mixed-Secondary  : Color-Round-RGB(color.mix($mixed-Secondary, white, 90%));
+$mixed-Success    : Color-Round-RGB(color.mix($mixed-Success, black, 87%));
+$mixed-Danger     : Color-Round-RGB(color.mix($mixed-Danger, black, 93%));
+$mixed-Warning    : Color-Round-RGB(color.mix($mixed-Warning, white, 90%));
+$mixed-Info       : Color-Round-RGB(color.mix($mixed-Info, white, 81%));
 
 //$result-Primary    : #624ec9;
 //$result-Secondary  : #a4aab5;

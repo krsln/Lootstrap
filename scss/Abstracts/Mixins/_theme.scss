@@ -74,8 +74,8 @@
         $colorScheme: dark;
       }
 
-      $C-accent: Tint-color($Primary, 50%) ;
-      $C-link: Tint-color($Primary, 50%) ;
+      $C-accent: Color-Tint($Primary, 50%) ;
+      $C-link: Color-Tint($Primary, 50%) ;
 
       // hsl(0, 0%, 7%) Night for Dark
       // hsl(0, 0%, 0%) Black for Night
@@ -115,13 +115,13 @@
       .Theme-#{$colorKey + $Root} {
         //--#{$Prefix}scheme: #{$colorKey};
 
-        --#{$Prefix}contrast-hsl: #{colorToHSL($C-contrast)};
+        --#{$Prefix}contrast-hsl: #{Color-To-HSL($C-contrast)};
 
-        --#{$Prefix}bg-hue-hsl: #{colorToHSL($C-hue)};
+        --#{$Prefix}bg-hue-hsl: #{Color-To-HSL($C-hue)};
         --#{$Prefix}bg-hue: #{$C-hue};
         --#{$Prefix}fg-hue: #{Color-contrast($C-hue)};
 
-        --#{$Prefix}bg-accent-hsl: #{colorToHSL($C-accent)};
+        --#{$Prefix}bg-accent-hsl: #{Color-To-HSL($C-accent)};
         --#{$Prefix}bg-accent: #{$C-accent};
         --#{$Prefix}fg-accent: #{Color-contrast($C-accent)};
 
@@ -139,8 +139,8 @@
         --#{$Prefix}bg-header: #{$C-header};
         --#{$Prefix}bg-sub-header: #{$C-subHeader};
 
-        --#{$Prefix}border-hsl: #{colorToHSL($C-border)};
-        --#{$Prefix}shadow-hsl: #{colorToHSL($C-shadow)};
+        --#{$Prefix}border-hsl: #{Color-To-HSL($C-border)};
+        --#{$Prefix}shadow-hsl: #{Color-To-HSL($C-shadow)};
 
         --#{$Prefix}gradient: #{$C-gradient};
 
@@ -157,7 +157,7 @@
     $C-accent: $colorValue;
 
     .Accent-#{$colorKey} {
-      --#{$Prefix}bg-accent-hsl: #{colorToHSL($C-accent)};
+      --#{$Prefix}bg-accent-hsl: #{Color-To-HSL($C-accent)};
       --#{$Prefix}bg-accent: #{$C-accent};
       --#{$Prefix}fg-accent: #{Color-contrast($C-accent)};
     }

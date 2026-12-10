@@ -126,16 +126,16 @@
     $fg-color: map.get($Theme-fg-colors, $colorKey);
 
     //$opaque: Opaque(#fff, hsla(round(hue($colorValue)), round(saturation($colorValue)), round(lightness($colorValue)), .75));
-    $opaque: Opaque(#fff, hsla(
+    $opaque: Color-Opaque(#fff, hsla(
                     math.round(color.channel($colorValue, "hue", $space: hsl)),
                     math.round(color.channel($colorValue, "saturation", $space: hsl)),
                     math.round(color.channel($colorValue, "lightness", $space: hsl)), .75
     ));
 
     //$border: if($fg-color == $Color-contrast-white, Shade-color($colorValue, 10%), Tint-color($colorValue, 10%));
-    $border: Tint-color($colorValue, 10%);
+    $border: Color-Tint($colorValue, 10%);
     @if $fg-color == $Color-contrast-white {
-      $border: Shade-color($colorValue, 10%);
+      $border: Color-Shade($colorValue, 10%);
     }
     //$border: if($colorKey == 'light', $Border-color, $border);
     @if $colorKey == 'light' {

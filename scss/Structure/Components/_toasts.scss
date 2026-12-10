@@ -119,21 +119,21 @@
   .Toast-#{$key} {
     //$fg-color: map.get($Theme-fg-colors, $key);
     //$opaque-header: Opaque(#fff, hsla(round(hue($color)), round(saturation($color)), round(lightness($color)), .22));
-    $opaque-header: Opaque(#fff, hsla(
+    $opaque-header: Color-Opaque(#fff, hsla(
                     math.round(color.channel($color, "hue", $space: hsl)),
                     math.round(color.channel($color, "saturation", $space: hsl)),
                     math.round(color.channel($color, "lightness", $space: hsl)), .22
     ));
     //$opaque-body: Opaque(#fff, hsla(round(hue($color)), round(saturation($color)), round(lightness($color)), .11));
-    $opaque-body: Opaque(#fff, hsla(
+    $opaque-body: Color-Opaque(#fff, hsla(
                     math.round(color.channel($color, "hue", $space: hsl)),
                     math.round(color.channel($color, "saturation", $space: hsl)),
                     math.round(color.channel($color, "lightness", $space: hsl)), .11
     ));
 
     --#{$Prefix}toast-bg: #{$opaque-body};
-    --#{$Prefix}toast-color: #{Shade-color($color, 75%)};
-    --#{$Prefix}toast-border-color: #{Tint-color($color, 50%)};
+    --#{$Prefix}toast-color: #{Color-Shade($color, 75%)};
+    --#{$Prefix}toast-border-color: #{Color-Tint($color, 50%)};
 
     --#{$Prefix}toast-header-bg: #{$opaque-header};
     --#{$Prefix}toast-header-color: #{Color-contrast($opaque-header)};

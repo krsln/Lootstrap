@@ -6,72 +6,106 @@
 @use "sass:math";
 @use "sass:meta";
 
-/// Add percentage of white to a color
-/// Tint: is the mixture of a color with white, which increases lightness
-/// Usage  => Tint($Dark, 42%) Tint(red, 42%) Tint(#BADA55, 42%)
-@function Tint-color($color, $percent) {
-  @return color.mix(white, $color, $percent, $method: rgb); // rgb, oklch
+// ---------------------------------------------------------------------------
+// Color Manipulation
+// ---------------------------------------------------------------------------
+
+// Add white to a color.
+// Usage => Color-Tint(#f8f9fa, 42%) | Color-Tint(red, 42%) | Color-Tint(#663399, 42%)
+@function Color-Tint($color, $weight) {
+  @return color.mix(white, $color, $weight, $method: rgb); // rgb, oklch
 }
 
-/// Add percentage of black to a color
-/// Shade: is the mixture of a color with black, which reduces lightness
-/// Usage  => Shade($Light, 42%) Shade(red, 42%) Shade(#663399, 42%)
-@function Shade-color($color, $percent) {
-  @return color.mix(black, $color, $percent, $method: rgb);
+// Add black to a color.
+// Usage => Color-Shade(#f8f9fa, 42%) | Color-Shade(red, 42%) | Color-Shade(#663399, 42%)
+@function Color-Shade($color, $weight) {
+  @return color.mix(black, $color, $weight, $method: rgb); // rgb, oklch
 }
 
-// Shade the color if the weight is positive, else tint it
-@function Shift-color($color, $weight) {
+// Shift a color toward black or white.
+// Usage => Color-Shift(#f8f9fa, 42%) | Color-Shift(red, 42%) | Color-Shift(#663399, 42%)
+// Usage => Color-Shift(#f8f9fa, -42%) | Color-Shift(red, -42%) | Color-Shift(#663399, -42%)
+@function Color-Shift($color, $weight) {
   @if $weight > 0 {
-    @return Shade-color($color, $weight);
+    @return Color-Shade($color, $weight);
   } @else {
-    @return Tint-color($color, -$weight);
+    @return Color-Tint($color, -$weight);
   }
 }
 
 
-// Return opaque color
-// Usage => Opaque(#fff, rgba(0, 0, 0, .5))  => rgb(128, 128, 128)
-// Usage => Opaque(#fff, hsla(0, 0%, 0%, .5)) => rgb(128, 128, 128)
-@function Opaque($background, $foreground) {
-  @return Composite($foreground, $background);
-}
+// ---------------------------------------------------------------------------
+// Color Compositing
+// ---------------------------------------------------------------------------
 
-@function Composite($fg, $bg) {
-  $fg-a: color.channel($fg, "alpha", $space: rgb);
-  $bg-a: color.channel($bg, "alpha", $space: rgb);
+// Composite foreground over background.
+@function Color-Composite($foreground, $background) {
+  $fg-alpha: color.channel($foreground, "alpha", $space: rgb);
+  $bg-alpha: color.channel($background, "alpha", $space: rgb);
 
-  $out-a: $fg-a + $bg-a * (1 - $fg-a);
+  $out-alpha: $fg-alpha + $bg-alpha * (1 - $fg-alpha);
 
-  @if $out-a == 0 {
+  @if $out-alpha == 0 {
     @return rgba(0, 0, 0, 0);
   }
 
-  $r: math.div(color.channel($fg, "red", $space: rgb) * $fg-a + color.channel($bg, "red", $space: rgb) * $bg-a * (1 - $fg-a), $out-a);
-  $g: math.div(color.channel($fg, "green", $space: rgb) * $fg-a + color.channel($bg, "green", $space: rgb) * $bg-a * (1 - $fg-a), $out-a);
-  $b: math.div(color.channel($fg, "blue", $space: rgb) * $fg-a + color.channel($bg, "blue", $space: rgb) * $bg-a * (1 - $fg-a), $out-a);
+  $red: math.div(
+          color.channel($foreground, "red", $space: rgb) * $fg-alpha +
+    color.channel($background, "red", $space: rgb) * $bg-alpha * (1 - $fg-alpha),
+          $out-alpha
+  );
 
-  @return color.change(rgb($r, $g, $b), $alpha: $out-a);
+  $green: math.div(
+          color.channel($foreground, "green", $space: rgb) * $fg-alpha +
+    color.channel($background, "green", $space: rgb) * $bg-alpha * (1 - $fg-alpha),
+          $out-alpha
+  );
+
+  $blue: math.div(
+          color.channel($foreground, "blue", $space: rgb) * $fg-alpha +
+    color.channel($background, "blue", $space: rgb) * $bg-alpha * (1 - $fg-alpha),
+          $out-alpha
+  );
+
+  @return color.change(rgb($red, $green, $blue), $alpha: $out-alpha);
 }
 
-/// Usage  => --warning-rgb: #{hexToRGB($Warning)};
-/// res    => --warning-rgb: 230, 172, 0;
-///   background-color: #{rgba(var(--warning-rgb), .5)};
-@function colorToRGB($hex) {
-  //@return red($hex), green($hex), blue($hex);
-  @return color.channel($hex, "red", $space: rgb), color.channel($hex, "green", $space: rgb), color.channel($hex, "blue", $space: rgb);
+// Return an opaque color by compositing foreground over background.
+// Usage => Color-Opaque(#fff, rgba(0, 0, 0, .5)) => rgb(128, 128, 128)
+// Usage => Color-Opaque(#fff, hsla(0, 0%, 0%, .5)) => rgb(128, 128, 128)
+// Usage => Color-Opaque(#fff, rgba(255, 0, 0, .5)) => rgb(255, 128, 128)
+@function Color-Opaque($background, $foreground) {
+  @return Color-Composite($foreground, $background);
 }
 
-/// Usage  => --warning-hls: #{colorToHSL($Warning)};
-/// res    => --warning-hls: 45deg, 100%, 45%;
-///   background-color: #{hsla(var(--warning-hls), .5)};
-@function colorToHSL($color) {
-  //@return round(hue($color)), round(saturation($color)), round(lightness($color));
-  @return math.round(color.channel($color, "hue", $space: hsl)), math.round(color.channel($color, "saturation", $space: hsl)), math.round(color.channel($color, "lightness", $space: hsl));
+// ---------------------------------------------------------------------------
+// Color Conversion
+// ---------------------------------------------------------------------------
+
+// Return RGB channels.
+// Usage => Color-To-RGB(#0087FE) => 0, 135, 254
+// Usage => Color-To-RGB(rgb(255, 128, 64)) => 255, 128, 64
+@function Color-To-RGB($color) {
+  @return color.channel($color, "red", $space: rgb),
+  color.channel($color, "green", $space: rgb),
+  color.channel($color, "blue", $space: rgb);
 }
 
+// Return HSL channels.
+// Usage => Color-To-HSL(#0087FE) => 208, 100%, 50%
+// Usage => Color-To-HSL(hsl(120, 100%, 50%)) => 120, 100%, 50%
+@function Color-To-HSL($color) {
+  @return math.round(color.channel($color, "hue", $space: hsl)),
+  math.round(color.channel($color, "saturation", $space: hsl)),
+  math.round(color.channel($color, "lightness", $space: hsl));
+}
 
-@function Round-RGB($color) {
+// ---------------------------------------------------------------------------
+// Color Formatting
+// ---------------------------------------------------------------------------
+
+// Return RGB color with rounded channels.
+@function Color-Round-RGB($color) {
   @return rgb(
           math.round(color.channel($color, "red", $space: rgb)),
           math.round(color.channel($color, "green", $space: rgb)),
