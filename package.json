@@ -8,7 +8,7 @@
     "Change-header": "node build/CssBanner.mjs",
     "css-pre": "npm-run-all Clean-dist Change-version Change-header",
     "/************        ~CSS        ************/": " --- End --- ",
-    "css-testy": "npm-run-all css-compile css-clean css-prefix css-minify",
+    "css-dev": "npm-run-all css-compile css-clean css-prefix css-minify",
     "css": "npm-run-all css-pre css-compile css-clean css-prefix css-minify",
     "css-compile_": "sass --style expanded --source-map --embed-sources --no-error-css scss/:dist/css/",
     "css-compile": "sass --style expanded --source-map --embed-sources --no-error-css scss/lootstrap.scss:dist/css/lootstrap.css scss/lootstrap-basic.scss:dist/css/lootstrap-basic.css",
