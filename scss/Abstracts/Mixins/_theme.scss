@@ -59,7 +59,8 @@
       //$C-body: #ededed;
       //$C-body: #f8f9fe; // tailwind
       $C-body: #f9fafb; // primeng
-      $C-border: Color-ByLightness($colorValue, ($Lightness - 10));
+      //$C-border: Color-ByLightness($colorValue, ($Lightness - 10)); // Problem: 220deg,27%,108% not visible
+      $C-border: hsl(220deg, 27%, 88%);
 
       $C-surface: $White;
       $C-secondary: Color-ByLightness($colorValue, 99%);
