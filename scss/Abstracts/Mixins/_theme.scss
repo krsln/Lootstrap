@@ -5,6 +5,7 @@
 // ===========================================================================
 @use "sass:color";
 @use "sass:list";
+@use "sass:math";
 
 @use "../config" as *;
 @use "../variables" as *;
@@ -106,9 +107,9 @@
     @if (list.index((light, dark, night), $colorKey)) {
       .Theme-#{$colorKey + $Root} {
         .Btn-close {
-         @if (color.channel($colorValue, "lightness", $space: hsl) < 80) {
-           filter: invert(1) grayscale(100%) brightness(200%);
-         }
+          @if (color.channel($colorValue, "lightness", $space: hsl) < 80) {
+            filter: invert(1) grayscale(100%) brightness(200%);
+          }
         }
       }
 
@@ -168,7 +169,10 @@
 @mixin SetOverlays() {
   @each $key in (0, 5, 7, 8, 9, 11, 12, 14, 15, 16) {
     .Overlay-#{$key} {
-      background-color: hsla(var(--#{$Prefix}contrast-hsl), $key * 1%);
+      background-color: hsla(
+              var(--#{$Prefix}contrast-hsl),
+              math.div($key, 100)
+      );
     }
   }
 }
