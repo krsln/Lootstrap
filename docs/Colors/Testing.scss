@@ -21,18 +21,17 @@
   }
 }
 
-.Test-Lootstrap-test { @include Test-Colors($ls-new); }
-.Test-Lootstrap-2024 { @include Test-Colors($ls-2024-03); }
-.Test-Lootstrap-2022 { @include Test-Colors($ls-2022-02); }
+.Test-Lootstrap-test { @include Test-Colors($ls-theme-colors-new); }
+.Test-Lootstrap-2024 { @include Test-Colors($ls-theme-colors-2024-03); }
+.Test-Lootstrap-2022 { @include Test-Colors($ls-theme-colors-2022-02); }
 
 // ****************************************************************
 
+.Test-Bootstrap-5 { @include Test-Colors($bs-5-theme-colors); }
+.Test-Bootstrap-6 { @include Test-Colors($bs-6-theme-colors); }
 
-.Test-Bootstrap-5 { @include Test-Colors($bs-5); }
-.Test-Bootstrap-6 { @include Test-Colors($bs-6); }
-
-.Test-MDBootstrap-2024 { @include Test-Colors($mdb-2024); }
-.Test-MDBootstrap-2022 { @include Test-Colors($mdb-2022); }
+.Test-MDBootstrap-2024 { @include Test-Colors($mdb-theme-colors-2024); }
+.Test-MDBootstrap-2022 { @include Test-Colors($mdb-theme-colors-2022); }
 
 .Test-Mui { @include Test-Colors($mui-l-main); }
 

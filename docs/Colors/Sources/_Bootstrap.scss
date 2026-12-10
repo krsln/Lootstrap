@@ -21,7 +21,7 @@ $bs-5-Info       : rgb(13, 202, 240);   // (#0dcaf0)
 $bs-5-Light      : rgb(248, 249, 250);  // (#f8f9fa)
 $bs-5-Dark       : rgb(33, 37, 41);     // (#212529)
 
-$bs-5: (
+$bs-5-theme-colors: (
         "Primary"      : $bs-5-Primary,
         "Secondary"    : $bs-5-Secondary,
         "Success"      : $bs-5-Success,
@@ -57,7 +57,7 @@ $bs-6-Dark_      : color-mix(in oklch, #000 64%, oklch(60% .02 245));
 // getComputedStyle(document.documentElement).getPropertyValue('--bs-bg-body');
 // getComputedStyle(document.documentElement).getPropertyValue('--bs-inverse-base');
 
-$bs-6: (
+$bs-6-theme-colors: (
         "Primary"      : $bs-6-Primary,
         "Secondary"    : $bs-6-Secondary,
         "Success"      : $bs-6-Success,

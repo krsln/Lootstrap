@@ -40,39 +40,39 @@ $Indigo   : hsl(270, 100%, 25%) !default;
 
 /*
 // Theming
-// 2024.03
+// 2024.03.27
 */
 
-$ls-2024-3-Primary    : hsl(250, 53%, 54%) !default; // #604cc8 based on #624ec9;
-$ls-2024-3-Secondary  : hsl(219, 10%, 68%) !default; // #a5abb6 based on #a4aab5;
-$ls-2024-3-Success    : hsl(138, 62%, 29%) !default; // #1c7838 based on #1c7837;
-$ls-2024-3-Danger     : hsl(356, 66%, 47%) !default; // #c72933 based on #c72933;
-$ls-2024-3-Warning    : hsl(42, 96%, 56%)  !default; // #fbba23 based on #fabb23;
-$ls-2024-3-Info       : hsl(197, 74%, 57%) !default; // #40b5e2 based on #42b6e3;
-$ls-2024-3-Light      : hsl(220, 27%, 98%) !default; // #f9f9fb based on #f8f9fb;
-$ls-2024-3-Dark       : hsl(214, 8%, 16%)  !default; // #26282c based on #26292d;
-$ls-2024-3-Night      : hsl(0, 0%, 7%)     !default; // #121212
+$ls-2024-03-Primary    : hsl(250, 53%, 54%) !default; // #604cc8 based on #624ec9;
+$ls-2024-03-Secondary  : hsl(219, 10%, 68%) !default; // #a5abb6 based on #a4aab5;
+$ls-2024-03-Success    : hsl(138, 62%, 29%) !default; // #1c7838 based on #1c7837;
+$ls-2024-03-Danger     : hsl(356, 66%, 47%) !default; // #c72933 based on #c72933;
+$ls-2024-03-Warning    : hsl(42, 96%, 56%)  !default; // #fbba23 based on #fabb23;
+$ls-2024-03-Info       : hsl(197, 74%, 57%) !default; // #40b5e2 based on #42b6e3;
+$ls-2024-03-Light      : hsl(220, 27%, 98%) !default; // #f9f9fb based on #f8f9fb;
+$ls-2024-03-Dark       : hsl(214, 8%, 16%)  !default; // #26282c based on #26292d;
+$ls-2024-03-Night      : hsl(0, 0%, 7%)     !default; // #121212
 
 
-$ls-2022-2-Primary    : hsl(217, 96%, 52%) !default;  // #0F69FA  based $bs-Primary
-$ls-2022-2-Secondary  : hsl(208,7%,46%) !default;     // #6D767E  based $bs-Secondary
-$ls-2022-2-Success    : hsl(150, 67%, 35%) !default;  // #1D9559  based $bs-Success
-$ls-2022-2-Danger     : hsl(354,66%,54%) !default;    // #D73C4C  based mixed
-$ls-2022-2-Warning    : hsl(45, 100%, 45%) !default;  // #E6AC00  based mixed
-$ls-2022-2-Info       : hsl(195, 90%, 55%) !default;  // #25C0F4  based mixed $bs-Info / $mdb-Info
-$ls-2022-2-Light      : hsl(0, 0%, 98%) !default;     // #FAFAFA  based $mdb-Light    => Shade(white, 2%); // #fafafa
-$ls-2022-2-Dark       : hsl(240, 7%, 18%) !default;   // #2B2B31  based mixed         => mix(Tint(blue, 15%), Tint(black, 17%), 3%); // #2b2b31
-$ls-2022-2-Night      : hsl(0, 0%, 7%) !default;      // #121212                      => Tint(black, 7%); // #121212
+$ls-2022-02-Primary    : hsl(217, 96%, 52%) !default;  // #0F69FA  based $bs-Primary
+$ls-2022-02-Secondary  : hsl(208,7%,46%) !default;     // #6D767E  based $bs-Secondary
+$ls-2022-02-Success    : hsl(150, 67%, 35%) !default;  // #1D9559  based $bs-Success
+$ls-2022-02-Danger     : hsl(354,66%,54%) !default;    // #D73C4C  based mixed
+$ls-2022-02-Warning    : hsl(45, 100%, 45%) !default;  // #E6AC00  based mixed
+$ls-2022-02-Info       : hsl(195, 90%, 55%) !default;  // #25C0F4  based mixed $bs-Info / $mdb-Info
+$ls-2022-02-Light      : hsl(0, 0%, 98%) !default;     // #FAFAFA  based $mdb-Light    => Shade(white, 2%); // #fafafa
+$ls-2022-02-Dark       : hsl(240, 7%, 18%) !default;   // #2B2B31  based mixed         => mix(Tint(blue, 15%), Tint(black, 17%), 3%); // #2b2b31
+$ls-2022-02-Night      : hsl(0, 0%, 7%) !default;      // #121212                      => Tint(black, 7%); // #121212
 
-$Primary    : $ls-2024-3-Primary    !default;
-$Secondary  : $ls-2024-3-Secondary  !default;
-$Success    : $ls-2024-3-Success    !default;
-$Danger     : $ls-2024-3-Danger     !default;
-$Warning    : $ls-2024-3-Warning    !default;
-$Info       : $ls-2024-3-Info       !default;
-$Light      : $ls-2024-3-Light      !default;
-$Dark       : $ls-2024-3-Dark       !default;
-$Night      : $ls-2024-3-Night      !default;
+$Primary    : $ls-2024-03-Primary    !default;
+$Secondary  : $ls-2024-03-Secondary  !default;
+$Success    : $ls-2024-03-Success    !default;
+$Danger     : $ls-2024-03-Danger     !default;
+$Warning    : $ls-2024-03-Warning    !default;
+$Info       : $ls-2024-03-Info       !default;
+$Light      : $ls-2024-03-Light      !default;
+$Dark       : $ls-2024-03-Dark       !default;
+$Night      : $ls-2024-03-Night      !default;
 
 /*@formatter:on*/
 

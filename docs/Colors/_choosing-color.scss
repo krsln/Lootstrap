@@ -68,7 +68,7 @@ $mixed-Info       : Color-Round-RGB(color.mix($mixed-Info, white, 81%));
 //$result-Light      : #f8f9fb;
 //$result-Dark       : #26292d;
 
-$ls-new: (
+$ls-theme-colors-new: (
         "Primary"      : $mixed-Primary,
         "Secondary"    : $mixed-Secondary,
         "Success"      : $mixed-Success,
@@ -90,14 +90,6 @@ $ls-new: (
 /*
 // 2024.03.27
 */
-$result-2024-03-Primary    : #624ec9;
-$result-2024-03-Secondary  : #a4aab5;
-$result-2024-03-Success    : #1c7837;
-$result-2024-03-Danger     : #c72933;
-$result-2024-03-Warning    : #fabb23;
-$result-2024-03-Info       : #42b6e3;
-$result-2024-03-Light      : #f8f9fb;
-$result-2024-03-Dark       : #26292d;
 
 $ls-2024-03-Primary    : hsl(250, 53%, 54%) !default; // #604cc8 based on #624ec9;
 $ls-2024-03-Secondary  : hsl(219, 10%, 68%) !default; // #a5abb6 based on #a4aab5;
@@ -109,7 +101,7 @@ $ls-2024-03-Light      : hsl(220, 27%, 98%) !default; // #f9f9fb based on #f8f9f
 $ls-2024-03-Dark       : hsl(214, 8%, 16%)  !default; // #26282c based on #26292d;
 $ls-2024-03-Night      : hsl(0, 0%, 7%)     !default; // #121212
 
-$ls-2024-03: (
+$ls-theme-colors-2024-03: (
         "Primary"      : $ls-2024-03-Primary,
         "Secondary"    : $ls-2024-03-Secondary,
         "Success"      : $ls-2024-03-Success,
@@ -134,7 +126,7 @@ $ls-2022-02-Light      : hsl(0, 0%, 98%) !default;     // #FAFAFA  based $mdb-20
 $ls-2022-02-Dark       : hsl(240, 7%, 18%) !default;   // #2B2B31  based mixed         => mix(Tint(blue, 15%), Tint(black, 17%), 3%); // #2b2b31
 $ls-2022-02-Night      : hsl(0, 0%, 7%) !default;      // #121212                      => Tint(black, 7%); // #121212
 
-$ls-2022-02: (
+$ls-theme-colors-2022-02: (
         "Primary"      : $ls-2022-02-Primary,
         "Secondary"    : $ls-2022-02-Secondary,
         "Success"      : $ls-2022-02-Success,
