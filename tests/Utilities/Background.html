@@ -12,15 +12,19 @@
 <div class="Container MT-3">
     <div class="Row G-1">
         <div class="Col-12">
+
             <div class="Card Card-body">
                 <h4 class="Card-title Border-bottom">Background Colors</h4>
+                <p></p>
 
                 <h5 class="MT-5">Theme</h5>
                 <p>
-                    All these colors are available as a Sass map, <code>$Theme-colors</code> in <code>scss/Abstracts/_variables.scss</code>
-                    file.
+                    All these colors are available as a Sass map, <code>$Theme-colors</code> in
+                    <code>scss/Abstracts/_variables.scss</code> file.
                 </p>
+
                 <div class="Example-content Text-center Fg-white">
+
                     <div class="Ex-rect Shadow Bg-primary">Primary (#604cc8)</div>
                     <div class="Ex-rect Shadow Bg-secondary Fg-dark">Secondary (#a5abb6)</div>
                     <div class="Ex-rect Shadow Bg-success">Success (#1c7838)</div>
@@ -30,11 +34,15 @@
                     <div class="Ex-rect Shadow Bg-light Fg-dark">Light (#f9f9fb)</div>
                     <div class="Ex-rect Shadow Bg-dark">Dark (#26282c)</div>
                     <div class="Ex-rect Shadow Bg-night">Night (#121212)</div>
+
                 </div>
+
 
                 <h5 class="MT-5">Background</h5>
                 <p>Easily set the background by using <code>.Bg-*</code> color classes</p>
+
                 <div class="Example-content Text-center Fg-white">
+
                     <div class="Ex-rect Shadow Bg-primary">.Bg-primary</div>
                     <div class="Ex-rect Shadow Bg-secondary Fg-dark">.Bg-secondary</div>
                     <div class="Ex-rect Shadow Bg-success">.Bg-success</div>
@@ -44,81 +52,85 @@
                     <div class="Ex-rect Shadow Bg-light Fg-dark">.Bg-light</div>
                     <div class="Ex-rect Shadow Bg-dark">.Bg-dark</div>
                     <div class="Ex-rect Shadow Bg-white Fg-dark">.Bg-white</div>
-                    <div class="Ex-rect Shadow Bg-transparent Fg-silver">.Bg-transparent
-                    </div>
+                    <div class="Ex-rect Shadow Bg-transparent Fg-silver">.Bg-transparent</div>
+
                 </div>
 
-                <span id="section-custom-bg-mask" style="margin-bottom: 1.5rem;"></span>
 
-                <h5 class="MT-5">Custom Bg &amp; Mask</h5>
-                <p> Using Svg with <code>.Bg-image</code> or <code>.Bg-mask</code>. Set <code>--ls-background</code></p>
+                <h5 class="MT-5">Custom Bg & Mask</h5>
+                <p>
+                    Using Svg with <code>.Bg-image</code> or <code>.Bg-mask</code>.
+                    Set <code>--ls-background</code>
+                </p>
+
                 <div class="Example-content Text-center Fg-white">
+
                     <div class="Ex-sq Bg-transparent Bg-image F-red"
-                         style="--ls-background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc4JyBoZWlnaHQ9JzgnPjxwYXRoIGQ9J00yLjUgMEwxIDEuNSAzLjUgNCAxIDYuNSAyLjUgOGw0LTQtNC00eicgZmlsbD0nY3VycmVudENvbG9yJy8+PC9zdmc+');"></div>
+                         style="--ls-background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc4JyBoZWlnaHQ9JzgnPjxwYXRoIGQ9J00yLjUgMEwxIDEuNSAzLjUgNCAxIDYuNSAyLjUgOGw0LTQtNC00eicgZmlsbD0nY3VycmVudENvbG9yJy8+PC9zdmc+');">
+                    </div>
                     <div class="Ex-sq Bg-mask Bg-red"
-                         style="--ls-background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc4JyBoZWlnaHQ9JzgnPjxwYXRoIGQ9J00yLjUgMEwxIDEuNSAzLjUgNCAxIDYuNSAyLjUgOGw0LTQtNC00eicgZmlsbD0nY3VycmVudENvbG9yJy8+PC9zdmc+');"></div>
+                         style="--ls-background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc4JyBoZWlnaHQ9JzgnPjxwYXRoIGQ9J00yLjUgMEwxIDEuNSAzLjUgNCAxIDYuNSAyLjUgOGw0LTQtNC00eicgZmlsbD0nY3VycmVudENvbG9yJy8+PC9zdmc+');">
+                    </div>
+
                 </div>
 
-                <span id="section-background-gradient" style="margin-bottom: 1.5rem;"></span>
 
                 <h5 class="MT-5">Background gradient</h5>
-                <p> By adding a <code>.Bg-gradient</code> class, a linear gradient is added as background image to the
-                    backgrounds. This gradient starts with a semi-transparent white which fades out to the bottom.
+                <p>
+                    By adding a <code>.Bg-gradient</code> class, a linear gradient is added as background
+                    image to the backgrounds. This gradient starts with a semi-transparent white which fades out to the
+                    bottom.
                 </p>
                 <p>
                     Do you need a gradient in your custom CSS? Just add <code>background-image:
                     var(--ls-gradient);</code>.
                 </p>
+
                 <div class="Example-content Fg-white">
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-primary Fg-white">
-                        .Bg-primary.Bg-gradient
+
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-primary Fg-white">.Bg-primary.Bg-gradient
                     </div>
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-secondary Fg-dark">
-                        .Bg-secondary.Bg-gradient
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-secondary Fg-dark">.Bg-secondary.Bg-gradient
                     </div>
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-success Fg-white">
-                        .Bg-success.Bg-gradient
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-success Fg-white">.Bg-success.Bg-gradient
                     </div>
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-danger Fg-white">
-                        .Bg-danger.Bg-gradient
-                    </div>
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-warning Fg-dark">
-                        .Bg-warning.Bg-gradient
-                    </div>
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-info Fg-dark">
-                        .Bg-info.Bg-gradient
-                    </div>
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-light Fg-dark">
-                        .Bg-light.Bg-gradient
-                    </div>
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-dark Fg-white">
-                        .Bg-dark.Bg-gradient
-                    </div>
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-danger Fg-white">.Bg-danger.Bg-gradient</div>
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-warning Fg-dark">.Bg-warning.Bg-gradient</div>
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-info Fg-dark">.Bg-info.Bg-gradient</div>
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-light Fg-dark">.Bg-light.Bg-gradient</div>
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-dark Fg-white">.Bg-dark.Bg-gradient</div>
+
                 </div>
 
-                <span id="section-pseudo-bg-colors" style="margin-bottom: 1.5rem;"></span>
+
                 <h5 class="MT-5">Pseudo bg colors</h5>
+
                 <div class="Example-content Text-center">
+
                     <span class="Ex-pseudo Ex-rect Shadow Bg-after Bg-pseudo-red"></span>
                     <span class="Ex-pseudo Ex-rect Shadow Bg-before Bg-pseudo-blue"></span>
+
                 </div>
 
-                <span id="section-opacity-alpha" style="margin-bottom: 1.5rem;"></span>
 
                 <h5 class="MT-5">Opacity (alpha)</h5>
+
                 <div class="Example-content Text-center">
+
                     <div class="Ex-rect Bg-primary Bg-alpha-0"><span>.Bg-alpha-0</span></div>
                     <div class="Ex-rect Bg-primary Bg-alpha-5"><span>.Bg-alpha-5</span></div>
                     <div class="Ex-rect Bg-primary Bg-alpha-10"><span>.Bg-alpha-10</span></div>
                     <div class="Ex-rect Bg-primary Bg-alpha-30 Fg-white"><span>.Bg-alpha-30</span></div>
                     <div class="Ex-rect Bg-primary Bg-alpha-50 Fg-white"><span>.Bg-alpha-50</span></div>
                     <div class="Ex-rect Bg-primary Bg-alpha-100 Fg-white"><span>.Bg-alpha-100</span></div>
+
                 </div>
 
-                <span id="section-lightness" style="margin-bottom: 1.5rem;"></span>
 
                 <h5 class="MT-5">Lightness</h5>
+
                 <div class="Example-content Text-center">
+
                     <div class="Bg-lightness-0 Bg-red Ex-rect MB-2 P-3 Shadow Fg-white">
                         .Bg-lightness-0
                     </div>
@@ -155,9 +167,12 @@
                     <div class="Bg-lightness-100 Bg-red Ex-rect MB-2 P-3 Shadow">
                         .Bg-lightness-100
                     </div>
+
                 </div>
 
+
             </div>
+
         </div>
     </div>
 </div>
