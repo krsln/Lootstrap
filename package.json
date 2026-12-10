@@ -34,7 +34,7 @@
     "sass:Watch": "sass --watch scss/lootstrap.scss:dist/css/lootstrap.css scss/lootstrap-basic.scss:dist/css/lootstrap-basic.css",
     "/************        Test        ************/": " --- End --- ",
     "testTODO": "",
-    "sass:Watch-Color": "sass  --watch docs/Colors/:tests/Colors/",
+    "sass:Watch-Color": "sass  --watch docs/Colors/:tests/_rnd/",
     "/************        / PUBLISH /        ************/": " --- End --- ",
     "dist": "npm-run-all --aggregate-output --parallel css js",
     "p:live": "npm run dist && npm publish --access public",
