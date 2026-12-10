@@ -1,4 +1,4 @@
-@use "sass:list";
+@use "../../scss/Abstracts/Functions/Text-color/best-color-contrast" as bc;
 
 @use 'choosing-color' as *;
 @use "Sources/Bootstrap" as *;
@@ -9,16 +9,12 @@
 
 /*@formatter:off*/
 
+
 @mixin Test-Colors($colors) {
   @each $name, $color in $colors {
     @if $color != null {
       .#{$name} {
-        @if list.index(("Primary", "Success", "Danger", "Dark"), $name) {
-          color: white;
-        } @else {
-          color: black;
-        }
-
+        color: bc.Color-contrast-best($color);
         background-color: $color;
       }
     }
@@ -33,9 +29,9 @@
 
 
 .Test-Bootstrap-5 { @include Test-Colors($bs-5); }
-.Test-Bootstrap { @include Test-Colors($bs-6); }
+.Test-Bootstrap-6 { @include Test-Colors($bs-6); }
 
-.Test-MDBootstrap { @include Test-Colors($mdb-2024); }
+.Test-MDBootstrap-2024 { @include Test-Colors($mdb-2024); }
 .Test-MDBootstrap-2022 { @include Test-Colors($mdb-2022); }
 
 .Test-Mui { @include Test-Colors($mui-l-main); }

@@ -49,17 +49,13 @@ $bs-6-Danger     : rgb(230, 40, 69);   // (#E62845)
 $bs-6-Warning    : rgb(255, 201, 0);   // (#FFC900)
 $bs-6-Info       : rgb(0, 180, 248);   // (#00B4F8)
 
-$bs-6-Light      : rgb(248, 249, 250);  // (#f8f9fa) # not exist anymore
-$bs-6-Dark       : rgb(33, 37, 41);     // (#212529) # not exist anymore
+$bs-6-Light      : rgb(246, 247, 248);  // (#f6f7f8) # --bs-gray-025 ?
+$bs-6-Dark       : rgb(23, 26, 29);     // (#171a1d) # inverse
 
-$primary	   : oklch(60% .24 240); // var(--bs-blue-500)	Main brand color for primary actions
-$accent	       : oklch(56% .26 288); // var(--bs-indigo-500) Complementary brand color option
-$success       : oklch(64% .22 160); // var(--bs-green-500)	Positive actions and successful states
-$danger	       : oklch(60% .22 20); // var(--bs-red-500)	Destructive actions and error states
-$warning	   : oklch(88% .24 88); // var(--bs-yellow-500)	Cautionary messages and states
-$info	       : oklch(69% .22 220); // var(--bs-cyan-500)	Informational messages and neutral states
-$inverse	   : color-mix(in oklch, --bs-black 64%, oklch(60% .02 245)); // var(--bs-gray-900)	High contrast by inverting foreground and background
-$secondary	   : color-mix(in oklch, --bs-white 40%, oklch(60% .02 245)); // var(--bs-gray-300)	Less prominent actions and states
+$bs-6-Light_     : light-dark(#fff,color-mix(in oklch, #000 76%, oklch(60% .02 245)));
+$bs-6-Dark_      : color-mix(in oklch, #000 64%, oklch(60% .02 245));
+// getComputedStyle(document.documentElement).getPropertyValue('--bs-bg-body');
+// getComputedStyle(document.documentElement).getPropertyValue('--bs-inverse-base');
 
 $bs-6: (
         "Primary"      : $bs-6-Primary,
@@ -68,8 +64,8 @@ $bs-6: (
         "Danger"       : $bs-6-Danger,
         "Warning"      : $bs-6-Warning,
         "Info"         : $bs-6-Info,
-        "Light"        : null,
-        "Dark"         : null,
+        "Light"        : $bs-6-Light,
+        "Dark"         : $bs-6-Dark,
 ) !default;
 
 /*@formatter:on*/

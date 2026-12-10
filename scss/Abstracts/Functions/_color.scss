@@ -69,3 +69,12 @@
   //@return round(hue($color)), round(saturation($color)), round(lightness($color));
   @return math.round(color.channel($color, "hue", $space: hsl)), math.round(color.channel($color, "saturation", $space: hsl)), math.round(color.channel($color, "lightness", $space: hsl));
 }
+
+
+@function Round-RGB($color) {
+  @return rgb(
+          math.round(color.channel($color, "red", $space: rgb)),
+          math.round(color.channel($color, "green", $space: rgb)),
+          math.round(color.channel($color, "blue", $space: rgb))
+  );
+}
