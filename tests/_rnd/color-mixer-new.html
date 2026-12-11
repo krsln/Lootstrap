@@ -335,9 +335,9 @@
         const p = weight / 100;
 
         // Sass: color.mix(color1, color2, weight)
-        // weight, ikinci rengin katkı oranıdır.
+        // weight, ilk rengin katkı oranıdır.
         return a.map((channel, i) =>
-            channel * (1 - p) + b[i] * p
+            channel * p + b[i] * (1 - p)
         );
     }
 
