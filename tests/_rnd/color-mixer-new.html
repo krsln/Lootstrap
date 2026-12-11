@@ -765,12 +765,12 @@
 
             const row = document.createElement("div");
 
-            row.className = "color-row" + (isActive ? "" : " inactive");
+            row.className = "Row" + (isActive ? "" : " inactive");
             row.dataset.name = name;
 
             // Renk adı
             const nameEl = document.createElement("div");
-            nameEl.className = "color-name";
+            nameEl.className = "Col-2";
 
             const nameText = document.createElement("span");
             nameText.textContent = name;
@@ -806,7 +806,7 @@
 
             // Slider
             const sliderArea = document.createElement("div");
-            sliderArea.className = "slider-area";
+            sliderArea.className = "Col-7";
 
             if (available && !isFinal) {
                 const w = weights[stepNum][name];
@@ -879,10 +879,10 @@
 
             // Önizleme
             const preview = document.createElement("div");
-            preview.className = "preview-box";
+            preview.className = "Col-3";
 
             preview.innerHTML = `
-            <div class="swatch" id="swatch-${stepNum}-${name}"></div>
+            <div class="Ex-sq Shadow" id="swatch-${stepNum}-${name}"></div>
 
             <div class="hex-code">
                 <span id="hex-${stepNum}-${name}">#------</span>
