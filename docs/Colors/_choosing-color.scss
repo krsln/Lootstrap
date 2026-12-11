@@ -25,7 +25,7 @@ $mixed-Info       : color.mix($bs-6-Info,       $mdb-mixed-Info,      50%);
 $mixed-Light      : color.mix($bs-6-Light ,     $mdb-mixed-Light ,    50%);
 $mixed-Dark       : color.mix($bs-6-Dark,       $mdb-mixed-Dark,      50%);
 
-// STEP | add little => MUI
+// STEP 2 | add little => step-1 result + MUI
 $mixed-Primary    : color.mix($mixed-Primary    , $mui-l-main-Primary,     50%);
 //$mixed-Secondary  : color.mix($mixed-Secondary  , $mui-l-main-Secondary,   50%);
 $mixed-Success    : color.mix($mixed-Success    , $mui-l-main-Success,     50%);
@@ -33,7 +33,7 @@ $mixed-Danger     : color.mix($mixed-Danger     , $mui-l-main-Error,       50%);
 //$mixed-Warning    : color.mix($mixed-Warning    , $mui-l-main-Warning,     75%);
 $mixed-Info       : color.mix($mixed-Info       , $mui-l-main-Info,        50%);
 
-// STEP | add little =>  Prime
+// STEP 3 | add little =>  step-2 result + Prime
 $mixed-Primary    : color.mix($mixed-Primary    , $pr-Primary,     20%);
 //$mixed-Secondary  : color.mix($mixed-Secondary  , $pr-Secondary,   50%);
 $mixed-Success    : color.mix($mixed-Success    , $pr-Success,     50%);

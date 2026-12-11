@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lootstrap Color Mixer – Sequential Mix</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --card: #161a21;
+      --card2: #1c2129;
+      --border: #2a303a;
+      --text: #e8eaed;
+      --muted: #8b939e;
+      --accent: #7c6cf0;
+      --accent2: #5b8def;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px 16px 60px;
+      min-height: 100vh;
+    }
+
+    header {
+      max-width: 1280px;
+      margin: 0 auto 28px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .pipeline {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ========== STEP CARD ========== */
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--card2);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .step-header h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .step-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .step-body {
+      padding: 16px 18px 20px;
+    }
+
+    /* Color row: one theme color */
+    .color-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 150px;
+      gap: 14px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .color-row:last-child { border-bottom: none; }
+
+    @media (max-width: 720px) {
+      .color-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 14px 0;
+      }
+    }
+
+    .color-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .color-name small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Slider area */
+    .slider-area {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .slider-labels strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 5px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #2c333e;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.45);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid #fff;
+    }
+
+    /* Preview box */
+    .preview-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .swatch {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15);
+    }
+
+    .hex-code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .hex-code .rgb {
+      display: block;
+      font-size: 0.68rem;
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+
+    /* Disabled / inactive color rows (no mix in that step) */
+    .color-row.inactive {
+      opacity: 0.45;
+    }
+
+    .color-row.inactive input[type="range"] {
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* Final result emphasis */
+    .final-card .step-header {
+      background: linear-gradient(90deg, #2a1f4d 0%, #1c2129 100%);
+    }
+
+    .final-card .step-num {
+      background: #22c55e;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      max-width: 1280px;
+      margin: 0 auto 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .btn:hover { filter: brightness(1.12); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #16a34a;
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      transition: all 0.28s ease;
+      pointer-events: none;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Source legend */
+    .legend {
+      max-width: 1280px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* SCSS output */
+    .output-section {
+      max-width: 1280px;
+      margin: 32px auto 0;
+    }
+
+    .output-section h3 {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .code-block {
+      background: #0a0c10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: #b0b8c4;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lootstrap Color Mixer</h1>
+  <p class="subtitle">
+    Sıralı karışım · Her adım bir öncekinin sonucunu referans alır · 
+    <code style="background:#1c2129;padding:2px 6px;border-radius:4px;font-size:0.8rem;">_choosing-color.scss</code>
+  </p>
+</header>
+
+<div class="toolbar">
+  <button class="btn btn-primary" id="resetBtn">Varsayılan oranlara dön</button>
+  <button class="btn btn-secondary" id="copyScss">SCSS kopyala</button>
+  <button class="btn btn-secondary" id="copyCss">CSS değişkenleri kopyala</button>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#0087FE"></div> Bootstrap 6</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#3B71CA"></div> MDBootstrap (mixed)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1976d2"></div> MUI light main</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#8250df"></div> Primer</div>
+</div>
+
+<div class="pipeline" id="pipeline">
+  <!-- Steps will be injected by JS -->
+</div>
+
+<div class="output-section">
+  <h3>SCSS çıktısı ($ls-theme-colors-new)</h3>
+  <div class="code-block" id="scssOutput"></div>
+</div>
+
+<div class="toast" id="toast">Kopyalandı</div>
+
+<script>
+  // ============================================================
+  // Kaynak renkler (SCSS dosyalarından birebir)
+  // ============================================================
+  const BS6 = {
+    Primary:   [0, 135, 254],
+    Secondary: [171, 178, 184],
+    Success:   [0, 177, 90],
+    Danger:    [230, 40, 69],
+    Warning:   [255, 201, 0],
+    Info:      [0, 180, 248],
+    Light:     [246, 247, 248],
+    Dark:      [23, 26, 29],
+  };
+
+  // MDBootstrap mixed (2024 + 2022 @ 50%, Secondary %100 2024)
+  function mixRgb(a, b, w) {
+    const p = w / 100;
+    return [
+      Math.round(a[0] * p + b[0] * (1 - p)),
+      Math.round(a[1] * p + b[1] * (1 - p)),
+      Math.round(a[2] * p + b[2] * (1 - p)),
+    ];
+  }
+
+  const MDB_MIXED = {
+    Primary:   mixRgb([59,113,202], [18,102,241], 50),
+    Secondary: [159, 166, 178],
+    Success:   mixRgb([20,164,77],  [0,183,74],  50),
+    Danger:    mixRgb([220,76,100], [249,49,84],  50),
+    Warning:   mixRgb([228,161,27], [255,169,0],  50),
+    Info:      mixRgb([84,180,211], [57,192,237], 50),
+    Light:     [251, 251, 251],
+    Dark:      mixRgb([51,45,45],   [38,38,38],   50),
+  };
+
+  const MUI = {
+    Primary:   [25, 118, 210],  // #1976d2
+    Secondary: null,           // SCSS’te karıştırılmıyor
+    Success:   [46, 125, 50],   // #2e7d32
+    Danger:    [211, 47, 47],   // #d32f2f
+    Warning:   null,
+    Info:      [2, 136, 209],   // #0288d1
+    Light:     null,
+    Dark:      null,
+  };
+
+  const PRIMER = {
+    Primary:   [130, 80, 223],  // #8250df
+    Secondary: null,
+    Success:   [31, 136, 61],   // #1f883d
+    Danger:    [207, 34, 46],   // #cf222e
+    Warning:   null,
+    Info:      null,
+    Light:     [246, 248, 250], // #f6f8fa
+    Dark:      [36, 41, 47],    // #24292f
+  };
+
+  const NAMES = ["Primary", "Secondary", "Success", "Danger", "Warning", "Info", "Light", "Dark"];
+
+  // Fixation hedefleri (SCSS’teki gibi)
+  const FIXATION_TARGET = {
+    Primary:   "black",
+    Secondary: "white",
+    Success:   "black",
+    Danger:    "black",
+    Warning:   "white",
+    Info:      "white",
+    Light:     null,   // fixation yok
+    Dark:      null,
+  };
+
+  // Varsayılan ağırlıklar (SCSS)
+  const DEFAULTS = {
+    // Step 1: BS6 weight (MDB = 100 - weight)
+    1: { Primary:50, Secondary:10, Success:50, Danger:50, Warning:50, Info:50, Light:50, Dark:50 },
+    // Step 2: previous weight (MUI = 100 - weight)  — sadece MUI olanlar
+    2: { Primary:50, Success:50, Danger:50, Info:50 },
+    // Step 3: previous weight (Primer = 100 - weight)
+    3: { Primary:20, Success:50, Danger:50, Light:50, Dark:50 },
+    // Step 4: previous weight (black/white = 100 - weight)
+    4: { Primary:90, Secondary:90, Success:87, Danger:93, Warning:90, Info:81 },
+  };
+
+  // ============================================================
+  // State
+  // ============================================================
+  const weights = JSON.parse(JSON.stringify(DEFAULTS));
+
+  // ============================================================
+  // Helpers
+  // ============================================================
+  function rgbToHex(rgb) {
+    return "#" + rgb.map(v => Math.max(0, Math.min(255, Math.round(v)))
+      .toString(16).padStart(2, "0")).join("");
+  }
+
+  function rgbStr(rgb) {
+    return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+  }
+
+  // ============================================================
+  // Pipeline computation (kaskad)
+  // ============================================================
+  function computeAll() {
+    // STEP 1: BS6 + MDB
+    const step1 = {};
+    NAMES.forEach(n => {
+      const w = weights[1][n] ?? 50;
+      step1[n] = mixRgb(BS6[n], MDB_MIXED[n], w);
+    });
+
+    // STEP 2: step1 + MUI (sadece MUI tanımlı olanlar)
+    const step2 = { ...step1 };
+    NAMES.forEach(n => {
+      if (MUI[n] && weights[2][n] !== undefined) {
+        const w = weights[2][n];
+        step2[n] = mixRgb(step1[n], MUI[n], w);
+      }
+    });
+
+    // STEP 3: step2 + Primer
+    const step3 = { ...step2 };
+    NAMES.forEach(n => {
+      if (PRIMER[n] && weights[3][n] !== undefined) {
+        const w = weights[3][n];
+        step3[n] = mixRgb(step2[n], PRIMER[n], w);
+      }
+    });
+
+    // STEP 4: Fixation
+    const final = { ...step3 };
+    NAMES.forEach(n => {
+      if (FIXATION_TARGET[n] && weights[4][n] !== undefined) {
+        const w = weights[4][n];
+        const target = FIXATION_TARGET[n] === "black" ? [0,0,0] : [255,255,255];
+        final[n] = mixRgb(step3[n], target, w);
+      }
+    });
+
+    return { step1, step2, step3, final };
+  }
+
+  // ============================================================
+  // UI builders
+  // ============================================================
+  function buildStepCard(stepNum, title, desc, activeNames, isFinal = false) {
+    const card = document.createElement("div");
+    card.className = "step-card" + (isFinal ? " final-card" : "");
+    card.dataset.step = stepNum;
+
+    const header = document.createElement("div");
+    header.className = "step-header";
+    header.innerHTML = `
+      <h2>
+        <span class="step-num">${stepNum}</span>
+        ${title}
+        <span class="step-desc">${desc}</span>
+      </h2>
+    `;
+    card.appendChild(header);
+
+    const body = document.createElement("div");
+    body.className = "step-body";
+    body.id = `step-body-${stepNum}`;
+
+    NAMES.forEach(name => {
+      const isActive = activeNames.includes(name);
+      const row = document.createElement("div");
+      row.className = "color-row" + (isActive ? "" : " inactive");
+      row.dataset.name = name;
+
+      // Left: name
+      const nameEl = document.createElement("div");
+      nameEl.className = "color-name";
+      nameEl.innerHTML = `${name}<small>${isActive ? "mix aktif" : "önceki adım sonucu"}</small>`;
+      row.appendChild(nameEl);
+
+      // Middle: slider (only if active)
+      const sliderArea = document.createElement("div");
+      sliderArea.className = "slider-area";
+
+      if (isActive) {
+        const w = weights[stepNum][name];
+        const leftLabel = stepNum === 1 ? "BS6" :
+                          stepNum === 2 ? "önceki" :
+                          stepNum === 3 ? "önceki" : "önceki";
+        const rightLabel = stepNum === 1 ? "MDB" :
+                           stepNum === 2 ? "MUI" :
+                           stepNum === 3 ? "Primer" :
+                           (FIXATION_TARGET[name] || "");
+
+        sliderArea.innerHTML = `
+          <div class="slider-labels">
+            <span>${leftLabel}</span>
+            <strong id="w${stepNum}-${name}">${w}%</strong>
+            <span>${rightLabel}</span>
+          </div>
+          <input type="range" min="0" max="100" value="${w}"
+                 data-step="${stepNum}" data-name="${name}">
+        `;
+      } else {
+        sliderArea.innerHTML = `<div style="font-size:0.75rem;color:var(--muted);padding:6px 0;">Bu adımda karışım yok → önceki sonuç aktarılır</div>`;
+      }
+      row.appendChild(sliderArea);
+
+      // Right: preview
+      const preview = document.createElement("div");
+      preview.className = "preview-box";
+      preview.innerHTML = `
+        <div class="swatch" id="swatch-${stepNum}-${name}"></div>
+        <div class="hex-code">
+          <span id="hex-${stepNum}-${name}">#------</span>
+          <span class="rgb" id="rgb-${stepNum}-${name}"></span>
+        </div>
+      `;
+      row.appendChild(preview);
+
+      body.appendChild(row);
+    });
+
+    card.appendChild(body);
+    return card;
+  }
+
+  function buildUI() {
+    const pipeline = document.getElementById("pipeline");
+    pipeline.innerHTML = "";
+
+    // Step 1
+    pipeline.appendChild(buildStepCard(
+      1,
+      "Bootstrap 6 + MDBootstrap",
+      "color.mix(BS6, MDB, weight)",
+      NAMES
+    ));
+
+    // Step 2
+    pipeline.appendChild(buildStepCard(
+      2,
+      "Step-1 sonucu + MUI",
+      "color.mix(önceki, MUI, weight) — sadece Primary / Success / Danger / Info",
+      ["Primary", "Success", "Danger", "Info"]
+    ));
+
+    // Step 3
+    pipeline.appendChild(buildStepCard(
+      3,
+      "Step-2 sonucu + Primer",
+      "color.mix(önceki, Primer, weight) — Primary / Success / Danger / Light / Dark",
+      ["Primary", "Success", "Danger", "Light", "Dark"]
+    ));
+
+    // Step 4 – Fixation
+    pipeline.appendChild(buildStepCard(
+      4,
+      "Fixation (black / white)",
+      "color.mix(önceki, black|white, weight) — SCSS’teki son düzeltme",
+      ["Primary", "Secondary", "Success", "Danger", "Warning", "Info"],
+      true
+    ));
+
+    // Attach slider listeners
+    document.querySelectorAll('input[type="range"]').forEach(el => {
+      el.addEventListener("input", (e) => {
+        const step = Number(e.target.dataset.step);
+        const name = e.target.dataset.name;
+        weights[step][name] = Number(e.target.value);
+        document.getElementById(`w${step}-${name}`).textContent = e.target.value + "%";
+        updatePreviews();
+      });
+    });
+  }
+
+  // ============================================================
+  // Update all previews (kaskad)
+  // ============================================================
+  function updatePreviews() {
+    const { step1, step2, step3, final } = computeAll();
+    const results = { 1: step1, 2: step2, 3: step3, 4: final };
+
+    [1, 2, 3, 4].forEach(step => {
+      NAMES.forEach(name => {
+        const rgb = results[step][name];
+        const hex = rgbToHex(rgb);
+        const swatch = document.getElementById(`swatch-${step}-${name}`);
+        const hexEl = document.getElementById(`hex-${step}-${name}`);
+        const rgbEl = document.getElementById(`rgb-${step}-${name}`);
+        if (swatch) swatch.style.background = hex;
+        if (hexEl) hexEl.textContent = hex;
+        if (rgbEl) rgbEl.textContent = rgbStr(rgb);
+      });
+    });
+
+    // SCSS output
+    let scss = "$ls-theme-colors-new: (\n";
+    NAMES.forEach(n => {
+      const [r, g, b] = final[n];
+      scss += `        "${n}"      : rgb(${r}, ${g}, ${b}),  // ${rgbToHex(final[n])}\n`;
+    });
+    scss += ") !default;";
+    document.getElementById("scssOutput").textContent = scss;
+  }
+
+  // ============================================================
+  // Actions
+  // ============================================================
+  function reset() {
+    Object.keys(DEFAULTS).forEach(step => {
+      Object.keys(DEFAULTS[step]).forEach(name => {
+        weights[step][name] = DEFAULTS[step][name];
+      });
+    });
+    // Update slider values + labels
+    document.querySelectorAll('input[type="range"]').forEach(el => {
+      const step = el.dataset.step;
+      const name = el.dataset.name;
+      el.value = weights[step][name];
+      const label = document.getElementById(`w${step}-${name}`);
+      if (label) label.textContent = el.value + "%";
+    });
+    updatePreviews();
+  }
+
+  function showToast(msg = "Kopyalandı") {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 1700);
+  }
+
+  document.getElementById("resetBtn").addEventListener("click", reset);
+
+  document.getElementById("copyScss").addEventListener("click", () => {
+    navigator.clipboard.writeText(document.getElementById("scssOutput").textContent);
+    showToast("SCSS kopyalandı");
+  });
+
+  document.getElementById("copyCss").addEventListener("click", () => {
+    const { final } = computeAll();
+    let css = ":root {\n";
+    NAMES.forEach(n => {
+      css += `  --ls-${n.toLowerCase()}: ${rgbToHex(final[n])};\n`;
+    });
+    css += "}";
+    navigator.clipboard.writeText(css);
+    showToast("CSS değişkenleri kopyalandı");
+  });
+
+  // Init
+  buildUI();
+  updatePreviews();
+</script>
+</body>
+</html>
