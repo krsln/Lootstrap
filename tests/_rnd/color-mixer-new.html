@@ -9,377 +9,160 @@
     <link rel="stylesheet" href="../Shared/assets/style.css">
 
     <style>
-        /*:root {*/
-        /*    --bg: #0c0e12;*/
-        /*    --card: #161a21;*/
-        /*    --card2: #1c2129;*/
-        /*    --border: #2a303a;*/
-        /*    --text: #e8eaed;*/
-        /*    --muted: #8b939e;*/
-        /*    --accent: #7c6cf0;*/
-        /*}*/
+        /* ============================================================
+           Color Mixer - Lootstrap List
+           ============================================================ */
 
-        /** {*/
-        /*    box-sizing: border-box;*/
-        /*    margin: 0;*/
-        /*    padding: 0;*/
-        /*}*/
+        .Color-mixer-list {
+            --ls-list-item-padding-y: 0.85rem;
+            --ls-list-item-padding-x: 1rem;
+        }
 
-        /*body {*/
-        /*    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;*/
-        /*    background: var(--bg);*/
-        /*    color: var(--text);*/
-        /*    line-height: 1.45;*/
-        /*    padding: 20px 16px 60px;*/
-        /*    min-height: 100vh;*/
-        /*}*/
+        .Color-mixer-list > .List-item {
+            transition: opacity .15s ease;
+        }
 
-        /*header {*/
-        /*    max-width: 1280px;*/
-        /*    margin: 0 auto 28px;*/
-        /*}*/
+        .Color-mixer-list .Row {
+            align-items: center;
+        }
 
-        /*h1 {*/
-        /*    font-size: 1.45rem;*/
-        /*    font-weight: 650;*/
-        /*    letter-spacing: -0.02em;*/
-        /*}*/
+        .Color-mixer-list .Color-name {
+            display: block;
+            font-size: .875rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
 
-        .subtitle {
-            color: var(--muted);
-            font-size: 0.88rem;
+        .Color-mixer-list .Mix-toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            font-size: .72rem;
+            cursor: pointer;
+        }
+
+        .Color-mixer-list .Mix-toggle input {
+            accent-color: var(--ls-primary);
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .Color-mixer-list .Color-status {
+            display: block;
+            font-size: .7rem;
+            opacity: .7;
             margin-top: 4px;
         }
 
-        .pipeline {
-            max-width: 1280px;
-            margin: 0 auto;
+        .Color-mixer-list .Slider-area {
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 5px;
+            min-width: 0;
         }
 
-        .step-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            overflow: hidden;
-        }
-
-        .step-header {
+        .Color-mixer-list .slider-labels {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 14px 18px;
-            background: var(--card2);
-            border-bottom: 1px solid var(--border);
-            gap: 12px;
-            flex-wrap: wrap;
+            gap: 8px;
+            font-size: .72rem;
+            opacity: .75;
         }
 
-        .step-header h2 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .step-num {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 26px;
-            height: 26px;
-            border-radius: 8px;
-            background: var(--accent);
-            color: #fff;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
-        .step-desc {
-            font-size: 0.78rem;
-            color: var(--muted);
-            font-weight: 400;
-        }
-
-        .step-body {
-            padding: 16px 18px 20px;
-        }
-
-        .color-row {
-            display: grid;
-            grid-template-columns: 120px 1fr 160px;
-            gap: 14px;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-        }
-
-        .color-row:last-child {
-            border-bottom: none;
-        }
-
-        @media (max-width: 720px) {
-            .color-row {
-                grid-template-columns: 1fr;
-                gap: 8px;
-                padding: 14px 0;
-            }
-        }
-
-        .color-name {
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .color-name small {
-            display: block;
-            font-weight: 400;
-            font-size: 0.72rem;
-            color: var(--muted);
-            margin-top: 1px;
-        }
-
-        .slider-area {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .slider-labels {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.72rem;
-            color: var(--muted);
-        }
-
-        .slider-labels strong {
-            color: var(--text);
+        .Color-mixer-list .slider-labels strong {
+            opacity: 1;
             font-variant-numeric: tabular-nums;
             min-width: 36px;
-            text-align: right;
+            text-align: center;
         }
 
-        input[type="range"] {
+        .Color-mixer-list input[type="range"] {
             width: 100%;
             height: 5px;
             -webkit-appearance: none;
             appearance: none;
-            background: #2c333e;
+            background: var(--ls-border-color, #ccc);
             border-radius: 3px;
             outline: none;
         }
 
-        input[type="range"]::-webkit-slider-thumb {
+        .Color-mixer-list input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             width: 15px;
             height: 15px;
             border-radius: 50%;
-            background: var(--accent);
+            background: var(--ls-primary);
             cursor: pointer;
             border: 2px solid #fff;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
         }
 
-        input[type="range"]::-moz-range-thumb {
+        .Color-mixer-list input[type="range"]::-moz-range-thumb {
             width: 15px;
             height: 15px;
             border-radius: 50%;
-            background: var(--accent);
+            background: var(--ls-primary);
             cursor: pointer;
             border: 2px solid #fff;
         }
 
-        .preview-box {
+        .Color-mixer-list .Color-preview {
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .swatch {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+        .Color-mixer-list .Color-swatch {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
             flex-shrink: 0;
-            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
         }
 
-        .hex-code {
-            font-family: ui-monospace, "SF Mono", Menlo, monospace;
-            font-size: 0.8rem;
-            color: var(--muted);
-            letter-spacing: 0.02em;
+        .Color-mixer-list .hex-code {
+            font-family: var(--ls-font-monospace);
+            font-size: .78rem;
+            white-space: nowrap;
         }
 
-        .hex-code .rgb {
+        .Color-mixer-list .hex-code .rgb {
             display: block;
-            font-size: 0.68rem;
-            opacity: 0.7;
-            margin-top: 2px;
+            font-size: .65rem;
+            opacity: .7;
+            margin-top: 3px;
         }
 
-        .color-row.inactive {
-            opacity: 0.42;
+        /* Mix kapalı: item kullanılabilir, ancak slider pasif */
+        .Color-mixer-list > .List-item.Mix-inactive {
+            opacity: .55;
         }
 
-        .color-row.inactive input[type="range"] {
+        .Color-mixer-list > .List-item.Mix-inactive input[type="range"] {
             pointer-events: none;
-            opacity: 0.35;
+            opacity: .4;
         }
 
-        .final-card .step-header {
-            background: linear-gradient(90deg, #2a1f4d 0%, #1c2129 100%);
+        /* Gerçekten kullanılamayan item */
+        .Color-mixer-list > .List-item.Disabled {
+            opacity: .4;
         }
 
-        .final-card .step-num {
-            background: #22c55e;
-        }
+        /* Mobile */
+        @media (max-width: 767.98px) {
+            .Color-mixer-list .Row {
+                row-gap: 12px;
+            }
 
-        .toolbar {
-            max-width: 1280px;
-            margin: 0 auto 20px;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
+            .Color-mixer-list .Col-2,
+            .Color-mixer-list .Col-7,
+            .Color-mixer-list .Col-3 {
+                width: 100%;
+            }
 
-        .btn {
-            padding: 9px 16px;
-            border-radius: 9px;
-            border: none;
-            font-size: 0.84rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: filter 0.15s;
-        }
-
-        .btn:hover {
-            filter: brightness(1.12);
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 28px;
-            left: 50%;
-            transform: translateX(-50%) translateY(90px);
-            background: #16a34a;
-            color: #fff;
-            padding: 11px 22px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            opacity: 0;
-            transition: all 0.28s ease;
-            pointer-events: none;
-            z-index: 100;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .legend {
-            max-width: 1280px;
-            margin: 0 auto 24px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .legend-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .note {
-            max-width: 1280px;
-            margin: 0 auto 20px;
-            font-size: 0.8rem;
-            color: var(--muted);
-            background: #141820;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px 16px;
-        }
-
-        .note code {
-            background: #1c2129;
-            padding: 1px 5px;
-            border-radius: 4px;
-            font-size: 0.78rem;
-        }
-
-        .output-section {
-            max-width: 1280px;
-            margin: 32px auto 0;
-        }
-
-        .output-section h3 {
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .code-block {
-            background: #0a0c10;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 16px 18px;
-            font-family: ui-monospace, "SF Mono", Menlo, monospace;
-            font-size: 0.78rem;
-            line-height: 1.6;
-            color: #b0b8c4;
-            white-space: pre-wrap;
-            overflow-x: auto;
-        }
-
-        .mix-toggle {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 5px;
-            font-size: 0.7rem;
-            color: var(--muted);
-            cursor: pointer;
-        }
-
-        .mix-toggle input {
-            accent-color: var(--accent);
-            cursor: pointer;
-        }
-
-        .color-row.inactive input[type="range"] {
-            pointer-events: none;
-            opacity: 0.35;
+            .Color-mixer-list .Color-preview {
+                justify-content: flex-start;
+            }
         }
     </style>
 </head>
@@ -438,13 +221,11 @@
             </div>
 
             <div class="Card Card-body">
-                <h4 class="Card-title Border-bottom">SCSS output-section</h4>
+                <h4 class="Card-title Border-bottom">SCSS output</h4>
                 <p></p>
 
-                <div class="output-section">
-                    <h3>SCSS çıktısı ($ls-theme-colors-new)</h3>
-                    <div class="code-block" id="scssOutput"></div>
-                </div>
+                <p>($ls-theme-colors-new)</p>
+                <div class="code-block" id="scssOutput"></div>
 
                 <div class="Example-content Text-center Fg-white">
 
@@ -732,12 +513,12 @@
     }
 
     // ============================================================
-    // UI
+    // UI - Lootstrap List
     // ============================================================
 
     function buildStepCard(stepNum, title, desc, availableNames, isFinal = false) {
-        const card = document.createElement("div");
 
+        const card = document.createElement("div");
         card.className = "Card" + (isFinal ? " MT-3" : "");
         card.dataset.step = stepNum;
 
@@ -746,44 +527,81 @@
 
         const header = document.createElement("h5");
         header.className = "Card-title";
-
-        header.innerHTML = `Step-${stepNum} ${title}`;
+        header.textContent = `Step-${stepNum} ${title}`;
 
         const headerDesc = document.createElement("p");
         headerDesc.className = "Card-text";
+        headerDesc.textContent = desc;
 
-        headerDesc.innerHTML = `${desc}`;
+        body.append(header, headerDesc);
 
-        body.appendChild(header);
-        body.appendChild(headerDesc);
+        // Lootstrap List
+        const list = document.createElement("div");
+        list.className = "List Color-mixer-list";
 
         NAMES.forEach(name => {
+
             const available = availableNames.includes(name);
+
             const isActive = isFinal
                 ? FIXATION_TARGET[name] !== null
                 : available && enabled[stepNum][name];
 
+            const isDisabled = !available;
+
+            // ----------------------------------------------------
+            // List-item
+            // ----------------------------------------------------
+
+            const item = document.createElement("div");
+
+            item.className = "List-item";
+
+            if (isActive) {
+                // item.classList.add("Active");
+            }
+
+            if (isDisabled) {
+                item.classList.add("Disabled");
+            }
+
+            if (!isActive && !isDisabled) {
+                item.classList.add("Mix-inactive");
+            }
+
+            item.dataset.name = name;
+            item.dataset.step = stepNum;
+
+            // ----------------------------------------------------
+            // Row
+            // ----------------------------------------------------
+
             const row = document.createElement("div");
+            row.className = "Row";
 
-            row.className = "Row" + (isActive ? "" : " inactive");
-            row.dataset.name = name;
+            // ====================================================
+            // COLUMN 1 - Color name + checkbox
+            // ====================================================
 
-            // Renk adı
-            const nameEl = document.createElement("div");
-            nameEl.className = "Col-2";
+            const nameCol = document.createElement("div");
+            nameCol.className = "Col-2";
 
             const nameText = document.createElement("span");
+            nameText.className = "Color-name";
             nameText.textContent = name;
-            nameEl.appendChild(nameText);
 
-            // Yorum satırındaki mix işlemlerini açma/kapatma
+            nameCol.appendChild(nameText);
+
             if (!isFinal && stepNum > 1 && available) {
+
                 const toggle = document.createElement("label");
-                toggle.className = "mix-toggle";
+                toggle.className = "Mix-toggle";
 
                 const checkbox = document.createElement("input");
                 checkbox.type = "checkbox";
+                checkbox.className = "Form-check-input";
                 checkbox.checked = enabled[stepNum][name];
+
                 checkbox.dataset.toggleStep = stepNum;
                 checkbox.dataset.name = name;
 
@@ -791,24 +609,38 @@
                 labelText.textContent = "Mix aktif";
 
                 toggle.append(checkbox, labelText);
-                nameEl.appendChild(toggle);
+                nameCol.appendChild(toggle);
+
             } else {
-                const small = document.createElement("small");
 
-                small.textContent = isActive
-                    ? (isFinal ? "Fixation aktif" : "Mix aktif")
-                    : "Önceki sonuç aktarılır";
+                const status = document.createElement("small");
+                status.className = "Color-status";
 
-                nameEl.appendChild(small);
+                status.textContent = isFinal
+                    ? (isActive ? "Fixation aktif" : "Fixation uygulanmıyor")
+                    : (available ? "Mix aktif" : "Kaynak bulunmuyor");
+
+                nameCol.appendChild(status);
             }
 
-            row.appendChild(nameEl);
+            row.appendChild(nameCol);
 
-            // Slider
+            // ====================================================
+            // COLUMN 2 - Slider
+            // ====================================================
+
+            const sliderCol = document.createElement("div");
+            sliderCol.className = "Col-7";
+
             const sliderArea = document.createElement("div");
-            sliderArea.className = "Col-7";
+            sliderArea.className = "Slider-area";
+
+            let sliderAvailable = false;
 
             if (available && !isFinal) {
+
+                sliderAvailable = true;
+
                 const w = weights[stepNum][name];
 
                 const leftLabel = stepNum === 1
@@ -827,83 +659,111 @@
                     <strong id="w${stepNum}-${name}">${w}%</strong>
                     <span>${rightLabel}</span>
                 </div>
-
-                <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    value="${w}"
-                    data-step="${stepNum}"
-                    data-name="${name}"
-                    ${isActive ? "" : "disabled"}
-                >
             `;
-            } else if (isFinal) {
+
+            } else if (isFinal && FIXATION_TARGET[name] !== null) {
+
+                sliderAvailable = true;
+
                 const w = weights[4][name];
+                const target = FIXATION_TARGET[name];
 
-                if (FIXATION_TARGET[name] !== null) {
-                    const target = FIXATION_TARGET[name];
-
-                    sliderArea.innerHTML = `
-                    <div class="slider-labels">
-                        <span>Önceki sonuç</span>
-                        <strong id="w4-${name}">${w}%</strong>
-                        <span>${target}</span>
-                    </div>
-
-                    <input
-                        type="range"
-                        min="0"
-                        max="100"
-                        value="${w}"
-                        data-step="4"
-                        data-name="${name}"
-                    >
-                `;
-                } else {
-                    sliderArea.innerHTML = `
-                    <div style="font-size:.75rem;color:var(--muted);">
-                        Fixation uygulanmıyor
-                    </div>
-                `;
-                }
-            } else {
                 sliderArea.innerHTML = `
-                <div style="font-size:.75rem;color:var(--muted);">
-                    Bu kaynakta renk bulunmuyor
+                <div class="slider-labels">
+                    <span>Önceki sonuç</span>
+                    <strong id="w4-${name}">${w}%</strong>
+                    <span>${target}</span>
                 </div>
             `;
+
+            } else {
+
+                const info = document.createElement("small");
+                info.className = "Color-status";
+
+                info.textContent = isFinal
+                    ? "Fixation uygulanmıyor"
+                    : "Bu kaynakta renk bulunmuyor";
+
+                sliderArea.appendChild(info);
             }
 
-            row.appendChild(sliderArea);
+            if (sliderAvailable) {
 
-            // Önizleme
+                const slider = document.createElement("input");
+
+                slider.type = "range";
+                slider.min = 0;
+                slider.max = 100;
+                slider.value = isFinal
+                    ? weights[4][name]
+                    : weights[stepNum][name];
+
+                slider.dataset.step = isFinal ? 4 : stepNum;
+                slider.dataset.name = name;
+
+                slider.disabled = !isActive;
+
+                sliderArea.appendChild(slider);
+            }
+
+            sliderCol.appendChild(sliderArea);
+            row.appendChild(sliderCol);
+
+            // ====================================================
+            // COLUMN 3 - Preview
+            // ====================================================
+
+            const previewCol = document.createElement("div");
+            previewCol.className = "Col-3";
+
             const preview = document.createElement("div");
-            preview.className = "Col-3";
+            preview.className = "Color-preview";
 
-            preview.innerHTML = `
-            <div class="Ex-sq Shadow" id="swatch-${stepNum}-${name}"></div>
+            const swatch = document.createElement("div");
+            swatch.className = "Ex-sq Shadow Color-swatch";
+            swatch.id = `swatch-${stepNum}-${name}`;
 
-            <div class="hex-code">
-                <span id="hex-${stepNum}-${name}">#------</span>
-                <span class="rgb" id="rgb-${stepNum}-${name}"></span>
-            </div>
-        `;
+            const hexCode = document.createElement("div");
+            hexCode.className = "hex-code";
 
-            row.appendChild(preview);
-            body.appendChild(row);
+            const hex = document.createElement("span");
+            hex.id = `hex-${stepNum}-${name}`;
+            hex.textContent = "#------";
+
+            const rgb = document.createElement("span");
+            rgb.className = "rgb";
+            rgb.id = `rgb-${stepNum}-${name}`;
+
+            hexCode.append(hex, rgb);
+            preview.append(swatch, hexCode);
+
+            previewCol.appendChild(preview);
+            row.appendChild(previewCol);
+
+            // ----------------------------------------------------
+            // Append
+            // ----------------------------------------------------
+
+            item.appendChild(row);
+            list.appendChild(item);
         });
 
+        body.appendChild(list);
         card.appendChild(body);
+
         return card;
     }
 
+
     // ============================================================
-    // UI
+    // UI oluşturma
     // ============================================================
 
     function buildUI() {
+
         const pipeline = document.getElementById("pipeline");
+
         pipeline.innerHTML = "";
 
         pipeline.appendChild(buildStepCard(
@@ -935,42 +795,66 @@
             true
         ));
 
-        // Slider değişiklikleri
-        pipeline.querySelectorAll('input[type="range"]').forEach(el => {
-            el.addEventListener("input", event => {
+        // ========================================================
+        // Slider events
+        // ========================================================
+
+        pipeline.querySelectorAll('input[type="range"]').forEach(slider => {
+
+            slider.addEventListener("input", event => {
+
                 const step = Number(event.target.dataset.step);
                 const name = event.target.dataset.name;
 
                 weights[step][name] = Number(event.target.value);
 
-                const label = document.getElementById(`w${step}-${name}`);
-                if (label) label.textContent = event.target.value + "%";
+                const label = document.getElementById(
+                    `w${step}-${name}`
+                );
+
+                if (label) {
+                    label.textContent = event.target.value + "%";
+                }
 
                 updatePreviews();
             });
         });
 
-        // Mix etkinleştirme / devre dışı bırakma
-        pipeline.querySelectorAll("[data-toggle-step]").forEach(el => {
-            el.addEventListener("change", event => {
+        // ========================================================
+        // Mix toggle events
+        // ========================================================
+
+        pipeline.querySelectorAll("[data-toggle-step]").forEach(checkbox => {
+
+            checkbox.addEventListener("change", event => {
+
                 const step = Number(event.target.dataset.toggleStep);
                 const name = event.target.dataset.name;
 
+                const item = event.target.closest(".List-item");
+
                 enabled[step][name] = event.target.checked;
 
-                const row = event.target.closest(".color-row");
-                const slider = row.querySelector('input[type="range"]');
+                // List-item state
+                item.classList.toggle("Active", event.target.checked);
+
+                item.classList.toggle(
+                    "Mix-inactive",
+                    !event.target.checked
+                );
+
+                // Slider state
+                const slider = item.querySelector('input[type="range"]');
 
                 if (slider) {
                     slider.disabled = !event.target.checked;
                 }
 
-                row.classList.toggle("inactive", !event.target.checked);
-
                 updatePreviews();
             });
         });
     }
+
 
     // ============================================================
     // Önizlemeleri güncelleme
