@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lootstrap Color Mixer – Sequential Mix</title>
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+    <link rel="stylesheet" href="./Color-Mixer.css">
+
+</head>
+
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body">
+                <h4 class="Card-title Border-bottom">Lootstrap Color Mixer</h4>
+                <p></p>
+                <ul class="List List-horizontal MS-2">
+                    <li class="List-item">Bootstrap 6</li>
+                    <li class="List-item">MDBootstrap (mixed)</li>
+                    <li class="List-item">MUI light main</li>
+                    <li class="List-item">Primer</li>
+                </ul>
+
+                <div class="M-2" id="pipeline"></div>
+            </div>
+
+            <!-- ====================================================
+                 SCSS OUTPUT
+                 ==================================================== -->
+
+            <div class="Card Card-body">
+                <h4 class="Card-title Border-bottom">Theme Color Preview</h4>
+                <p></p>
+
+                <div class="List Theme-preview-list" id="themePreview"></div>
+                <div class="Btn-group" role="group">
+                    <button type="button" class="Btn Btn-primary" id="resetBtn">
+                        Varsayılan oranlara dön
+                    </button>
+                    <button type="button" class="Btn Btn-secondary" id="copyCss">
+                        CSS değişkenleri kopyala
+                    </button>
+                </div>
+
+                <div class="Code-preview">
+                    <div class="Code-preview-header">
+                        <div class="Code-preview-title">
+                            <span class="Code-preview-dots">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </span>
+                            <span>SCSS</span>
+                        </div>
+
+                        <button type="button" class="Btn Btn-sm Btn-primary" id="copyScss">
+                            SCSS kopyala
+                        </button>
+
+                    </div>
+
+                    <pre class="Code-preview-content"><code id="scssOutput"></code></pre>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">Copied</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+<script src="./Color-Mixer.js"></script>
+
+</body>
+</html>

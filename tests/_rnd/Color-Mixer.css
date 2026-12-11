@@ -1,0 +1,276 @@
+/* ============================================================
+   Color Mixer - Lootstrap List
+   ============================================================ */
+
+.Color-mixer-list {
+    --ls-list-item-padding-y: 0.85rem;
+    --ls-list-item-padding-x: 1rem;
+}
+
+.Color-mixer-list > .List-item {
+    transition: opacity .15s ease;
+}
+
+.Color-mixer-list .Row {
+    align-items: center;
+}
+
+.Color-mixer-list .Color-name {
+    display: block;
+    font-size: .875rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.Color-mixer-list .Mix-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: .72rem;
+    cursor: pointer;
+}
+
+.Color-mixer-list .Mix-toggle input {
+    accent-color: var(--ls-primary);
+    cursor: pointer;
+    margin: 0;
+}
+
+.Color-mixer-list .Color-status {
+    display: block;
+    font-size: .7rem;
+    opacity: .7;
+    margin-top: 4px;
+}
+
+.Color-mixer-list .Slider-area {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.Color-mixer-list .slider-labels {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: .72rem;
+    opacity: .75;
+}
+
+.Color-mixer-list .slider-labels strong {
+    opacity: 1;
+    font-variant-numeric: tabular-nums;
+    min-width: 36px;
+    text-align: center;
+}
+
+.Color-mixer-list input[type="range"] {
+    width: 100%;
+    height: 5px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--ls-border-color, #ccc);
+    border-radius: 3px;
+    outline: none;
+}
+
+.Color-mixer-list input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--ls-primary);
+    cursor: pointer;
+    border: 2px solid #fff;
+}
+
+.Color-mixer-list input[type="range"]::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--ls-primary);
+    cursor: pointer;
+    border: 2px solid #fff;
+}
+
+.Color-mixer-list .Color-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.Color-mixer-list .Color-swatch {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.Color-mixer-list .hex-code {
+    font-family: var(--ls-font-monospace);
+    font-size: .78rem;
+    white-space: nowrap;
+}
+
+.Color-mixer-list .hex-code .rgb {
+    display: block;
+    font-size: .65rem;
+    opacity: .7;
+    margin-top: 3px;
+}
+
+/* Mix kapalı: item kullanılabilir, ancak slider pasif */
+.Color-mixer-list > .List-item.Mix-inactive {
+    opacity: .55;
+}
+
+.Color-mixer-list > .List-item.Mix-inactive input[type="range"] {
+    pointer-events: none;
+    opacity: .4;
+}
+
+/* Gerçekten kullanılamayan item */
+.Color-mixer-list > .List-item.Disabled {
+    opacity: .4;
+}
+
+/* ============================================================
+   Theme Preview
+   ============================================================ */
+
+.Theme-preview-list {
+    --ls-list-item-padding-y: .75rem;
+    --ls-list-item-padding-x: 1rem;
+}
+
+.Theme-preview-list .Row {
+    align-items: center;
+}
+
+.Theme-preview-list .Theme-preview-bar {
+    width: 100%;
+    height: 32px;
+    border-radius: 5px;
+    transition: background-color .15s ease;
+}
+
+.Theme-preview-list .Theme-preview-value {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--ls-font-monospace);
+    font-size: .78rem;
+    white-space: nowrap;
+}
+
+.Theme-preview-list .Theme-preview-value .Ex-sq {
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.Theme-preview-list .Theme-preview-codes {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.Theme-preview-list .Theme-preview-rgb {
+    font-size: .68rem;
+    opacity: .7;
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+    .Color-mixer-list .Row,
+    .Theme-preview-list .Row {
+        row-gap: 12px;
+    }
+
+    .Color-mixer-list .Col-2,
+    .Color-mixer-list .Col-7,
+    .Color-mixer-list .Col-3,
+    .Theme-preview-list .Col-2,
+    .Theme-preview-list .Col-7,
+    .Theme-preview-list .Col-3 {
+        width: 100%;
+    }
+
+    .Color-mixer-list .Color-preview {
+        justify-content: flex-start;
+    }
+}
+
+/* ============================================================
+   Code-preview Preview
+   ============================================================ */
+
+.Code-preview {
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 0.75rem;
+    background: #1e1e1e;
+    color: #d4d4d4;
+}
+
+.Code-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #343434;
+    background: #252526;
+}
+
+.Code-preview-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #cccccc;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.Code-preview-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.Code-preview-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #666;
+}
+
+.Code-preview-dots i:nth-child(1) {
+    background: #ff5f57;
+}
+
+.Code-preview-dots i:nth-child(2) {
+    background: #febc2e;
+}
+
+.Code-preview-dots i:nth-child(3) {
+    background: #28c840;
+}
+
+.Code-preview-content {
+    margin: 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+    color: #d4d4d4;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    tab-size: 4;
+}
+
+.Code-preview-content code {
+    font: inherit;
+    white-space: pre;
+}
