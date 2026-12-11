@@ -679,7 +679,7 @@ function buildUI() {
             enabled[step][name] = event.target.checked;
 
             // List-item state
-            item.classList.toggle("Active", event.target.checked);
+            // item.classList.toggle("Active", event.target.checked);
 
             item.classList.toggle(
                 "Mix-inactive",

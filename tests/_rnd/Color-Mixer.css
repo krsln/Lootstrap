@@ -3,8 +3,8 @@
    ============================================================ */
 
 .Color-mixer-list {
-    --ls-list-item-padding-y: 0.85rem;
-    --ls-list-item-padding-x: 1rem;
+    /*--ls-list-item-padding-y: 0.85rem;*/
+    /*--ls-list-item-padding-x: 1rem;*/
 }
 
 .Color-mixer-list > .List-item {
