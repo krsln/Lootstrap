@@ -14,13 +14,26 @@ const BS6 = {
     Dark: [23, 26, 29],
 };
 
-function mixRgb(a, b, weight) {
-    const p = weight / 100;
+/**
+ * Linearly interpolates between two RGB color arrays based on a specified weight percentage.
+ * Mirrors the behavior of Sass's `color.mix($color1, $color2, $weight)` function for opaque RGB values.
+ *
+ * @param {[number, number, number]} color1 - The primary RGB color tuple `[r, g, b]`, with channel values in the range.
+ * @param {[number, number, number]} color2 - The secondary RGB color tuple `[r, g, b]`, with channel values in the range.
+ * @param {number} [weight=50] - The percentage contribution of `color1` in the mix, clamped between 0 and 100.
+ * @returns {[number, number, number]} A new RGB color tuple `[r, g, b]` containing the unrounded interpolated channel values.
+ *
+ * @example
+ * // Mix 75% red with 25% blue
+ * const mixed = mixRgb([255, 0, 0], [0, 0, 255], 75);
+ * // returns [191.25, 0, 63.75]
+ */
+function mixRgb(color1, color2, weight = 50) {
+    const clampedWeight = Math.min(100, Math.max(0, weight));
+    const p = clampedWeight / 100;
 
-    // Sass: color.mix(color1, color2, weight)
-    // weight, ilk rengin katkı oranıdır.
-    return a.map((channel, i) =>
-        channel * p + b[i] * (1 - p)
+    return color1.map((channel, i) =>
+        channel * p + color2[i] * (1 - p)
     );
 }
 
