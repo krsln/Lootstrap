@@ -23,7 +23,7 @@ function mixRgb(color1, color2, weight = 50) {
 
 
 // ============================================================
-// Kaynak renkler
+// Source colors
 // ============================================================
 
 // _Bootstrap.scss → $bs-6-*
@@ -85,10 +85,10 @@ const NAMES = [
     "Dark"
 ];
 
-// Night mevcut hesaplama motorunda bulunmadığından sabit tutuluyor.
+// Night is kept constant because it is not part of the current calculation engine.
 const NIGHT = [18, 18, 18];
 
-// Fixation hedefleri (_choosing-color.scss)
+// Fixation targets (_choosing-color.scss)
 const FIXATION_TARGET = {
     Primary: "black",
     Secondary: "white",
@@ -101,7 +101,7 @@ const FIXATION_TARGET = {
 };
 
 // ============================================================
-// Varsayılan ağırlıklar
+// Default weights
 // ============================================================
 
 const DEFAULTS = {
@@ -151,7 +151,7 @@ const DEFAULTS = {
     }
 };
 
-// SCSS'te aktif olan işlemler
+// Operations enabled in SCSS
 const DEFAULT_ENABLED = {
     1: {
         Primary: true,
@@ -189,7 +189,7 @@ const weights = JSON.parse(JSON.stringify(DEFAULTS));
 const enabled = JSON.parse(JSON.stringify(DEFAULT_ENABLED));
 
 // ============================================================
-// Renk yardımcıları
+// Color utilities
 // ============================================================
 
 function rgbToHex(rgb) {
@@ -215,7 +215,7 @@ function getTarget(name) {
 }
 
 // ============================================================
-// Kaskad hesaplama
+// Cascade calculation
 // ============================================================
 
 function computeAll() {
@@ -258,7 +258,7 @@ function computeAll() {
     });
 
     // STEP 4: Fixation
-    // SCSS'teki iki ardışık color.mix işlemi.
+    // Two consecutive color.mix operations in SCSS.
     const final = {...step3};
 
     NAMES.forEach(name => {
@@ -283,7 +283,7 @@ function computeAll() {
                 weight
             );
 
-            // Color-Round-RGB yalnızca ikinci mix sonrasında.
+            // Apply Color-Round-RGB only after the second mix.
             final[name] = roundRgb(secondMix);
         }
     });
@@ -384,7 +384,7 @@ function buildStepCard(stepNum, title, desc, availableNames, isFinal = false) {
             checkbox.dataset.name = name;
 
             const labelText = document.createElement("span");
-            labelText.textContent = "Mix aktif";
+            labelText.textContent = "Mix enabled";
 
             toggle.append(checkbox, labelText);
             nameCol.appendChild(toggle);
@@ -395,8 +395,8 @@ function buildStepCard(stepNum, title, desc, availableNames, isFinal = false) {
             status.className = "Color-status";
 
             status.textContent = isFinal
-                ? (isActive ? "Fixation aktif" : "Fixation uygulanmıyor")
-                : (available ? "Mix aktif" : "Kaynak bulunmuyor");
+                ? (isActive ? "Fixation enabled" : "Fixation not applied")
+                : (available ? "Mix enabled" : "Source unavailable");
 
             nameCol.appendChild(status);
         }
@@ -423,7 +423,7 @@ function buildStepCard(stepNum, title, desc, availableNames, isFinal = false) {
 
             const leftLabel = stepNum === 1
                 ? "Bootstrap 6"
-                : "Önceki sonuç";
+                : "Previous result";
 
             const rightLabel = stepNum === 1
                 ? "MDBootstrap"
@@ -448,7 +448,7 @@ function buildStepCard(stepNum, title, desc, availableNames, isFinal = false) {
 
             sliderArea.innerHTML = `
                     <div class="slider-labels">
-                        <span>Önceki sonuç</span>
+                        <span>Previous result</span>
                         <strong id="w4-${name}">${w}%</strong>
                         <span>${target}</span>
                     </div>
@@ -460,8 +460,8 @@ function buildStepCard(stepNum, title, desc, availableNames, isFinal = false) {
             info.className = "Color-status";
 
             info.textContent = isFinal
-                ? "Fixation uygulanmıyor"
-                : "Bu kaynakta renk bulunmuyor";
+                ? "Fixation not applied"
+                : "Color not available in this source";
 
             sliderArea.appendChild(info);
         }
@@ -545,11 +545,11 @@ function buildThemePreview() {
 
     container.innerHTML = "";
 
-    // Hesaplanan theme renkleri
+    // Calculated theme colors
     const previewNames = [...NAMES];
 
-    // Night hesaplama motoruna dahil değil.
-    // Mevcut sabit rengi de önizlemede göster.
+    // Night is not included in the calculation engine.
+    // Show its current fixed color in the preview as well.
     previewNames.push("Night");
 
     previewNames.forEach(name => {
@@ -608,22 +608,22 @@ function buildUI() {
 
     pipeline.appendChild(buildStepCard(
         2,
-        "Step-1 sonucu + MUI",
-        "color.mix(önceki, MUI, weight)",
+        "Step-1 result + MUI",
+        "color.mix(previous, MUI, weight)",
         Object.keys(MUI).filter(n => MUI[n] !== null)
     ));
 
     pipeline.appendChild(buildStepCard(
         3,
-        "Step-2 sonucu + Primer",
-        "color.mix(önceki, Primer, weight)",
+        "Step-2 result + Primer",
+        "color.mix(previous, Primer, weight)",
         Object.keys(PRIMER)
     ));
 
     pipeline.appendChild(buildStepCard(
         4,
         "Fixation (black / white)",
-        "İki ardışık color.mix + Color-Round-RGB",
+        "Two consecutive color.mix operations + Color-Round-RGB",
         NAMES,
         true
     ));
@@ -792,7 +792,7 @@ function updatePreviews() {
     });
 
     // --------------------------------------------------------
-    // Night - Sabit renk
+    // Night - Fixed color
     // --------------------------------------------------------
 
     const nightHex = rgbToHex(NIGHT);
@@ -873,7 +873,7 @@ function reset() {
 // Copy
 // ============================================================
 
-function showToast(message = "Kopyalandı") {
+function showToast(message = "Copied") {
 
     const toast = document.getElementById("toast");
 
@@ -895,7 +895,7 @@ document.getElementById("copyScss").addEventListener("click", async () => {
         document.getElementById("scssOutput").textContent
     );
 
-    showToast("SCSS kopyalandı");
+    showToast("SCSS copied");
 });
 
 document.getElementById("copyCss").addEventListener("click", async () => {
@@ -914,11 +914,11 @@ document.getElementById("copyCss").addEventListener("click", async () => {
 
     await navigator.clipboard.writeText(css);
 
-    showToast("CSS değişkenleri kopyalandı");
+    showToast("CSS variables copied");
 });
 
 // ============================================================
-// Başlat
+// Initialize
 // ============================================================
 
 buildUI();
