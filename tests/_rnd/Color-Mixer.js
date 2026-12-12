@@ -862,9 +862,13 @@ function showToast(message = "Kopyalandı") {
     const toast = document.getElementById("toast");
 
     toast.textContent = message;
-    toast.classList.add("show");
+    toast.classList.remove("Invisible");
+    toast.classList.add("Visible");
 
-    setTimeout(() => toast.classList.remove("show"), 1700);
+    setTimeout(() => {
+         toast.classList.remove("Visible")
+         toast.classList.add("Invisible")
+    }, 1700);
 }
 
 document.getElementById("resetBtn").addEventListener("click", reset);
