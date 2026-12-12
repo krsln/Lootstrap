@@ -1,19 +1,3 @@
-// ============================================================
-// Kaynak renkler
-// ============================================================
-
-// _Bootstrap.scss → $bs-6-*
-const BS6 = {
-    Primary: [0, 135, 254],
-    Secondary: [171, 178, 184],
-    Success: [0, 177, 90],
-    Danger: [230, 40, 69],
-    Warning: [255, 201, 0],
-    Info: [0, 180, 248],
-    Light: [246, 247, 248],
-    Dark: [23, 26, 29],
-};
-
 /**
  * Linearly interpolates between two RGB color arrays based on a specified weight percentage.
  * Mirrors the behavior of Sass's `color.mix($color1, $color2, $weight)` function for opaque RGB values.
@@ -36,6 +20,23 @@ function mixRgb(color1, color2, weight = 50) {
         channel * p + color2[i] * (1 - p)
     );
 }
+
+
+// ============================================================
+// Kaynak renkler
+// ============================================================
+
+// _Bootstrap.scss → $bs-6-*
+const BS6 = {
+    Primary: [0, 135, 254],
+    Secondary: [171, 178, 184],
+    Success: [0, 177, 90],
+    Danger: [230, 40, 69],
+    Warning: [255, 201, 0],
+    Info: [0, 180, 248],
+    Light: [246, 247, 248],
+    Dark: [23, 26, 29],
+};
 
 // _MDBootstrap.scss → $mdb-mixed-*
 const MDB_MIXED = {
@@ -535,7 +536,7 @@ function buildStepCard(stepNum, title, desc, availableNames, isFinal = false) {
 }
 
 // ============================================================
-// Theme Preview UI oluşturma
+// Theme Preview UI
 // ============================================================
 
 function buildThemePreview() {
@@ -589,7 +590,7 @@ function buildThemePreview() {
 }
 
 // ============================================================
-// UI oluşturma
+// UI
 // ============================================================
 
 function buildUI() {
@@ -688,7 +689,7 @@ function buildUI() {
 }
 
 // ============================================================
-// Önizlemeleri güncelleme
+// Previews update
 // ============================================================
 
 function updatePreviews() {
@@ -824,6 +825,26 @@ function updatePreviews() {
     updateStyle();
 }
 
+function updateStyle() {
+
+    const {final} = computeAll();
+
+    let rnd = ".Test-Lootstrap-rnd {\n";
+
+    NAMES.forEach(name => {
+
+        const textColor = ["Secondary", "Warning", "Info", "Light"].includes(name)
+            ? "0%"
+            : "100%";
+
+        rnd += `    .${name}{ color: hsl(0, 0%, ${textColor}); background-color: ${rgbToHex(final[name])};}\n`;
+    });
+
+    rnd += "}";
+
+    document.getElementById("rndThemeStyle").textContent = rnd;
+}
+
 // ============================================================
 // Reset
 // ============================================================
@@ -849,7 +870,7 @@ function reset() {
 }
 
 // ============================================================
-// Kopyalama
+// Copy
 // ============================================================
 
 function showToast(message = "Kopyalandı") {
@@ -895,26 +916,6 @@ document.getElementById("copyCss").addEventListener("click", async () => {
 
     showToast("CSS değişkenleri kopyalandı");
 });
-
-function updateStyle() {
-
-    const {final} = computeAll();
-
-    let rnd = ".Test-Lootstrap-rnd {\n";
-
-    NAMES.forEach(name => {
-
-        const textColor = ["Secondary", "Warning", "Info", "Light"].includes(name)
-            ? "0%"
-            : "100%";
-
-        rnd += `    .${name}{ color: hsl(0, 0%, ${textColor}); background-color: ${rgbToHex(final[name])};}\n`;
-    });
-
-    rnd += "}";
-
-    document.getElementById("rndThemeStyle").textContent = rnd;
-}
 
 // ============================================================
 // Başlat
