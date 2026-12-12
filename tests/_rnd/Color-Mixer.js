@@ -866,8 +866,8 @@ function showToast(message = "Kopyalandı") {
     toast.classList.add("Visible");
 
     setTimeout(() => {
-         toast.classList.remove("Visible")
-         toast.classList.add("Invisible")
+        toast.classList.remove("Visible");
+        toast.classList.add("Invisible");
     }, 1700);
 }
 
@@ -887,13 +887,25 @@ document.getElementById("copyCss").addEventListener("click", async () => {
     const {final} = computeAll();
 
     let css = ":root {\n";
+    let rnd = ".Test-Lootstrap-rnd {\n";
 
     NAMES.forEach(name => {
 
         css += `    --ls-${name.toLowerCase()}: ${rgbToHex(final[name])};\n`;
+
+        if (["Secondary", "Warning", "Info", "Light"].includes(name)) {
+            rnd += `    .${name}{ color: hsl(0, 0%, 0%); background-color: ${rgbToHex(final[name])};}\n`;
+        } else {
+            rnd += `    .${name}{ color: hsl(0, 0%, 100%); background-color: ${rgbToHex(final[name])};}\n`;
+        }
+
     });
 
     css += "}";
+    rnd += "}";
+
+    // Header style içeriğini dinamik güncelle.
+    document.getElementById("rndThemeStyle").textContent = rnd;
 
     await navigator.clipboard.writeText(css);
 

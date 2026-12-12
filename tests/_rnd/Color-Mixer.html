@@ -7,7 +7,23 @@
 
     <link rel="stylesheet" href="/dist/css/lootstrap.css">
     <link rel="stylesheet" href="../Shared/assets/style.css">
+    <link rel="stylesheet" href="./Testing.css">
     <link rel="stylesheet" href="./Color-Mixer.css">
+
+    <style id="rndThemeStyle">
+        /*@formatter:off*/
+        .Test-Lootstrap-rnd {
+            .Primary{ color: hsl(0, 0%, 100%); background-color: #5847b5;}
+            .Secondary{ color: hsl(0, 0%, 0%); background-color: #b2b8c1;}
+            .Success{ color: hsl(0, 0%, 100%); background-color: #156c30;}
+            .Danger{ color: hsl(0, 0%, 100%); background-color: #b9242f;}
+            .Warning{ color: hsl(0, 0%, 0%); background-color: #fac536;}
+            .Info{ color: hsl(0, 0%, 0%); background-color: #64c0ea;}
+            .Light{ color: hsl(0, 0%, 0%); background-color: #f7f9fa;}
+            .Dark{ color: hsl(0, 0%, 100%); background-color: #232529;}
+        }
+        /*@formatter:on*/
+    </style>
 
 </head>
 
@@ -43,6 +59,8 @@
                 <p></p>
 
                 <div class="List Theme-preview-list" id="themePreview"></div>
+                <div class="Row" id="Lootstrap-theme-color"></div>
+
 
                 <div class="Btn-group" role="group">
                     <button type="button" class="Btn Btn-primary" id="resetBtn">
@@ -86,6 +104,62 @@
 
 <script src="../Shared/assets/script.js"></script>
 <script src="./Color-Mixer.js"></script>
+<script>
 
+    function buildThemeColors(containerId, versions) {
+        const container = document.getElementById(containerId);
+        const THEME_COLORS = [
+            "Primary",
+            "Secondary",
+            "Success",
+            "Danger",
+            "Warning",
+            "Info",
+            "Light",
+            "Dark"
+        ];
+
+        if (!container) return;
+
+        container.innerHTML = versions.map(version => {
+            const colors = THEME_COLORS.map(color => `
+            <div class="Square${color === "Light" ? " Shadow" : ""}">
+                <div class="Centered ${color}">${color}</div>
+            </div>
+        `).join("");
+
+            return `
+            <div class="Col-12 Col-lg-1 Col-md-2">
+                ${version.label}
+            </div>
+
+            <div class="Col-12 Col-lg-11 Col-md-10">
+                <div class="D-flex ${version.className}">
+                    ${colors}
+                </div>
+            </div>
+        `;
+        }).join("");
+    }
+
+    buildThemeColors("Lootstrap-theme-color", [
+        {
+            label: "rnd*",
+            className: "Test-Lootstrap-rnd"
+        },
+        {
+            label: "new*",
+            className: "Test-Lootstrap-test"
+        },
+        {
+            label: "2024",
+            className: "Test-Lootstrap-2024"
+        },
+        {
+            label: "2022",
+            className: "Test-Lootstrap-2022"
+        }
+    ]);
+</script>
 </body>
 </html>
