@@ -802,6 +802,12 @@ function updatePreviews() {
     if (nightRgbEl) {
         nightRgbEl.textContent = rgbStr(NIGHT);
     }
+
+    // --------------------------------------------------------
+    // Dynamic CSS Style
+    // --------------------------------------------------------
+
+    updateStyle();
 }
 
 // ============================================================
@@ -878,21 +884,21 @@ document.getElementById("copyCss").addEventListener("click", async () => {
 
 function updateStyle() {
 
+    const {final} = computeAll();
+
     let rnd = ".Test-Lootstrap-rnd {\n";
 
     NAMES.forEach(name => {
 
-        if (["Secondary", "Warning", "Info", "Light"].includes(name)) {
-            rnd += `    .${name}{ color: hsl(0, 0%, 0%); background-color: ${rgbToHex(final[name])};}\n`;
-        } else {
-            rnd += `    .${name}{ color: hsl(0, 0%, 100%); background-color: ${rgbToHex(final[name])};}\n`;
-        }
+        const textColor = ["Secondary", "Warning", "Info", "Light"].includes(name)
+            ? "0%"
+            : "100%";
 
+        rnd += `    .${name}{ color: hsl(0, 0%, ${textColor}); background-color: ${rgbToHex(final[name])};}\n`;
     });
 
     rnd += "}";
 
-    // Header style içeriğini dinamik güncelle.
     document.getElementById("rndThemeStyle").textContent = rnd;
 }
 
