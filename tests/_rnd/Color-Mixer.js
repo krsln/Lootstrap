@@ -455,6 +455,7 @@ function buildStepCard(stepNum, title, desc, availableNames, isFinal = false) {
         if (sliderAvailable) {
 
             const slider = document.createElement("input");
+            // slider.className = "Form-range";
 
             slider.type = "range";
             slider.min = 0;

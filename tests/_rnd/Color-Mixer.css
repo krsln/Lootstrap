@@ -67,44 +67,18 @@
     text-align: center;
 }
 
-.Color-mixer-list input[type="range"] {
-    width: 100%;
-    height: 5px;
-    -webkit-appearance: none;
-    appearance: none;
-    background: var(--ls-border-color, #ccc);
-    border-radius: 3px;
-    outline: none;
-}
-
-.Color-mixer-list input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: var(--ls-primary);
-    cursor: pointer;
-    border: 2px solid #fff;
-}
-
-.Color-mixer-list input[type="range"]::-moz-range-thumb {
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: var(--ls-primary);
-    cursor: pointer;
-    border: 2px solid #fff;
-}
-
 .Color-mixer-list .Color-preview {
     display: flex;
     align-items: center;
     gap: 10px;
+    margin-top: -.25rem !important;
+    margin-bottom: -.25rem !important;
 }
 
 .Color-mixer-list .Color-swatch {
-    width: 42px;
+    width: 90px;
     height: 42px;
+    margin: 0 !important;
     border-radius: 8px;
     flex-shrink: 0;
 }
