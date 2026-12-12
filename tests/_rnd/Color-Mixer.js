@@ -539,35 +539,9 @@ function buildThemePreview() {
 
     previewNames.forEach(name => {
 
-        const item = document.createElement("div");
-        item.className = "List-item";
-        item.dataset.color = name;
-
-        const row = document.createElement("div");
-        row.className = "Row";
-
-        // COLUMN 1 - Color name
-        const nameCol = document.createElement("div");
-        nameCol.className = "Col-2";
-
-        const nameText = document.createElement("strong");
-        nameText.textContent = name;
-
-        nameCol.appendChild(nameText);
-
-        // COLUMN 2 - Color bar
-        const barCol = document.createElement("div");
-        barCol.className = "Col-7";
-
-        const bar = document.createElement("div");
-        bar.className = "Theme-preview-bar";
-        bar.id = `preview-bar-${name}`;
-
-        barCol.appendChild(bar);
-
-        // COLUMN 3 - Swatch + HEX + RGB
+        // COLUMN - Swatch + HEX + RGB
         const valueCol = document.createElement("div");
-        valueCol.className = "Col-3";
+        valueCol.className = "Col-6 Col-lg-2 Col-md-3";
 
         const value = document.createElement("div");
         value.className = "Theme-preview-value";
@@ -579,6 +553,10 @@ function buildThemePreview() {
         const codes = document.createElement("div");
         codes.className = "Theme-preview-codes";
 
+        const color = document.createElement("span");
+        color.id = `preview-color-${name}`;
+        color.textContent = `${name}`;
+
         const hex = document.createElement("span");
         hex.id = `preview-hex-${name}`;
         hex.textContent = "#------";
@@ -588,14 +566,11 @@ function buildThemePreview() {
         rgb.id = `preview-rgb-${name}`;
         rgb.textContent = "rgb(---, ---, ---)";
 
-        codes.append(hex, rgb);
+        codes.append(color, hex, rgb);
         value.append(swatch, codes);
         valueCol.appendChild(value);
 
-        row.append(nameCol, barCol, valueCol);
-        item.appendChild(row);
-
-        container.appendChild(item);
+        container.appendChild(valueCol);
     });
 }
 
@@ -887,11 +862,25 @@ document.getElementById("copyCss").addEventListener("click", async () => {
     const {final} = computeAll();
 
     let css = ":root {\n";
-    let rnd = ".Test-Lootstrap-rnd {\n";
 
     NAMES.forEach(name => {
 
         css += `    --ls-${name.toLowerCase()}: ${rgbToHex(final[name])};\n`;
+
+    });
+
+    css += "}";
+
+    await navigator.clipboard.writeText(css);
+
+    showToast("CSS değişkenleri kopyalandı");
+});
+
+function updateStyle() {
+
+    let rnd = ".Test-Lootstrap-rnd {\n";
+
+    NAMES.forEach(name => {
 
         if (["Secondary", "Warning", "Info", "Light"].includes(name)) {
             rnd += `    .${name}{ color: hsl(0, 0%, 0%); background-color: ${rgbToHex(final[name])};}\n`;
@@ -901,16 +890,11 @@ document.getElementById("copyCss").addEventListener("click", async () => {
 
     });
 
-    css += "}";
     rnd += "}";
 
     // Header style içeriğini dinamik güncelle.
     document.getElementById("rndThemeStyle").textContent = rnd;
-
-    await navigator.clipboard.writeText(css);
-
-    showToast("CSS değişkenleri kopyalandı");
-});
+}
 
 // ============================================================
 // Başlat
