@@ -34,15 +34,15 @@ async function LoadMasterPage() {
     await Promise.all([
         LoadPartial(
             document.getElementById("Header"),
-            "/Lootstrap/tests/Shared/Header.html"
+            "/Lootstrap/visual-tests/Shared/Header.html"
         ),
         LoadPartial(
             document.getElementById("Sidebar"),
-            "/Lootstrap/tests/Shared/Sidebar.html"
+            "/Lootstrap/visual-tests/Shared/Sidebar.html"
         ),
         LoadPartial(
             document.getElementById("Footer"),
-            "/Lootstrap/tests/Shared/Footer.html"
+            "/Lootstrap/visual-tests/Shared/Footer.html"
         )
     ]);
 }
