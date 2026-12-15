@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Colors</title>
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="./Colors.css">
+    <link rel="stylesheet" href="../../visual-tests/Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body">
+                <h4 class="Card-title">Lootstrap</h4>
+                <div class="Row" id="Lootstrap-theme-color"></div>
+            </div>
+
+            <div class="Card Card-body">
+                <h4 class="Card-title">Bootstrap</h4>
+
+                <div class="Row" id="Bootstrap-theme-color"></div>
+            </div>
+
+            <div class="Card Card-body">
+                <h4 class="Card-title">MDBootstrap</h4>
+
+                <div class="Row" id="MDBootstrap-theme-color"></div>
+            </div>
+
+            <div class="Card Card-body">
+                <h4 class="Card-title">Mui</h4>
+
+                <div class="Row" id="Mui-theme-color"></div>
+            </div>
+
+            <div class="Card Card-body">
+                <h4 class="Card-title">Primer</h4>
+
+                <div class="Row" id="Primer-theme-color"></div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../../visual-tests/Shared/assets/script.js"></script>
+<script>
+
+    function buildThemeColors(containerId, versions) {
+        const container = document.getElementById(containerId);
+        const THEME_COLORS = [
+            "Primary",
+            "Secondary",
+            "Success",
+            "Danger",
+            "Warning",
+            "Info",
+            "Light",
+            "Dark"
+        ];
+
+        if (!container) return;
+
+        container.innerHTML = versions.map(version => {
+            const colors = THEME_COLORS.map(color => `
+            <div class="Square${color === "Light" ? " Shadow" : ""}">
+                <div class="Centered ${color}">${color}</div>
+            </div>
+        `).join("");
+
+            return `
+            <div class="Col-12 Col-lg-1 Col-md-2">
+                ${version.label}
+            </div>
+
+            <div class="Col-12 Col-lg-11 Col-md-10">
+                <div class="D-flex ${version.className}">
+                    ${colors}
+                </div>
+            </div>
+        `;
+        }).join("");
+    }
+
+    buildThemeColors("Lootstrap-theme-color", [
+        {
+            label: "new*",
+            className: "Test-Lootstrap-test"
+        },
+        {
+            label: "2024",
+            className: "Test-Lootstrap-2024"
+        },
+        {
+            label: "2022",
+            className: "Test-Lootstrap-2022"
+        }
+    ]);
+
+    buildThemeColors("Bootstrap-theme-color", [
+        {
+            label: "v6",
+            className: "Test-Bootstrap-6"
+        },
+        {
+            label: "v5",
+            className: "Test-Bootstrap-5"
+        }
+    ]);
+
+    buildThemeColors("MDBootstrap-theme-color", [
+        {
+            label: "2024",
+            className: "Test-MDBootstrap-2024"
+        },
+        {
+            label: "2022",
+            className: "Test-MDBootstrap-2022"
+        }
+    ]);
+
+    buildThemeColors("Mui-theme-color", [
+        {
+            label: "Mui",
+            className: "Test-Mui"
+        }
+    ]);
+
+    buildThemeColors("MDBootstrap-theme-color", [
+        {
+            label: "2024",
+            className: "Test-MDBootstrap-2024"
+        },
+        {
+            label: "2022",
+            className: "Test-MDBootstrap-2022"
+        }
+    ]);
+
+    buildThemeColors("Primer-theme-color", [
+        {
+            label: "Primer",
+            className: "Test-Primer-light"
+        },
+    ]);
+
+
+</script>
+</body>
+</html>

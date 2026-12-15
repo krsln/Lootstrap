@@ -61,7 +61,7 @@
   $variant-border-color: $color;
 
   //$variant-outline-bg: Opaque(#fff, hsla(round(hue($color)), round(saturation($color)), round(lightness($color)), .70));
-  $variant-outline-bg: Opaque(#fff, hsla(
+  $variant-outline-bg: Color-Opaque(#fff, hsla(
                   math.round(color.channel($color, "hue", $space: hsl)),
                   math.round(color.channel($color, "saturation", $space: hsl)),
                   math.round(color.channel($color, "lightness", $space: hsl)), .70

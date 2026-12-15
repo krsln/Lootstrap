@@ -8,8 +8,8 @@
 @use "sass:meta";
 @use "sass:string";
 
-@use "../../Abstracts/config" as *;
-@use "../../Abstracts/variables" as *;
+@use "../config" as *;
+@use "../variables" as *;
 
 @use "breakpoints" as *;
 

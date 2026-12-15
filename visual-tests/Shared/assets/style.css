@@ -1,0 +1,55 @@
+.Ex-sq, .Ex-rect, .Ex-pseudo {
+    position: relative;
+    display: inline-flex;
+    width: 100px;
+    height: 100px;
+    margin: .75rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    vertical-align: middle;
+    background-color: hsla(var(--ls-bg-accent-hsl), 4%)
+}
+
+.Ex-rect {
+    width: 220px;
+    border-radius: .5rem
+}
+
+.Max-height-240 {
+    max-height: 240px;
+    white-space: nowrap;
+    overflow-x: auto
+}
+
+.Ex-pseudo {
+    background-color: transparent !important
+}
+
+.Ex-pseudo:before, .Ex-pseudo:after {
+    position: absolute;
+    display: block;
+    content: "";
+    width: 75%;
+    height: 75%;
+    left: 12.5%;
+    top: 12.5%;
+    border: 1px solid transparent;
+    background-color: #fafafa80
+}
+
+.Example-content {
+    position: relative;
+    border: 1px solid hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+    margin-top: .5rem !important;
+    margin-bottom: 1.5rem !important;
+    padding: 1.5rem
+}
+
+pre, textarea {
+    margin-top: .5rem !important;
+    margin-bottom: 1rem !important;
+    max-height: 400px;
+    display: block;
+    overflow: auto
+}

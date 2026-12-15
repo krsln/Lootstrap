@@ -517,12 +517,12 @@ $Table-cell-vertical-align        : top !default;
 
 $Table-bg-scale                   : -80% !default;
 $Table-variants: (
-        "primary"   : Shift-color($Primary, $Table-bg-scale),
-        "secondary" : Shift-color($Secondary, $Table-bg-scale),
-        "success"   : Shift-color($Success, $Table-bg-scale),
-        "info"      : Shift-color($Info, $Table-bg-scale),
-        "warning"   : Shift-color($Warning, $Table-bg-scale),
-        "danger"    : Shift-color($Danger, $Table-bg-scale),
+        "primary"   : Color-Shift($Primary, $Table-bg-scale),
+        "secondary" : Color-Shift($Secondary, $Table-bg-scale),
+        "success"   : Color-Shift($Success, $Table-bg-scale),
+        "info"      : Color-Shift($Info, $Table-bg-scale),
+        "warning"   : Color-Shift($Warning, $Table-bg-scale),
+        "danger"    : Color-Shift($Danger, $Table-bg-scale),
         "light"     : $Light,
         "dark"      : $Dark,
 ) !default;

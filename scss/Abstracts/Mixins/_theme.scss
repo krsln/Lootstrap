@@ -5,9 +5,10 @@
 // ===========================================================================
 @use "sass:color";
 @use "sass:list";
+@use "sass:math";
 
-@use "../../Abstracts/config" as *;
-@use "../../Abstracts/variables" as *;
+@use "../config" as *;
+@use "../variables" as *;
 
 @use "../Functions/color-customized" as *;
 @use "../Functions/color" as *;
@@ -58,7 +59,8 @@
       //$C-body: #ededed;
       //$C-body: #f8f9fe; // tailwind
       $C-body: #f9fafb; // primeng
-      $C-border: Color-ByLightness($colorValue, ($Lightness - 10));
+      //$C-border: Color-ByLightness($colorValue, ($Lightness - 10)); // Problem: 220deg,27%,108% not visible
+      $C-border: hsl(220deg, 27%, 88%);
 
       $C-surface: $White;
       $C-secondary: Color-ByLightness($colorValue, 99%);
@@ -74,8 +76,8 @@
         $colorScheme: dark;
       }
 
-      $C-accent: Tint-color($Primary, 50%) ;
-      $C-link: Tint-color($Primary, 50%) ;
+      $C-accent: Color-Tint($Primary, 50%) ;
+      $C-link: Color-Tint($Primary, 50%) ;
 
       // hsl(0, 0%, 7%) Night for Dark
       // hsl(0, 0%, 0%) Black for Night
@@ -106,22 +108,22 @@
     @if (list.index((light, dark, night), $colorKey)) {
       .Theme-#{$colorKey + $Root} {
         .Btn-close {
-         @if (color.channel($colorValue, "lightness", $space: hsl) < 80) {
-           filter: invert(1) grayscale(100%) brightness(200%);
-         }
+          @if (color.channel($colorValue, "lightness", $space: hsl) < 80) {
+            filter: invert(1) grayscale(100%) brightness(200%);
+          }
         }
       }
 
       .Theme-#{$colorKey + $Root} {
         //--#{$Prefix}scheme: #{$colorKey};
 
-        --#{$Prefix}contrast-hsl: #{colorToHSL($C-contrast)};
+        --#{$Prefix}contrast-hsl: #{Color-To-HSL($C-contrast)};
 
-        --#{$Prefix}bg-hue-hsl: #{colorToHSL($C-hue)};
+        --#{$Prefix}bg-hue-hsl: #{Color-To-HSL($C-hue)};
         --#{$Prefix}bg-hue: #{$C-hue};
         --#{$Prefix}fg-hue: #{Color-contrast($C-hue)};
 
-        --#{$Prefix}bg-accent-hsl: #{colorToHSL($C-accent)};
+        --#{$Prefix}bg-accent-hsl: #{Color-To-HSL($C-accent)};
         --#{$Prefix}bg-accent: #{$C-accent};
         --#{$Prefix}fg-accent: #{Color-contrast($C-accent)};
 
@@ -139,8 +141,8 @@
         --#{$Prefix}bg-header: #{$C-header};
         --#{$Prefix}bg-sub-header: #{$C-subHeader};
 
-        --#{$Prefix}border-hsl: #{colorToHSL($C-border)};
-        --#{$Prefix}shadow-hsl: #{colorToHSL($C-shadow)};
+        --#{$Prefix}border-hsl: #{Color-To-HSL($C-border)};
+        --#{$Prefix}shadow-hsl: #{Color-To-HSL($C-shadow)};
 
         --#{$Prefix}gradient: #{$C-gradient};
 
@@ -157,7 +159,7 @@
     $C-accent: $colorValue;
 
     .Accent-#{$colorKey} {
-      --#{$Prefix}bg-accent-hsl: #{colorToHSL($C-accent)};
+      --#{$Prefix}bg-accent-hsl: #{Color-To-HSL($C-accent)};
       --#{$Prefix}bg-accent: #{$C-accent};
       --#{$Prefix}fg-accent: #{Color-contrast($C-accent)};
     }
@@ -168,7 +170,10 @@
 @mixin SetOverlays() {
   @each $key in (0, 5, 7, 8, 9, 11, 12, 14, 15, 16) {
     .Overlay-#{$key} {
-      background-color: hsla(var(--#{$Prefix}contrast-hsl), $key * 1%);
+      background-color: hsla(
+              var(--#{$Prefix}contrast-hsl),
+              math.div($key, 100)
+      );
     }
   }
 }

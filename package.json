@@ -1,6 +1,6 @@
 {
   "name": "@qrsln/lootstrap",
-  "version": "26.3.19",
+  "version": "26.12.15",
   "scripts": {
     "/************        Pre~        ************/": " --- Start --- ",
     "Clean-dist": "rimraf dist/css dist/css",
@@ -8,8 +8,10 @@
     "Change-header": "node build/CssBanner.mjs",
     "css-pre": "npm-run-all Clean-dist Change-version Change-header",
     "/************        ~CSS        ************/": " --- End --- ",
+    "css-dev": "npm-run-all css-compile css-clean css-prefix css-minify",
     "css": "npm-run-all css-pre css-compile css-clean css-prefix css-minify",
-    "css-compile": "sass --style expanded --source-map --embed-sources --no-error-css scss/:dist/css/",
+    "css-compile_": "sass --style expanded --source-map --embed-sources --no-error-css scss/:dist/css/",
+    "css-compile": "sass --style expanded --source-map --embed-sources --no-error-css scss/lootstrap.scss:dist/css/lootstrap.css scss/lootstrap-basic.scss:dist/css/lootstrap-basic.css",
     "css-clean": "npm-run-all --aggregate-output --parallel css-clean-*",
     "css-clean-main": "cleancss -O1 --format beautify --output dist/css/lootstrap.css dist/css/lootstrap.css",
     "css-clean-basic": "cleancss -O1 --format beautify --output dist/css/lootstrap-basic.css dist/css/lootstrap-basic.css",
@@ -28,10 +30,11 @@
     "js-minify-standalone-esm": "terser --compress passes=2 --mangle --comments \"/^!/\" --source-map \"content=dist/js/lootstrap.esm.js.map,includeSources,url=lootstrap.esm.min.js.map\" --output dist/js/lootstrap.esm.min.js dist/js/lootstrap.esm.js",
     "js-minify-bundle": "terser --compress passes=2 --mangle --comments \"/^!/\" --source-map \"content=dist/js/lootstrap.bundle.js.map,includeSources,url=lootstrap.bundle.min.js.map\" --output dist/js/lootstrap.bundle.min.js dist/js/lootstrap.bundle.js",
     "/************        Watch        ************/": " --- End --- ",
-    "sass:Watch": "sass  --watch scss/:dist/css/",
+    "sass:Watch_": "sass  --watch scss/:dist/css/",
+    "sass:Watch": "sass --watch scss/lootstrap.scss:dist/css/lootstrap.css scss/lootstrap-basic.scss:dist/css/lootstrap-basic.css",
     "/************        Test        ************/": " --- End --- ",
     "testTODO": "",
-    "sass:Watch-Color": "sass  --watch Docs/Colors/:Tests/Colors/",
+    "sass:Watch-Color": "sass  --watch playground/Colors/:playground/Colors/",
     "/************        / PUBLISH /        ************/": " --- End --- ",
     "dist": "npm-run-all --aggregate-output --parallel css js",
     "p:live": "npm run dist && npm publish --access public",
@@ -60,6 +63,7 @@
   "license": "MIT",
   "files": [
     "dist/css",
+    "dist/js",
     "scss/**/*.scss"
   ],
   "bugs": {
@@ -75,7 +79,7 @@
     "autoprefixer": "^10.4.27",
     "clean-css-cli": "^5.6.3",
     "npm-run-all": "^4.1.5",
-    "postcss": "^8.5.8",
+    "postcss": "^8.5.23",
     "postcss-cli": "^11.0.1",
     "rimraf": "^6.1.3",
     "rollup": "^4.59.0",

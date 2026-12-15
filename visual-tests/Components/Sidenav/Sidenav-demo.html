@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sidenav</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+
+    <style>
+        body {
+            min-height: 1500px;
+        }
+
+        .Sidenav-fixed {
+            .Sidenav {
+                top: 58px; /* Navbar height */
+                position: fixed;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<nav class="Navbar Navbar-expand-lg Position-fixed Top-0 W-100" style="z-index: 1030;">
+    <div class="Container-fluid">
+        <div class="Navbar-brand">
+            <div class="Cursor-pointer PX-2 ME-2 Border" onclick="Toggle()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <a class="" href="#">
+                <small>Lootstrap</small>
+            </a>
+        </div>
+
+        <div class="Border">
+            <button id="btnThemeDark" class="Btn Btn-sm" onclick="ChangeTheme('Dark')">
+                <i class="fa-regular fa-moon"></i>
+            </button>
+            <button id="btnThemeLight" class="Btn Btn-sm" onclick="ChangeTheme('Light')">
+                <i class="fa-regular fa-sun"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="Sidenav-container Sidenav-transition" style=" top: 58px; /* Navbar height */">
+    <div class="Sidenav-backdrop" onclick="BackdropClicked()"></div>
+
+    <div id="Sidenav" class="Sidenav">
+        <div class="Sidenav-inner">
+
+            <p>Sidenav</p>
+            <button class="Btn Btn-outline-info" onclick="Fixed(this)">to Fixed</button>
+
+            <form name="form2">
+                <div class="Border M-3 P-2">
+                    <div class="Form-check Form-switch">
+                        <input class="Form-check-input" type="checkbox" role="switch" id="chkBackdrop"/>
+                        <label class="Form-check-label" for="chkBackdrop">Backdrop</label>
+                    </div>
+                    <hr>
+                    Modes
+                    <hr>
+                    <div class="Form-check Form-check-inline">
+                        <input class="Form-check-input" type="radio" name="SidenavMode1"
+                               id="inlineRadio11" value="Over" onchange="ModeChanged(this);"/>
+                        <label class="Form-check-label" for="inlineRadio11">Over</label>
+                    </div>
+                    <div class="Form-check Form-check-inline">
+                        <input class="Form-check-input" type="radio" name="SidenavMode1"
+                               id="inlineRadio12" value="Side" onchange="ModeChanged(this);"/>
+                        <label class="Form-check-label" for="inlineRadio12">Side</label>
+                    </div>
+
+                    <div class="Form-check Form-check-inline">
+                        <input class="Form-check-input" type="radio" name="SidenavMode1"
+                               id="inlineRadio13" value="Push" onchange="ModeChanged(this);"/>
+                        <label class="Form-check-label" for="inlineRadio13">Push</label>
+                    </div>
+
+                </div>
+            </form>
+
+            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+            Scroll Test
+
+        </div>
+    </div>
+    <div class="Sidenav-content">
+
+        <div class="Container-fluid">
+            <div class="Row G-2">
+                <div class="Col-12">
+                    <p>Sidenav-content</p>
+                    <form name="form1">
+                        <div class="Border M-3 P-2">
+                            Modes: &nbsp;
+                            <div class="Form-check Form-check-inline">
+                                <input class="Form-check-input" type="radio" name="SidenavMode"
+                                       id="inlineRadio1" value="Over" onchange="ModeChanged(this);"/>
+                                <label class="Form-check-label" for="inlineRadio1">Over</label>
+                            </div>
+                            <div class="Form-check Form-check-inline">
+                                <input class="Form-check-input" type="radio" name="SidenavMode"
+                                       id="inlineRadio2" value="Side" onchange="ModeChanged(this);"/>
+                                <label class="Form-check-label" for="inlineRadio2">Side</label>
+                            </div>
+
+                            <div class="Form-check Form-check-inline">
+                                <input class="Form-check-input" type="radio" name="SidenavMode"
+                                       id="inlineRadio3" value="Push" onchange="ModeChanged(this);"/>
+                                <label class="Form-check-label" for="inlineRadio3">Push</label>
+                            </div>
+
+                        </div>
+                    </form>
+
+                    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+                    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+                    Scroll Test
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="Sidenav.js"></script>
+
+</body>
+</html>

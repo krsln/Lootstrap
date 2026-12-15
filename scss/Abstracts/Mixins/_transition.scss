@@ -4,7 +4,7 @@
 */
 @use "sass:list";
 
-@use "../../Abstracts/variables" as *;
+@use "../variables" as *;
 
 @mixin Transition($transition...) {
   @if list.length($transition) == 0 {

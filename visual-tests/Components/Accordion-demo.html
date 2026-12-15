@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Accordion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+
+    <style>
+        .Panel-menu {
+            border: 1px dashed black;
+
+            .Menu-item {
+                border: 1px dashed black;
+
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="Container MT-5">
+    <div class="Row">
+        <div class="Col-12 Col-lg-6">
+            <div class="Tree-view">
+                <div class="Tree-branch">
+                    <div class="Tree-leaf Cursor-pointer">
+                        <div class="Tree-leaf--content">
+                            <i class="Tree-leaf--icon fa-envelope fa-solid"></i>
+                            <div class="Tree-leaf--label">All Mail</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="Tree-branch">
+                    <div class="Tree-leaf Cursor-pointer">
+                        <div class="Tree-leaf--content">
+                            <i class="Tree-leaf--icon fa-solid fa-trash"></i>
+                            <div class="Tree-leaf--label">Trash</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="Tree-branch">
+                    <div class="Tree-chevron"><i class="gg-chevron-down"></i></div>
+                    <div class="Tree-leaf Cursor-pointer" style="margin-left: -20px;">
+                        <div class="Tree-leaf--content">
+                            <i class="Tree-leaf--icon fa-folder fa-solid"></i>
+                            <div class="Tree-leaf--label">Categories</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="Tree-trunk Scrollbar Expanded" style="max-height: 350px; overflow-y: auto;">
+                    <div class="Tree-branch">
+                        <div class="Tree-leaf Cursor-pointer">
+                            <div class="Tree-leaf--content">
+                                <i class="Tree-leaf--icon fa-solid fa-user-group"></i>
+                                <div class="Tree-leaf--label">Social</div>
+                                <div class="Tree-leaf--caption">13</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Tree-branch">
+                        <div class="Tree-leaf Cursor-pointer">
+                            <div class="Tree-leaf--content">
+                                <i class="Tree-leaf--icon fa-circle-info fa-solid"></i>
+                                <div class="Tree-leaf--label">Updates</div>
+                                <div class="Tree-leaf--caption">2,666</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Tree-branch">
+                        <div class="Tree-leaf Cursor-pointer">
+                            <div class="Tree-leaf--content">
+                                <i class="Tree-leaf--icon fa-comments fa-solid"></i>
+                                <div class="Tree-leaf--label">Forums</div>
+                                <div class="Tree-leaf--caption">5,366</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Tree-branch">
+                        <div class="Tree-leaf Cursor-pointer">
+                            <div class="Tree-leaf--content">
+                                <i class="Tree-leaf--icon fa-solid fa-tag"></i>
+                                <div class="Tree-leaf--label">Promotions</div>
+                                <div class="Tree-leaf--caption">842</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="Tree-branch">
+                    <div class="Tree-leaf Cursor-pointer">
+                        <div class="Tree-leaf--content">
+                            <i class="Tree-leaf--icon fa-folder fa-solid"></i>
+                            <div class="Tree-leaf--label">History</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="Col-12 Col-lg-6">
+            <div class="Panel-menu">
+                Panel-menu
+                <div class="Menu-item">
+                    <p>Root text if no items</p>
+                    <p>header/title with caret at right end</p>
+                    items
+                </div>
+                <div class="Menu-item">
+                    <p>Root text if no items</p>
+                    <p>header/title with caret at right end</p>
+                    items
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="Container MT-5">
+    <div class="Row">
+        <div class="Col-12 Col-lg-6">
+
+            <div class="Accordion">
+                <div class="Card">
+                    <div class="Card-header" onclick="OnHeaderClick(this)">
+                        <span>Super simple Accordion</span>
+                        <button class="Accordion-toggle">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="none" d="M0 0h24v24H0z"/>
+                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="Card-body D-none">
+                        <h5 class="Card-title">Special title treatment</h5>
+                        <p class="Card-text">With supporting text below as a natural lead-in to additional content.</p>
+                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                    </div>
+                </div>
+                <div class="Card Disabled">
+                    <div class="Card-header">
+                        <span>Super simple Accordion</span>
+                        <button class="Accordion-toggle" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="none" d="M0 0h24v24H0z"/>
+                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="Card-body D-none">
+                        <h5 class="Card-title">Special title treatment</h5>
+                        <p class="Card-text">With supporting text below as a natural lead-in to additional content.</p>
+                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                    </div>
+                </div>
+                <div class="Card Active">
+                    <div class="Card-header" onclick="OnHeaderClick(this)">
+                        <span>Super simple Accordion</span>
+                        <button class="Accordion-toggle">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="none" d="M0 0h24v24H0z"/>
+                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="Card-body">
+                        <h5 class="Card-title">Special title treatment</h5>
+                        <p class="Card-text">With supporting text below as a natural lead-in to additional content.</p>
+                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="Col-12 Col-lg-6">
+
+            <div class="Accordion Accordion-pure">
+                <div class="Card">
+                    <div class="Card-header" onclick="OnHeaderClick(this)">
+                        <span>Super simple Accordion</span>
+                        <button class="Accordion-toggle">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="none" d="M0 0h24v24H0z"/>
+                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="Card-body D-none">
+                        <h5 class="Card-title">Special title treatment</h5>
+                        <p class="Card-text">With supporting text below as a natural lead-in to additional content.</p>
+                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                    </div>
+                </div>
+                <div class="Card">
+                    <div class="Card-header" onclick="OnHeaderClick(this)">
+                        <span>Super simple Accordion</span>
+                        <button class="Accordion-toggle">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="none" d="M0 0h24v24H0z"/>
+                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="Card-body D-none">
+                        <h5 class="Card-title">Special title treatment</h5>
+                        <p class="Card-text">With supporting text below as a natural lead-in to additional content.</p>
+                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                    </div>
+                </div>
+                <div class="Card Active">
+                    <div class="Card-header" onclick="OnHeaderClick(this)">
+                        <span>Super simple Accordion</span>
+                        <button class="Accordion-toggle">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="none" d="M0 0h24v24H0z"/>
+                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="Card-body">
+                        <h5 class="Card-title">Special title treatment</h5>
+                        <p class="Card-text">With supporting text below as a natural lead-in to additional content.</p>
+                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    function OnHeaderClick(el) {
+        el.parentNode.classList.toggle('Active');
+        const CardBody = el.parentNode.getElementsByClassName('Card-body')[0];
+        CardBody.classList.toggle('D-none');
+    }
+
+
+</script>
+
+</body>
+</html>

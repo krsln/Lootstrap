@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lootstrap Color Mixer – Sequential Mix</title>
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../../../visual-tests/Shared/assets/style.css">
+    <link rel="stylesheet" href="../Colors.css">
+    <link rel="stylesheet" href="mixer.css">
+
+    <style id="rndThemeStyle">
+        /*@formatter:off*/
+        .Test-Lootstrap-rnd {
+            .Primary{ color: hsl(0, 0%, 100%); background-color: #5847b5;}
+            .Secondary{ color: hsl(0, 0%, 0%); background-color: #b2b8c1;}
+            .Success{ color: hsl(0, 0%, 100%); background-color: #156c30;}
+            .Danger{ color: hsl(0, 0%, 100%); background-color: #b9242f;}
+            .Warning{ color: hsl(0, 0%, 0%); background-color: #fac536;}
+            .Info{ color: hsl(0, 0%, 0%); background-color: #64c0ea;}
+            .Light{ color: hsl(0, 0%, 0%); background-color: #f7f9fa;}
+            .Dark{ color: hsl(0, 0%, 100%); background-color: #232529;}
+        }
+        /*@formatter:on*/
+    </style>
+
+</head>
+
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body">
+                <h4 class="Card-title Border-bottom">Lootstrap Color Mixer</h4>
+                <p></p>
+                <ul class="List List-horizontal MS-2">
+                    <li class="List-item">Bootstrap 6</li>
+                    <li class="List-item">MDBootstrap (mixed)</li>
+                    <li class="List-item">MUI light main</li>
+                    <li class="List-item">Primer</li>
+                </ul>
+
+                <div class="M-2" id="pipeline"></div>
+            </div>
+
+            <!-- ====================================================
+                 SCSS OUTPUT
+                 ==================================================== -->
+
+            <div class="Card Card-body">
+                <h4 class="Card-title Border-bottom">Theme Color Preview</h4>
+
+                <div class="Btn-group" role="group">
+                    <button type="button" class="Btn Btn-sm Btn-primary" id="resetBtn">
+                        Varsayılan oranlara dön
+                    </button>
+                    <button type="button" class="Btn Btn-sm Btn-secondary" id="copyCss">
+                        CSS değişkenleri kopyala
+                    </button>
+                </div>
+
+                <div class="Row" id="Lootstrap-theme-color"></div>
+
+                <div class="Row Theme-preview-list" id="themePreview"></div>
+
+                <div class="Code-preview">
+                    <div class="Code-preview-header">
+                        <div class="Code-preview-title">
+                            <span class="Code-preview-dots">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </span>
+                            <span>SCSS</span>
+                        </div>
+
+                        <button type="button" class="Btn Btn-sm Btn-primary" id="copyScss">
+                            SCSS kopyala
+                        </button>
+
+                    </div>
+
+                    <pre class="Code-preview-content"><code id="scssOutput"></code></pre>
+                </div>
+
+                <div role="alert" class="Alert Alert-success Invisible" id="toast">
+                    <div class="Alert-text">Copied!</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div id="Footer"></div>
+
+<script src="../../../visual-tests/Shared/assets/script.js"></script>
+<script src="mixer.js"></script>
+<script>
+
+    function buildThemeColors(containerId, versions) {
+        const container = document.getElementById(containerId);
+        const THEME_COLORS = [
+            "Primary",
+            "Secondary",
+            "Success",
+            "Danger",
+            "Warning",
+            "Info",
+            "Light",
+            "Dark"
+        ];
+
+        if (!container) return;
+
+        container.innerHTML = versions.map(version => {
+            const colors = THEME_COLORS.map(color => `
+            <div class="Square${color === "Light" ? " Shadow" : ""}">
+                <div class="Centered ${color}">${color}</div>
+            </div>
+        `).join("");
+
+            return `
+            <div class="Col-12 Col-lg-1 Col-md-2">
+                ${version.label}
+            </div>
+
+            <div class="Col-12 Col-lg-11 Col-md-10">
+                <div class="D-flex ${version.className}">
+                    ${colors}
+                </div>
+            </div>
+        `;
+        }).join("");
+    }
+
+    buildThemeColors("Lootstrap-theme-color", [
+        {
+            label: "rnd*",
+            className: "Test-Lootstrap-rnd"
+        },
+        {
+            label: "new*",
+            className: "Test-Lootstrap-test"
+        },
+        {
+            label: "2024",
+            className: "Test-Lootstrap-2024"
+        },
+        {
+            label: "2022",
+            className: "Test-Lootstrap-2022"
+        }
+    ]);
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 //
 // Abstract partial, there is a file with all the variables, mixins, and similar components.
 
-@use 'Abstracts' as *;
+@use 'Abstracts/index' as *;
 
 // Vendor Files
 //@import "Vendor/bootstrap.scss";
@@ -14,15 +14,15 @@
 // The Core partial contains files like typography, resets, and boilerplate code, used across the whole website.
 // Once you write this code, there is no further overwriting.
 
-@use 'Structure/Core' as *;
+@use 'Structure/Core/index' as *;
 
 // Layouts
 //
 // The Layout partial has all styles necessary for the layout of the site, i.e., header, footer.
 
-@use 'Structure/Layouts' as *;
+@use 'Structure/Layouts/index' as *;
 
 // Forms
 //
 
-@use 'Structure/Utils' as *;
+@use 'Structure/Utils/index' as *;

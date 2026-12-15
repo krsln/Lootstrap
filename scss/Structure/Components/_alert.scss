@@ -170,22 +170,22 @@
   .Alert-#{$colorKey} {
     $fg-color: map.get($Theme-fg-colors, $colorKey);
     //$opaque: Opaque(#fff, hsla(round(hue($colorValue)), round(saturation($colorValue)), round(lightness($colorValue)), .75));
-    $opaque: Opaque(#fff, hsla(
+    $opaque: Color-Opaque(#fff, hsla(
                     math.round(color.channel($colorValue, "hue", $space: hsl)),
                     math.round(color.channel($colorValue, "saturation", $space: hsl)),
                     math.round(color.channel($colorValue, "lightness", $space: hsl)), .75
     ));
 
-    --#{$Prefix}alert-bg-hsl: #{colorToHSL($opaque)};
+    --#{$Prefix}alert-bg-hsl: #{Color-To-HSL($opaque)};
 
     --#{$Prefix}alert-bg: #{$opaque};
     //--#{$Prefix}alert-color: #{Color-contrast($opaque)};
     --#{$Prefix}alert-color: #{$fg-color};
-    --#{$Prefix}alert-icon-color: #{Tint-color($opaque, 75%)};
-    --#{$Prefix}alert-border-color: #{Shade-color($opaque, 05%)};
+    --#{$Prefix}alert-icon-color: #{Color-Tint($opaque, 75%)};
+    --#{$Prefix}alert-border-color: #{Color-Shade($opaque, 05%)};
 
     //$opaque-outline: Opaque(#fff, hsla(round(hue($colorValue)), round(saturation($colorValue)), round(lightness($colorValue)), .10));
-    $opaque-outline: Opaque(#fff, hsla(
+    $opaque-outline: Color-Opaque(#fff, hsla(
                     math.round(color.channel($colorValue, "hue", $space: hsl)),
                     math.round(color.channel($colorValue, "saturation", $space: hsl)),
                     math.round(color.channel($colorValue, "lightness", $space: hsl)), .10

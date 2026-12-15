@@ -1,0 +1,71 @@
+/*
+// https://getbootstrap.com/docs/versions/
+*/
+
+/*
+// https://getbootstrap.com/docs/5.0/customize/color/
+// https://getbootstrap.com/docs/5.2/customize/color/
+// https://getbootstrap.com/docs/5.3/customize/color/
+// 2026.12 | 2024.03 | 2022.02
+*/
+
+/*@formatter:off*/
+
+$bs-5-Primary    : rgb(13, 110, 253);   // (#0d6efd)
+$bs-5-Secondary  : rgb(108, 117, 125);  // (#6c757d)
+$bs-5-Success    : rgb(25, 135, 84);    // (#198754)
+$bs-5-Danger     : rgb(220, 53, 69);    // (#dc3545)
+$bs-5-Warning    : rgb(255, 193, 7);    // (#ffc107)
+$bs-5-Info       : rgb(13, 202, 240);   // (#0dcaf0)
+
+$bs-5-Light      : rgb(248, 249, 250);  // (#f8f9fa)
+$bs-5-Dark       : rgb(33, 37, 41);     // (#212529)
+
+$bs-5-theme-colors: (
+        "Primary"      : $bs-5-Primary,
+        "Secondary"    : $bs-5-Secondary,
+        "Success"      : $bs-5-Success,
+        "Danger"       : $bs-5-Danger,
+        "Warning"      : $bs-5-Warning,
+        "Info"         : $bs-5-Info,
+        "Light"        : $bs-5-Light,
+        "Dark"         : $bs-5-Dark,
+) !default;
+/*@formatter:on*/
+
+
+/*
+// https://getbootstrap.com/docs/6.0/customize/theme/
+// 2026.12
+*/
+
+/*@formatter:off*/
+
+$bs-6-Primary    : rgb(0, 135, 254);   // (#0087FE)
+$bs-6-Accent     : rgb(119, 64, 255);  // (#7740FF)
+$bs-6-Secondary  : rgb(171, 178, 184); // (#ABB2B8)
+$bs-6-Success    : rgb(0, 177, 90);    // (#00B15A)
+$bs-6-Danger     : rgb(230, 40, 69);   // (#E62845)
+$bs-6-Warning    : rgb(255, 201, 0);   // (#FFC900)
+$bs-6-Info       : rgb(0, 180, 248);   // (#00B4F8)
+
+$bs-6-Light      : rgb(246, 247, 248);  // (#f6f7f8) # --bs-gray-025 ?
+$bs-6-Dark       : rgb(23, 26, 29);     // (#171a1d) # inverse
+
+$bs-6-Light_     : light-dark(#fff,color-mix(in oklch, #000 76%, oklch(60% .02 245)));
+$bs-6-Dark_      : color-mix(in oklch, #000 64%, oklch(60% .02 245));
+// getComputedStyle(document.documentElement).getPropertyValue('--bs-bg-body');
+// getComputedStyle(document.documentElement).getPropertyValue('--bs-inverse-base');
+
+$bs-6-theme-colors: (
+        "Primary"      : $bs-6-Primary,
+        "Secondary"    : $bs-6-Secondary,
+        "Success"      : $bs-6-Success,
+        "Danger"       : $bs-6-Danger,
+        "Warning"      : $bs-6-Warning,
+        "Info"         : $bs-6-Info,
+        "Light"        : $bs-6-Light,
+        "Dark"         : $bs-6-Dark,
+) !default;
+
+/*@formatter:on*/
