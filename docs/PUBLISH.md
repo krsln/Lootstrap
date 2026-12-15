@@ -41,3 +41,9 @@ npm i npm-run-all
 Before: npm run clean && npm run build:css && npm run build:js && npm run build:html
 After: npm-run-all clean build:*
 ```
+
+# diff
+```shell
+git diff main...feature/from-2026-12-15 > ~/Downloads/hermes2js.diff
+
+```
