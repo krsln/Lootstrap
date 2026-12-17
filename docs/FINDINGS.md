@@ -15,7 +15,6 @@ repository hygiene are handled through normal changes and are not tracked here.
 
 | ID         | Title                                                   | Severity | Area  |
 |------------|---------------------------------------------------------|----------|-------|
-| F-SCSS-001 | Deprecated `color.opacity()` used in `Opaque()`         | medium   | scss/ |
 | F-SCSS-002 | Form partials in `Forms/ToDo` are excluded from output  | medium   | scss/ |
 | F-SCSS-003 | TODO markers without a description or owner             | low      | scss/ |
 
@@ -23,14 +22,6 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 No findings are open for `javascript/`.
 
 ## scss/
-
-### F-SCSS-001 — Deprecated `color.opacity()` used in `Opaque()`
-
-- Severity: medium
-- Location: `scss/Abstracts/Functions/_color.scss:35` (called from `scss/Structure/Components/_alert.scss:173`)
-- Verified: `npx sass scss/lootstrap.scss` prints `DEPRECATION WARNING [color-opacity]`. It is the only warning in the build.
-- Impact: Dart Sass removes deprecated functions in a future major version, which turns the warning into a build failure.
-- Fix: replace `color.opacity($foreground)` with `color.channel($foreground, "alpha")` and confirm the compiled CSS is unchanged.
 
 ### F-SCSS-002 — Form partials in `Forms/ToDo` are excluded from output
 
@@ -45,11 +36,7 @@ No findings are open for `javascript/`.
 
 - Severity: low
 - Location:
-  - `scss/Structure/Utils/_custom.scss:6` (Bg-gradient)
-  - `scss/Structure/Components/Buttons/_btn.scss:245` (Btn-link)
   - `scss/Structure/Components/_card.scss:174` (empty `TODO: ...`)
-  - `scss/Structure/Components/_calendar.scss:15` (no description)
-  - `scss/Abstracts/_structural-variables.scss:24`, `scss/Abstracts/Mixins/_theme.scss:26` (commented-out code)
 - Verified: `grep -rn TODO scss`.
 - Impact: planned work is invisible outside these files, and the empty ones cannot be acted on.
 - Fix: turn the meaningful ones into entries here, delete or rewrite the rest.

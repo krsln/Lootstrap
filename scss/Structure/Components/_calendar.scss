@@ -12,9 +12,6 @@
 @use "../../Abstracts/Functions/color" as *;
 @use "../../Abstracts/Functions/Text-color/text-color" as *;
 
-/// TODO: shit
-
-
 /*@formatter:off*/
 $Calendar-font-family                   : $Font-family-base !default;
 
@@ -217,9 +214,9 @@ $Calendar-ranged-between-bg             : hsla($Adaptive-bg-accent-hsl, .05);
 @each $key, $color in $Theme-colors {
   //$variant-bg: Opaque(#fff, hsla(round(hue($color)), round(saturation($color)), round(lightness($color)), .50));
   $variant-bg: Color-Opaque(#fff, hsla(
-                  math.round(color.channel($color, "hue", $space: hsl)),
-                  math.round(color.channel($color, "saturation", $space: hsl)),
-                  math.round(color.channel($color, "lightness", $space: hsl)), .50
+          math.round(color.channel($color, "hue", $space: hsl)),
+          math.round(color.channel($color, "saturation", $space: hsl)),
+          math.round(color.channel($color, "lightness", $space: hsl)), .50
   ));
   $variant-color: Color-contrast($variant-bg);
 

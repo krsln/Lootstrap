@@ -23,13 +23,7 @@
 
     $colorScheme: normal;
 
-    //$C-contrast: if($colorKey=='light', hsl(0, 0%, 0%), hsl(0, 0%, 100%));
-    //$C-contrast: if(sass($colorKey == 'light'): hsl(0, 0%, 0%); else: hsl(0, 0%, 100%)); // TODO: when ide supports
-    $C-contrast: hsl(0, 0%, 100%);
-    @if $colorKey == 'light' {
-      $C-contrast: hsl(0, 0%, 0%);
-    }
-
+    $C-contrast: if(sass($colorKey == 'light'): hsl(0, 0%, 0%); else: hsl(0, 0%, 100%));
     $C-hue: $colorValue;
     $C-accent: $colorValue;
 
