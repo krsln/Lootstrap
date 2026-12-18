@@ -16,7 +16,122 @@
         <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
         <div class="Col-12 Col-lg-10 Col-md-9">
 
-            TODO
+            <div class="Card Card-body">
+                <h4 class="Card-title Border-bottom">Shadows</h4>
+                <p>Add or remove shadows to elements with box-shadow utilities.</p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    For light design and bright compositions use standard shadows. To apply a shadow to an element
+                    simply add one of the
+                    following classes to it.
+                </p>
+
+                <div class="Example-content Text-center">
+
+                    <div class="Ex-sq Shadow Shadow-0">.Shadow-0 <br>(No shadow)</div>
+                    <div class="Ex-sq Shadow">.Shadow</div>
+                    <div class="Ex-sq Shadow-2">.Shadow-2</div>
+                    <div class="Ex-sq Shadow-3">.Shadow-3</div>
+                    <div class="Ex-sq Shadow-4">.Shadow-4</div>
+                    <div class="Ex-sq Shadow-5">.Shadow-5</div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="Shadow Shadow-0">.Shadow-0 (No shadow)</div>
+    <div class="Shadow">.Shadow</div>
+    <div class="Shadow-2">.Shadow-2</div>
+    <div class="Shadow-3">.Shadow-3</div>
+    <div class="Shadow-4">.Shadow-4</div>
+    <div class="Shadow-5">.Shadow-5</div>
+                    </textarea>
+                </label>
+
+
+                <h5 class="MT-5">Inner shadow</h5>
+                <p>
+                    Use the <code>.Shadow-inner</code> utility to apply a subtle inset box shadow to an element.
+                    This can be useful for things like form controls or wells.
+                </p>
+
+                <div class="Example-content Text-center">
+
+                    <div class="Ex-rect Shadow-inner">.Shadow-inner</div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+      <div class="Shadow-inner">.Shadow-inner</div>
+                    </textarea>
+                </label>
+
+
+                <h5 class="MT-5">Shadow hover effect</h5>
+                <p>
+                    By adding <code>.Shadow-hover</code> class to the element you can apply a shadow hover effect.
+                </p>
+
+                <div class="Example-content Text-center">
+
+                    <img class="W-50 M-4 Rounded Rounded-2 Shadow-hover"
+                         src="https://source.unsplash.com/random/960x400?sig=1" alt="Random Image"/>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+      <img class="W-50 M-4 Rounded Rounded-2 Shadow-hover"
+           src="https://source.unsplash.com/random/960x400?sig=1" alt="Random Image"/>
+                    </textarea>
+                </label>
+
+
+                <h4 class="MT-5">Sass</h4>
+
+                <h5 class="MT-5">Variables</h5>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="22">
+$Shadow-color: var(--#{$Prefix}shadow-hsl, #{0, 0%, 0%});
+
+$Shadow-1-inner: inset 0 1px 3px hsla($Shadow-color, 0.12), inset 0 1px 2px hsla($Shadow-color, 0.24);
+$Shadow-1: 0 1px 3px hsla($Shadow-color, 0.12), 0 1px 2px hsla($Shadow-color, 0.24);
+$Shadow-2: 0 3px 6px hsla($Shadow-color, 0.15), 0 3px 6px hsla($Shadow-color, 0.24);
+$Shadow-3: 0 9px 21px hsla($Shadow-color, 0.18), 0 6px 6px hsla($Shadow-color, 0.24);
+$Shadow-4: 0 12px 27px hsla($Shadow-color, 0.24), 0 9px 9px hsla($Shadow-color, 0.21);
+$Shadow-5: 0 18px 36px hsla($Shadow-color, 0.32), 0 15px 12px hsla($Shadow-color, 0.21);
+
+$Shadow: $Shadow-1;
+$Shadow-inner: $Shadow-1-inner;
+
+$Shadow-map: (
+        inner: $Shadow-inner,
+        null: $Shadow,
+        0: none,
+        1: $Shadow-1,
+        2 : $Shadow-2,
+        3 : $Shadow-3,
+        4 : $Shadow-4,
+        5 : $Shadow-5,
+);
+                    </textarea>
+                </label>
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Shadow utilities are declared in our utilities API in <code>Utils/_utilities.scss</code>.</p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="7">
+$utilities: (
+        "Shadow": (
+                Class: Shadow, Properties: box-shadow, Important: true, Values: $Shadow-map
+        ),
+        "Shadow-hover": (
+                Class: Shadow, Properties: box-shadow, Important: true, Pseudo:hover, Values: (null: $Shadow)
+        ),
+                    </textarea>
+                </label>
+
+            </div>
+
 
         </div>
     </div>

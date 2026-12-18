@@ -16,7 +16,375 @@
         <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
         <div class="Col-12 Col-lg-10 Col-md-9">
 
-            TODO
+            <div class="Card Card-body">
+                <h4 class="Card-title Border-bottom">Spacing</h4>
+                <p>
+                    Lootstrap includes a wide range of shorthand responsive margin, padding, and gap utility classes to
+                    modify an
+                    element’s appearance.
+                </p>
+
+                <h5 class="MT-5">How it works</h5>
+                <p>
+                    Assign responsive-friendly <code>margin</code> or <code>padding</code> values to an element or
+                    a subset of its sides with shorthand classes. Includes support for individual properties, all
+                    properties, and vertical and horizontal properties. Classes are built from a default Sass map
+                    ranging from <code>.25rem</code> to <code>3rem</code>.
+                </p>
+                <p>
+                    <strong>Note:</strong> <br>
+                    If you want to add <strong>margin to the left side</strong> you must use the class <code>MS-*</code>
+                    (margin start)
+                    instead of <code>ML-*</code> (margin left).
+                </p>
+                <p class="MB-5">
+                    Likewise for the <strong>margin on the right</strong>: you have to use the class <code>ME-*</code>
+                    (margin end)
+                    instead of <code>MR-*</code> (margin right).
+                </p>
+                <p>Below is an example using classes for the <strong>right margin</strong> with a visual representation
+                    of their
+                    sizes. The same sizes apply to all directions (left, right, top, bottom) and for both margins and
+                    padding.</p>
+                <table class="Table">
+                    <thead>
+                    <tr>
+                        <th scope="col">Class name</th>
+                        <th scope="col">Size</th>
+                        <th scope="col">Visual representation</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>.ME-1</code></td>
+                        <td>0.25rem</td>
+                        <td>
+                            <div class="Bg-info PY-2" style="width: 0.25rem"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>.ME-2</code></td>
+                        <td>0.5rem</td>
+                        <td>
+                            <div class="Bg-info PY-2" style="width: 0.5rem"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>.ME-3</code></td>
+                        <td>1rem</td>
+                        <td>
+                            <div class="Bg-info PY-2" style="width: 1rem"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>.ME-4</code></td>
+                        <td>1.5rem</td>
+                        <td>
+                            <div class="Bg-info PY-2" style="width: 1.5rem"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>.ME-5</code></td>
+                        <td>3rem</td>
+                        <td>
+                            <div class="Bg-info PY-2" style="width: 3rem"></div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <h5 class="MT-5">Notation</h5>
+                <p>
+                    Spacing utilities that apply to all breakpoints, from <code>xs</code> to <code>xxl</code>,
+                    have no breakpoint abbreviation in them. This is because those classes are applied from
+                    <code>min-width: 0</code> and up, and thus are not bound by a media query. The remaining
+                    breakpoints, however, do include a breakpoint abbreviation.
+                </p>
+
+                <p>
+                    The classes are named using the format <code>{property}{sides}-{size}</code> for
+                    <code>xs</code> and <code>{property}{sides}-{breakpoint}-{size}</code> for
+                    <code>sm</code>,
+                    <code>md</code>, <code>lg</code>, <code>xl</code>, and <code>xxl</code>.
+                </p>
+
+                <p>Where <em>property</em> is one of:</p>
+
+                <ul>
+                    <li><code>M</code> - for classes that set <code>margin</code></li>
+                    <li><code>P</code> - for classes that set <code>padding</code></li>
+                </ul>
+
+                <p>Where <em>sides</em> is one of:</p>
+
+                <ul>
+                    <li>
+                        <code>T</code> - for classes that set <code>margin-top</code> or
+                        <code>padding-top</code>
+                    </li>
+                    <li>
+                        <code>B</code> - for classes that set <code>margin-bottom</code> or
+                        <code>padding-bottom</code>
+                    </li>
+                    <li>
+                        <code>S</code> - (start) for classes that set <code>margin-left</code> or
+                        <code>padding-left</code>
+                    </li>
+                    <li>
+                        <code>E</code> - (end) for classes that set <code>margin-right</code> or
+                        <code>padding-right</code>
+                    </li>
+                    <li>
+                        <code>X</code> - for classes that set both <code>*-left</code> and
+                        <code>*-right</code>
+                    </li>
+                    <li>
+                        <code>Y</code> - for classes that set both <code>*-top</code> and
+                        <code>*-bottom</code>
+                    </li>
+                    <li>
+                        blank - for classes that set a <code>margin</code> or <code>padding</code> on all 4 sides of
+                        the element
+                    </li>
+                </ul>
+
+                <p>Where <em>size</em> is one of:</p>
+
+                <ul>
+                    <li>
+                        <code>0</code> - for classes that eliminate the <code>margin</code> or
+                        <code>padding</code> by setting it to <code>0</code>
+                    </li>
+                    <li>
+                        <code>1</code> - (by default) for classes that set the <code>margin</code> or
+                        <code>padding</code> to <code>$spacer * .25</code>
+                    </li>
+                    <li>
+                        <code>2</code> - (by default) for classes that set the <code>margin</code> or
+                        <code>padding</code> to <code>$spacer * .5</code>
+                    </li>
+                    <li>
+                        <code>3</code> - (by default) for classes that set the <code>margin</code> or
+                        <code>padding</code> to <code>$spacer</code>
+                    </li>
+                    <li>
+                        <code>4</code> - (by default) for classes that set the <code>margin</code> or
+                        <code>padding</code> to <code>$spacer * 1.5</code>
+                    </li>
+                    <li>
+                        <code>5</code> - (by default) for classes that set the <code>margin</code> or
+                        <code>padding</code> to <code>$spacer * 3</code>
+                    </li>
+                    <li><code>auto</code> - for classes that set the <code>margin</code> to auto</li>
+                </ul>
+
+                <p>
+                    (You can add more sizes by adding entries to the <code>$spacers</code> Sass map variable.)
+                </p>
+
+                <h5 class="MT-5">Examples</h5>
+                <p>Here are some representative examples of these classes:</p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+.MT-0 {
+  margin-top: 0 !important;
+}
+
+.MS-1 {
+  margin-left: ($spacer * .25) !important;
+}
+
+.PX-2 {
+  padding-left: ($spacer * .5) !important;
+  padding-right: ($spacer * .5) !important;
+}
+
+.P-3 {
+  padding: $spacer !important;
+}
+                    </textarea>
+                </label>
+
+                <h5 class="MT-5">Horizontal centering</h5>
+
+                <div class="Example-content">
+
+                    <div class="MX-auto Bg-info" style="width: 200px">Centered element</div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="MX-auto Bg-info" style="width: 200px">Centered element</div>
+                    </textarea>
+                </label>
+
+
+                <h5 class="MT-5">Negative margin</h5>
+                <p>
+                    In CSS, <code>margin</code> properties can utilize negative values (<code>padding</code>
+                    cannot). These negative margins are <strong>enabled by default</strong>, but can be disabled
+                    in Sass by setting <code>$enable-negative-margins: false</code>.
+                </p>
+                <p>
+                    The syntax is nearly the same as the default, positive margin utilities, but with the
+                    addition of <code>n</code> before the requested size. Here’s an example class that’s the
+                    opposite of <code>.MT-1</code>:
+                </p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+.MT-n1 {
+  margin-top: -0.25rem !important;
+}
+                    </textarea>
+                </label>
+
+                <h5 class="MT-5">Gap</h5>
+                <p>
+                    When using <code>display: grid</code>, you can make use of <code>Gap</code> utilities on the
+                    parent grid container. This can save on having to add margin utilities to individual grid
+                    items (children of a <code>display: grid</code> container). Gap utilities are responsive by
+                    default, and are generated via our utilities API, based on the <code>$spacers</code> Sass
+                    map.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="D-grid Gap-3">
+                        <div class="P-2 Bg-light Border">Grid item 1</div>
+                        <div class="P-2 Bg-light Border">Grid item 2</div>
+                        <div class="P-2 Bg-light Border">Grid item 3</div>
+                    </div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="D-grid Gap-3">
+      <div class="P-2 Bg-light Border">Grid item 1</div>
+      <div class="P-2 Bg-light Border">Grid item 2</div>
+      <div class="P-2 Bg-light Border">Grid item 3</div>
+    </div>
+                    </textarea>
+                </label>
+
+
+                <h5 class="MT-5">Sass - Maps</h5>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+$enable-negative-margins: true;
+
+$Spacer: 1rem !default;
+$Spacers : (
+        0: 0,
+        1: ($Spacer * 0.25),
+        2: ($Spacer * 0.5),
+        3: ($Spacer * 1.00),
+        4: ($Spacer * 1.50),
+        5: ($Spacer * 3.00),
+);
+$Spacers-negative: if($enable-negative-margins, (
+        n1: ($Spacer * -0.25),
+        n2: ($Spacer * -0.5),
+        n3: ($Spacer * -1.00),
+        n4: ($Spacer * -1.50),
+        n5: ($Spacer * -3.00),
+), null) !default;
+                    </textarea>
+                </label>
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Spacing utilities are declared in our utilities API in <code>Utils/_spacing.scss</code>.</p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="25">
+$utilities-Spacing: (
+  // Margin
+        "M": (
+                Class: M, Properties: margin, Important: true, Responsive: true,
+                Values: map-merge($spacers-map, (auto: auto))
+        ),
+        "MX": (
+                Class: MX, Properties: margin-right margin-left, Important: true, Responsive: true,
+                Values: map-merge($spacers-map, (auto: auto))
+        ),
+        "MY": (
+                Class: MY, Properties: margin-top margin-bottom, Important: true, Responsive: true,
+                Values: map-merge($spacers-map, (auto: auto))
+        ),
+  // Margin directions
+        "M-top": (
+                Class: MT, Properties: margin-top, Important: true, Responsive: true,
+                Values: map-merge($spacers-map, (auto: auto))
+        ),
+        "M-end": (
+                Class: ME, Properties: margin-right, Important: true, Responsive: true,
+                Values: map-merge($spacers-map, (auto: auto))
+        ),
+        "M-bottom": (
+                Class: MB, Properties: margin-bottom, Important: true, Responsive: true,
+                Values: map-merge($spacers-map, (auto: auto))
+        ),
+        "M-start": (
+                Class: MS, Properties: margin-left, Important: true, Responsive: true,
+                Values: map-merge($spacers-map, (auto: auto))
+        ),
+  // Negative Margin
+        "Neg M": (
+                Class: M, Properties: margin, Important: true, Responsive: true, Values: $negative-spacers
+        ),
+        "Neg MX": (
+                Class: MX, Properties: margin-right margin-left, Important: true, Responsive: true, Values: $negative-spacers
+        ),
+        "Neg MY": (
+                Class: MY, Properties: margin-top margin-bottom, Important: true, Responsive: true, Values: $negative-spacers
+        ),
+  // Negative Margin directions
+        "Neg M-top": (
+                Class: MT, Properties: margin-top, Important: true, Responsive: true, Values: $negative-spacers
+        ),
+        "Neg M-end": (
+                Class: ME, Properties: margin-right, Important: true, Responsive: true, Values: $negative-spacers
+        ),
+        "Neg M-bottom": (
+                Class: MB, Properties: margin-bottom, Important: true, Responsive: true, Values: $negative-spacers
+        ),
+        "Neg M-start": (
+                Class: MS, Properties: margin-left, Important: true, Responsive: true, Values: $negative-spacers
+        ),
+  // Padding
+        "P": (
+                Class: P, Properties: padding, Important: true, Responsive: true, Values: $spacers-map
+        ),
+        "PX": (
+                Class: PX, Properties: padding-right padding-left, Important: true, Responsive: true, Values: $spacers-map
+        ),
+        "PY": (
+                Class: PY, Properties: padding-top padding-bottom, Important: true, Responsive: true, Values: $spacers-map
+        ),
+  // Padding directions
+        "P-top": (
+                Class: PT, Properties: padding-top, Important: true, Responsive: true, Values: $spacers-map
+        ),
+        "P-end": (
+                Class: PE, Properties: padding-right, Important: true, Responsive: true, Values: $spacers-map
+        ),
+        "P-bottom": (
+                Class: PB, Properties: padding-bottom, Important: true, Responsive: true, Values: $spacers-map
+        ),
+        "P-start": (
+                Class: PS, Properties: padding-left, Important: true, Responsive: true, Values: $spacers-map
+        ),
+  // Gap utility
+        "Gap": (
+                Class: Gap, Properties: gap, Important: true, Responsive: true, Values: $spacers-map
+        ),
+);
+
+@include Utilities($utilities-Spacing);
+                    </textarea>
+                </label>
+
+
+            </div>
+
 
         </div>
     </div>
