@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Colors</title>
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body">
+                <h4 class="Card-title Border-bottom">Foreground colors</h4>
+                <p></p>
+
+                <h5 class="MT-5">Text</h5>
+                <p> Colorize text with color utilities. </p>
+
+                <div class="Example-content Text-center">
+
+                    <p class="P-2 MB-2 Fg-primary">.Fg-primary</p>
+                    <p class="P-2 MB-2 Fg-secondary">.Fg-secondary</p>
+                    <p class="P-2 MB-2 Fg-success">.Fg-success</p>
+                    <p class="P-2 MB-2 Fg-danger">.Fg-danger</p>
+                    <p class="P-2 MB-2 Fg-warning Bg-dark">.Fg-warning</p>
+                    <p class="P-2 MB-2 Fg-info Bg-dark">.Fg-info</p>
+                    <p class="P-2 MB-2 Fg-light Bg-dark">.Fg-light</p>
+                    <p class="P-2 MB-2 Fg-dark">.Fg-dark</p>
+                    <p class="P-2 MB-2 Fg-body">.Fg-body</p>
+                    <p class="P-2 MB-2 Fg-muted">.Fg-muted</p>
+                    <p class="P-2 MB-2 Fg-white Bg-dark">.Fg-white</p>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+                        <p class="P-2 MB-2 Fg-primary">.Fg-primary</p>
+                        <p class="P-2 MB-2 Fg-secondary">.Fg-secondary</p>
+                        <p class="P-2 MB-2 Fg-success">.Fg-success</p>
+                        <p class="P-2 MB-2 Fg-danger">.Fg-danger</p>
+                        <p class="P-2 MB-2 Fg-warning Bg-dark">.Fg-warning</p>
+                        <p class="P-2 MB-2 Fg-info Bg-dark">.Fg-info</p>
+                        <p class="P-2 MB-2 Fg-light Bg-dark">.Fg-light</p>
+                        <p class="P-2 MB-2 Fg-dark">.Fg-dark</p>
+                        <p class="P-2 MB-2 Fg-body">.Fg-body</p>
+                        <p class="P-2 MB-2 Fg-muted">.Fg-muted</p>
+                        <p class="P-2 MB-2 Fg-white Bg-dark">.Fg-white</p>
+                    </textarea>
+                </label>
+
+                <h4 class="MT-5">Opacity (alpha)</h4>
+                <p>
+                    Text color utilities are generated with Sass using CSS variables.
+                    This allows for real-time color changes without compilation and dynamic alpha transparency changes.
+                </p>
+                <h5 class="MT-5">How it works</h5>
+                <p>
+                    Consider our default <code>.Fg-primary</code> utility.
+                </p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+              .Fg-primary {
+                color: hsla(217deg, 96%, 52%, var(--ls-text-alpha, 1)) !important;
+              }
+                    </textarea>
+                </label>
+
+                <h5 class="MT-5">Example</h5>
+                <p>To change that opacity, override --ls-text-alpha via custom styles or inline styles. </p>
+
+                <div class="Card Card-body Text-center">
+
+                    <div class="Fg-primary">This is default primary text</div>
+                    <div class="Fg-primary" style="--ls-text-alpha: .5;">This is 50% opacity primary text</div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+                <div class="Fg-primary">This is default primary text</div>
+                <div class="Fg-primary" style="--ls-text-alpha: .5;">This is 50% opacity primary text</div>
+                    </textarea>
+                </label>
+
+
+                <p>
+                    Or, choose from any of the <code>.Fg-alpha</code> utilities:
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Fg-primary">This is default primary text</div>
+                    <div class="Fg-primary Fg-alpha-75">This is 75% opacity primary text</div>
+                    <div class="Fg-primary Fg-alpha-50">This is 50% opacity primary text</div>
+                    <div class="Fg-primary Fg-alpha-25">This is 25% opacity primary text</div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+                <div class="Fg-primary">This is default primary text</div>
+                <div class="Fg-primary Fg-alpha-75">This is 75% opacity primary text</div>
+                <div class="Fg-primary Fg-alpha-50">This is 50% opacity primary text</div>
+                <div class="Fg-primary Fg-alpha-25">This is 25% opacity primary text</div>
+                    </textarea>
+                </label>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

@@ -39,6 +39,22 @@
                     <div class="Ex-rect Shadow Bg-night">Night (#121212)</div>
 
                 </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+$Theme-colors: (
+        "primary" : $Primary,
+        "secondary" : $Secondary,
+        "success" : $Success,
+        "info" : $Info,
+        "warning" : $Warning,
+        "danger" : $Danger, //"error" : $Danger,
+
+        "light" : $Light,
+        "dark" : $Dark,
+        "night" : $Night,
+) !default;
+                    </textarea>
+                </label>
 
 
                 <h5 class="MT-5">Background</h5>
@@ -58,6 +74,20 @@
                     <div class="Ex-rect Shadow Bg-transparent Fg-silver">.Bg-transparent</div>
 
                 </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="Shadow Bg-primary"></div>
+    <div class="Shadow Bg-secondary"></div>
+    <div class="Shadow Bg-success"></div>
+    <div class="Shadow Bg-danger"></div>
+    <div class="Shadow Bg-warning"></div>
+    <div class="Shadow Bg-info"></div>
+    <div class="Shadow Bg-light Fg-dark"></div>
+    <div class="Shadow Bg-dark"></div>
+    <div class="Shadow Bg-white Fg-dark"></div>
+    <div class="Shadow Bg-transparent Fg-silver"></div>
+                    </textarea>
+                </label>
 
 
                 <h5 class="MT-5">Custom Bg & Mask</h5>
@@ -76,6 +106,16 @@
                     </div>
 
                 </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="Bg-image F-red"
+         style="--ls-background: url('data:image/svg+xml;base64,...');">
+    </div>
+    <div class="Bg-mask Bg-red"
+         style="--ls-background: url('data:image/svg+xml;base64,+...');">
+    </div>
+                    </textarea>
+                </label>
 
 
                 <h5 class="MT-5">Background gradient</h5>
@@ -104,6 +144,18 @@
                     <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-dark Fg-white">.Bg-dark.Bg-gradient</div>
 
                 </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-primary Fg-white">.Bg-primary.Bg-gradient</div>
+    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-secondary Fg-white">.Bg-secondary.Bg-gradient</div>
+    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-success Fg-white">.Bg-success.Bg-gradient</div>
+    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-danger Fg-white">.Bg-danger.Bg-gradient</div>
+    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-warning Bg-dark">.Bg-warning.Bg-gradient</div>
+    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-info Bg-dark">.Bg-info.Bg-gradient</div>
+    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-light Fg-dark">.Bg-light.Bg-gradient</div>
+    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-dark Fg-white">.Bg-dark.Bg-gradient</div>
+                    </textarea>
+                </label>
 
 
                 <h5 class="MT-5">Pseudo bg colors</h5>
@@ -114,6 +166,12 @@
                     <span class="Ex-pseudo Ex-rect Shadow Bg-before Bg-pseudo-blue"></span>
 
                 </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <span class="Shadow Bg-after Bg-pseudo-red"></span>
+    <span class="Shadow Bg-before Bg-pseudo-blue"></span>
+                    </textarea>
+                </label>
 
 
                 <h5 class="MT-5">Opacity (alpha)</h5>
@@ -128,6 +186,16 @@
                     <div class="Ex-rect Bg-primary Bg-alpha-100 Fg-white"><span>.Bg-alpha-100</span></div>
 
                 </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="Bg-primary Bg-alpha-0"><span>.Bg-alpha-0</span></div>
+    <div class="Bg-primary Bg-alpha-5"><span>.Bg-alpha-5</span></div>
+    <div class="Bg-primary Bg-alpha-10"><span>.Bg-alpha-10</span></div>
+    <div class="Bg-primary Bg-alpha-30"><span>.Bg-alpha-30</span></div>
+    <div class="Bg-primary Bg-alpha-50"><span>.Bg-alpha-50</span></div>
+    <div class="Bg-primary Bg-alpha-100"><span>.Bg-alpha-100</span></div>
+                    </textarea>
+                </label>
 
 
                 <h5 class="MT-5">Lightness</h5>
@@ -172,6 +240,121 @@
                     </div>
 
                 </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+  <div class="Bg-red Bg-lightness-0"></div>
+  <div class="Bg-red Bg-lightness-50"></div>
+  <div class="Bg-red Bg-lightness-100"></div
+                    </textarea>
+                </label>
+
+
+                <h4 class="MT-5">Sass</h4>
+
+                <h5 class="MT-5">Variables</h5>
+                <p>Most color utilities are generated by our theme colors, reassigned from our generic color palette
+                    variables.</p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="9">
+$ls-2024-3-Primary    : hsl(250, 53%, 54%) !default; // #604cc8
+$ls-2024-3-Secondary  : hsl(219, 10%, 68%) !default; // #a5abb6
+$ls-2024-3-Success    : hsl(138, 62%, 29%) !default; // #1c7838
+$ls-2024-3-Danger     : hsl(356, 66%, 47%) !default; // #c72933
+$ls-2024-3-Warning    : hsl(42, 96%, 56%)  !default; // #fbba23
+$ls-2024-3-Info       : hsl(197, 74%, 57%) !default; // #40b5e2
+$ls-2024-3-Light      : hsl(220, 27%, 98%) !default; // #f9f9fb
+$ls-2024-3-Dark       : hsl(214, 8%, 16%)  !default; // #26282c
+$ls-2024-3-Night      : hsl(0, 0%, 7%)     !default; // #121212
+                    </textarea>
+                </label>
+
+                <h5 class="MT-5">Maps</h5>
+                <p>
+                    Theme colors are then put into a Sass map so we can loop over them to generate our utilities,
+                    component modifiers,
+                    and more.
+                </p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="11">
+$Theme-colors: (
+        "light" : $Light,
+        "dark" : $Dark,
+        "night" : $Night,
+        "primary" : $Primary,
+        "secondary" : $Secondary,
+        "success" : $Success,
+        "info" : $Info,
+        "warning" : $Warning,
+        "danger" : $Danger, //"error" : $Danger,
+) !default;
+                    </textarea>
+                </label>
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Color utilities are declared in our utilities API in <code>Utils/_color.scss</code>.</p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="20">
+$utilities-Colors: (
+  // New Approach
+  // Background Colors
+        "Bg": (
+                Class: Bg, Properties: background-color, Important: true, Values: $Bg-colors-hsla
+        ),
+  // Foreground | Text Colors
+        "Fg": (
+                Class: Fg, Properties: color, Important: true, Values: $Text-colors-hsla
+        ),
+  // Border Colors
+        "Bc": (
+                Class: Bc, Properties: border-color, Important: true, Values: $Border-colors-hsla
+        ),
+  // Pseudo Colors
+        "Bg-before-after": (
+                Class: Bg, Properties: background-color, Pseudo: before after, Important: true,
+                Values: (null: var(--#{$Prefix}bg-color))
+        ),
+        "Bg-pseudo": (
+                Class: Bg-pseudo, Properties: --#{$Prefix}bg-color, Values: $Bg-colors-hsla
+        ),
+        "Bc-before-after": (
+                Class: Bc, Properties: border-color, Pseudo: before after, Important: true,
+                Values: (null: var(--#{$Prefix}bc-color))
+        ),
+        "Bc-pseudo": (
+                Class: Bc-pseudo, Properties: --#{$Prefix}bc-color, Values: $Border-colors-hsla
+        ),
+  // Border
+        "Bc-top": (
+                Class: Bc-top, Properties: border-top-color, Important: true, Values: $Border-colors-hsla
+        ),
+        "Bc-right": (
+                Class: Bc-right, Properties: border-right-color, Important: true, Values: $Border-colors-hsla
+        ),
+        "Bc-bottom": (
+                Class: Bc-bottom, Properties: border-bottom-color, Important: true, Values: $Border-colors-hsla
+        ),
+        "Bc-left": (
+                Class: Bc-left, Properties: border-left-color, Important: true, Values: $Border-colors-hsla
+        ),
+  // Alpha
+        "Bg-alpha": (
+                Class: Bg-alpha, Properties: --#{$Prefix}bg-alpha, Values: $Color-alpha-map
+        ),
+        "Fg-alpha": (
+                Class: Fg-alpha, Properties: --#{$Prefix}text-alpha, Values: (25: .25, 50: .5, 75: .75, 100: 1)
+        ),
+        "Bc-alpha": (
+                Class: Bc-alpha, Properties: --#{$Prefix}border-alpha, Values: (25: .25, 50: .5, 75: .75, 100: 1)
+        ),
+  // lightness
+        "Bg-lightness": (
+                Class: Bg-lightness, Properties: --#{$Prefix}bg-lightness, Values: $Color-lightness-map
+        ),
+);
+
+@include Utilities($utilities-Colors);
+                    </textarea>
+                </label>
 
 
             </div>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Display</title>
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body">
+                <h4 class="Card-title Border-bottom">Display</h4>
+                <p>
+                    Quickly and responsively toggle the display value of components and more with our display utilities.
+                    Includes support for some of the more common values, as well as some extras for controlling display
+                    when printing.
+                </p>
+
+                <h5 class="MT-5">How it works</h5>
+                <p>
+                    Change the value of the
+                    <a rel="nofollow" target="_blank"
+                       href="https://developer.mozilla.org/en-US/docs/Web/CSS/display"><code>display</code> property</a>
+                    with our responsive display utility classes. We purposely support only a subset of all
+                    possible values for <code>display</code>. Classes can be combined for various effects as you
+                    need.
+                </p>
+                <div class="Example-content D-flex Justify-content-center">
+
+                    <div class="Card Card-body" style="max-width: 250px">
+                        <div>
+                            Use bootstrap class for
+                            <span class="D-inline Bg-info">display: inline</span>
+                            to wrap the text inside the element to normally.
+
+                            While using the property <span class="D-inline-block Bg-info">display: inline-block</span>
+                            will wrap the element to prevent the text inside from extending beyond its parent.
+
+                            Lastly, using the property <span class="D-block Bg-info">display: block</span>
+                            will put the element on it's own line and fill its parent.
+                        </div>
+                    </div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div>
+      Use bootstrap class for
+      <span class="D-inline Bg-info">display: inline</span>
+      to wrap the text inside the element to normally.
+
+      While using the property <span class="D-inline-block">display: inline-block</span>
+      will wrap the element to prevent the text inside from extending beyond its parent.
+
+      Lastly, using the property <span class="D-block">display: block</span>
+      will put the element on it's own line and fill its parent.
+    </div>
+                    </textarea>
+                </label>
+
+
+                <h5 class="MT-5">Notation</h5>
+                <p>
+                    Display utility classes that apply to all
+                    <a href="/Lootstrap/Layout/Breakpoints/">breakpoints</a>, from <code>xs</code> to
+                    <code>xxl</code>, have no breakpoint abbreviation in them. This is because those classes are
+                    applied from <code>min-width: 0;</code> and up, and thus are not bound by a media query. The
+                    remaining breakpoints, however, do include a breakpoint abbreviation.
+                </p>
+
+                <p>As such, the classes are named using the format:</p>
+
+                <ul>
+                    <li><code>.D-{value}</code> for <code>xs</code></li>
+                    <li>
+                        <code>.D-{breakpoint}-{value}</code> for <code>sm</code>, <code>md</code>,
+                        <code>lg</code>,
+                        <code>xl</code>, and <code>xxl</code>.
+                    </li>
+                </ul>
+
+                <p>Where <em>value</em> is one of:</p>
+
+                <ul>
+                    <li><code>none</code></li>
+                    <li><code>inline</code></li>
+                    <li><code>inline-block</code></li>
+                    <li><code>block</code></li>
+                    <li><code>grid</code></li>
+                    <li><code>table</code></li>
+                    <li><code>table-cell</code></li>
+                    <li><code>table-row</code></li>
+                    <li><code>flex</code></li>
+                    <li><code>inline-flex</code></li>
+                </ul>
+
+                <p>
+                    The display values can be altered by changing the
+                    <code>$displays</code> variable and recompiling the SCSS.
+                </p>
+
+                <p>
+                    The media queries affect screen widths with the given breakpoint
+                    <em>or larger</em>. For example, <code>.D-lg-none</code> sets <code>display: none;</code> on
+                    both <code>lg</code>, <code>xl</code>, and <code>xxl</code> screens.
+                </p>
+
+                <h5 class="MT-5">Examples</h5>
+                <p>Use <code>D-inline</code> to make an element generate one or more boxes of an inline element, where
+                    height and
+                    width properties will have no effect.</p>
+
+                <div class="Example-content">
+
+                    <div class="D-inline P-2 Bg-primary Fg-white">D-inline</div>
+                    <div class="D-inline P-2 Bg-dark Fg-white">D-inline</div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="D-inline P-2 Bg-primary Fg-white">D-inline</div>
+    <div class="D-inline P-2 Bg-dark Fg-white">D-inline</div>
+                    </textarea>
+                </label>
+
+
+                <p>
+                    Use <code>D-block</code> to make element generate a box starting on a new line, taking up the entire
+                    width of the
+                    parent element.
+                </p>
+
+                <div class="Example-content">
+
+                    <span class="D-block P-2 Bg-primary Fg-white">D-block</span>
+                    <span class="D-block P-2 Bg-dark Fg-white">D-block</span>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <span class="D-block P-2 Bg-primary Fg-white">D-block</span>
+    <span class="D-block P-2 Bg-dark Fg-white">D-block</span>
+                    </textarea>
+                </label>
+
+
+                <h5 class="MT-5">Hiding elements</h5>
+                <p>
+                    For faster mobile-friendly development, use responsive display classes for showing and hiding
+                    elements by device. Avoid creating entirely different versions of the same site, instead hide
+                    elements responsively for each screen size.
+                </p>
+                <p>
+                    To hide elements simply use the <code>.D-none</code> class or one of the
+                    <code>.D-{sm,md,lg,xl,xxl}-none</code> classes for any responsive screen variation.
+                </p>
+                <p>
+                    To show an element only on a given interval of screen sizes you can combine one
+                    <code>.D-*-none</code> class with a <code>.D-*-*</code> class, for example
+                    <code>.D-none .D-md-block .D-xl-none .D-xxl-none</code> will hide the element for all screen
+                    sizes except on medium and large devices.
+                </p>
+                <table class="Table Table-striped">
+                    <thead>
+                    <tr>
+                        <th>Screen size</th>
+                        <th>Class</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Hidden on all</td>
+                        <td><code>.D-none</code></td>
+                    </tr>
+                    <tr>
+                        <td>Hidden only on xs</td>
+                        <td><code>.D-none .D-sm-block</code></td>
+                    </tr>
+                    <tr>
+                        <td>Hidden only on sm</td>
+                        <td><code>.D-sm-none .D-md-block</code></td>
+                    </tr>
+                    <tr>
+                        <td>Hidden only on md</td>
+                        <td><code>.D-md-none .D-lg-block</code></td>
+                    </tr>
+                    <tr>
+                        <td>Hidden only on lg</td>
+                        <td><code>.D-lg-none .D-xl-block</code></td>
+                    </tr>
+                    <tr>
+                        <td>Hidden only on xl</td>
+                        <td><code>.D-xl-none</code></td>
+                    </tr>
+                    <tr>
+                        <td>Hidden only on xxl</td>
+                        <td><code>.D-xxl-none</code></td>
+                    </tr>
+                    <tr>
+                        <td>Visible on all</td>
+                        <td><code>.D-block</code></td>
+                    </tr>
+                    <tr>
+                        <td>Visible only on xs</td>
+                        <td><code>.D-block .D-sm-none</code></td>
+                    </tr>
+                    <tr>
+                        <td>Visible only on sm</td>
+                        <td><code>.D-none .D-sm-block .D-md-none</code></td>
+                    </tr>
+                    <tr>
+                        <td>Visible only on md</td>
+                        <td><code>.D-none .D-md-block .D-lg-none</code></td>
+                    </tr>
+                    <tr>
+                        <td>Visible only on lg</td>
+                        <td><code>.D-none .D-lg-block .D-xl-none</code></td>
+                    </tr>
+                    <tr>
+                        <td>Visible only on xl</td>
+                        <td><code>.D-none .D-xl-block .D-xxl-none</code></td>
+                    </tr>
+                    <tr>
+                        <td>Visible only on xxl</td>
+                        <td><code>.D-none .D-xxl-block</code></td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="Example-content Text-center">
+
+                    <div class="D-lg-none">hide on lg and wider screens</div>
+                    <div class="D-none D-lg-block">hide on screens smaller than lg</div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="D-lg-none">hide on lg and wider screens</div>
+    <div class="D-none D-lg-block">hide on screens smaller than lg</div>
+                    </textarea>
+                </label>
+
+
+                <h5 class="MT-5">Display in print</h5>
+                <p>
+                    Change the <code>display</code> value of elements when printing with our print display utility
+                    classes. Includes support for the same <code>display</code> values as our responsive
+                    <code>.D-*</code> utilities.
+                </p>
+                <ul>
+                    <li><code>.D-print-none</code></li>
+                    <li><code>.D-print-inline</code></li>
+                    <li><code>.D-print-inline-block</code></li>
+                    <li><code>.D-print-block</code></li>
+                    <li><code>.D-print-grid</code></li>
+                    <li><code>.D-print-table</code></li>
+                    <li><code>.D-print-table-row</code></li>
+                    <li><code>.D-print-table-cell</code></li>
+                    <li><code>.D-print-flex</code></li>
+                    <li><code>.D-print-inline-flex</code></li>
+                </ul>
+                <p>The print and display classes can be combined.</p>
+
+                <div class="Example-content Text-center">
+
+                    <div class="D-print-none">Screen Only (Hide on print only)</div>
+                    <div class="D-none D-print-block">Print Only (Hide on screen only)</div>
+                    <div class="D-none D-lg-block D-print-block">Hide up to large on screen, but always show on print
+                    </div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="D-print-none">Screen Only (Hide on print only)</div>
+    <div class="D-none D-print-block">Print Only (Hide on screen only)</div>
+    <div class="D-none D-lg-block D-print-block">Hide up to large on screen, but always show on print</div>
+                    </textarea>
+                </label>
+
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Display utilities are declared in our utilities API in <code>Utils/_utilities.scss</code>.</p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="6">
+$utilities: (
+        "Display": (
+                Class: D, Properties: display,
+                Important: true, Responsive: true, Print: true,
+                Values: inline inline-block block grid table table-row table-cell flex inline-flex none
+        ),
+                    </textarea>
+                </label>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

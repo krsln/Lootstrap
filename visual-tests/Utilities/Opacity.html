@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Opacity</title>
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body">
+                <h4 class="Card-title Border-bottom">Opacity</h4>
+                <p>
+                    The <code>Opacity</code> property sets the opacity level for an element. <br>
+                    The opacity level describes the transparency level, where <code>1</code> is not transparent at all,
+                    <code>.5</code>
+                    is 50% visible, and
+                    <code>0</code> is completely transparent.
+                </p>
+
+                <p>
+                    Set the <code>Opacity</code> of an element using <code>.Opacity-/value/</code> utilities.
+                </p>
+
+                <div class="Example-content Text-center Fg-white">
+
+                    <div class="Ex-rect Shadow Bg-primary Opacity-100"><span>100%</span></div>
+                    <div class="Ex-rect Shadow Bg-primary Opacity-75"><span>75%</span></div>
+                    <div class="Ex-rect Shadow Bg-primary Opacity-50"><span>50%</span></div>
+                    <div class="Ex-rect Shadow Bg-primary Opacity-60"><span>60%</span></div>
+                    <div class="Ex-rect Shadow Bg-primary Opacity-40"><span>40%</span></div>
+                    <div class="Ex-rect Shadow Bg-primary Opacity-20"><span>20%</span></div>
+
+                </div>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="3">
+    <div class="Shadow Bg-primary Opacity-100"><span>100%</span></div>
+    <div class="Shadow Bg-primary Opacity-75"><span>75%</span></div>
+    <div class="Shadow Bg-primary Opacity-50"><span>50%</span></div>
+    <div class="Shadow Bg-primary Opacity-60"><span>60%</span></div>
+    <div class="Shadow Bg-primary Opacity-40"><span>40%</span></div>
+    <div class="Shadow Bg-primary Opacity-20"><span>20%</span></div>
+                    </textarea>
+                </label>
+
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Opacity utilities are declared in our utilities API in <code>Utils/_utilities.scss</code>.</p>
+                <label class="Form-label">
+                    <textarea class="Form-control" rows="6">
+$utilities: (
+        "Opacity": (Class: Opacity, Properties: opacity, Important: true,
+                Values: (
+                        0: 0, 5: 0.05, 10: 0.1, 15: 0.15, 20: 0.2, 25: 0.25, 30: 0.3, 35: 0.35, 40: 0.4, 45: 0.45, 50: 0.5,
+                        55: 0.55, 60: 0.6, 65: 0.65, 70: 0.7, 75: 0.75, 80: 0.8, 85: 0.85, 90: 0.9, 95: 0.95, 100: 1,
+                ),),
+                    </textarea>
+                </label>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
