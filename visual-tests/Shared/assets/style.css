@@ -1,3 +1,5 @@
+@import url("./css/prism-custom.css");
+
 .Ex-sq, .Ex-rect, .Ex-pseudo {
     position: relative;
     display: inline-flex;

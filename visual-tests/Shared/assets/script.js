@@ -1,4 +1,8 @@
-const BaseURL = `${window.location.origin}/Lootstrap/tests/`;
+// Prism.js
+const prismScript = document.createElement('script');
+prismScript.src = new URL('./js/prism-init.js', document.currentScript.src).href;
+document.body.appendChild(prismScript);
+
 
 function SetBaseURL(container, baseURL) {
     container.querySelectorAll("[href], [src]").forEach(element => {
