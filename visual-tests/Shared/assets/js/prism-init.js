@@ -36,6 +36,41 @@
             }
         );
 
+// Convert plain-text code blocks.
+        document.querySelectorAll('script[type="text/plain"][class*="language-"]').forEach(source => {
+            const pre = document.createElement('pre');
+            const code = document.createElement('code');
+
+            // pre.className = 'line-numbers';
+            code.className = source.className;
+
+            // Get source content.
+            let content = source.textContent
+                .replace(/^\r?\n/, '')
+                .replace(/\r?\n[ \t]*$/, '');
+
+            // Calculate common indentation.
+            const lines = content.split(/\r?\n/);
+
+            const indents = lines
+                .filter(line => line.trim().length > 0)
+                .map(line => line.match(/^[ \t]*/)[0].length);
+
+            const minIndent = indents.length
+                ? Math.min(...indents)
+                : 0;
+
+            // Remove common indentation.
+            content = lines
+                .map(line => line.slice(minIndent))
+                .join('\n');
+
+            code.textContent = content;
+
+            pre.appendChild(code);
+            source.replaceWith(pre);
+        });
+
         // Remove structural whitespace from code blocks.
         document.querySelectorAll('pre > code').forEach(code => {
             code.textContent = code.textContent

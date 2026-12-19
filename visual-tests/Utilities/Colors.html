@@ -38,21 +38,19 @@
                     <p class="P-2 MB-2 Fg-white Bg-dark">.Fg-white</p>
 
                 </div>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-                        <p class="P-2 MB-2 Fg-primary">.Fg-primary</p>
-                        <p class="P-2 MB-2 Fg-secondary">.Fg-secondary</p>
-                        <p class="P-2 MB-2 Fg-success">.Fg-success</p>
-                        <p class="P-2 MB-2 Fg-danger">.Fg-danger</p>
-                        <p class="P-2 MB-2 Fg-warning Bg-dark">.Fg-warning</p>
-                        <p class="P-2 MB-2 Fg-info Bg-dark">.Fg-info</p>
-                        <p class="P-2 MB-2 Fg-light Bg-dark">.Fg-light</p>
-                        <p class="P-2 MB-2 Fg-dark">.Fg-dark</p>
-                        <p class="P-2 MB-2 Fg-body">.Fg-body</p>
-                        <p class="P-2 MB-2 Fg-muted">.Fg-muted</p>
-                        <p class="P-2 MB-2 Fg-white Bg-dark">.Fg-white</p>
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-markup">
+                    <p class="P-2 MB-2 Fg-primary">.Fg-primary</p>
+                    <p class="P-2 MB-2 Fg-secondary">.Fg-secondary</p>
+                    <p class="P-2 MB-2 Fg-success">.Fg-success</p>
+                    <p class="P-2 MB-2 Fg-danger">.Fg-danger</p>
+                    <p class="P-2 MB-2 Fg-warning Bg-dark">.Fg-warning</p>
+                    <p class="P-2 MB-2 Fg-info Bg-dark">.Fg-info</p>
+                    <p class="P-2 MB-2 Fg-light Bg-dark">.Fg-light</p>
+                    <p class="P-2 MB-2 Fg-dark">.Fg-dark</p>
+                    <p class="P-2 MB-2 Fg-body">.Fg-body</p>
+                    <p class="P-2 MB-2 Fg-muted">.Fg-muted</p>
+                    <p class="P-2 MB-2 Fg-white Bg-dark">.Fg-white</p>
+                </script>
 
                 <h4 class="MT-5">Opacity (alpha)</h4>
                 <p>
@@ -63,13 +61,11 @@
                 <p>
                     Consider our default <code>.Fg-primary</code> utility.
                 </p>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-              .Fg-primary {
-                color: hsla(217deg, 96%, 52%, var(--ls-text-alpha, 1)) !important;
-              }
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-scss">
+                    .Fg-primary {
+                      color: hsla(217deg, 96%, 52%, var(--ls-text-alpha, 1)) !important;
+                    }
+                </script>
 
                 <h5 class="MT-5">Example</h5>
                 <p>To change that opacity, override --ls-text-alpha via custom styles or inline styles. </p>
@@ -80,12 +76,10 @@
                     <div class="Fg-primary" style="--ls-text-alpha: .5;">This is 50% opacity primary text</div>
 
                 </div>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-                <div class="Fg-primary">This is default primary text</div>
-                <div class="Fg-primary" style="--ls-text-alpha: .5;">This is 50% opacity primary text</div>
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-markup">
+                    <div class="Fg-primary">This is default primary text</div>
+                    <div class="Fg-primary" style="--ls-text-alpha: .5;">This is 50% opacity primary text</div>
+                </script>
 
 
                 <p>
@@ -100,14 +94,12 @@
                     <div class="Fg-primary Fg-alpha-25">This is 25% opacity primary text</div>
 
                 </div>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-                <div class="Fg-primary">This is default primary text</div>
-                <div class="Fg-primary Fg-alpha-75">This is 75% opacity primary text</div>
-                <div class="Fg-primary Fg-alpha-50">This is 50% opacity primary text</div>
-                <div class="Fg-primary Fg-alpha-25">This is 25% opacity primary text</div>
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-markup">
+                    <div class="Fg-primary">This is default primary text</div>
+                    <div class="Fg-primary Fg-alpha-75">This is 75% opacity primary text</div>
+                    <div class="Fg-primary Fg-alpha-50">This is 50% opacity primary text</div>
+                    <div class="Fg-primary Fg-alpha-25">This is 25% opacity primary text</div>
+                </script>
 
             </div>
 

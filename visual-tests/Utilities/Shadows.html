@@ -37,16 +37,14 @@
                     <div class="Ex-sq Shadow-5">.Shadow-5</div>
 
                 </div>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-    <div class="Shadow Shadow-0">.Shadow-0 (No shadow)</div>
-    <div class="Shadow">.Shadow</div>
-    <div class="Shadow-2">.Shadow-2</div>
-    <div class="Shadow-3">.Shadow-3</div>
-    <div class="Shadow-4">.Shadow-4</div>
-    <div class="Shadow-5">.Shadow-5</div>
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-markup">
+                    <div class="Shadow Shadow-0">.Shadow-0 (No shadow)</div>
+                    <div class="Shadow">.Shadow</div>
+                    <div class="Shadow-2">.Shadow-2</div>
+                    <div class="Shadow-3">.Shadow-3</div>
+                    <div class="Shadow-4">.Shadow-4</div>
+                    <div class="Shadow-5">.Shadow-5</div>
+                </script>
 
 
                 <h5 class="MT-5">Inner shadow</h5>
@@ -60,11 +58,9 @@
                     <div class="Ex-rect Shadow-inner">.Shadow-inner</div>
 
                 </div>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-      <div class="Shadow-inner">.Shadow-inner</div>
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-markup">
+                    <div class="Shadow-inner">.Shadow-inner</div>
+                </script>
 
 
                 <h5 class="MT-5">Shadow hover effect</h5>
@@ -75,60 +71,54 @@
                 <div class="Example-content Text-center">
 
                     <img class="W-50 M-4 Rounded Rounded-2 Shadow-hover"
-                         src="https://source.unsplash.com/random/960x400?sig=1" alt="Random Image"/>
+                         src="https://picsum.photos/960/400?random=1" alt="Random Image"/>
 
                 </div>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-      <img class="W-50 M-4 Rounded Rounded-2 Shadow-hover"
-           src="https://source.unsplash.com/random/960x400?sig=1" alt="Random Image"/>
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-markup">
+                    <img class="W-50 M-4 Rounded Rounded-2 Shadow-hover"
+                         src="https://picsum.photos/960/400?random=1" alt="Random Image"/>
+                </script>
 
 
                 <h4 class="MT-5">Sass</h4>
 
                 <h5 class="MT-5">Variables</h5>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="22">
-$Shadow-color: var(--#{$Prefix}shadow-hsl, #{0, 0%, 0%});
+                <script type="text/plain" class="language-scss">
+                    $Shadow-color: var(--#{$Prefix}shadow-hsl, #{0, 0%, 0%});
 
-$Shadow-1-inner: inset 0 1px 3px hsla($Shadow-color, 0.12), inset 0 1px 2px hsla($Shadow-color, 0.24);
-$Shadow-1: 0 1px 3px hsla($Shadow-color, 0.12), 0 1px 2px hsla($Shadow-color, 0.24);
-$Shadow-2: 0 3px 6px hsla($Shadow-color, 0.15), 0 3px 6px hsla($Shadow-color, 0.24);
-$Shadow-3: 0 9px 21px hsla($Shadow-color, 0.18), 0 6px 6px hsla($Shadow-color, 0.24);
-$Shadow-4: 0 12px 27px hsla($Shadow-color, 0.24), 0 9px 9px hsla($Shadow-color, 0.21);
-$Shadow-5: 0 18px 36px hsla($Shadow-color, 0.32), 0 15px 12px hsla($Shadow-color, 0.21);
+                    $Shadow-1-inner: inset 0 1px 3px hsla($Shadow-color, 0.12), inset 0 1px 2px hsla($Shadow-color, 0.24);
+                    $Shadow-1: 0 1px 3px hsla($Shadow-color, 0.12), 0 1px 2px hsla($Shadow-color, 0.24);
+                    $Shadow-2: 0 3px 6px hsla($Shadow-color, 0.15), 0 3px 6px hsla($Shadow-color, 0.24);
+                    $Shadow-3: 0 9px 21px hsla($Shadow-color, 0.18), 0 6px 6px hsla($Shadow-color, 0.24);
+                    $Shadow-4: 0 12px 27px hsla($Shadow-color, 0.24), 0 9px 9px hsla($Shadow-color, 0.21);
+                    $Shadow-5: 0 18px 36px hsla($Shadow-color, 0.32), 0 15px 12px hsla($Shadow-color, 0.21);
 
-$Shadow: $Shadow-1;
-$Shadow-inner: $Shadow-1-inner;
+                    $Shadow: $Shadow-1;
+                    $Shadow-inner: $Shadow-1-inner;
 
-$Shadow-map: (
-        inner: $Shadow-inner,
-        null: $Shadow,
-        0: none,
-        1: $Shadow-1,
-        2 : $Shadow-2,
-        3 : $Shadow-3,
-        4 : $Shadow-4,
-        5 : $Shadow-5,
-);
-                    </textarea>
-                </label>
+                    $Shadow-map: (
+                            inner: $Shadow-inner,
+                            null: $Shadow,
+                            0: none,
+                            1: $Shadow-1,
+                            2 : $Shadow-2,
+                            3 : $Shadow-3,
+                            4 : $Shadow-4,
+                            5 : $Shadow-5,
+                    );
+                </script>
 
                 <h5 class="MT-5">Sass - Utilities API</h5>
                 <p>Shadow utilities are declared in our utilities API in <code>Utils/_utilities.scss</code>.</p>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="7">
-$utilities: (
-        "Shadow": (
-                Class: Shadow, Properties: box-shadow, Important: true, Values: $Shadow-map
-        ),
-        "Shadow-hover": (
-                Class: Shadow, Properties: box-shadow, Important: true, Pseudo:hover, Values: (null: $Shadow)
-        ),
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-scss">
+                    $utilities: (
+                            "Shadow": (
+                                    Class: Shadow, Properties: box-shadow, Important: true, Values: $Shadow-map
+                            ),
+                            "Shadow-hover": (
+                                    Class: Shadow, Properties: box-shadow, Important: true, Pseudo:hover, Values: (null: $Shadow)
+                            ),
+                </script>
 
             </div>
 

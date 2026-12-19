@@ -184,26 +184,24 @@
 
                 <h5 class="MT-5">Examples</h5>
                 <p>Here are some representative examples of these classes:</p>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-.MT-0 {
-  margin-top: 0 !important;
-}
+                <script type="text/plain" class="language-css">
+                    .MT-0 {
+                      margin-top: 0 !important;
+                    }
 
-.MS-1 {
-  margin-left: ($spacer * .25) !important;
-}
+                    .MS-1 {
+                      margin-left: ($spacer * .25) !important;
+                    }
 
-.PX-2 {
-  padding-left: ($spacer * .5) !important;
-  padding-right: ($spacer * .5) !important;
-}
+                    .PX-2 {
+                      padding-left: ($spacer * .5) !important;
+                      padding-right: ($spacer * .5) !important;
+                    }
 
-.P-3 {
-  padding: $spacer !important;
-}
-                    </textarea>
-                </label>
+                    .P-3 {
+                      padding: $spacer !important;
+                    }
+                </script>
 
                 <h5 class="MT-5">Horizontal centering</h5>
 
@@ -212,11 +210,9 @@
                     <div class="MX-auto Bg-info" style="width: 200px">Centered element</div>
 
                 </div>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-    <div class="MX-auto Bg-info" style="width: 200px">Centered element</div>
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-markup">
+                    <div class="MX-auto Bg-info" style="width: 200px">Centered element</div>
+                </script>
 
 
                 <h5 class="MT-5">Negative margin</h5>
@@ -230,13 +226,11 @@
                     addition of <code>n</code> before the requested size. Here’s an example class that’s the
                     opposite of <code>.MT-1</code>:
                 </p>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-.MT-n1 {
-  margin-top: -0.25rem !important;
-}
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-css">
+                    .MT-n1 {
+                      margin-top: -0.25rem !important;
+                    }
+                </script>
 
                 <h5 class="MT-5">Gap</h5>
                 <p>
@@ -256,131 +250,125 @@
                     </div>
 
                 </div>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-    <div class="D-grid Gap-3">
-      <div class="P-2 Bg-light Border">Grid item 1</div>
-      <div class="P-2 Bg-light Border">Grid item 2</div>
-      <div class="P-2 Bg-light Border">Grid item 3</div>
-    </div>
-                    </textarea>
-                </label>
+                <script type="text/plain" class="language-markup">
+                    <div class="D-grid Gap-3">
+                      <div class="P-2 Bg-light Border">Grid item 1</div>
+                      <div class="P-2 Bg-light Border">Grid item 2</div>
+                      <div class="P-2 Bg-light Border">Grid item 3</div>
+                    </div>
+                </script>
 
 
                 <h5 class="MT-5">Sass - Maps</h5>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="3">
-$enable-negative-margins: true;
+                <script type="text/plain" class="language-scss">
+                    $enable-negative-margins: true;
 
-$Spacer: 1rem !default;
-$Spacers : (
-        0: 0,
-        1: ($Spacer * 0.25),
-        2: ($Spacer * 0.5),
-        3: ($Spacer * 1.00),
-        4: ($Spacer * 1.50),
-        5: ($Spacer * 3.00),
-);
-$Spacers-negative: if($enable-negative-margins, (
-        n1: ($Spacer * -0.25),
-        n2: ($Spacer * -0.5),
-        n3: ($Spacer * -1.00),
-        n4: ($Spacer * -1.50),
-        n5: ($Spacer * -3.00),
-), null) !default;
-                    </textarea>
-                </label>
+                    $Spacer: 1rem !default;
+                    $Spacers : (
+                            0: 0,
+                            1: ($Spacer * 0.25),
+                            2: ($Spacer * 0.5),
+                            3: ($Spacer * 1.00),
+                            4: ($Spacer * 1.50),
+                            5: ($Spacer * 3.00),
+                    );
+                    $Spacers-negative: if($enable-negative-margins, (
+                            n1: ($Spacer * -0.25),
+                            n2: ($Spacer * -0.5),
+                            n3: ($Spacer * -1.00),
+                            n4: ($Spacer * -1.50),
+                            n5: ($Spacer * -3.00),
+                    ), null) !default;
+                </script>
 
                 <h5 class="MT-5">Sass - Utilities API</h5>
                 <p>Spacing utilities are declared in our utilities API in <code>Utils/_spacing.scss</code>.</p>
-                <label class="Form-label">
-                    <textarea class="Form-control" rows="25">
-$utilities-Spacing: (
-  // Margin
-        "M": (
-                Class: M, Properties: margin, Important: true, Responsive: true,
-                Values: map-merge($spacers-map, (auto: auto))
-        ),
-        "MX": (
-                Class: MX, Properties: margin-right margin-left, Important: true, Responsive: true,
-                Values: map-merge($spacers-map, (auto: auto))
-        ),
-        "MY": (
-                Class: MY, Properties: margin-top margin-bottom, Important: true, Responsive: true,
-                Values: map-merge($spacers-map, (auto: auto))
-        ),
-  // Margin directions
-        "M-top": (
-                Class: MT, Properties: margin-top, Important: true, Responsive: true,
-                Values: map-merge($spacers-map, (auto: auto))
-        ),
-        "M-end": (
-                Class: ME, Properties: margin-right, Important: true, Responsive: true,
-                Values: map-merge($spacers-map, (auto: auto))
-        ),
-        "M-bottom": (
-                Class: MB, Properties: margin-bottom, Important: true, Responsive: true,
-                Values: map-merge($spacers-map, (auto: auto))
-        ),
-        "M-start": (
-                Class: MS, Properties: margin-left, Important: true, Responsive: true,
-                Values: map-merge($spacers-map, (auto: auto))
-        ),
-  // Negative Margin
-        "Neg M": (
-                Class: M, Properties: margin, Important: true, Responsive: true, Values: $negative-spacers
-        ),
-        "Neg MX": (
-                Class: MX, Properties: margin-right margin-left, Important: true, Responsive: true, Values: $negative-spacers
-        ),
-        "Neg MY": (
-                Class: MY, Properties: margin-top margin-bottom, Important: true, Responsive: true, Values: $negative-spacers
-        ),
-  // Negative Margin directions
-        "Neg M-top": (
-                Class: MT, Properties: margin-top, Important: true, Responsive: true, Values: $negative-spacers
-        ),
-        "Neg M-end": (
-                Class: ME, Properties: margin-right, Important: true, Responsive: true, Values: $negative-spacers
-        ),
-        "Neg M-bottom": (
-                Class: MB, Properties: margin-bottom, Important: true, Responsive: true, Values: $negative-spacers
-        ),
-        "Neg M-start": (
-                Class: MS, Properties: margin-left, Important: true, Responsive: true, Values: $negative-spacers
-        ),
-  // Padding
-        "P": (
-                Class: P, Properties: padding, Important: true, Responsive: true, Values: $spacers-map
-        ),
-        "PX": (
-                Class: PX, Properties: padding-right padding-left, Important: true, Responsive: true, Values: $spacers-map
-        ),
-        "PY": (
-                Class: PY, Properties: padding-top padding-bottom, Important: true, Responsive: true, Values: $spacers-map
-        ),
-  // Padding directions
-        "P-top": (
-                Class: PT, Properties: padding-top, Important: true, Responsive: true, Values: $spacers-map
-        ),
-        "P-end": (
-                Class: PE, Properties: padding-right, Important: true, Responsive: true, Values: $spacers-map
-        ),
-        "P-bottom": (
-                Class: PB, Properties: padding-bottom, Important: true, Responsive: true, Values: $spacers-map
-        ),
-        "P-start": (
-                Class: PS, Properties: padding-left, Important: true, Responsive: true, Values: $spacers-map
-        ),
-  // Gap utility
-        "Gap": (
-                Class: Gap, Properties: gap, Important: true, Responsive: true, Values: $spacers-map
-        ),
-);
+                <script type="text/plain" class="language-scss">
+                    $utilities-Spacing: (
+                      // Margin
+                            "M": (
+                                    Class: M, Properties: margin, Important: true, Responsive: true,
+                                    Values: map-merge($spacers-map, (auto: auto))
+                            ),
+                            "MX": (
+                                    Class: MX, Properties: margin-right margin-left, Important: true, Responsive: true,
+                                    Values: map-merge($spacers-map, (auto: auto))
+                            ),
+                            "MY": (
+                                    Class: MY, Properties: margin-top margin-bottom, Important: true, Responsive: true,
+                                    Values: map-merge($spacers-map, (auto: auto))
+                            ),
+                      // Margin directions
+                            "M-top": (
+                                    Class: MT, Properties: margin-top, Important: true, Responsive: true,
+                                    Values: map-merge($spacers-map, (auto: auto))
+                            ),
+                            "M-end": (
+                                    Class: ME, Properties: margin-right, Important: true, Responsive: true,
+                                    Values: map-merge($spacers-map, (auto: auto))
+                            ),
+                            "M-bottom": (
+                                    Class: MB, Properties: margin-bottom, Important: true, Responsive: true,
+                                    Values: map-merge($spacers-map, (auto: auto))
+                            ),
+                            "M-start": (
+                                    Class: MS, Properties: margin-left, Important: true, Responsive: true,
+                                    Values: map-merge($spacers-map, (auto: auto))
+                            ),
+                      // Negative Margin
+                            "Neg M": (
+                                    Class: M, Properties: margin, Important: true, Responsive: true, Values: $negative-spacers
+                            ),
+                            "Neg MX": (
+                                    Class: MX, Properties: margin-right margin-left, Important: true, Responsive: true, Values: $negative-spacers
+                            ),
+                            "Neg MY": (
+                                    Class: MY, Properties: margin-top margin-bottom, Important: true, Responsive: true, Values: $negative-spacers
+                            ),
+                      // Negative Margin directions
+                            "Neg M-top": (
+                                    Class: MT, Properties: margin-top, Important: true, Responsive: true, Values: $negative-spacers
+                            ),
+                            "Neg M-end": (
+                                    Class: ME, Properties: margin-right, Important: true, Responsive: true, Values: $negative-spacers
+                            ),
+                            "Neg M-bottom": (
+                                    Class: MB, Properties: margin-bottom, Important: true, Responsive: true, Values: $negative-spacers
+                            ),
+                            "Neg M-start": (
+                                    Class: MS, Properties: margin-left, Important: true, Responsive: true, Values: $negative-spacers
+                            ),
+                      // Padding
+                            "P": (
+                                    Class: P, Properties: padding, Important: true, Responsive: true, Values: $spacers-map
+                            ),
+                            "PX": (
+                                    Class: PX, Properties: padding-right padding-left, Important: true, Responsive: true, Values: $spacers-map
+                            ),
+                            "PY": (
+                                    Class: PY, Properties: padding-top padding-bottom, Important: true, Responsive: true, Values: $spacers-map
+                            ),
+                      // Padding directions
+                            "P-top": (
+                                    Class: PT, Properties: padding-top, Important: true, Responsive: true, Values: $spacers-map
+                            ),
+                            "P-end": (
+                                    Class: PE, Properties: padding-right, Important: true, Responsive: true, Values: $spacers-map
+                            ),
+                            "P-bottom": (
+                                    Class: PB, Properties: padding-bottom, Important: true, Responsive: true, Values: $spacers-map
+                            ),
+                            "P-start": (
+                                    Class: PS, Properties: padding-left, Important: true, Responsive: true, Values: $spacers-map
+                            ),
+                      // Gap utility
+                            "Gap": (
+                                    Class: Gap, Properties: gap, Important: true, Responsive: true, Values: $spacers-map
+                            ),
+                    );
 
-@include Utilities($utilities-Spacing);
-                    </textarea>
-                </label>
+                    @include Utilities($utilities-Spacing);
+                </script>
 
 
             </div>
