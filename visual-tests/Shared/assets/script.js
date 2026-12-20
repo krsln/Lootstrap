@@ -36,18 +36,9 @@ async function LoadPartial(element, url) {
 
 async function LoadMasterPage() {
     await Promise.all([
-        LoadPartial(
-            document.getElementById("Header"),
-            "/Lootstrap/visual-tests/Shared/Header.html"
-        ),
-        LoadPartial(
-            document.getElementById("Sidebar"),
-            "/Lootstrap/visual-tests/Shared/Sidebar.html"
-        ),
-        LoadPartial(
-            document.getElementById("Footer"),
-            "/Lootstrap/visual-tests/Shared/Footer.html"
-        )
+        LoadPartial(document.getElementById("Header"), "/Lootstrap/visual-tests/Shared/Header.html"),
+        LoadPartial(document.getElementById("Sidebar"), "/Lootstrap/visual-tests/Shared/Sidebar.html"),
+        LoadPartial(document.getElementById("Footer"), "/Lootstrap/visual-tests/Shared/Footer.html")
     ]);
 }
 
