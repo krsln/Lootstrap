@@ -35,6 +35,8 @@
     "/************        Test        ************/": " --- End --- ",
     "testTODO": "",
     "sass:Watch-Color": "sass  --watch playground/Colors/:playground/Colors/",
+    "/************        Check        ************/": " --- End --- ",
+    "check:visual": "node build/CheckVisual.mjs",
     "/************        / PUBLISH /        ************/": " --- End --- ",
     "dist": "npm-run-all --aggregate-output --parallel css js",
     "p:live": "npm run dist && npm publish --access public",
