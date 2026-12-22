@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Badge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" style="margin-bottom: 25rem">
+                <h3 class="Card-title Border-bottom">Badges</h3>
+                <p>
+                    Documentation and examples for badges, our small count and labeling component.
+                </p>
+
+                <h4 class="MT-5">Basic</h4>
+                <p>
+                    Use <code>.Badge</code> class to provide your visitors with highlighted, new or unread items by
+                    adding it to links,
+                    text navs, and more.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <h2>Example heading <span class="Badge Badge-primary">New</span></h2>
+
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <h2>Example heading <span class="Badge Badge-primary">New</span></h2>;
+                </script>
+
+
+                <h4 class="MT-5">Sizes</h4>
+                <p>
+                    Badges scale to match the size of the immediate parent element by using relative font sizing and
+                    <code>em</code>
+                    units.
+                    Badges no longer have focus or hover styles for links.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <h1>Example heading <span class="Badge Badge-primary">New</span></h1>
+                    <h2>Example heading <span class="Badge Badge-primary">New</span></h2>
+                    <h3>Example heading <span class="Badge Badge-primary">New</span></h3>
+                    <h4>Example heading <span class="Badge Badge-primary">New</span></h4>
+                    <h5>Example heading <span class="Badge Badge-primary">New</span></h5>
+                    <h6>Example heading <span class="Badge Badge-primary">New</span></h6>
+
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <h1>Example heading <span class="Badge Badge-primary">New</span></h1>;
+                    <h2>Example heading <span class="Badge Badge-primary">New</span></h2>;
+                    <h3>Example heading <span class="Badge Badge-primary">New</span></h3>;
+                    <h4>Example heading <span class="Badge Badge-primary">New</span></h4>;
+                    <h5>Example heading <span class="Badge Badge-primary">New</span></h5>;
+                    <h6>Example heading <span class="Badge Badge-primary">New</span></h6>;
+                </script>
+
+
+                <h4 class="MT-5">With Button</h4>
+                <p>
+                    Badges can be used as part of links or buttons to provide a counter.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <a class="Btn Btn-outline Btn-primary" role="button">
+                        <span class="Icon ME-2"><i class="fa-solid fa-users"></i></span>
+                        <span class="Label">Messages</span>
+                        <span class="Badge Badge-rounded Badge-danger MS-2">8</span>
+                    </a>
+
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <a class="Btn Btn-outline Btn-primary" role="button">
+                        <span class="Icon ME-2"><i class="fa-solid fa-users"></i></span>
+                        <span class="Label">Messages</span>
+                        <span class="Badge Badge-rounded Badge-danger MS-2">8</span>
+                    </a>;
+                </script>
+                <p>
+                    Note that depending on how they are used, badges may be confusing for users of screen readers
+                    and similar assistive technologies. While the styling of badges provides a visual cue as to
+                    their purpose, these users will simply be presented with the content of the badge. Depending
+                    on the specific situation, these badges may seem like random additional words or numbers at
+                    the end of a sentence, link, or button.
+                </p>
+                <p>
+                    Unless the context is clear (as with the “Notifications” example, where it is understood that
+                    the “4” is the number of notifications), consider including additional context with a visually
+                    hidden piece of additional text.
+                </p>
+
+
+                <h4 class="MT-5">With Icon</h4>
+                <p>
+                    Badges can be used as part of links or buttons to provide a counter.
+                </p>
+                <div class="Example-content Text-center" x-data="{ variants: Variants }">
+                    <template x-for="variant in variants" :key="variant">
+                        <div class="D-inline">
+                            <div class="M-1 Badge Badge-success" :class="variant">
+                                <span class="ME-2"><i class="fa-solid fa-check"></i></span> Success
+                            </div>
+                            <div class="M-1 Badge Badge-success" :class="variant">
+                                Success <span class="MS-2"><i class="fa-solid fa-check"></i></span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <div class="M-1 Badge Badge-success [variant]">
+                        <span class="ME-2"><i class="fa-solid fa-check"></i></span> Success
+                    </div>;
+                </script>
+
+
+                <h3 class="MT-5">Variations</h3>
+
+                <h5 class="MT-5">Defaults</h5>
+                <p>
+                    Use our badge color classes to quickly change the appearance of a badge.
+                </p>
+
+                <div class="Example-content Text-center">
+
+                    <div x-data="{ colors: Colors }">
+                        <template x-for="color in colors" :key="color">
+                            <span class="M-1 Badge" :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                        </template>
+                    </div>
+
+                </div>
+
+                <script type="text/plain" class="language-markup">
+                    <span class="M-1 Badge Badge-[theme]">[theme]</span>;
+                </script>
+
+
+                <h5 class="MT-5">Outline</h5>
+                <p>Outlined buttons display a border without a background initially.</p>
+                <div class="Example-content Text-center">
+
+                    <div x-data="{ colors: Colors }">
+                        <template x-for="color in colors" :key="color">
+                            <span class="M-1 Badge Badge-outline"
+                                  :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                        </template>
+                    </div>
+
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <span class="M-1 Badge Badge-outline Badge-[theme]">[theme]</span>;
+                </script>
+
+                <h5 class="MT-5">Rounded | Pill</h5>
+                <p>
+                    Use the <code>.Badge-rounded</code> or <code>.Rounded-pill</code> utility class to make badges more
+                    rounded with a
+                    larger
+                    <code>border-radius</code>.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <div x-data="{ colors: Colors }">
+                        <template x-for="color in colors" :key="color">
+                            <span class="M-1 Badge Rounded-pill"
+                                  :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                        </template>
+                    </div>
+                    <hr>
+                    <div x-data="{ colors: Colors }">
+                        <template x-for="color in colors" :key="color">
+                            <span class="M-1 Badge Badge-rounded"
+                                  :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                        </template>
+                    </div>
+                    <br>
+                    <div x-data="{ colors: Colors }">
+                        <template x-for="color in colors" :key="color">
+                            <span class="M-1 Badge Badge-rounded Badge-outline"
+                                  :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                        </template>
+                    </div>
+
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <span class="M-1 Badge Rounded-pill Badge-[theme]">[theme]</span>;
+                    <span class="M-1 Badge Badge-rounded Badge-[theme]">[theme]</span>;
+                    <span class="M-1 Badge Badge-rounded Badge-outline Badge-[theme]">[theme]</span>;
+                </script>
+
+
+                <h4 class="MT-5">Positioned</h4>
+                <p>
+                    Use utilities to modify a <code>.Badge</code> and position it in the corner of a link or button.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <button type="button" class="Btn Btn-primary Position-relative">
+                        Inbox
+                        <div class="Position-absolute Top-0 Start-100 Translate-middle Badge Badge-rounded Badge-danger">
+                            99+
+                            <span class="Visually-hidden">unread messages</span>
+                        </div>
+                    </button>
+
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <button type="button" class="Btn Btn-primary Position-relative">
+                        Inbox
+                        <div
+                            class="Position-absolute Top-0 Start-100 Translate-middle Badge Badge-rounded Badge-danger">
+                            99+
+                            <span class="Visually-hidden">unread messages</span>
+                        </div>
+                    </button>;
+                </script>
+
+                <p>You can also replace the <code>.Badge</code> class with a few more utilities without a count for a
+                    more generic
+                    indicator.</p>
+                <div class="Example-content Text-center">
+
+                    <button type="button" class="Btn Btn-primary Position-relative">
+                        Inbox
+                        <div class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
+                            <span class="Visually-hidden">unread messages</span>
+                        </div>
+                    </button>
+
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <button type="button" class="Btn Btn-primary Position-relative">
+                        Inbox
+                        <div
+                            class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
+                            <span class="Visually-hidden">unread messages</span>
+                        </div>
+                    </button>;
+                </script>
+
+                <h5 class="MT-5">With avatar</h5>
+                <div class="Example-content Text-center">
+
+                    <div class="D-inline-flex Position-relative">
+                        <div
+                                class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
+                            <span class="Visually-hidden">New alerts</span>
+                        </div>
+                        <img class="Rounded Shadow" src="https://i.pravatar.cc/500" alt="Avatar"
+                             style="width: 100px; height: 100px;">
+                    </div>
+
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <div class="D-inline-flex Position-relative">
+                        <div
+                            class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
+                            <span class="Visually-hidden">New alerts</span>
+                        </div>
+                        <img class="Rounded Shadow" src="https://i.pravatar.cc/500" alt="Avatar"
+                             style="width: 100px; height: 100px;">
+                    </div>;
+                </script>
+
+
+                <h4 class="MT-5">Icon notifications</h4>
+                <p>
+                    You can use Fa Icons and <code>.Badge-notification</code> class to create a facebook-like
+                    notification.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <a class="M-2" href="">
+                        <span class="Icon"><i class="fas fa-envelope fa-2x"></i></span>
+                        <span class="Badge Badge-danger Badge-dot"></span>
+                    </a>
+                    <a class="M-2" href="">
+                        <span class="Icon"><i class="fas fa-user fa-2x"></i></span>
+                        <span class="Badge Badge-danger Badge-rounded Badge-notification">1</span>
+                    </a>
+                    <a class="M-2" href="">
+                        <span class="Icon"><i class="fas fa-bell fa-2x"></i></span>
+                        <span class="Badge Badge-danger Badge-rounded Badge-notification">999+</span>
+                    </a>
+
+                </div>
+                <script type="text/plain" class="language-markup">
+                    <a class="M-2" href="">
+                        <span class="Icon"><i class="fas fa-envelope fa-2x"></i></span>
+                        <span class="Badge Bg-danger Badge-dot"></span>
+                    </a>;
+                    <a class="M-2" href="">
+                        <span class="Icon"><i class="fas fa-user fa-2x"></i></span>
+                        <span class="Badge Bg-danger Rounded-pill Badge-notification">1</span>
+                    </a>;
+                    <a class="M-2" href="">
+                        <span class="Icon"><i class="fas fa-bell fa-2x"></i></span>
+                        <span class="Badge Bg-danger Rounded-pill Badge-notification">999+</span>
+                    </a>;
+                </script>
+
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script>
+    Colors = ['None', 'Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
+    Variants = [
+        'None', // default
+        'Badge-outline',
+        'Badge-rounded', 'Badge-rounded Badge-outline',
+    ];
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
