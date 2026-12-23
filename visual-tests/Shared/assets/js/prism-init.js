@@ -37,7 +37,7 @@
         );
 
 // Convert plain-text code blocks.
-        document.querySelectorAll('script[type="text/plain"][class*="language-"]').forEach(source => {
+        document.querySelectorAll('script[type="text/plain"][class*="language-"], template[class*="language-"]').forEach(source => {
             const pre = document.createElement('pre');
             const code = document.createElement('code');
 
@@ -45,7 +45,7 @@
             code.className = source.className;
 
             // Get source content.
-            let content = source.textContent
+            let content = (source.tagName === 'TEMPLATE' ? source.innerHTML : source.textContent)
                 .replace(/^\r?\n/, '')
                 .replace(/\r?\n[ \t]*$/, '');
 

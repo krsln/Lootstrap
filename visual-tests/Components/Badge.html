@@ -35,9 +35,9 @@
                     <h2>Example heading <span class="Badge Badge-primary">New</span></h2>
 
                 </div>
-                <script type="text/plain" class="language-markup">
-                    <h2>Example heading <span class="Badge Badge-primary">New</span></h2>;
-                </script>
+                <template class="language-markup">
+                    <h2>Example heading <span class="Badge Badge-primary">New</span></h2>
+                </template>
 
 
                 <h4 class="MT-5">Sizes</h4>
@@ -57,14 +57,14 @@
                     <h6>Example heading <span class="Badge Badge-primary">New</span></h6>
 
                 </div>
-                <script type="text/plain" class="language-markup">
-                    <h1>Example heading <span class="Badge Badge-primary">New</span></h1>;
-                    <h2>Example heading <span class="Badge Badge-primary">New</span></h2>;
-                    <h3>Example heading <span class="Badge Badge-primary">New</span></h3>;
-                    <h4>Example heading <span class="Badge Badge-primary">New</span></h4>;
-                    <h5>Example heading <span class="Badge Badge-primary">New</span></h5>;
-                    <h6>Example heading <span class="Badge Badge-primary">New</span></h6>;
-                </script>
+                <template class="language-markup">
+                    <h1>Example heading <span class="Badge Badge-primary">New</span></h1>
+                    <h2>Example heading <span class="Badge Badge-primary">New</span></h2>
+                    <h3>Example heading <span class="Badge Badge-primary">New</span></h3>
+                    <h4>Example heading <span class="Badge Badge-primary">New</span></h4>
+                    <h5>Example heading <span class="Badge Badge-primary">New</span></h5>
+                    <h6>Example heading <span class="Badge Badge-primary">New</span></h6>
+                </template>
 
 
                 <h4 class="MT-5">With Button</h4>
@@ -80,13 +80,13 @@
                     </a>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <a class="Btn Btn-outline Btn-primary" role="button">
                         <span class="Icon ME-2"><i class="fa-solid fa-users"></i></span>
                         <span class="Label">Messages</span>
                         <span class="Badge Badge-rounded Badge-danger MS-2">8</span>
-                    </a>;
-                </script>
+                    </a>
+                </template>
                 <p>
                     Note that depending on how they are used, badges may be confusing for users of screen readers
                     and similar assistive technologies. While the styling of badges provides a visual cue as to
@@ -106,22 +106,22 @@
                     Badges can be used as part of links or buttons to provide a counter.
                 </p>
                 <div class="Example-content Text-center" x-data="{ variants: Variants }">
-                    <template x-for="variant in variants" :key="variant">
+                    <template x-for="item in variants" :key="item">
                         <div class="D-inline">
-                            <div class="M-1 Badge Badge-success" :class="variant">
+                            <div class="M-1 Badge Badge-success" :class="item">
                                 <span class="ME-2"><i class="fa-solid fa-check"></i></span> Success
                             </div>
-                            <div class="M-1 Badge Badge-success" :class="variant">
+                            <div class="M-1 Badge Badge-success" :class="item">
                                 Success <span class="MS-2"><i class="fa-solid fa-check"></i></span>
                             </div>
                         </div>
                     </template>
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <div class="M-1 Badge Badge-success [variant]">
                         <span class="ME-2"><i class="fa-solid fa-check"></i></span> Success
-                    </div>;
-                </script>
+                    </div>
+                </template>
 
 
                 <h3 class="MT-5">Variations</h3>
@@ -141,9 +141,9 @@
 
                 </div>
 
-                <script type="text/plain" class="language-markup">
-                    <span class="M-1 Badge Badge-[theme]">[theme]</span>;
-                </script>
+                <template class="language-markup">
+                    <span class="M-1 Badge Badge-[theme]">[theme]</span>
+                </template>
 
 
                 <h5 class="MT-5">Outline</h5>
@@ -158,9 +158,9 @@
                     </div>
 
                 </div>
-                <script type="text/plain" class="language-markup">
-                    <span class="M-1 Badge Badge-outline Badge-[theme]">[theme]</span>;
-                </script>
+                <template class="language-markup">
+                    <span class="M-1 Badge Badge-outline Badge-[theme]">[theme]</span>
+                </template>
 
                 <h5 class="MT-5">Rounded | Pill</h5>
                 <p>
@@ -193,11 +193,11 @@
                     </div>
 
                 </div>
-                <script type="text/plain" class="language-markup">
-                    <span class="M-1 Badge Rounded-pill Badge-[theme]">[theme]</span>;
-                    <span class="M-1 Badge Badge-rounded Badge-[theme]">[theme]</span>;
-                    <span class="M-1 Badge Badge-rounded Badge-outline Badge-[theme]">[theme]</span>;
-                </script>
+                <template class="language-markup">
+                    <span class="M-1 Badge Rounded-pill Badge-[theme]">[theme]</span>
+                    <span class="M-1 Badge Badge-rounded Badge-[theme]">[theme]</span>
+                    <span class="M-1 Badge Badge-rounded Badge-outline Badge-[theme]">[theme]</span>
+                </template>
 
 
                 <h4 class="MT-5">Positioned</h4>
@@ -208,23 +208,23 @@
 
                     <button type="button" class="Btn Btn-primary Position-relative">
                         Inbox
-                        <div class="Position-absolute Top-0 Start-100 Translate-middle Badge Badge-rounded Badge-danger">
+                        <span class="Position-absolute Top-0 Start-100 Translate-middle Badge Badge-rounded Badge-danger">
                             99+
                             <span class="Visually-hidden">unread messages</span>
-                        </div>
+                        </span>
                     </button>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <button type="button" class="Btn Btn-primary Position-relative">
                         Inbox
-                        <div
-                            class="Position-absolute Top-0 Start-100 Translate-middle Badge Badge-rounded Badge-danger">
+                        <span
+                                class="Position-absolute Top-0 Start-100 Translate-middle Badge Badge-rounded Badge-danger">
                             99+
                             <span class="Visually-hidden">unread messages</span>
-                        </div>
-                    </button>;
-                </script>
+                        </span>
+                    </button>
+                </template>
 
                 <p>You can also replace the <code>.Badge</code> class with a few more utilities without a count for a
                     more generic
@@ -233,28 +233,27 @@
 
                     <button type="button" class="Btn Btn-primary Position-relative">
                         Inbox
-                        <div class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
+                        <span class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
                             <span class="Visually-hidden">unread messages</span>
-                        </div>
+                        </span>
                     </button>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <button type="button" class="Btn Btn-primary Position-relative">
                         Inbox
-                        <div
-                            class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
+                        <span
+                                class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
                             <span class="Visually-hidden">unread messages</span>
-                        </div>
-                    </button>;
-                </script>
+                        </span>
+                    </button>
+                </template>
 
                 <h5 class="MT-5">With avatar</h5>
                 <div class="Example-content Text-center">
 
                     <div class="D-inline-flex Position-relative">
-                        <div
-                                class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
+                        <div class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
                             <span class="Visually-hidden">New alerts</span>
                         </div>
                         <img class="Rounded Shadow" src="https://i.pravatar.cc/500" alt="Avatar"
@@ -262,16 +261,15 @@
                     </div>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <div class="D-inline-flex Position-relative">
-                        <div
-                            class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
+                        <div class="Position-absolute Top-0 Start-100 Translate-middle P-2 Badge Rounded-circle Badge-danger">
                             <span class="Visually-hidden">New alerts</span>
                         </div>
                         <img class="Rounded Shadow" src="https://i.pravatar.cc/500" alt="Avatar"
                              style="width: 100px; height: 100px;">
-                    </div>;
-                </script>
+                    </div>
+                </template>
 
 
                 <h4 class="MT-5">Icon notifications</h4>
@@ -281,34 +279,34 @@
                 </p>
                 <div class="Example-content Text-center">
 
-                    <a class="M-2" href="">
+                    <a class="M-2" href="#">
                         <span class="Icon"><i class="fas fa-envelope fa-2x"></i></span>
                         <span class="Badge Badge-danger Badge-dot"></span>
                     </a>
-                    <a class="M-2" href="">
+                    <a class="M-2" href="#">
                         <span class="Icon"><i class="fas fa-user fa-2x"></i></span>
                         <span class="Badge Badge-danger Badge-rounded Badge-notification">1</span>
                     </a>
-                    <a class="M-2" href="">
+                    <a class="M-2" href="#">
                         <span class="Icon"><i class="fas fa-bell fa-2x"></i></span>
                         <span class="Badge Badge-danger Badge-rounded Badge-notification">999+</span>
                     </a>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <a class="M-2" href="">
                         <span class="Icon"><i class="fas fa-envelope fa-2x"></i></span>
                         <span class="Badge Bg-danger Badge-dot"></span>
-                    </a>;
+                    </a>
                     <a class="M-2" href="">
                         <span class="Icon"><i class="fas fa-user fa-2x"></i></span>
                         <span class="Badge Bg-danger Rounded-pill Badge-notification">1</span>
-                    </a>;
+                    </a>
                     <a class="M-2" href="">
                         <span class="Icon"><i class="fas fa-bell fa-2x"></i></span>
                         <span class="Badge Bg-danger Rounded-pill Badge-notification">999+</span>
-                    </a>;
-                </script>
+                    </a>
+                </template>
 
 
             </div>
