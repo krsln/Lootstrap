@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Button Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<script>
+    Themes = ['None', 'Success', 'Info', 'Warning', 'Danger'];
+</script>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" style="margin-bottom: 25rem" x-data="{ themes: Themes}">
+                <h4 class="Card-title Border-bottom">Button Group</h4>
+                <p>Group a series of buttons together on a single line with the button group.</p>
+
+                <h5 class="MT-5">Basic</h5>
+                <p>Wrap a series of buttons with <code>.Btn</code> in <code>.Btn-group</code>.</p>
+                <div class="Example-content Text-center">
+
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary"><span class="Label">Left</span></button>
+                        <button type="button" class="Btn Btn-primary"><span class="Label">Middle</span></button>
+                        <button type="button" class="Btn Btn-primary"><span class="Label">Right</span></button>
+                    </div>
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Rounded Rounded-3 Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Rounded Rounded-3 Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Rounded Rounded-3 Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-rounded Btn-primary"><span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Btn-rounded Btn-primary"><span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Btn-rounded Btn-primary"><span class="Label">Right</span>
+                        </button>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary">Left</button>
+                        <button type="button" class="Btn Btn-primary">Middle</button>
+                        <button type="button" class="Btn Btn-primary">Right</button>
+                    </div>
+                </template>
+                <p>These classes can also be added to links. Use the <code>.Active</code> class to highlight a link.</p>
+                <div class="Example-content Text-center">
+                    <div class="Btn-group">
+                        <a class="Btn Btn-success Active"><span class="Label">Active</span></a>
+                        <a class="Btn Btn-success"><span class="Label">Link</span></a>
+                        <a class="Btn Btn-success"><span class="Label">Link</span></a>
+                    </div>
+                    <div class="Btn-group">
+                        <a class="Btn Btn-primary Active"><span class="Label">Active</span></a>
+                        <a class="Btn Btn-primary"><span class="Label">Link</span></a>
+                        <a class="Btn Btn-primary"><span class="Label">Link</span></a>
+                    </div>
+                </div>
+                <template class="language-markup">
+                    <div class="Btn-group">
+                        <a class="Btn Btn-outline Btn-primary Active">Active link</a>
+                        <a class="Btn Btn-outline Btn-primary">Link</a>
+                        <a class="Btn Btn-outline Btn-primary">Link</a>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Outline</h5>
+                <p>Use the following button styles to show the colors only for the border of the element.</p>
+                <div class="Example-content Text-center">
+
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-outline Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-outline Btn-rounded Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-rounded Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-rounded Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-outline Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Toolbar</h5>
+                <p>
+                    Combine sets of button groups into button toolbars for more complex components. Use utility
+                    classes as needed to space out groups, buttons, and more.
+                </p>
+                <div class="Example-content D-flex Justify-content-around">
+
+                    <div class="Btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+                        <div class="Btn-group ME-2" role="group" aria-label="First group">
+                            <button type="button" class="Btn Btn-primary">1</button>
+                            <button type="button" class="Btn Btn-primary">2</button>
+                            <button type="button" class="Btn Btn-primary">3</button>
+                            <button type="button" class="Btn Btn-primary">4</button>
+                        </div>
+                        <div class="Btn-group ME-2" role="group" aria-label="Second group">
+                            <button type="button" class="Btn Btn-primary">5</button>
+                            <button type="button" class="Btn Btn-primary">6</button>
+                            <button type="button" class="Btn Btn-primary">7</button>
+                        </div>
+                        <div class="Btn-group" role="group" aria-label="Third group">
+                            <button type="button" class="Btn Btn-primary">8</button>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+                        <div class="Btn-group ME-2" role="group" aria-label="First group">
+                            <button type="button" class="Btn Btn-primary">1</button>
+                            <button type="button" class="Btn Btn-primary">2</button>
+                            <button type="button" class="Btn Btn-primary">3</button>
+                            <button type="button" class="Btn Btn-primary">4</button>
+                        </div>
+                        <div class="Btn-group ME-2" role="group" aria-label="Second group">
+                            <button type="button" class="Btn Btn-primary">5</button>
+                            <button type="button" class="Btn Btn-primary">6</button>
+                            <button type="button" class="Btn Btn-primary">7</button>
+                        </div>
+                        <div class="Btn-group" role="group" aria-label="Third group">
+                            <button type="button" class="Btn Btn-primary">8</button>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Sizing</h5>
+                <p>
+                    Instead of applying button sizing classes to every button in a group, just add
+                    <code>.Btn-group-*</code>
+                    to each <code>.Btn-group</code>, including each one when nesting multiple groups.
+                </p>
+                <div class="Example-content Text-center">
+                    <!-- Large -->
+                    <div class="Btn-group Btn-group-lg" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary">Btn</button>
+                        <button type="button" class="Btn Btn-primary">group</button>
+                        <button type="button" class="Btn Btn-primary">-lg</button>
+                    </div>
+                    <br><br>
+
+                    <!-- Defaults -->
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary">Btn</button>
+                        <button type="button" class="Btn Btn-primary">group</button>
+                        <button type="button" class="Btn Btn-primary">-</button>
+                    </div>
+                    <br><br>
+
+                    <!-- Small -->
+                    <div class="Btn-group Btn-group-sm" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary">Btn</button>
+                        <button type="button" class="Btn Btn-primary">group</button>
+                        <button type="button" class="Btn Btn-primary">-sm</button>
+                    </div>
+                </div>
+                <template class="language-markup">
+                    <!-- Large -->
+                    <div class="Btn-group Btn-group-lg" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary">Btn</button>
+                        <button type="button" class="Btn Btn-primary">group</button>
+                        <button type="button" class="Btn Btn-primary">-lg</button>
+                    </div>
+                    <br><br>
+
+                    <!-- Defaults -->
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary">Btn</button>
+                        <button type="button" class="Btn Btn-primary">group</button>
+                        <button type="button" class="Btn Btn-primary">-</button>
+                    </div>
+                    <br><br>
+
+                    <!-- Small -->
+                    <div class="Btn-group Btn-group-sm" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary">Btn</button>
+                        <button type="button" class="Btn Btn-primary">group</button>
+                        <button type="button" class="Btn Btn-primary">-sm</button>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Vertical</h5>
+                <p> Use the following code to group a series of buttons in a vertical button group. </p>
+
+                <div class="Example-content Text-center">
+
+                    <div class="Btn-group-vertical" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+                    <div class="Btn-group-vertical" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Rounded Rounded-3 Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Rounded Rounded-3 Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Rounded Rounded-3 Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+                    <div class="Btn-group-vertical" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-outline Btn-rounded Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-rounded Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-rounded Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Btn-group-vertical" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+                    <div class="Btn-group-vertical" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Rounded Rounded-3 Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Rounded Rounded-3 Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Rounded Rounded-3 Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+                    <div class="Btn-group-vertical" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-outline Btn-rounded Btn-primary">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-rounded Btn-primary">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Btn-outline Btn-rounded Btn-primary">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Colors</h5>
+                <p>
+                    Choose from several predefined button styles, each serving its own semantic purpose, with a
+                    few extras thrown in for more control.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <template x-for="color in themes" :key="color">
+                        <div class="Btn-group" role="group" aria-label="Basic example">
+                            <button type="button" class="Btn" :class="`Btn-${color.toLowerCase()}`">
+                                <span class="Label">Left</span>
+                            </button>
+                            <button type="button" class="Btn" :class="`Btn-${color.toLowerCase()}`">
+                                <span class="Label">Middle</span>
+                            </button>
+                            <button type="button" class="Btn" :class="`Btn-${color.toLowerCase()}`">
+                                <span class="Label">Right</span>
+                            </button>
+                        </div>
+                    </template>
+
+                </div>
+                <template class="language-markup">
+                    @for (color of Themes; track $index) {
+                    <div class="Btn-group" role="group" aria-label="Basic example">
+                        <button type="button" class="Btn Btn-[color]">
+                            <span class="Label">Left</span>
+                        </button>
+                        <button type="button" class="Btn Btn-[color]">
+                            <span class="Label">Middle</span>
+                        </button>
+                        <button type="button" class="Btn Btn-[color]">
+                            <span class="Label">Right</span>
+                        </button>
+                    </div>
+                    }
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+<script type="text/javascript" src="/dist/js/lootstrap.js"></script>
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
