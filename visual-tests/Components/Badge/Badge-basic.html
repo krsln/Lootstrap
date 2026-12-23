@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="/dist/css/lootstrap-basic.css">
 
     <style>
+        :root {
+            --ls-border-alpha: 1;
+        }
+
         .Badge {
             --ls-badge-font-size: .75em;
             --ls-badge-font-weight: 700;
@@ -156,12 +160,12 @@
                         </div>
                         With Icon
                         <div class="Border M-1 P-2 Text-center" x-data="{ variants: Variants }">
-                            <template x-for="variant in variants" :key="variant">
+                            <template x-for="item in variants" :key="item">
                                 <div class="D-inline">
-                                    <div class="M-1 Badge Badge-success" :class="variant">
+                                    <div class="M-1 Badge Badge-success" :class="item">
                                         <span class="ME-2"><i class="fa-solid fa-check"></i></span> Success
                                     </div>
-                                    <div class="M-1 Badge Badge-success" :class="variant">
+                                    <div class="M-1 Badge Badge-success" :class="item">
                                         Success <span class="MS-2"><i class="fa-solid fa-check"></i></span>
                                     </div>
                                 </div>
