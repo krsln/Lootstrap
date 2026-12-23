@@ -144,7 +144,7 @@
 
         <div class="Col-12">
 
-            <div class="Border P-3 Bg-white">
+            <div class="Border P-3 Bg-white" x-data="{ themes: Themes, colors: Colors, variants: Variants }">
                 <h4 class="MB-4 Border-bottom">Badge Basic</h4>
                 <p></p>
 
@@ -152,14 +152,14 @@
 
                     <div class="Col-12">
                         Colors
-                        <div class="Border M-1 P-2 Text-center" x-data="{ colors: Colors }">
+                        <div class="Border M-1 P-2 Text-center">
                             <span class="M-1 Badge">None</span>
                             <template x-for="color in colors" :key="color">
                                 <span class="M-1 Badge" :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
                             </template>
                         </div>
                         With Icon
-                        <div class="Border M-1 P-2 Text-center" x-data="{ variants: Variants }">
+                        <div class="Border M-1 P-2 Text-center">
                             <template x-for="item in variants" :key="item">
                                 <div class="D-inline">
                                     <div class="M-1 Badge Badge-success" :class="item">
@@ -174,18 +174,18 @@
                     </div>
                     <div class="Col-12 Col-lg-6">
                         Themes
-                        <div class="Border M-1 P-2 Text-center" x-data="{ colors: Themes }">
+                        <div class="Border M-1 P-2 Text-center">
                             <span class="M-1 Badge">None</span>
-                            <template x-for="color in colors" :key="color">
+                            <template x-for="color in themes" :key="color">
                                 <span class="M-1 Badge" :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
                             </template>
                         </div>
                     </div>
                     <div class="Col-12 Col-lg-6">
                         Rounded
-                        <div class="Border M-1 P-2 Text-center" x-data="{ colors: Themes }">
+                        <div class="Border M-1 P-2 Text-center">
                             <span class="M-1 Badge Badge-rounded">None</span>
-                            <template x-for="color in colors" :key="color">
+                            <template x-for="color in themes" :key="color">
                         <span class="M-1 Badge Badge-rounded"
                               :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
                             </template>
@@ -193,9 +193,9 @@
                     </div>
                     <div class="Col-12 Col-lg-6">
                         Outline
-                        <div class="Border M-1 P-2 Text-center" x-data="{ colors: Themes }">
+                        <div class="Border M-1 P-2 Text-center">
                             <span class="M-1 Badge Badge-outline">None</span>
-                            <template x-for="color in colors" :key="color">
+                            <template x-for="color in themes" :key="color">
                         <span class="M-1 Badge Badge-outline"
                               :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
                             </template>
@@ -203,9 +203,9 @@
                     </div>
                     <div class="Col-12 Col-lg-6">
                         Rounded Outline
-                        <div class="Border M-1 P-2 Text-center" x-data="{ colors: Themes }">
+                        <div class="Border M-1 P-2 Text-center">
                             <span class="M-1 Badge Badge-rounded Badge-outline">None</span>
-                            <template x-for="color in colors" :key="color">
+                            <template x-for="color in themes" :key="color">
                         <span class="M-1 Badge Badge-rounded Badge-outline"
                               :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
                             </template>
