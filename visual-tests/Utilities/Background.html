@@ -73,7 +73,7 @@
                     <div class="Ex-rect Shadow Bg-transparent Fg-silver">.Bg-transparent</div>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <div class="Shadow Bg-primary"></div>
                     <div class="Shadow Bg-secondary"></div>
                     <div class="Shadow Bg-success"></div>
@@ -84,7 +84,7 @@
                     <div class="Shadow Bg-dark"></div>
                     <div class="Shadow Bg-white Fg-dark"></div>
                     <div class="Shadow Bg-transparent Fg-silver"></div>
-                </script>
+                </template>
 
 
                 <h5 class="MT-5">Custom Bg & Mask</h5>
@@ -103,14 +103,14 @@
                     </div>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <div class="Bg-image F-red"
                          style="--ls-background: url('data:image/svg+xml;base64,...');">
                     </div>
                     <div class="Bg-mask Bg-red"
                          style="--ls-background: url('data:image/svg+xml;base64,+...');">
                     </div>
-                </script>
+                </template>
 
 
                 <h5 class="MT-5">Background gradient</h5>
@@ -139,16 +139,20 @@
                     <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-dark Fg-white">.Bg-dark.Bg-gradient</div>
 
                 </div>
-                <script type="text/plain" class="language-markup">
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-primary Fg-white">.Bg-primary.Bg-gradient</div>
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-secondary Fg-white">.Bg-secondary.Bg-gradient</div>
-                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-success Fg-white">.Bg-success.Bg-gradient</div>
+                <template class="language-markup">
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-primary Fg-white">.Bg-primary.Bg-gradient
+                    </div>
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-secondary Fg-white">
+                        .Bg-secondary.Bg-gradient
+                    </div>
+                    <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-success Fg-white">.Bg-success.Bg-gradient
+                    </div>
                     <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-danger Fg-white">.Bg-danger.Bg-gradient</div>
                     <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-warning Bg-dark">.Bg-warning.Bg-gradient</div>
                     <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-info Bg-dark">.Bg-info.Bg-gradient</div>
                     <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-light Fg-dark">.Bg-light.Bg-gradient</div>
                     <div class="P-3 MB-2 Rounded Rounded-2 Bg-gradient Bg-dark Fg-white">.Bg-dark.Bg-gradient</div>
-                </script>
+                </template>
 
 
                 <h5 class="MT-5">Pseudo bg colors</h5>
@@ -159,10 +163,10 @@
                     <span class="Ex-pseudo Ex-rect Shadow Bg-before Bg-pseudo-blue"></span>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <span class="Shadow Bg-after Bg-pseudo-red"></span>
                     <span class="Shadow Bg-before Bg-pseudo-blue"></span>
-                </script>
+                </template>
 
 
                 <h5 class="MT-5">Opacity (alpha)</h5>
@@ -177,14 +181,14 @@
                     <div class="Ex-rect Bg-primary Bg-alpha-100 Fg-white"><span>.Bg-alpha-100</span></div>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <div class="Bg-primary Bg-alpha-0"><span>.Bg-alpha-0</span></div>
                     <div class="Bg-primary Bg-alpha-5"><span>.Bg-alpha-5</span></div>
                     <div class="Bg-primary Bg-alpha-10"><span>.Bg-alpha-10</span></div>
                     <div class="Bg-primary Bg-alpha-30"><span>.Bg-alpha-30</span></div>
                     <div class="Bg-primary Bg-alpha-50"><span>.Bg-alpha-50</span></div>
                     <div class="Bg-primary Bg-alpha-100"><span>.Bg-alpha-100</span></div>
-                </script>
+                </template>
 
 
                 <h5 class="MT-5">Lightness</h5>
@@ -229,11 +233,11 @@
                     </div>
 
                 </div>
-                <script type="text/plain" class="language-markup">
+                <template class="language-markup">
                     <div class="Bg-red Bg-lightness-0"></div>
                     <div class="Bg-red Bg-lightness-50"></div>
                     <div class="Bg-red Bg-lightness-100"></div>
-                </script>
+                </template>
 
 
                 <h4 class="MT-5">Sass</h4>
