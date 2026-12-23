@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accordion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Accordion</h4>
+                <p>
+                    Accordion +> Card as Accordion Item.
+                </p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" [href]="'https://krsln.github.io/Showcase/Lootstrap-angular/Accordion'">Ng
+                        Accordion</a>
+                </p>
+
+                <h5 class="MT-5">Header and footer</h5>
+                <p>
+                    Add optional header and footer sections to the Card.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Accordion">
+                                <div class="Card">
+                                    <div class="Card-header" onclick="OnHeaderClick(this)">
+                                        <span>Super simple Accordion</span>
+                                        <button class="Accordion-toggle">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                                                 height="24">
+                                                <path fill="none" d="M0 0h24v24H0z"/>
+                                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="Card-body D-none">
+                                        <h5 class="Card-title">Special title treatment</h5>
+                                        <p class="Card-text">With supporting text below as a natural lead-in to
+                                            additional content.</p>
+                                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                    </div>
+                                </div>
+                                <div class="Card Disabled">
+                                    <div class="Card-header">
+                                        <span>Super simple Accordion</span>
+                                        <button class="Accordion-toggle" disabled>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                                                 height="24">
+                                                <path fill="none" d="M0 0h24v24H0z"/>
+                                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="Card-body D-none">
+                                        <h5 class="Card-title">Special title treatment</h5>
+                                        <p class="Card-text">With supporting text below as a natural lead-in to
+                                            additional content.</p>
+                                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                    </div>
+                                </div>
+                                <div class="Card Active">
+                                    <div class="Card-header" onclick="OnHeaderClick(this)">
+                                        <span>Super simple Accordion</span>
+                                        <button class="Accordion-toggle">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                                                 height="24">
+                                                <path fill="none" d="M0 0h24v24H0z"/>
+                                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="Card-body">
+                                        <h5 class="Card-title">Special title treatment</h5>
+                                        <p class="Card-text">With supporting text below as a natural lead-in to
+                                            additional content.</p>
+                                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Accordion Accordion-pure">
+                                <div class="Card">
+                                    <div class="Card-header" onclick="OnHeaderClick(this)">
+                                        <span>Super simple Accordion</span>
+                                        <button class="Accordion-toggle">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                                                 height="24">
+                                                <path fill="none" d="M0 0h24v24H0z"/>
+                                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="Card-body D-none">
+                                        <h5 class="Card-title">Special title treatment</h5>
+                                        <p class="Card-text">With supporting text below as a natural lead-in to
+                                            additional content.</p>
+                                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                    </div>
+                                </div>
+                                <div class="Card Disabled">
+                                    <div class="Card-header">
+                                        <span>Super simple Accordion</span>
+                                        <button class="Accordion-toggle" disabled>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                                                 height="24">
+                                                <path fill="none" d="M0 0h24v24H0z"/>
+                                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="Card-body D-none">
+                                        <h5 class="Card-title">Special title treatment</h5>
+                                        <p class="Card-text">With supporting text below as a natural lead-in to
+                                            additional content.</p>
+                                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                    </div>
+                                </div>
+                                <div class="Card Active">
+                                    <div class="Card-header" onclick="OnHeaderClick(this)">
+                                        <span>Super simple Accordion</span>
+                                        <button class="Accordion-toggle">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                                                 height="24">
+                                                <path fill="none" d="M0 0h24v24H0z"/>
+                                                <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="Card-body">
+                                        <h5 class="Card-title">Special title treatment</h5>
+                                        <p class="Card-text">With supporting text below as a natural lead-in to
+                                            additional content.</p>
+                                        <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Accordion">
+                        <div class="Card">
+                            <div class="Card-header">
+                                <span>Super simple Accordion</span>
+                                <button class="Accordion-toggle">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                        <path fill="none" d="M0 0h24v24H0z"/>
+                                        <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="Card-body D-none">
+                                <h5 class="Card-title">Special title treatment</h5>
+                                <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                    content.</p>
+                                <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                        <div class="Card Disabled">
+                            <div class="Card-header">
+                                <span>Super simple Accordion</span>
+                                <button class="Accordion-toggle" disabled>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                        <path fill="none" d="M0 0h24v24H0z"/>
+                                        <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="Card-body D-none">
+                                <h5 class="Card-title">Special title treatment</h5>
+                                <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                    content.</p>
+                                <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                        <div class="Card Active">
+                            <div class="Card-header">
+                                <span>Super simple Accordion</span>
+                                <button class="Accordion-toggle">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                        <path fill="none" d="M0 0h24v24H0z"/>
+                                        <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="Card-body">
+                                <h5 class="Card-title">Special title treatment</h5>
+                                <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                    content.</p>
+                                <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <script type="text/plain" class="language-scss">
+                    $Accordion-border-base          : $Card-border-base;
+                    $Accordion-border-width         : $Card-border-width;
+                    $Accordion-border-color         : $Card-border-color;
+                    $Accordion-border-radius        : $Card-border-radius;
+                    $Accordion-border-color-focus   : $Adaptive-bg-accent;
+
+                    $Accordion-disabled-color       : $Muted;
+                    $Accordion-margin-bottom        : $Card-margin-bottom;
+                    $Accordion-header-height        : 50px;
+                </script>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script>
+    function OnHeaderClick(el) {
+        el.parentNode.classList.toggle('Active');
+        const CardBody = el.parentNode.getElementsByClassName('Card-body')[0];
+        CardBody.classList.toggle('D-none');
+    }
+</script>
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
