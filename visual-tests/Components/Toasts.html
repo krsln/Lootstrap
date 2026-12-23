@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Toasts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Toasts</h4>
+                <p>
+                    Push notifications to your visitors with a toast, a lightweight and easily customizable alert
+                    message.
+                </p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Notify">Ng
+                        Notify</a>
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>...</p>
+
+                <div class="Example-content">
+
+                    <div class="W-100 W-lg-50 MX-auto">
+                        <div class="Toast Show" role="alert">
+                            <div class="Toast-header">
+                                <div class="Toast-icon"><i class="fa-solid fa-bell"></i></div>
+                                <strong class="ME-auto">Lootstrap</strong>
+                                <small>11 min ago</small>
+                                <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                        aria-label="Close"></button>
+                            </div>
+                            <div class="Toast-body">
+                                Hello, world! This is a toast message.
+                            </div>
+                        </div>
+                        <div class="Toast Show" role="alert">
+                            <div class="Toast-header">
+                                <div class="Toast-icon"><i class="fa-solid fa-bell"></i></div>
+                                <strong class="ME-auto">Lootstrap</strong>
+                                <small>00:00</small>
+                                <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                        aria-label="Close"></button>
+                            </div>
+                            <div class="Toast-body">
+                                Hello, world! This is a toast message.
+                            </div>
+                            <div class="Progress" style="height: 3px;">
+                                <span class="Progress-bar W-66"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Toast Show" role="alert">
+                        <div class="Toast-header">
+                            <div class="Toast-icon"><i class="fa-solid fa-bell"></i></div>
+                            <strong class="ME-auto">Lootstrap</strong>
+                            <small>11 min ago</small>
+                            <button type="button" class="Btn-close" data-ls-dismiss="Toast" aria-label="Close"></button>
+                        </div>
+                        <div class="Toast-body">
+                            Hello, world! This is a toast message.
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Colors</h5>
+                <p>
+                    Create different Toast color schemes with
+                    <code>.Toast-success</code>,
+                    <code>.Toast-info</code>,
+                    <code>.Toast-warning</code>,
+                    <code>.Toast-danger</code>,
+                    <code>.Toast-primary</code>,
+                    <code>.Toast-secondary</code>,
+                    <code>.Toast-light</code> or
+                    <code>.Toast-dark</code> classes.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Row G-2">
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Toast Show Toast-success" role="alert">
+                                <div class="Toast-header">
+                                    <div class="Toast-icon"><i class="fa-solid fa-check"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="Toast-body">
+                                    Hello, world! This is a Success message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Toast Show Toast-danger" role="alert">
+                                <div class="Toast-header">
+                                    <div class="Toast-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="Toast-body">
+                                    Hello, world! This is a Danger message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Toast Show Toast-warning" role="alert">
+                                <div class="Toast-header">
+                                    <div class="Toast-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="Toast-body">
+                                    Hello, world! This is a Warning message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Toast Show Toast-info" role="alert">
+                                <div class="Toast-header">
+                                    <div class="Toast-icon"><i class="fa-solid fa-circle-info"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="Toast-body">
+                                    Hello, world! This is an Info message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Row G-1">
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Toast Show Toast-success" role="alert">
+                                <div class="Toast-header">
+                                    <div class="Toast-icon"><i class="fa-solid fa-check"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="Toast-body">
+                                    Hello, world! This is a Success message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Toast Show Toast-danger" role="alert">
+                                <div class="Toast-header">
+                                    <div class="Toast-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="Toast-body">
+                                    Hello, world! This is a Danger message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Toast Show Toast-warning" role="alert">
+                                <div class="Toast-header">
+                                    <div class="Toast-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="Toast-body">
+                                    Hello, world! This is a Warning message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Toast Show Toast-info" role="alert">
+                                <div class="Toast-header">
+                                    <div class="Toast-icon"><i class="fa-solid fa-circle-info"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="Toast-body">
+                                    Hello, world! This is an Info message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
