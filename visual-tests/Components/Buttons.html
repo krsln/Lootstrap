@@ -13,8 +13,36 @@
 <div id="Header"></div>
 
 <script>
-    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
-    const Themes = ['None', 'Success', 'Info', 'Warning', 'Danger'];
+    Colors = ['None', 'Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
+    Themes = ['None', 'Success', 'Info', 'Warning', 'Danger'];
+    Variants = [
+        'None', // default
+        'Btn-outline',
+        'Btn-rounded', 'Btn-rounded Btn-outline',
+        'Btn-text', 'Btn-text Btn-rounded',
+    ];
+
+    FaCheck = `<i class="fa-solid fa-check"></i>`;
+    FaUsers = `<i class="fa-solid fa-users"></i>`;
+    FaBookmark = `<i class="fa-solid fa-bookmark"></i>`;
+    FaMagnifyingGlass = `<i class="fa-solid fa-magnifying-glass"></i>`;
+    FaUser = `<i class="fa-solid fa-user"></i>`;
+    FaBell = `<i class="fa-solid fa-bell"></i>`;
+    FaHeart = `<i class="fa-solid fa-heart"></i>`;
+    FaX = `<i class="fa-solid fa-x"></i>`;
+
+    Brands = [
+        {Name: 'Twitter', Bg: '#55acee', FaIcon: `<i class="fa-brands fa-twitter"></i>`},
+        {Name: 'Twitter', Bg: '#000', FaIcon: `<i class="fa-brands fa-x-twitter"></i>`},
+        {Name: 'Facebook', Bg: '#3b5998', FaIcon: `<i class="fa-brands fa-facebook-f"></i>`},
+        {Name: 'Google', Bg: '#dd4b39', FaIcon: `<i class="fa-brands fa-google"></i>`},
+        {Name: 'Instagram', Bg: '#ac2bac', FaIcon: `<i class="fa-brands fa-instagram"></i>`},
+        {Name: 'Stack overflow', Bg: '#ffac44', FaIcon: `<i class="fa-brands fa-stack-overflow"></i>`},
+        {Name: 'YouTube', Bg: '#ed302f', FaIcon: `<i class="fa-brands fa-youtube"></i>`},
+        {Name: 'Github', Bg: '#333333', FaIcon: `<i class="fa-brands fa-github"></i>`},
+        {Name: 'Reddit', Bg: '#ff4500', FaIcon: `<i class="fa-brands fa-reddit-alien"></i>`},
+        {Name: 'WhatsApp', Bg: '#25d366', FaIcon: `<i class="fa-brands fa-whatsapp"></i>`},
+    ];
 </script>
 
 <div class="Container" style="margin-top: 58px">
@@ -23,7 +51,431 @@
         <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
         <div class="Col-12 Col-lg-10 Col-md-9">
 
-           Buttons
+            <div class="Card Card-body" style="margin-bottom: 25rem"
+                 x-data="{ themes: Themes, colors: Colors, variants: Variants, brands: Brands }">
+                <h3 class="Card-title Border-bottom">Buttons</h3>
+
+                <p>Use default button style to indicate an action or link within your website.</p>
+                <p><code>.Btn-ripple</code> class depend on <code>lootstrap.js</code></p>
+                <div class="Example-content Text-center">
+                    <button type="button" class="Btn Btn-ripple"><span class="Label">Default</span></button>
+                    <button type="button" class="Btn Btn-ripple Btn-primary"><span class="Label">Primary</span></button>
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="Btn Btn-ripple"><span class="Label">Default</span></button>
+                    <button type="button" class="Btn Btn-ripple Btn-primary"><span class="Label">Primary</span></button>
+                </template>
+
+
+                <h3 class="MT-5">States</h3>
+                <p>Add <code>.Active</code> class to make the button look pressed.</p>
+                <p>
+                    Make buttons look inactive by adding the <code>disabled</code> boolean attribute to any
+                    <code>button</code> element. Disabled buttons have <code>pointer-events: none</code> applied to,
+                    preventing hover
+                    and active states from triggering.
+                </p>
+                <div class="Example-content Text-center">
+                    <button type="button" class="Btn Btn-primary"><span class="Label">Default</span></button>
+                    <button type="button" class="Btn Btn-primary Hover"><span class="Label">Hover</span></button>
+                    <button type="button" class="Btn Btn-primary Disabled"><span class="Label">Disabled</span></button>
+                    <button type="button" class="Btn Btn-primary Active"><span class="Label">Active</span></button>
+                    <button type="button" class="Btn Btn-primary Focus"><span class="Label">Focus</span></button>
+                    <br>
+                    <button type="button" class="Btn Btn-outline Btn-primary">
+                        <span class="Label">Outline</span>
+                    </button>
+                    <button type="button" class="Btn Btn-outline Btn-primary Hover">
+                        <span class="Label">Hover</span>
+                    </button>
+                    <button type="button" class="Btn Btn-outline Btn-primary Disabled">
+                        <span class="Label">Disabled</span>
+                    </button>
+                    <button type="button" class="Btn Btn-outline Btn-primary Active">
+                        <span class="Label">Active</span>
+                    </button>
+                    <button type="button" class="Btn Btn-outline Btn-primary Focus">
+                        <span class="Label">Focus</span>
+                    </button>
+                    <br>
+                    <button type="button" class="Btn Btn-text Btn-primary" style="width: 105px">
+                        <span class="Label">Text</span></button>
+                    <button type="button" class="Btn Btn-text Btn-primary Hover">
+                        <span class="Label">Hover</span>
+                    </button>
+                    <button type="button" class="Btn Btn-text Btn-primary Disabled">
+                        <span class="Label">Disabled</span>
+                    </button>
+                    <button type="button" class="Btn Btn-text Btn-primary Active">
+                        <span class="Label">Active</span>
+                    </button>
+                    <button type="button" class="Btn Btn-text Btn-primary Focus">
+                        <span class="Label">Focus</span>
+                    </button>
+
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="Btn Btn-primary"><span class="Label">Default</span></button>
+                    <button type="button" class="Btn Btn-primary Hover"><span class="Label">Hover</span></button>
+                    <button type="button" class="Btn Btn-primary Disabled"><span class="Label">Disabled</span></button>
+                    <button type="button" class="Btn Btn-primary Active"><span class="Label">Active</span></button>
+                    <button type="button" class="Btn Btn-primary Focus"><span class="Label">Focus</span></button>
+                </template>
+
+
+                <h3 class="MT-5">Sizes</h3>
+                <p> Add <code>.Btn-lg</code> or <code>.Btn-sm</code> for additional sizes.</p>
+                <div class="Example-content Text-center">
+
+                    <button type="button" class="Btn Btn-icon Btn-primary Btn-sm">
+                        <span class="Icon" x-html="FaCheck"></span>
+                    </button>
+                    <button type="button" class="Btn Btn-icon Btn-primary">
+                        <span class="Icon" x-html="FaCheck"></span>
+                    </button>
+                    <button type="button" class="Btn Btn-icon Btn-primary Btn-lg">
+                        <span class="Icon" x-html="FaCheck"></span>
+                    </button>
+                    <button type="button" class="Btn Btn-sm"><span class="Label">None</span></button>
+                    <button type="button" class="Btn"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Btn-lg"><span class="Label">None</span></button>
+
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="Btn Btn-icon Btn-primary Btn-sm">
+                        <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                    </button>
+                    <button type="button" class="Btn Btn-icon Btn-primary">
+                        <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                    </button>
+                    <button type="button" class="Btn Btn-icon Btn-primary Btn-lg">
+                        <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                    </button>
+                    <button type="button" class="Btn Btn-sm"><span class="Label">None</span></button>
+                    <button type="button" class="Btn"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Btn-lg"><span class="Label">None</span></button>
+                </template>
+
+
+                <h3 class="MT-5">Link</h3>
+                <div class="Example-content Text-center">
+
+                    <a class="Btn Btn-link" role="button"><span class="Label">Link</span></a>
+                    <button type="button" class="Btn Btn-link"><span class="Label">Link</span></button>
+
+                </div>
+                <template class="language-markup">
+                    <a class="Btn Btn-link" role="button"><span class="Label">Link</span></a>
+                    <button type="button" class="Btn Btn-link"><span class="Label">Link</span></button>
+                </template>
+
+
+                <h3 class="MT-5">Variants</h3>
+
+                <h5 class="MT-5">Defaults</h5>
+                <div class="Example-content Text-center">
+
+                    <template x-for="color in colors" :key="color">
+                        <button type="button" class="Btn" :class="`Btn-${color.toLowerCase()}`">
+                            <span class="Label" x-html="color"></span>
+                        </button>
+                    </template>
+
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="Btn Btn-[theme]">
+                        <span class="Label">[theme]</span>
+                    </button>
+                </template>
+
+
+                <h5 class="MT-5">Outline</h5>
+                <p>Outlined buttons display a border without a background initially.</p>
+                <div class="Example-content Text-center">
+
+                    <template x-for="color in colors" :key="color">
+                        <button type="button" class="Btn Btn-outline" :class="`Btn-${color.toLowerCase()}`">
+                            <span class="Label" x-html="color"></span>
+                        </button>
+                    </template>
+
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="Btn Btn-outline Btn-[theme]">
+                        <span class="Label">[theme]</span>
+                    </button>
+                </template>
+
+
+                <h5 class="MT-5">Text</h5>
+                <p>Text buttons are displayed as textual elements.</p>
+                <div class="Example-content Text-center">
+
+                    <template x-for="color in colors" :key="color">
+                        <button type="button" class="Btn Btn-text" :class="`Btn-${color.toLowerCase()}`">
+                            <span class="Label" x-html="color"></span>
+                        </button>
+                    </template>
+                    <template x-for="color in colors" :key="color">
+                        <button type="button" class="Btn Btn-text Btn-rounded" :class="`Btn-${color.toLowerCase()}`">
+                            <span class="Label" x-html="color"></span>
+                        </button>
+                    </template>
+
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="Btn Btn-text Btn-[theme]">
+                        <span class="Label">[theme]</span>
+                    </button>
+                    <button type="button" class="Btn Btn-text Btn-rounded Btn-[theme]">
+                        <span class="Label">[theme]</span>
+                    </button>
+                </template>
+
+
+                <h5 class="MT-5">Rounded</h5>
+                <p>
+                    Add <code>.Btn-rounded</code> or <code>.Rounded</code> class to make the button rounded.
+                    <code>.Rounded</code> class has 5 level <code>.Rounded-[1-5]</code>
+                </p>
+                <p>You can use <code>.Btn-outline-*</code> and <code>.Btn-rounded</code> together to make the
+                    button outline and rounded at the same time.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <button type="button" class="Btn Rounded"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Rounded Rounded-2"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Rounded Rounded-3"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Rounded Rounded-4"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Rounded Rounded-5"><span class="Label">None</span></button>
+                    <hr>
+                    <template x-for="color in themes" :key="color">
+                        <button type="button" class="Btn Btn-rounded" :class="`Btn-${color.toLowerCase()}`">
+                            <span class="Label" x-html="color"></span>
+                        </button>
+                    </template>
+                    <br>
+                    <template x-for="color in themes" :key="color">
+                        <button type="button" class="Btn Btn-rounded Btn-outline" :class="`Btn-${color.toLowerCase()}`">
+                            <span class="Label" x-html="color"></span>
+                        </button>
+                    </template>
+
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="Btn Rounded"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Rounded Rounded-2"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Rounded Rounded-3"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Rounded Rounded-4"><span class="Label">None</span></button>
+                    <button type="button" class="Btn Rounded Rounded-5"><span class="Label">None</span></button>
+                    <hr>
+                    <button type="button" class="Btn Btn-rounded Btn-[theme]">
+                        <span class="Label">[theme]</span>
+                    </button>
+                    <button type="button" class="Btn Btn-rounded Btn-outline Btn-[theme]">
+                        <span class="Label">[theme]</span>
+                    </button>
+                </template>
+
+                <h3 class="MT-5">Icons</h3>
+
+                <h5 class="MT-5">Icon only</h5>
+                <p>
+                    Buttons can have icons without labels.
+                    Use <code>.Btn-icon</code> class to make a button for icon only state.
+                </p>
+
+                <div class="Example-content Text-center">
+
+                    <template x-for="type in variants" :key="type">
+                        <div>
+                            <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
+                                <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-secondary" :class="type">
+                                <span class="Icon"><i class="fa-solid fa-bookmark"></i></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-success" :class="type">
+                                <span class="Icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-info" :class="type">
+                                <span class="Icon"><i class="fa-solid fa-user"></i></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-warning" :class="type">
+                                <span class="Icon"><i class="fa-solid fa-bell"></i></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
+                                <span class="Icon"><i class="fa-solid fa-heart"></i></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-danger" :class="type">
+                                <span class="Icon"><i class="fa-solid fa-x"></i></span>
+                            </button>
+                        </div>
+                    </template>
+
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="Btn Btn-icon [variant] Btn-primary">
+                        <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                    </button>
+                </template>
+                <script type="text/plain" class="language-typescipt">
+                    Variants = [
+                      '', // default
+                      'Btn-outline',
+                      'Btn-rounded', 'Btn-rounded Btn-outline',
+                      'Btn-text', 'Btn-text Btn-rounded',
+                    ];
+                </script>
+
+
+                <h5 class="MT-5">Grouping</h5>
+                <div class="Example-content Text-center">
+
+                    <template x-for="type in ['Btn-rounded Btn-outline']" :key="type">
+                        <div class="Btn-group" role="group" aria-label="Basic example">
+                            <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
+                                <span class="Icon" x-html="FaCheck"></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-secondary" :class="type">
+                                <span class="Icon" x-html="FaBookmark"></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-success" :class="type">
+                                <span class="Icon" x-html="FaMagnifyingGlass"></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-info" :class="type">
+                                <span class="Icon" x-html="FaUser"></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-warning" :class="type">
+                                <span class="Icon" x-html="FaBell"></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
+                                <span class="Icon" x-html="FaHeart"></span>
+                            </button>
+                            <button type="button" class="Btn Btn-icon Btn-danger" :class="type">
+                                <span class="Icon" x-html="FaX"></span>
+                            </button>
+                        </div>
+                    </template>
+
+                </div>
+                <template class="language-markup">
+                    <template x-for="type in ['Btn-rounded Btn-outline']" :key="type">
+                        <div class="Btn-group" role="group" aria-label="Basic example">
+                            <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
+                                <span class="Icon" x-html="FaCheck"></span>
+                            </button>
+                            ...
+                        </div>
+                    </template>
+                </template>
+
+                <h5 class="MT-5">Sample brands</h5>
+                <p> A few the most popular brands in form of social buttons. </p>
+                <div class="Example-content Text-center">
+
+                    <template x-for="type in brands" :key="index">
+                        <button type="button" class="Btn Btn-icon Fg-white" :style="{ backgroundColor: type.Bg }">
+                            <span class="Icon" x-html="type.FaIcon"></span>
+                        </button>
+                    </template>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Text-center">
+                        <template x-for="type in brands" :key="index">
+                            <button type="button" class="Btn Btn-icon Fg-white" :style="{ backgroundColor: type.Bg }">
+                                <span class="Icon" x-html="type.FaIcon"></span>
+                            </button>
+                        </template>
+                    </div>
+                </template>
+                <script type="text/plain" class="language-typescipt">
+                    Brands = [
+                      {Name: 'Twitter', Bg: '#55ACee', FaIcon: `<i class="fa-brands fa-twitter"></i>`},
+                      {Name: 'Twitter', Bg: '#000', FaIcon: `<i class="fa-brands fa-x-twitter"></i>`},
+                      {Name: 'Facebook', Bg: '#3b5998', FaIcon: `<i class="fa-brands fa-facebook-f"></i>`},
+                      {Name: 'Google', Bg: '#dd4b39', FaIcon: `<i class="fa-brands fa-google"></i>`},
+                      {Name: 'Instagram', Bg: '#ac2bac', FaIcon: `<i class="fa-brands fa-instagram"></i>`},
+                      {Name: 'Stack overflow', Bg: '#ffac44', FaIcon: `<i class="fa-brands fa-stack-overflow"></i>`},
+                      {Name: 'Youtube', Bg: '#ed302f', FaIcon: `<i class="fa-brands fa-youtube"></i>`},
+                      {Name: 'Github', Bg: '#333333', FaIcon: `<i class="fa-brands fa-github"></i>`},
+                      {Name: 'Reddit', Bg: '#ff4500', FaIcon: `<i class="fa-brands fa-reddit-alien"></i>`},
+                      {Name: 'Whatsapp', Bg: '#25d366', FaIcon: `<i class="fa-brands fa-whatsapp"></i>`},
+                    ];
+                </script>
+
+
+                <h5 class="MT-5">With Text</h5>
+                <p> You don't need to use only an icon. You can add text to the button. </p>
+                <div class="Example-content Text-center">
+
+                    <button type="button" class="Btn Btn-success">
+                        <span class="Icon ME-2" x-html="FaCheck"></span>
+                        <span class="Label">Success</span>
+                    </button>
+                    <button type="button" class="Btn Btn-success">
+                        <span class="Label">Success</span>
+                        <span class="Icon MS-2" x-html="FaCheck"></span>
+                    </button>
+
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="Btn Btn-success">
+                        <span class="Icon ME-2"><i class="fa-solid fa-check"></i></span>
+                        <span class="Label">Success</span>
+                    </button>
+                    <button type="button" class="Btn Btn-success">
+                        <span class="Label">Success</span>
+                        <span class="Icon MS-2"><i class="fa-solid fa-check"></i></span>
+                    </button>
+                </template>
+
+
+                <h5 class="MT-5">With Badges</h5>
+                <p>By using a badge you can create a button with a notification to provide a counter.</p>
+                <div class="Example-content Text-center">
+
+                    <a class="Btn Btn-ripple Btn-outline Btn-primary" role="button">
+                        <span class="Icon ME-2" x-html="FaUsers"></span>
+                        <span class="Label">Messages</span>
+                        <span class="Badge Badge-rounded Badge-danger MS-2">8</span>
+                    </a>
+
+                </div>
+                <template class="language-markup">
+                    <a class="Btn Btn-ripple Btn-outline Btn-primary" role="button">
+                        <span class="Icon ME-2"><i class="fa-solid fa-users"></i></span>
+                        <span class="Label">Messages</span>
+                        <span class="Badge Badge-rounded Badge-danger MS-2">8</span>
+                    </a>
+                </template>
+
+
+                <h3 class="MT-5">HTML Tags</h3>
+                <p>
+                    The <code>.Btn</code> classes are designed to be used with the <code>button</code> element. However,
+                    you can also
+                    use these classes on <code>a</code> or <code>input</code> elements.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <a class="Btn Btn-primary" role="button">Link</a>
+                    <button class="Btn Btn-primary" type="submit">Button</button>
+                    <input class="Btn Btn-primary" type="button" value="Input"/>
+                    <input class="Btn Btn-primary" type="submit" value="Submit"/>
+                    <input class="Btn Btn-primary" type="reset" value="Reset"/>
+
+                </div>
+                <template class="language-markup">
+                    <a class="Btn Btn-primary" role="button">Link</a>
+                    <button class="Btn Btn-primary" type="submit">Button</button>
+                    <input class="Btn Btn-primary" type="button" value="Input"/>
+                    <input class="Btn Btn-primary" type="submit" value="Submit"/>
+                    <input class="Btn Btn-primary" type="reset" value="Reset"/>
+                </template>
+
+            </div>
 
         </div>
     </div>
