@@ -12,13 +12,22 @@
 <body>
 <div id="Header"></div>
 
+<script>
+    Colors = ['None', 'Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
+    Variants = [
+        'None', // default
+        'Badge-outline',
+        'Badge-rounded', 'Badge-rounded Badge-outline',
+    ];
+</script>
+
 <div class="Container" style="margin-top: 58px">
     <div class="Row G-1">
 
         <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
         <div class="Col-12 Col-lg-10 Col-md-9">
 
-            <div class="Card Card-body" style="margin-bottom: 25rem">
+            <div class="Card Card-body" style="margin-bottom: 25rem" x-data="{ colors: Colors, variants: Variants }">
                 <h3 class="Card-title Border-bottom">Badges</h3>
                 <p>
                     Documentation and examples for badges, our small count and labeling component.
@@ -105,7 +114,7 @@
                 <p>
                     Badges can be used as part of links or buttons to provide a counter.
                 </p>
-                <div class="Example-content Text-center" x-data="{ variants: Variants }">
+                <div class="Example-content Text-center">
                     <template x-for="item in variants" :key="item">
                         <div class="D-inline">
                             <div class="M-1 Badge Badge-success" :class="item">
@@ -133,11 +142,9 @@
 
                 <div class="Example-content Text-center">
 
-                    <div x-data="{ colors: Colors }">
-                        <template x-for="color in colors" :key="color">
-                            <span class="M-1 Badge" :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
-                        </template>
-                    </div>
+                    <template x-for="color in colors" :key="color">
+                        <span class="M-1 Badge" :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                    </template>
 
                 </div>
 
@@ -150,12 +157,10 @@
                 <p>Outlined buttons display a border without a background initially.</p>
                 <div class="Example-content Text-center">
 
-                    <div x-data="{ colors: Colors }">
-                        <template x-for="color in colors" :key="color">
-                            <span class="M-1 Badge Badge-outline"
-                                  :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
-                        </template>
-                    </div>
+                    <template x-for="color in colors" :key="color">
+                        <span class="M-1 Badge Badge-outline" :class="`Badge-${color.toLowerCase()}`"
+                              x-text="color"></span>
+                    </template>
 
                 </div>
                 <template class="language-markup">
@@ -171,26 +176,20 @@
                 </p>
                 <div class="Example-content Text-center">
 
-                    <div x-data="{ colors: Colors }">
-                        <template x-for="color in colors" :key="color">
-                            <span class="M-1 Badge Rounded-pill"
-                                  :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
-                        </template>
-                    </div>
+                    <template x-for="color in colors" :key="color">
+                        <span class="M-1 Badge Rounded-pill"
+                              :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                    </template>
                     <hr>
-                    <div x-data="{ colors: Colors }">
-                        <template x-for="color in colors" :key="color">
-                            <span class="M-1 Badge Badge-rounded"
-                                  :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
-                        </template>
-                    </div>
+                    <template x-for="color in colors" :key="color">
+                        <span class="M-1 Badge Badge-rounded"
+                              :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                    </template>
                     <br>
-                    <div x-data="{ colors: Colors }">
-                        <template x-for="color in colors" :key="color">
-                            <span class="M-1 Badge Badge-rounded Badge-outline"
-                                  :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
-                        </template>
-                    </div>
+                    <template x-for="color in colors" :key="color">
+                        <span class="M-1 Badge Badge-rounded Badge-outline"
+                              :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                    </template>
 
                 </div>
                 <template class="language-markup">
@@ -308,9 +307,7 @@
                     </a>
                 </template>
 
-
             </div>
-
 
         </div>
     </div>
@@ -318,14 +315,6 @@
 
 <div id="Footer"></div>
 
-<script>
-    Colors = ['None', 'Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
-    Variants = [
-        'None', // default
-        'Badge-outline',
-        'Badge-rounded', 'Badge-rounded Badge-outline',
-    ];
-</script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
 <script src="../Shared/assets/script.js"></script>
 </body>
