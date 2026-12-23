@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alerts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<script>
+    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
+    const Themes = ['None', 'Success', 'Info', 'Warning', 'Danger'];
+
+    const IconsFa = {
+        'None': `<i class="fa-solid fa-bell"></i>`,
+        'Success': `<i class="fa-solid fa-check"></i>`,
+        'Info': `<i class="fa-solid fa-circle-info"></i>`,
+        'Warning': `<i class="fa-solid fa-circle-exclamation"></i>`,
+        'Danger': `<i class="fa-solid fa-circle-xmark"></i>`,
+    };
+
+    const IconsHTML = {
+        'None': `<span>🔔</span>`,
+        'Success': `<span>✓</span>`,
+        'Info': `<span>ℹ</span>`,
+        'Warning': `<span>⚠</span>`,
+        'Danger': `<span>✕</span>`,
+    };
+</script>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" style="margin-bottom: 25rem" x-data="{ themes: Themes, colors: Colors }">
+                <h4 class="Card-title Border-bottom">Alerts</h4>
+                <p>
+                    Provide contextual feedback messages for typical user actions with the handful of available and
+                    flexible alert
+                    messages.
+                </p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Notify">Ng
+                        Notify</a>
+                </p>
+
+                <h5 class="MT-5">Basic</h5>
+                <p>Use <code>.Alert class</code>, followed by one of the contextual classes
+                    <code>.Alert-success</code>,
+                    <code>.Alert-info</code>,
+                    <code>.Alert-warning</code>,
+                    <code>.Alert-danger</code>,
+                    <code>.Alert-primary</code>,
+                    <code>.Alert-secondary</code>,
+                    <code>.Alert-light</code> or
+                    <code>.Alert-dark</code> to create an alert.
+                </p>
+                <div class="Example-content">
+
+                    <div class="W-lg-50 M-auto">
+                        <template x-for="color in colors" :key="color">
+                            <div class="Alert" :class="`Alert-${color.toLowerCase()}`" role="alert">
+                                <div class="Alert-text"
+                                     x-text="`A simple ${color} alert—check it out!`"></div>
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div role="alert" class="Alert Alert-primary">
+                        <div class="Alert-text">A simple Primary alert—check it out!</div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Pill</h5>
+                <p>With <code>.Alert-pill</code> class.</p>
+                <div class="Example-content">
+
+                    <div class="W-lg-50 M-auto">
+                        <template x-for="color in themes" :key="color">
+                            <div class="Alert Alert-pill" :class="`Alert-${color.toLowerCase()}`" role="alert">
+                                <div class="Alert-text"
+                                     x-text="`A simple ${color} alert with '.Alert-pill' class.`"></div>
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div role="alert" class="Alert Alert-pill Alert-primary">
+                        <div class="Alert-text">A simple Primary alert with `.Alert-pill` class.</div>
+                    </div>
+                </template>
+
+
+                <h4 class="MT-5">Backgrounds</h4>
+
+                <h5 class="MT-5">Outline</h5>
+                <p>With <code>.Alert-outline</code> class.</p>
+                <div class="Example-content">
+
+                    <div class="W-lg-50 M-auto">
+                        <template x-for="color in themes" :key="color">
+                            <div class="Alert Alert-outline" :class="`Alert-${color.toLowerCase()}`" role="alert">
+                                <div class="Alert-text"
+                                     x-text="`A simple ${color} alert with '.Alert-outline' class.`"></div>
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div role="alert" class="Alert Alert-outline Alert-primary">
+                        <div class="Alert-text">A simple Primary alert with `.Alert-outline` class.</div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Gradient</h5>
+                <p>With <code>.Bg-gradient</code> class.</p>
+                <div class="Example-content">
+
+                    <div class="W-lg-50 M-auto">
+                        <template x-for="color in themes" :key="color">
+                            <div class="Alert Bg-gradient" :class="`Alert-${color.toLowerCase()}`" role="alert">
+                                <div class="Alert-text"
+                                     x-text="`A simple ${color} alert with '.Bg-gradient' class.`"></div>
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div role="alert" class="Alert Alert-primary Bg-gradient">
+                        <div class="Alert-text">A simple Primary alert with `.Bg-gradient` class.</div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Blurry</h5>
+                <p>With <code>.Alert-blurry</code> class.</p>
+                <div class="Example-content">
+
+                    <div class="Row P-lg-5 PY-2"
+                         style="background: url('https://picsum.photos/1800/1800?random=2')">
+                        <div class="Col-12 Col-lg-6">
+
+                            <template x-for="color in themes" :key="color">
+                                <div class="Alert Alert-blurry Alert-dismissible D-flex Align-items-center"
+                                     :class="`Alert-${color.toLowerCase()}`" role="alert">
+                                    <div class="Alert-icon" x-html="IconsFa[color]"></div>
+                                    <div class="Alert-text"
+                                         x-text="`A simple ${color} alert with '.Alert-blurry' class.`"></div>
+                                </div>
+                            </template>
+
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+
+                            <template x-for="color in themes" :key="color">
+                                <div class="Alert Alert-blurry Alert-dismissible D-flex Align-items-center"
+                                     :class="`Alert-${color.toLowerCase()}`" role="alert">
+                                    <div class="Alert-icon" x-html="IconsFa[color]"></div>
+                                    <div class="Alert-text"
+                                         x-text="`A simple ${color} alert with '.Alert-blurry' class.`"></div>
+                                    <div>
+                                        <div class="Countdown">00:00</div>
+                                        <button class="Btn-close"></button>
+                                        <div class="Progress" style="height: 3px;">
+                                            <span class="Progress-bar W-66"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Alert Alert-blurry Alert-dismissible Alert-success D-flex Align-items-center"
+                         role="alert">
+                        <div class="Alert-icon"><i class="fa-solid fa-check"></i></div>
+                        <div class="Alert-text">A simple Success alert with `.Alert-blurry` class.</div>
+                    </div>
+                </template>
+
+
+                <h4 class="MT-5">Additional Content</h4>
+                <p>
+                    Alerts can contain additional elements like headings, paragraphs and dividers.
+                </p>
+                <div class="Example-content">
+
+                    <div class="Alert Alert-success" role="alert">
+                        <div class="Alert-text">
+                            <h5 class="Alert-heading">Well done!</h5>
+                            <p>Aww yeah, you successfully read this important alert message. This example text is going
+                                to
+                                run a bit longer so that you can see how spacing within an alert works with this kind of
+                                content.</p>
+                            <hr>
+                            <p class="MB-0">Whenever you need to, be sure to use margin utilities to keep things nice
+                                and
+                                tidy.</p>
+                        </div>
+                    </div>
+
+                    <div class="Alert Alert-danger W-lg-50" role="alert">
+                        <div class="Alert-text">
+                            <h5 class="Alert-heading">Danger!</h5>
+                            <span>A simple Danger alert—check it out!</span>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Alert Alert-success" role="alert">
+                        <div class="Alert-text">
+                            <h5 class="Alert-heading">Well done!</h5>
+                            <p>Aww yeah, you successfully read this important alert message. This example text is going
+                                to
+                                run a bit longer so that you can see how spacing within an alert works with this kind of
+                                content.</p>
+                            <hr>
+                            <p class="MB-0">Whenever you need to, be sure to use margin utilities to keep things nice
+                                and
+                                tidy.</p>
+                        </div>
+                    </div>
+
+                    <div class="Alert Alert-danger" role="alert">
+                        <div class="Alert-text">
+                            <h5 class="Alert-heading">Danger!</h5>
+                            <span>A simple Danger alert—check it out!</span>
+                        </div>
+                    </div>
+
+                </template>
+
+                <h5 class="MT-5">Icons</h5>
+                <p>
+                    Use Font Awesome Icons to create alerts with icons.
+                    Depending on your icons and content, you may want to add more utilities or custom styles.
+                </p>
+                <div class="Example-content">
+
+                    <div class="W-lg-50 M-auto">
+                        <template x-for="color in themes" :key="color">
+                            <div class="Alert Alert-dismissible D-flex Align-items-center"
+                                 :class="`Alert-${color.toLowerCase()}`" role="alert">
+                                <div class="Alert-icon" x-html="IconsFa[color]"></div>
+                                <div class="Alert-text" x-text="`A simple ${color} alert with an icon.`"></div>
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Alert D-flex Align-items-center" role="alert">
+                        <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
+                        <div class="Alert-text">An example alert with an icon</div>
+                    </div>
+                    <div class="Alert Alert-success D-flex Align-items-center" role="alert">
+                        <div class="Alert-icon"><i class="fa-solid fa-check"></i></div>
+                        <div class="Alert-text">An example success alert with an icon</div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Dismissible alert</h5>
+                <p>With close button, icon, progress bar and countdown!</p>
+                <div class="Example-content">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-6">
+
+                            <template x-for="color in themes" :key="color">
+                                <div class="Alert Alert-dismissible D-flex Align-items-center"
+                                     :class="`Alert-${color.toLowerCase()}`" role="alert">
+                                    <div class="Alert-icon" x-html="IconsFa[color]"></div>
+                                    <div class="Alert-text"
+                                         x-text="`A simple ${color} alert—check it out!`"></div>
+                                    <div>
+                                        <div class="Countdown">00:00</div>
+                                        <button class="Btn-close"></button>
+                                        <div class="Progress" style="height: 3px;">
+                                            <span class="Progress-bar W-66"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+
+                            <template x-for="color in themes" :key="color">
+                                <div class="Alert Alert-dismissible D-flex Align-items-center"
+                                     :class="`Alert-${color.toLowerCase()}`" role="alert">
+                                    <div class="Alert-icon" x-html="IconsFa[color]"></div>
+                                    <div class="Alert-text">
+                                        <div class="Alert-heading FW-bolder FS-6" x-text="`${color}!`"></div>
+                                        <span x-text="`A simple ${color} alert—check it out!`"></span>
+                                    </div>
+                                    <div>
+                                        <div class="Countdown">00:00</div>
+                                        <button class="Btn-close"></button>
+                                        <div class="Progress" style="height: 3px;">
+                                            <span class="Progress-bar W-66"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Alert Alert-dismissible Alert-success D-flex Align-items-center" role="alert">
+                        <div class="Alert-icon"><i class="fa-solid fa-check"></i></div>
+                        <div class="Alert-text">
+                            <div class="Alert-heading FW-bolder FS-6">Success!</div>
+                            <span>A simple success alert—check it out!</span>
+                        </div>
+                        <div>
+                            <div class="Countdown">00:00</div>
+                            <button class="Btn-close"></button>
+                            <div class="Progress" style="height: 3px;">
+                                <span class="Progress-bar W-66"></span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">With Spinner</h5>
+                <div class="Example-content">
+
+                    <div class="W-100 W-lg-60 MX-auto">
+                        <div class="Alert Alert-dismissible D-flex Align-items-center" role="alert">
+                            <div class="Alert-icon">
+                                <div class="Square" style="min-width: 75px;">
+                                    <div class="Centered">
+                                        <div class="Spinner-vortex">
+                                            <template x-for="_ in 8"><span></span></template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="Alert-text">A simple alert—check it out!</div>
+                            <div>
+                                <div class="Countdown">00:00</div>
+                                <button class="Btn-close"></button>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="W-100 W-lg-60 MX-auto">
+                        <div class="Alert Alert-dismissible D-flex Align-items-center" role="alert">
+                            <div class="Alert-icon">
+                                <div class="Square" style="min-width: 75px;">
+                                    <div class="Centered">
+                                        <div class="Spinner-vortex">
+                                            <template x-for="_ in 8"><span></span></template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="Alert-text">A simple alert—check it out!</div>
+                            <div>
+                                <div class="Countdown">00:00</div>
+                                <button class="Btn-close"></button>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
