@@ -887,41 +887,10 @@
 
                 <div class="Example-content Text-center">
 
-                    <div class="D-flex Justify-content-center">
-                        <div class='W-100 W-lg-40 Avatar-group F-shadow'>
-                            <div class="Sqr" *ngFor="let i of [0,3,6,9,12,15,18]; let first=first;">
-                                <div class="Centered">
-                                    <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                        <mask id="mask-AvatarGroup-{{i}}">
-                                            <circle fill="white" r="50%"/>
-                                            <circle fill="black" r="50%" *ngIf="!first"/>
-                                        </mask>
-                                        <g [attr.mask]="'url(#mask-AvatarGroup-'+i+')'">
-                                            <image width="100%" height="100%"
-                                                   [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                            <circle class="Avatar-border" r="50%"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                        <div class='W-100 W-lg-40 Avatar-group Avatar-group-reversed F-shadow'>
-                            <div class="Sqr" *ngFor="let i of [18,15,12,9,6,3,0]; let last = last;">
-                                <div class="Centered">
-                                    <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                        <mask id="mask-AvatarGroupReversed-{{i}}">
-                                            <circle fill="white" r="50%"/>
-                                            <circle fill="black" r="50%" *ngIf="!last"/>
-                                        </mask>
-                                        <g [attr.mask]="'url(#mask-AvatarGroupReversed-'+i+')'">
-                                            <image width="100%" height="100%"
-                                                   [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                            <circle class="Avatar-border" r="50%"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="D-flex Justify-content-center" x-data="avatarGroups()">
+                        <div class="W-100 W-lg-40 Avatar-group F-shadow" x-ref="normalGroup"></div>
+                        <div class="W-100 W-lg-40 Avatar-group Avatar-group-reversed F-shadow"
+                             x-ref="reversedGroup"></div>
                     </div>
 
                 </div>
@@ -968,71 +937,10 @@
 
                 <div class="Example-content Text-center">
 
-                    <div class="D-flex Justify-content-center">
-                        <div class='W-100 W-lg-40 Avatar-group Quadruplet F-shadow'>
-                            <div class="Sqr" *ngFor="let i of [0,3,6]; let first=first;">
-                                <div class="Centered">
-                                    <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                        <mask id="maskGroupPlus-{{i}}">
-                                            <circle fill="white" r="50%"/>
-                                            <circle fill="black" r="50%" *ngIf="!first"/>
-                                        </mask>
-                                        <g [attr.mask]="'url(#maskGroupPlus-'+i+')'">
-                                            <image width="100%" height="100%"
-                                                   [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                            <circle class="Avatar-border" r="50%"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div class="Sqr Fg-yellow">
-                                <div class="Centered">
-                                    <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
-                                        <mask id="maskGroupPlus-Num">
-                                            <circle fill="white" r="50%"/>
-                                            <circle fill="black" r="50%"/>
-                                        </mask>
-                                        <g [attr.mask]="'url(#maskGroupPlus-Num)'">
-                                            <circle fill="white" r="50%"/>
-                                            <text x="50%" y="50%" font-size="80%">+5</text>
-                                            <circle class="Avatar-border" r="50%"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                        <div class='W-100 W-lg-40 Avatar-group Avatar-group-reversed Quadruplet F-shadow'>
-                            <div class="Sqr Fg-yellow">
-                                <div class="Centered">
-                                    <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
-                                        <mask id="maskGroupReversedPlus-Num">
-                                            <circle fill="white" r="50%"/>
-                                            <circle fill="black" r="50%"/>
-                                        </mask>
-                                        <g [attr.mask]="'url(#maskGroupReversedPlus-Num)'">
-                                            <circle fill="white" r="50%"/>
-                                            <text x="50%" y="50%" font-size="80%">5+</text>
-                                            <circle class="Avatar-border" r="50%"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div class="Sqr" *ngFor="let i of [6,3,0];let last = last;">
-                                <div class="Centered">
-                                    <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                        <mask id="maskGroupReversedPlus-{{i}}">
-                                            <circle fill="white" r="50%"/>
-                                            <circle fill="black" r="50%" *ngIf="!last"/>
-                                        </mask>
-                                        <g [attr.mask]="'url(#maskGroupReversedPlus-'+i+')'">
-                                            <image width="100%" height="100%"
-                                                   [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                            <circle class="Avatar-border" r="50%"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="D-flex Justify-content-center" x-data="avatarGroupsPlus()">
+                        <div class="W-100 W-lg-40 Avatar-group Quadruplet F-shadow" x-ref="normalGroupPlus"></div>
+                        <div class="W-100 W-lg-40 Avatar-group Avatar-group-reversed Quadruplet F-shadow"
+                             x-ref="reversedGroupPlus"></div>
                     </div>
 
                 </div>
@@ -1109,127 +1017,36 @@
 
                 <div class="Example-content Text-center">
 
-                    <div class="Row G-1">
-                        <!-- Twin -->
-                        <div class="Col-12 Col-lg-3 Border PX-4">
-                            <div class='Avatar-group Twin F-shadow'>
-                                <div class="Sqr" *ngFor="let i of [0,3]; let first=first;">
-                                    <div class="Centered">
-                                        <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                            <mask id="maskGroupTw-{{i}}">
-                                                <circle fill="white" r="50%"/>
-                                                <circle fill="black" r="50%" *ngIf="!first"/>
-                                            </mask>
-                                            <g [attr.mask]="'url(#maskGroupTw-'+i+')'">
-                                                <image width="100%" height="100%"
-                                                       [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                                <circle class="Avatar-border" r="50%"/>
-                                            </g>
-                                        </svg>
-                                    </div>
-                                </div>
+                    <div x-data="avatarTuplets()">
+                        <div class="Row G-1">
+                            <!-- Twin -->
+                            <div class="Col-12 Col-lg-3 Border PX-4">
+                                <div class="Avatar-group Twin F-shadow" x-ref="twin"></div>
+                            </div>
+                            <!-- Triplet -->
+                            <div class="Col-12 Col-lg-4 Border PX-4">
+                                <div class="Avatar-group Triplet F-shadow" x-ref="triplet"></div>
+                            </div>
+                            <!-- Quadruplet -->
+                            <div class="Col-12 Col-lg-5 Border PX-4">
+                                <div class="Avatar-group Quadruplet F-shadow" x-ref="quadruplet"></div>
                             </div>
                         </div>
-                        <!-- Triplet -->
-                        <div class="Col-12 Col-lg-4 Border PX-4">
-                            <div class='Avatar-group Triplet F-shadow'>
-                                <div class="Sqr" *ngFor="let i of [0,3,6]; let first=first;">
-                                    <div class="Centered">
-                                        <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                            <mask id="maskGroupTr-{{i}}">
-                                                <circle fill="white" r="50%"/>
-                                                <circle fill="black" r="50%" *ngIf="!first"/>
-                                            </mask>
-                                            <g [attr.mask]="'url(#maskGroupTr-'+i+')'">
-                                                <image width="100%" height="100%"
-                                                       [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                                <circle class="Avatar-border" r="50%"/>
-                                            </g>
-                                        </svg>
-                                    </div>
-                                </div>
+                        <div class="Row G-1">
+                            <!-- Twin -->
+                            <div class="Col-12 Col-lg-3 Border PX-4">
+                                <div class="Avatar-group Avatar-group-reversed Twin F-shadow"
+                                     x-ref="twinReversed"></div>
                             </div>
-                        </div>
-                        <!-- Quadruplet -->
-                        <div class="Col-12 Col-lg-5 Border PX-4">
-                            <div class='Avatar-group Quadruplet F-shadow'>
-                                <div class="Sqr" *ngFor="let i of [0,3,6,9]; let first=first;">
-                                    <div class="Centered">
-                                        <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                            <mask id="maskGroupQ-{{i}}">
-                                                <circle fill="white" r="50%"/>
-                                                <circle fill="black" r="50%" *ngIf="!first"/>
-                                            </mask>
-                                            <g [attr.mask]="'url(#maskGroupQ-'+i+')'">
-                                                <image width="100%" height="100%"
-                                                       [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                                <circle class="Avatar-border" r="50%"/>
-                                            </g>
-                                        </svg>
-                                    </div>
-                                </div>
+                            <!-- Triplet -->
+                            <div class="Col-12 Col-lg-4 Border PX-4">
+                                <div class="Avatar-group Avatar-group-reversed Triplet F-shadow"
+                                     x-ref="tripletReversed"></div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="Row G-1">
-                        <!-- Twin -->
-                        <div class="Col-12 Col-lg-3 Border PX-4">
-                            <div class='Avatar-group Avatar-group-reversed Twin F-shadow'>
-                                <div class="Sqr" *ngFor="let i of [0,3]; let last = last;">
-                                    <div class="Centered">
-                                        <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                            <mask id="maskGroupReversedTW-{{i}}">
-                                                <circle fill="white" r="50%"/>
-                                                <circle fill="black" r="50%" *ngIf="!last"/>
-                                            </mask>
-                                            <g [attr.mask]="'url(#maskGroupReversedTW-'+i+')'">
-                                                <image width="100%" height="100%"
-                                                       [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                                <circle class="Avatar-border" r="50%"/>
-                                            </g>
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Triplet -->
-                        <div class="Col-12 Col-lg-4 Border PX-4">
-                            <div class='Avatar-group Avatar-group-reversed Triplet F-shadow'>
-                                <div class="Sqr" *ngFor="let i of [0,3,6]; let last = last;">
-                                    <div class="Centered">
-                                        <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                            <mask id="maskGroupReversedTr-{{i}}">
-                                                <circle fill="white" r="50%"/>
-                                                <circle fill="black" r="50%" *ngIf="!last"/>
-                                            </mask>
-                                            <g [attr.mask]="'url(#maskGroupReversedTr-'+i+')'">
-                                                <image width="100%" height="100%"
-                                                       [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                                <circle class="Avatar-border" r="50%"/>
-                                            </g>
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Quadruplet -->
-                        <div class="Col-12 Col-lg-5 Border PX-4">
-                            <div class='Avatar-group Avatar-group-reversed Quadruplet F-shadow'>
-                                <div class="Sqr" *ngFor="let i of [0,3,6,9]; let last = last;">
-                                    <div class="Centered">
-                                        <svg role="img" xmlns="http://www.w3.org/2000/svg">
-                                            <mask id="maskGroupReversedQ-{{i}}">
-                                                <circle fill="white" r="50%"/>
-                                                <circle fill="black" r="50%" *ngIf="!last"/>
-                                            </mask>
-                                            <g [attr.mask]="'url(#maskGroupReversedQ-'+i+')'">
-                                                <image width="100%" height="100%"
-                                                       [attr.xlink:href]="'https://i.pravatar.cc/'+(400 + i)"></image>
-                                                <circle class="Avatar-border" r="50%"/>
-                                            </g>
-                                        </svg>
-                                    </div>
-                                </div>
+                            <!-- Quadruplet -->
+                            <div class="Col-12 Col-lg-5 Border PX-4">
+                                <div class="Avatar-group Avatar-group-reversed Quadruplet F-shadow"
+                                     x-ref="quadrupletReversed"></div>
                             </div>
                         </div>
                     </div>
@@ -1497,6 +1314,143 @@
 </div>
 
 <div id="Footer"></div>
+
+<script>
+    function avatarGroups() {
+        const buildSvg = (prefix, i, hideBlackCircle) => {
+            const blackCircle = hideBlackCircle ? '' : '\n                                            <circle fill="black" r="50%"></circle>';
+            return `
+            <div class="Sqr">
+                <div class="Centered">
+                    <svg role="img" xmlns="http://www.w3.org/2000/svg">
+                        <mask id="mask-${prefix}-${i}">
+                            <circle fill="white" r="50%"></circle>${blackCircle}
+                        </mask>
+                        <g mask="url(#mask-${prefix}-${i})">
+                            <image width="100%" height="100%"
+                                   xlink:href="https://i.pravatar.cc/${400 + i}"></image>
+                            <circle r="50%" class="Avatar-border"></circle>
+                        </g>
+                    </svg>
+                </div>
+            </div>`;
+        };
+
+        return {
+            init() {
+                const normal = [0, 3, 6, 9, 12, 15, 18];
+                const reversed = [18, 15, 12, 9, 6, 3, 0];
+
+                this.$refs.normalGroup.innerHTML = normal
+                    .map((i, idx) => buildSvg('AvatarGroup', i, idx === 0))
+                    .join('');
+
+                this.$refs.reversedGroup.innerHTML = reversed
+                    .map((i, idx) => buildSvg('AvatarGroupReversed', i, idx === reversed.length - 1))
+                    .join('');
+            }
+        };
+    }
+
+    function avatarGroupsPlus() {
+        const buildAvatarSvg = (prefix, i, hideBlackCircle) => {
+            const blackCircle = hideBlackCircle ? '' : '\n                                            <circle fill="black" r="50%"></circle>';
+            return `
+            <div class="Sqr">
+                <div class="Centered">
+                    <svg role="img" xmlns="http://www.w3.org/2000/svg">
+                        <mask id="${prefix}-${i}">
+                            <circle fill="white" r="50%"></circle>${blackCircle}
+                        </mask>
+                        <g mask="url(#${prefix}-${i})">
+                            <image width="100%" height="100%"
+                                   xlink:href="https://i.pravatar.cc/${400 + i}"></image>
+                            <circle r="50%" class="Avatar-border"></circle>
+                        </g>
+                    </svg>
+                </div>
+            </div>`;
+        };
+
+        const buildNumSvg = (maskId, text) => `
+            <div class="Sqr Fg-yellow">
+                <div class="Centered">
+                    <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                        <mask id="${maskId}">
+                            <circle fill="white" r="50%"></circle>
+                            <circle fill="black" r="50%"></circle>
+                        </mask>
+                        <g mask="url(#${maskId})">
+                            <circle fill="white" r="50%"></circle>
+                            <text x="50%" y="50%" font-size="80%">${text}</text>
+                            <circle r="50%" class="Avatar-border"></circle>
+                        </g>
+                    </svg>
+                </div>
+            </div>`;
+
+        return {
+            init() {
+                const normal = [0, 3, 6];
+                const reversed = [6, 3, 0];
+
+                this.$refs.normalGroupPlus.innerHTML =
+                    normal.map((i, idx) => buildAvatarSvg('maskGroupPlus', i, idx === 0)).join('') +
+                    buildNumSvg('maskGroupPlus-Num', '+5');
+
+                this.$refs.reversedGroupPlus.innerHTML =
+                    buildNumSvg('maskGroupReversedPlus-Num', '5+') +
+                    reversed.map((i, idx) => buildAvatarSvg('maskGroupReversedPlus', i, idx === reversed.length - 1)).join('');
+            }
+        };
+    }
+
+    function avatarTuplets() {
+        const buildSvg = (prefix, i, hideBlackCircle) => {
+            const blackCircle = hideBlackCircle ? '' : '\n                                                <circle fill="black" r="50%"></circle>';
+            return `
+            <div class="Sqr">
+                <div class="Centered">
+                    <svg role="img" xmlns="http://www.w3.org/2000/svg">
+                        <mask id="${prefix}-${i}">
+                            <circle fill="white" r="50%"></circle>${blackCircle}
+                        </mask>
+                        <g mask="url(#${prefix}-${i})">
+                            <image width="100%" height="100%"
+                                   xlink:href="https://i.pravatar.cc/${400 + i}"></image>
+                            <circle class="Avatar-border" r="50%"></circle>
+                        </g>
+                    </svg>
+                </div>
+            </div>`;
+        };
+
+        const renderGroup = (items, prefix, mode) => items
+            .map((i, idx) => {
+                const hideBlackCircle = mode === 'first'
+                    ? idx === 0
+                    : idx === items.length - 1;
+                return buildSvg(prefix, i, hideBlackCircle);
+            })
+            .join('');
+
+        return {
+            init() {
+                const twinItems = [0, 3];
+                const tripletItems = [0, 3, 6];
+                const quadrupletItems = [0, 3, 6, 9];
+
+                this.$refs.twin.innerHTML = renderGroup(twinItems, 'maskGroupTw', 'first');
+                this.$refs.triplet.innerHTML = renderGroup(tripletItems, 'maskGroupTr', 'first');
+                this.$refs.quadruplet.innerHTML = renderGroup(quadrupletItems, 'maskGroupQ', 'first');
+
+                this.$refs.twinReversed.innerHTML = renderGroup(twinItems, 'maskGroupReversedTW', 'last');
+                this.$refs.tripletReversed.innerHTML = renderGroup(tripletItems, 'maskGroupReversedTr', 'last');
+                this.$refs.quadrupletReversed.innerHTML = renderGroup(quadrupletItems, 'maskGroupReversedQ', 'last');
+            }
+        };
+    }
+</script>
 
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
 <script src="../Shared/assets/script.js"></script>
