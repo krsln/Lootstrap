@@ -20,7 +20,7 @@
   } @else {
     $diff-body: -1 * $diff;
     //$color-result: darken($colorValue, $diff-body);
-    $color-result: color.adjust($colorValue, $lightness: $diff-body, $space: hsl);
+    $color-result: color.adjust($colorValue, $lightness: -$diff-body, $space: hsl);
   }
 
   @return $color-result;
