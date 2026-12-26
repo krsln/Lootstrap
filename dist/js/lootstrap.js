@@ -113,9 +113,12 @@
     //      Code to be executed when the DOM is ready
     // });
 
-    let impulses = document.querySelectorAll('.Btn-ripple');
-    let impulseAll = Array.from(impulses);
-    impulseAll.forEach(Impulse.install);
+    // There is no document in server-side rendering or plain Node
+    if (typeof document !== 'undefined') {
+      let impulses = document.querySelectorAll('.Btn-ripple');
+      let impulseAll = Array.from(impulses);
+      impulseAll.forEach(Impulse.install);
+    }
     const Button = {
       ImpulseStyleFactory,
       Impulse
