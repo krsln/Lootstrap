@@ -54,6 +54,7 @@ console.log('New Version \t', newVer, '\t', newBeta);
 // execSync("npm version " + newVer + newBeta); // for npm beta
 
 // # beta
-// execSync("npm version " + newVer + newBeta + " --no-git-tag-version");
+execSync("npm version " + newVer + newBeta + " --no-git-tag-version");
+
 // # live
-execSync("npm version " + newVer + " --no-git-tag-version");
+// execSync("npm version " + newVer + " --no-git-tag-version");
