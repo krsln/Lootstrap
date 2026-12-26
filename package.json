@@ -4,7 +4,7 @@
   "scripts": {
     "/************        Pre~        ************/": " --- Start --- ",
     "Clean-dist": "rimraf dist/css dist/css",
-    "Change-version": "node build/VersionUpdater.mjs",
+    "Change-version": "node build/VersionUpdater.mjs --beta",
     "Change-header": "node build/CssBanner.mjs",
     "css-pre": "npm-run-all Clean-dist Change-version Change-header",
     "/************        ~CSS        ************/": " --- End --- ",
@@ -40,8 +40,8 @@
     "/************        / PUBLISH /        ************/": " --- End --- ",
     "dist": "npm-run-all css js",
     "release-build": "npm-run-all Clean-dist Change-header css-dev js",
-    "p:live": "node build/VersionUpdater.mjs --live && npm run release-build && npm publish --access public",
-    "p:beta": "node build/VersionUpdater.mjs && npm run release-build && npm publish --tag beta --access public"
+    "p:live": "node build/VersionUpdater.mjs && npm run release-build && npm publish --access public",
+    "p:beta": "node build/VersionUpdater.mjs --beta && npm run release-build && npm publish --tag beta --access public"
   },
   "description": "Lootstrap is a scss library and is still in beta! There is much to improve!",
   "main": "dist/js/lootstrap.js",

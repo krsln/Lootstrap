@@ -22,8 +22,9 @@
 
 - Do not run `npm run css` or `npm run dist`: they delete `dist/css`, change the version in `package.json` and rewrite `scss/_header.scss`.
 - Never run `npm run p:live` or `npm run p:beta`: they publish to npm.
+- Do not run `npm run release-build`: it deletes `dist/css` and rewrites `scss/_header.scss`.
 - Do not edit `scss/_header.scss` by hand. It is generated.
-- `npm run css-dev` rewrites tracked files in `dist/css/`. Do not deliver them. Run `git status` before building and restore only what your build changed.
+- `npm run css-dev` rewrites tracked files in `dist/css/`, and `npm run js` rewrites tracked files in `dist/js/`. Do not deliver them. Run `git status` before building and restore only what your build changed.
 
 ## Findings
 

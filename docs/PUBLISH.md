@@ -22,13 +22,15 @@ npm whoami
 npm view {{package}} versions
 npm view @qrsln/lootstrap versions
 
-# check
-npm run dist
+# check without publishing (keeps the current version)
+npm run release-build
 npm pack --dry-run
 
-npm publish --tag beta --access public  
-npm publish --access public  
+# publish: each command sets the version, builds and publishes
+npm run p:beta   # YY.M.D-beta.N, tag: beta
+npm run p:live   # YY.M.D, tag: latest
 
+# then commit package.json, scss/_header.scss and dist/
 ```
 
 ### npm-run-all

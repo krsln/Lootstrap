@@ -10,8 +10,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgJson = path.join(__dirname, '../package.json');
 const pkg = JSON.parse(await fs.readFile(pkgJson, 'utf8'));
 
-// --live: release version. Without it: beta version.
-const isLive = process.argv.includes('--live');
+// --beta: beta version. Without it: release version.
+const isBeta = process.argv.includes('--beta');
 
 
 //
@@ -47,8 +47,8 @@ if (newVer !== oldVer) {
 }
 
 const newBeta = `-beta.${(oldBeta + 1)}`;
-const version = isLive ? newVer : newVer + newBeta;
-console.log('New Version \t', newVer, '\t', isLive ? '(live)' : newBeta);
+const version = isBeta ? newVer + newBeta : newVer;
+console.log('New Version \t', newVer, '\t', isBeta ? newBeta : '(live)');
 
 
 // # this sets the version in package.json
