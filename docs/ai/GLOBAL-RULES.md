@@ -21,7 +21,8 @@ When instructions conflict:
 
 ## Git and Publishing
 
-- Never commit, push, merge, tag, release or publish. I review, test and do these myself.
+- Never commit, push, merge, tag, release or publish.
+- I will review and test all changes locally before approving any further action.
 - Never create or delete branches unless I ask.
 - No destructive operations without my explicit approval.
 - If your changes can only reach me through a push (cloud environment), say so before editing and ask how to proceed.

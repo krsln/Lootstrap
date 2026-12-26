@@ -1,6 +1,8 @@
 # Prompt
 
-Settings → Your Claude → Instructions
+## General Instructions
+
+> Settings → Your Claude → Instructions
 
 When I ask you to work on one of my GitHub repositories:
 
