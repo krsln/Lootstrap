@@ -9,7 +9,6 @@
 
     <style>
         body {
-            background-color: white;
             min-height: 1500px;
         }
 
@@ -128,11 +127,18 @@
                 </template>
 
                 <!-- Theme Layout Preview -->
-                <div class="Row">
+                <div class="Row G-0">
                     <template x-for="theme in themes" :key="theme.className">
                         <div class="Col-12 Col-lg-4" :class="theme.className">
-                            <div class="Div-env Tc-body P-5">
-                                <div class="Tc-surface Tc-border">
+                            <div class="Div-env Tc-body P-3">
+                                <div class="Card">
+                                    <div class="Card-body">
+                                        <h5 class="Card-title">Card title</h5>
+                                        <p class="Card-text">Some quick example text to Card's content.</p>
+                                        <button type="button" class="Btn Btn-primary">Button</button>
+                                    </div>
+                                </div>
+                                <div class="Tc-surface Tc-border M-4">
 
                                     <div class="Tc-header P-2">
                                         <h4>Header <span class="Tc-muted">Header</span></h4>
