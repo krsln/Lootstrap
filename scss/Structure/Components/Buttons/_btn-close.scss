@@ -38,6 +38,11 @@
     opacity: $Btn-close-opacity-focus;
   }
 
+  // keyboard focus only, mouse clicks show no ring
+  &:focus-visible {
+    box-shadow: $Btn-link-focus-box-shadow;
+  }
+
   &:disabled,
   &.Disabled {
     pointer-events: none;
