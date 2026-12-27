@@ -19,3 +19,29 @@ Lootstrap is a scss library and is still in beta! There is much to improve!
   ]
 }
 ````
+
+#### Button ripple
+
+Add `Btn-ripple` to a button and load the script after it (end of `body`, or with `defer`). Buttons that are on the page
+when the script runs are bound automatically.
+
+```html
+<button type="button" class="Btn Btn-primary Btn-ripple">Button</button>
+
+<script src="node_modules/@qrsln/lootstrap/dist/js/lootstrap.js"></script>
+```
+
+Buttons rendered later (for example by Angular) have to be bound by hand:
+
+```js
+import {Button} from '@qrsln/lootstrap';
+
+Button.Impulse.install(buttonElement);  // after the element is added
+Button.Impulse.destroy(buttonElement);  // before it is removed
+```
+
+The package has no TypeScript types yet. In a `strict` project, add this line to a `.d.ts` file:
+
+```ts
+declare module '@qrsln/lootstrap';
+```

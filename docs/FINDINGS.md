@@ -21,7 +21,6 @@ repository hygiene are handled through normal changes and are not tracked here.
 | F-SCSS-008 | `find-safe-color` can miss the requested ratio           | low      | scss/       |
 | F-SCSS-010 | Sass function names follow no single convention          | low      | scss/       |
 | F-SCSS-011 | Readonly inputs and Dark sub-header text are below 4.5:1 | low      | scss/       |
-| F-JS-001   | Ripple is not bound to buttons added later               | medium   | javascript/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
 
@@ -84,16 +83,7 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 
 ## javascript/
 
-### F-JS-001 — Ripple is not bound to buttons added later
-
-- Severity: medium
-- Location: `javascript/src/Btn-ripple.js` (automatic `install` at the end)
-- Verified: in Chromium, a `.Btn-ripple` button inserted after the script had loaded showed no ripple until
-  `Impulse.install` was called for it.
-- Impact: frameworks that render after load (for example Angular) must call `install` themselves, and this is not
-  documented.
-- Fix: document `install` / `destroy`, or bind one delegated listener on `document` (changes how `destroy` works).
-
+None.
 
 #  TODOs
 hsl to oklch changes

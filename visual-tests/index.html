@@ -131,13 +131,6 @@
                     <template x-for="theme in themes" :key="theme.className">
                         <div class="Col-12 Col-lg-4" :class="theme.className">
                             <div class="Div-env Tc-body P-3">
-                                <div class="Card">
-                                    <div class="Card-body">
-                                        <h5 class="Card-title">Card title</h5>
-                                        <p class="Card-text">Some quick example text to Card's content.</p>
-                                        <button type="button" class="Btn Btn-primary">Button</button>
-                                    </div>
-                                </div>
                                 <div class="Tc-surface Tc-border M-4">
 
                                     <div class="Tc-header P-2">
@@ -176,9 +169,64 @@
                     </template>
                 </div>
 
+                <!-- Theme Card Preview -->
+                <div class="Row G-0 MT-3">
+                    <template x-for="theme in themes" :key="theme.className">
+                        <div class="Col-12 Col-lg-4" :class="theme.className">
+                            <div class="Div-env Tc-surface P-3">
+                                <div class="Card">
+                                    <div class="Card-body">
+                                        <h5 class="Card-title">Card title</h5>
+                                        <p class="Card-text">Some quick example text to Card's content.</p>
+                                        <button type="button" class="Btn Btn-primary">Button</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
                 <!-- Theme Muted Preview -->
-                <div class="Row">
-                    todo
+                <div class="Row G-0 MT-3">
+                    <template x-for="theme in themes" :key="theme.className">
+                        <div class="Col-12 Col-lg-4" :class="theme.className">
+                            <div class="Div-env Tc-surface P-3">
+                                <b x-text="theme.label"></b>
+
+                                <table class="W-100 Caption-top">
+                                    <caption>Table caption</caption>
+                                </table>
+                                <div class="MB-2 Row">
+                                    <label class="Col-sm-1 Col-form-label" for="Placeholder">P</label>
+                                    <div class="Col-sm-11">
+                                        <input class="Form-control" id="Placeholder" placeholder="Placeholder">
+                                    </div>
+                                </div>
+                                <div class="MB-2 Row">
+                                    <label class="Col-sm-1 Col-form-label" for="Plaintext">P</label>
+                                    <div class="Col-sm-11">
+                                        <input class="Form-control-plaintext" id="Plaintext"
+                                               placeholder="Plaintext" readonly>
+                                    </div>
+                                </div>
+                                <div class="MB-2 Row">
+                                    <label class="Col-sm-1 Col-form-label" for="Readonly">R</label>
+                                    <div class="Col-sm-11">
+                                        <input class="Form-control-plaintext" id="Readonly"
+                                               placeholder="Readonly" readonly>
+                                    </div>
+                                </div>
+                                <div class="MB-2 Row">
+                                    <label class="Col-sm-1 Col-form-label" for="Disabled">D</label>
+                                    <div class="Col-sm-11">
+                                        <input class="Form-control-plaintext" id="Disabled"
+                                               placeholder="Disabled" Disabled>
+                                    </div>
+                                </div>
+                                <div class="Fg-muted">Fg-muted</div>
+                            </div>
+                        </div>
+                    </template>
                 </div>
 
             </div>
