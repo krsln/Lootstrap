@@ -185,7 +185,7 @@ function analyzePage(file) {
     const used = new Set();
     for (const match of markup.matchAll(/\sclass\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
         for (const name of (match[1] ?? match[2]).split(/\s+/).filter(Boolean)) {
-            if (/[{}<>$]/.test(name) || IGNORED_CLASSES.some((re) => re.test(name))) continue;
+            if (/[{}<>$[\]]/.test(name) || IGNORED_CLASSES.some((re) => re.test(name))) continue;
             used.add(name);
         }
     }
