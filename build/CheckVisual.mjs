@@ -168,7 +168,13 @@ function analyzePage(file) {
     }
 
     // --- classes
-    const known = new Set(definedClasses(inlineCss || '/**/'));
+    let known = new Set();
+    try {
+        known = definedClasses(inlineCss || '/**/');
+    } catch (error) {
+        // report it for this page and keep checking the others
+        errors.push(`cannot parse inline <style>: ${error.reason ?? error.message}`);
+    }
     let unknownCss = false;
     for (const href of stylesheets) {
         const classes = stylesheetClasses(href, dir);
