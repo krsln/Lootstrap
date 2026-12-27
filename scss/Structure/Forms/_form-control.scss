@@ -149,6 +149,11 @@ $Form-color-width                     : 3rem !default;
     opacity: 1;
   }
 
+  // readonly values are content to be read, so they keep the normal text color
+  &[readonly]:not(:disabled) {
+    color: $Input-color;
+  }
+
   // File input buttons theming
   &::file-selector-button {
     padding: $Input-padding-y $Input-padding-x;

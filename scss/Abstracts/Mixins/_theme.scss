@@ -68,6 +68,7 @@
       $colorScheme: $colorScheme;
       @if $colorKey == 'dark' {
         $colorScheme: dark;
+        $C-muted: hsl(213, 11%, 72%); // at least 4.5:1 also on the sub-header
       }
 
       $C-accent: Color-Tint($Primary, 50%) ;

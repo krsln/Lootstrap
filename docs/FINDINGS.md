@@ -20,7 +20,6 @@ repository hygiene are handled through normal changes and are not tracked here.
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast             | low      | scss/       |
 | F-SCSS-008 | `find-safe-color` can miss the requested ratio           | low      | scss/       |
 | F-SCSS-010 | Sass function names follow no single convention          | low      | scss/       |
-| F-SCSS-011 | Readonly inputs and Dark sub-header text are below 4.5:1 | low      | scss/       |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
 
@@ -70,16 +69,6 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Impact: names are hard to predict, and renaming gets more costly once users of the SCSS sources call them.
 - Fix: pick one convention (`_color.scss` mostly uses `Color-Tint` / `Color-To-RGB`), rename across `scss/` and check that
   the compiled CSS is unchanged.
-
-### F-SCSS-011 — Readonly inputs and Dark sub-header text are below 4.5:1
-
-- Severity: low
-- Location: `scss/Structure/Forms/_form-control.scss` (`&:disabled, &[readonly]`), `scss/Abstracts/Mixins/_theme.scss`
-  (`$C-muted` in Dark)
-- Verified: readonly input text measured in Chromium at 1.85:1 in Light and 4.03:1 in Dark; muted color on the Dark
-  sub-header background computed at 4.23:1.
-- Impact: readonly values are content to be read, but they are styled like disabled ones.
-- Fix: give `[readonly]` its own text color, and use a slightly lighter muted color on the Dark sub-header.
 
 ## javascript/
 
