@@ -192,6 +192,12 @@ $Form-color-width                     : 3rem !default;
   border: solid transparent;
   border-width: $Input-border-width 0;
 
+  // same as .Form-control, so the placeholder follows the theme
+  &::placeholder {
+    color: $Input-placeholder-color;
+    opacity: 1;
+  }
+
   &.Form-control-sm,
   &.Form-control-lg {
     padding-right: 0;

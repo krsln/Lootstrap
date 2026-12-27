@@ -5178,6 +5178,18 @@ progress {
   border: solid transparent;
   border-width: 1px 0
 }
+.Form-control-plaintext::-webkit-input-placeholder {
+  color: var(--ls-fg-muted);
+  opacity: 1
+}
+.Form-control-plaintext::-moz-placeholder {
+  color: var(--ls-fg-muted);
+  opacity: 1
+}
+.Form-control-plaintext::placeholder {
+  color: var(--ls-fg-muted);
+  opacity: 1
+}
 .Form-control-plaintext.Form-control-lg,
 .Form-control-plaintext.Form-control-sm {
   padding-right: 0;
