@@ -10,13 +10,13 @@
  * from: https://gist.github.com/voxpelli/6304812
 */
 
-/// Color Relative Luminance Calculator
+/// Color Relative Color-Luminance Calculator
 /// Relative luminance follows the photometric definition of luminance, but with the values normalized to 1 or 100 for a reference white.
 ///
-/// Usage  => Luminance($Dark)
+/// Usage  => Color-Luminance($Dark)
 /// Tested => https://contrastchecker.online/color-relative-luminance-calculator
 /// Adapted
-@function Luminance($color) {
+@function Color-Luminance($color) {
   // Adapted from: https://github.com/LeaVerou/contrast-ratio/blob/gh-pages/color.js
   // Formula: http://www.w3.org/TR/2008/REC-WCAG20-20081211/#relativeluminancedef
   //$rgba: red($color), green($color), blue($color);
@@ -44,14 +44,14 @@
 
 /// Calculate contrast ratio of foreground and background colors and check for Web Content Accessibility Guidelines (WCAG) https://www.w3.org/WAI/standards-guidelines/wcag/.
 ///
-// Usage  => Contrast-ratio($Dark, $Light)
+// Usage  => Color-Contrast-Ratio($Dark, $Light)
 /// Tested => https://contrastchecker.online/
 /// Tested => https://coolors.co/contrast-checker/2b2b31-fafafa
-@function Contrast-ratio($color1, $color2) {
+@function Color-Contrast-Ratio($color1, $color2) {
   // Adapted from: https://github.com/LeaVerou/contrast-ratio/blob/gh-pages/color.js
   // Formula: http://www.w3.org/TR/2008/REC-WCAG20-20081211/#contrast-ratiodef
-  $luminance1: Luminance($color1) + .05;
-  $luminance2: Luminance($color2) + .05;
+  $luminance1: Color-Luminance($color1) + .05;
+  $luminance2: Color-Luminance($color2) + .05;
   $ratio: math.div($luminance1, $luminance2);
 
   @if $luminance2 > $luminance1 {
@@ -65,14 +65,14 @@
 
 
 /// Get best Text Color From array, based on bg color
-/// Usage  => Color-contrast($Dark)
-@function Color-contrast-best($base, $contrast-colors: ($Color-contrast-white,$Color-contrast-black), $tolerance: 0) {
+/// Usage  => Color-Contrast($Dark)
+@function Color-Contrast-Best($base, $contrast-colors: ($Color-contrast-white,$Color-contrast-black), $tolerance: 0) {
   $best: list.nth($contrast-colors, 1);
-  $contrast: Contrast-ratio($base, $best);
+  $contrast: Color-Contrast-Ratio($base, $best);
 
   @for $i from 2 through list.length($contrast-colors) {
     $currentColor: list.nth($contrast-colors, $i);
-    $currentContrast: Contrast-ratio($base, $currentColor);
+    $currentContrast: Color-Contrast-Ratio($base, $currentColor);
     @if ($currentContrast - $contrast > $tolerance) {
       $best: $currentColor;
       $contrast: $currentContrast;

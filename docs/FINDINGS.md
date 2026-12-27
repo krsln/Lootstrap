@@ -18,7 +18,6 @@ repository hygiene are handled through normal changes and are not tracked here.
 | F-SCSS-002 | Form partials in `Forms/ToDo` are excluded from output   | medium   | scss/       |
 | F-SCSS-003 | Vague TODO marker in `_card.scss`                        | low      | scss/       |
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast             | low      | scss/       |
-| F-SCSS-010 | Sass function names follow no single convention          | low      | scss/       |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
 
@@ -49,16 +48,6 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Verified: measured on a focused `.Btn-close` in Chromium: about 2.3:1 in Light and 2.6:1 in Dark.
 - Impact: keyboard users may miss the focus position.
 - Fix: raise the ring opacity or use a solid ring color.
-
-### F-SCSS-010 — Sass function names follow no single convention
-
-- Severity: low
-- Location: `@function` declarations under `scss/Abstracts/`
-- Verified: listed all 30 declarations. At least these styles exist side by side: `Color-To-RGB`, `Color-ByLightness`,
-  `Color-contrast-best`, `find-safe-color`, `sRGBToLinear`, `Luminance`.
-- Impact: names are hard to predict, and renaming gets more costly once users of the SCSS sources call them.
-- Fix: pick one convention (`_color.scss` mostly uses `Color-Tint` / `Color-To-RGB`), rename across `scss/` and check that
-  the compiled CSS is unchanged.
 
 ## javascript/
 

@@ -143,15 +143,15 @@ $Colors: map.merge($Base-colors, $Theme-colors);
 //$colors-all: map.merge($colors-all, ("light" : $Light, "dark" : $Dark, "night" : $Night));
 
 $Bg-colors-hsla: ();
-$Bg-colors-hsla: Color-hsla($Colors, --#{$Prefix}bg-alpha, --#{$Prefix}bg-lightness);
+$Bg-colors-hsla: Color-HSLA($Colors, --#{$Prefix}bg-alpha, --#{$Prefix}bg-lightness);
 $Bg-colors-hsla: map.merge($Bg-colors-hsla, ("transparent": transparent));
 
 $Text-colors-hsla: ();
-$Text-colors-hsla: Color-hsla($Colors, --#{$Prefix}text-alpha, null);
+$Text-colors-hsla: Color-HSLA($Colors, --#{$Prefix}text-alpha, null);
 $Text-colors-hsla: map.merge($Text-colors-hsla, ("muted": var(--#{$Prefix}fg-muted), "reset": inherit,));
 
 $Border-colors-hsla: ();
-$Border-colors-hsla: Color-hsla($Colors, --#{$Prefix}border-alpha, null);
+$Border-colors-hsla: Color-HSLA($Colors, --#{$Prefix}border-alpha, null);
 $Border-colors-hsla: map.merge($Border-colors-hsla, ("transparent": transparent));
 
 /*

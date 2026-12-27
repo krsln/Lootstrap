@@ -179,7 +179,7 @@
     --#{$Prefix}alert-bg-hsl: #{Color-To-HSL($opaque)};
 
     --#{$Prefix}alert-bg: #{$opaque};
-    //--#{$Prefix}alert-color: #{Color-contrast($opaque)};
+    //--#{$Prefix}alert-color: #{Color-Contrast($opaque)};
     --#{$Prefix}alert-color: #{$fg-color};
     --#{$Prefix}alert-icon-color: #{Color-Tint($opaque, 75%)};
     --#{$Prefix}alert-border-color: #{Color-Shade($opaque, 05%)};
@@ -192,7 +192,7 @@
     ));
 
     --#{$Prefix}alert-outline-bg: #{$opaque-outline};
-    --#{$Prefix}alert-outline-color: #{Color-contrast($opaque-outline)};
+    --#{$Prefix}alert-outline-color: #{Color-Contrast($opaque-outline)};
     --#{$Prefix}alert-outline-icon-color: #{$opaque};
     --#{$Prefix}alert-outline-border-color: #{color.adjust($colorValue, $lightness: -10%)};
 

@@ -72,7 +72,7 @@ $Form-select-transition               : $Input-transition !default;
   color: $Form-select-color;
 
   background-color: $Form-select-bg;
-  background-image: SVG-url($Form-select-indicator);
+  background-image: SVG-URL($Form-select-indicator);
   background-repeat: no-repeat;
   background-position: $Form-select-bg-position;
   background-size: $Form-select-bg-size;

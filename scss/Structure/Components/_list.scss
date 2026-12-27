@@ -142,7 +142,7 @@
 
 @each $breakpoint in map.keys($Grid-breakpoints) {
   @include media-breakpoint-up($breakpoint) {
-    $infix: breakpoint-infix($breakpoint, $Grid-breakpoints);
+    $infix: Breakpoint-Infix($breakpoint, $Grid-breakpoints);
 
     .List-horizontal#{$infix} {
       flex-direction: row;
@@ -208,7 +208,7 @@
                   math.round(color.channel($color, "saturation", $space: hsl)),
                   math.round(color.channel($color, "lightness", $space: hsl)), .50
   ));
-  $variant-color: Color-contrast($variant-bg);
+  $variant-color: Color-Contrast($variant-bg);
 
   //$variant-active-bg: Opaque(#fff, hsla(round(hue($color)), round(saturation($color)), round(lightness($color)), .90));
   $variant-active-bg: Color-Opaque(#fff, hsla(
@@ -216,7 +216,7 @@
                   math.round(color.channel($color, "saturation", $space: hsl)),
                   math.round(color.channel($color, "lightness", $space: hsl)), .90
   ));
-  $variant-active-color: Color-contrast($variant-bg);
+  $variant-active-color: Color-Contrast($variant-bg);
 
   //$variant-hover-bg: Opaque(#fff, hsla(round(hue($color)), round(saturation($color)), round(lightness($color)), .70));
   $variant-hover-bg: Color-Opaque(#fff, hsla(
@@ -224,7 +224,7 @@
                   math.round(color.channel($color, "saturation", $space: hsl)),
                   math.round(color.channel($color, "lightness", $space: hsl)), .70
   ));
-  $variant-hover-color: Color-contrast($variant-bg);
+  $variant-hover-color: Color-Contrast($variant-bg);
 
   .List-item-#{$key} {
     --#{$Prefix}list-color: #{$variant-color};
@@ -235,7 +235,7 @@
 
     --#{$Prefix}list-action-hover-color: #{$variant-hover-color};
     --#{$Prefix}list-action-hover-bg: #{$variant-hover-bg};
-    --#{$Prefix}list-action-active-color: #{Color-contrast($color)};
+    --#{$Prefix}list-action-active-color: #{Color-Contrast($color)};
     --#{$Prefix}list-action-active-bg: #{$color};
   }
 }

@@ -136,7 +136,7 @@
     --#{$Prefix}toast-border-color: #{Color-Tint($color, 50%)};
 
     --#{$Prefix}toast-header-bg: #{$opaque-header};
-    --#{$Prefix}toast-header-color: #{Color-contrast($opaque-header)};
+    --#{$Prefix}toast-header-color: #{Color-Contrast($opaque-header)};
     --#{$Prefix}toast-header-icon-color: #{$color};
 
     .Btn-close {

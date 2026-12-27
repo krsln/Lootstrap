@@ -15,13 +15,13 @@
 
 // Name of the next breakpoint, or null for the last breakpoint.
 //
-//    >> breakpoint-next(sm)
+//    >> Breakpoint-Next(sm)
 //    md
-//    >> breakpoint-next(sm, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px))
+//    >> Breakpoint-Next(sm, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px))
 //    md
-//    >> breakpoint-next(sm, $breakpoint-names: (xs sm md lg xl))
+//    >> Breakpoint-Next(sm, $breakpoint-names: (xs sm md lg xl))
 //    md
-@function breakpoint-next($name, $breakpoints: $Grid-breakpoints, $breakpoint-names: map.keys($breakpoints)) {
+@function Breakpoint-Next($name, $breakpoints: $Grid-breakpoints, $breakpoint-names: map.keys($breakpoints)) {
   $n: list.index($breakpoint-names, $name);
   @if not $n {
     @error "breakpoint `#{$name}` not found in `#{$breakpoints}`";
@@ -36,9 +36,9 @@
 
 // Minimum breakpoint width. Null for the smallest (first) breakpoint.
 //
-//    >> breakpoint-min(sm, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px))
+//    >> Breakpoint-Min(sm, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px))
 //    576px
-@function breakpoint-min($name, $breakpoints: $Grid-breakpoints) {
+@function Breakpoint-Min($name, $breakpoints: $Grid-breakpoints) {
   $min: map.get($breakpoints, $name);
 
   @if ($min != 0) {
@@ -51,9 +51,9 @@
 // Maximum breakpoint width.
 // The maximum value is reduced by 0.02px to work around the limitations of
 //
-//    >> breakpoint-max(md, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px))
+//    >> Breakpoint-Max(md, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px))
 //    767.98px
-@function breakpoint-max($name, $breakpoints: $Grid-breakpoints) {
+@function Breakpoint-Max($name, $breakpoints: $Grid-breakpoints) {
   $max: map.get($breakpoints, $name);
 
   @if $max and $max > 0 {
@@ -67,12 +67,12 @@
 // Returns a blank string if smallest breakpoint, otherwise returns the name with a dash in front.
 // Useful for making responsive utilities.
 //
-//    >> breakpoint-infix(xs, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px))
+//    >> Breakpoint-Infix(xs, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px))
 //    ""  (Returns a blank string)
-//    >> breakpoint-infix(sm, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px))
+//    >> Breakpoint-Infix(sm, (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px))
 //    "-sm"
-@function breakpoint-infix($name, $breakpoints: $Grid-breakpoints) {
-  @if breakpoint-min($name, $breakpoints) == null {
+@function Breakpoint-Infix($name, $breakpoints: $Grid-breakpoints) {
+  @if Breakpoint-Min($name, $breakpoints) == null {
     @return "";
   } @else {
     @return "-#{$name}";
@@ -89,7 +89,7 @@
 */
 
 @mixin media-breakpoint-up($name, $breakpoints: $Grid-breakpoints) {
-  $min: breakpoint-min($name, $breakpoints);
+  $min: Breakpoint-Min($name, $breakpoints);
   @if $min {
     @media (min-width: $min) {
       @content;
@@ -107,7 +107,7 @@
 */
 
 @mixin media-breakpoint-down($name, $breakpoints: $Grid-breakpoints) {
-  $max: breakpoint-max($name, $breakpoints);
+  $max: Breakpoint-Max($name, $breakpoints);
   @if $max {
     @media (max-width: $max) {
       @content;
@@ -126,9 +126,9 @@
 */
 
 @mixin media-breakpoint-only($name, $breakpoints: $Grid-breakpoints) {
-  $min: breakpoint-min($name, $breakpoints);
-  $next: breakpoint-next($name, $breakpoints);
-  $max: breakpoint-max($next, $breakpoints);
+  $min: Breakpoint-Min($name, $breakpoints);
+  $next: Breakpoint-Next($name, $breakpoints);
+  $max: Breakpoint-Max($next, $breakpoints);
 
   @if $min != null and $max != null {
     @media (min-width: $min) and (max-width: $max) {
@@ -153,8 +153,8 @@
 */
 
 @mixin media-breakpoint-between($lower, $upper, $breakpoints: $Grid-breakpoints) {
-  $min: breakpoint-min($lower, $breakpoints);
-  $max: breakpoint-max($upper, $breakpoints);
+  $min: Breakpoint-Min($lower, $breakpoints);
+  $max: Breakpoint-Max($upper, $breakpoints);
 
   @if $min != null and $max != null {
     @media (min-width: $min) and (max-width: $max) {

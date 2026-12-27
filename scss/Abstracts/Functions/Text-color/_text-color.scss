@@ -13,7 +13,7 @@
 
 // Set Text Color Entirely based on bg color' lightness
 // Results are not quite accurate but OK
-@function Text-color-byLightness($color) {
+@function Color-Text-By-Lightness($color) {
   @if (color.channel($color, "lightness", $space: hsl) > 50) {
     @return $Color-contrast-black; //#000; Lighter background, return dark color
   } @else {
@@ -22,8 +22,8 @@
 }
 
 /// Set Text Color Entirely based on bg color (Black or White)
-/// Usage  => @include Text-color-byBrightness($Warning);
-@function Text-color-byBrightness($color) {
+/// Usage  => @include Color-Text-By-Brightness($Warning);
+@function Color-Text-By-Brightness($color) {
   $color-brightness: round((math.round(color.channel($color, "red", $space: rgb)) * 299) + (math.round(color.channel($color, "green", $space: rgb)) * 587) + math.div(math.round(color.channel($color, "blue", $space: rgb)) * 114, 1000));
   $light-color: round((math.round(color.channel(#ffffff, "red", $space: rgb)) * 299) + (math.round(color.channel(#ffffff, "green", $space: rgb)) * 587) + math.div(math.round(color.channel(#ffffff, "blue", $space: rgb)) * 114, 1000));
 
@@ -36,13 +36,13 @@
 
 
 //
-// Main Function => Color-contrast
+// Main Function => Color-Contrast
 //
 
-@function Color-contrast($color) {
-  //$color: Text-color-byLightness($color);
-  //$color: Text-color-byBrightness($color);
-  $color: Color-contrast-best($color);
+@function Color-Contrast($color) {
+  //$color: Color-Text-By-Lightness($color);
+  //$color: Color-Text-By-Brightness($color);
+  $color: Color-Contrast-Best($color);
 
   //$colors: wcag-safe-colors($color);
   //$color: map.get($colors, 'wcag21-aaa-normal-color');

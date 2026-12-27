@@ -265,7 +265,7 @@ $Modal-width-xl:                          1140px !default;
 }
 
 //@each $breakpoint in map.keys($Grid-breakpoints) {
-//  $infix: breakpoint-infix($breakpoint, $Grid-breakpoints);
+//  $infix: Breakpoint-Infix($breakpoint, $Grid-breakpoints);
 //  $postfix: if($infix != "", $infix + "-down", "");
 //
 //  @include media-breakpoint-down($breakpoint) {

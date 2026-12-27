@@ -33,7 +33,7 @@
 
       @each $name, $width in $Grid-breakpoints {
         @if ($extend-breakpoint) {
-          .Container#{breakpoint-infix($name, $Grid-breakpoints)} {
+          .Container#{Breakpoint-Infix($name, $Grid-breakpoints)} {
             @extend %responsive-Container-#{$breakpoint};
           }
 

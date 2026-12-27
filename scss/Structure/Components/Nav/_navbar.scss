@@ -191,10 +191,10 @@ $Navbar-nav-link-padding-x            : 1rem !default;
 // where your navbar collapses.
 .Navbar-expand {
   @each $breakpoint in map.keys($Grid-breakpoints) {
-    $next: breakpoint-next($breakpoint, $Grid-breakpoints);
-    //$infix: if(breakpoint-min($breakpoint, $Grid-breakpoints) == null, "", "-#{$breakpoint}");
+    $next: Breakpoint-Next($breakpoint, $Grid-breakpoints);
+    //$infix: if(Breakpoint-Min($breakpoint, $Grid-breakpoints) == null, "", "-#{$breakpoint}");
     $infix: "-#{$breakpoint}";
-    @if breakpoint-min($breakpoint, $Grid-breakpoints) == null {
+    @if Breakpoint-Min($breakpoint, $Grid-breakpoints) == null {
       $infix: "";
     }
 

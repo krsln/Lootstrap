@@ -8,7 +8,7 @@
 
 @use "../config" as *;
 
-@function Color-ByLightness($colorValue, $targetPer: 96%) {
+@function Color-By-Lightness($colorValue, $targetPer: 96%) {
   $current-lightness: color.channel($colorValue, "lightness", $space: hsl);
   //$diff: $targetPer - lightness($colorValue);
   $diff: $targetPer - $current-lightness;
@@ -28,20 +28,20 @@
 
 /// For bg, text and border color
 /// HSL Colors: hsl(hue, saturation, lightness)
-@function Color-hsla($colors, $alpha:--ls-bg-alpha, $lightness:--ls-bg-lightness) {
+@function Color-HSLA($colors, $alpha:--ls-bg-alpha, $lightness:--ls-bg-lightness) {
   $colors-hsla: ();
   @each $colorKey, $colorValue in $colors {
     $color: $colorValue;
 
     // Not: Dont f*ck with border color..
     //@if (string.index($alpha, '--#{$var-Prefix}border')) {
-    //  $color: Color-ByLightness($colorValue, 70%); // 80
+    //  $color: Color-By-Lightness($colorValue, 70%); // 80
     //  @if ($colorKey=='dark') {
-    //    $color: Color-ByLightness($colorValue, 45%);
+    //    $color: Color-By-Lightness($colorValue, 45%);
     //  } @else if ($colorKey=='night') {
-    //    $color: Color-ByLightness($colorValue, 35%);
+    //    $color: Color-By-Lightness($colorValue, 35%);
     //  } @else if ($colorKey=='light' or $colorKey=='white') {
-    //    $color: Color-ByLightness($colorValue, 90%);
+    //    $color: Color-By-Lightness($colorValue, 90%);
     //  }
     //}
 
