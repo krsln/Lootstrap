@@ -56,6 +56,7 @@
       $C-border: Color-ByLightness($colorValue, ($Lightness - 10)); // hsl(220deg, 27%, 88%);
 
       $C-surface: $White;
+      $C-muted: hsl(213, 11%, 42%); // #5F6A77, at least 4.5:1 on the light surfaces
       $C-secondary: Color-ByLightness($colorValue, 99%);
       $C-foremost: Color-ByLightness($colorValue, 97%);
 

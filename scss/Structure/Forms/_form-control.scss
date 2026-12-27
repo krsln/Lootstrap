@@ -51,8 +51,8 @@ $Input-focus-color                    : $Input-color !default;
 $Input-focus-width                    : .25rem !default;
 $Input-focus-box-shadow               : 0 0 0 $Input-focus-width hsla($Adaptive-bg-accent-hsl, .25) !default;
 
-$Input-placeholder-color              : $Muted !default;
-$Input-plaintext-color                : $Muted !default;
+$Input-placeholder-color              : $Adaptive-fg-muted !default;
+$Input-plaintext-color                : $Adaptive-fg-muted !default;
 
 $Input-height-border                  : $Input-border-width * 2 !default;
 

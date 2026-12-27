@@ -13,15 +13,15 @@ repository hygiene are handled through normal changes and are not tracked here.
 
 ## Summary
 
-| ID         | Title                                                  | Severity | Area        |
-|------------|--------------------------------------------------------|----------|-------------|
-| F-SCSS-002 | Form partials in `Forms/ToDo` are excluded from output | medium   | scss/       |
-| F-SCSS-003 | Vague TODO marker in `_card.scss`                      | low      | scss/       |
-| F-SCSS-006 | Muted foreground color has low contrast                | medium   | scss/       |
-| F-SCSS-007 | Button focus ring has less than 3:1 contrast           | low      | scss/       |
-| F-SCSS-008 | `find-safe-color` can miss the requested ratio         | low      | scss/       |
-| F-SCSS-010 | Sass function names follow no single convention        | low      | scss/       |
-| F-JS-001   | Ripple is not bound to buttons added later             | medium   | javascript/ |
+| ID         | Title                                                    | Severity | Area        |
+|------------|----------------------------------------------------------|----------|-------------|
+| F-SCSS-002 | Form partials in `Forms/ToDo` are excluded from output   | medium   | scss/       |
+| F-SCSS-003 | Vague TODO marker in `_card.scss`                        | low      | scss/       |
+| F-SCSS-007 | Button focus ring has less than 3:1 contrast             | low      | scss/       |
+| F-SCSS-008 | `find-safe-color` can miss the requested ratio           | low      | scss/       |
+| F-SCSS-010 | Sass function names follow no single convention          | low      | scss/       |
+| F-SCSS-011 | Readonly inputs and Dark sub-header text are below 4.5:1 | low      | scss/       |
+| F-JS-001   | Ripple is not bound to buttons added later               | medium   | javascript/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
 
@@ -44,14 +44,6 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Verified: `grep -rn TODO scss`.
 - Impact: the intended work cannot be acted on without knowing what to improve.
 - Fix: state what to improve (or turn it into an entry here), or delete the marker.
-
-### F-SCSS-006 — Muted foreground color has low contrast
-
-- Severity: medium
-- Location: `scss/Abstracts/_variables.scss:135` (`$Muted`)
-- Verified: computed contrast of `#A7AFB9` on white is 2.21:1; WCAG asks for 4.5:1 for normal text.
-- Impact: muted text, such as table captions, is hard to read in the Light theme.
-- Fix: use a darker muted color, chosen per theme.
 
 ### F-SCSS-007 — Button focus ring has less than 3:1 contrast
 
@@ -79,6 +71,16 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Impact: names are hard to predict, and renaming gets more costly once users of the SCSS sources call them.
 - Fix: pick one convention (`_color.scss` mostly uses `Color-Tint` / `Color-To-RGB`), rename across `scss/` and check that
   the compiled CSS is unchanged.
+
+### F-SCSS-011 — Readonly inputs and Dark sub-header text are below 4.5:1
+
+- Severity: low
+- Location: `scss/Structure/Forms/_form-control.scss` (`&:disabled, &[readonly]`), `scss/Abstracts/Mixins/_theme.scss`
+  (`$C-muted` in Dark)
+- Verified: readonly input text measured in Chromium at 1.85:1 in Light and 4.03:1 in Dark; muted color on the Dark
+  sub-header background computed at 4.23:1.
+- Impact: readonly values are content to be read, but they are styled like disabled ones.
+- Fix: give `[readonly]` its own text color, and use a slightly lighter muted color on the Dark sub-header.
 
 ## javascript/
 

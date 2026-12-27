@@ -1,5 +1,6 @@
 @use "sass:color";
 
+@use "config" as *;
 @use "variables" as *;
 
 /*@formatter:off*/
@@ -51,7 +52,7 @@ $KBD-nested-font-weight   : $Font-weight-bold !default;
 
 $Table-th-font-weight     : null !default;
 $Table-cell-padding-y     : .5rem !default;
-$Table-caption-color      : $Muted !default;
+$Table-caption-color      : var(--#{$Prefix}fg-muted) !default;
 
 $Legend-margin-bottom     : .5rem !default;
 $Legend-font-size         : 1.5rem !default;

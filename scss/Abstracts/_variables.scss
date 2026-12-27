@@ -148,7 +148,7 @@ $Bg-colors-hsla: map.merge($Bg-colors-hsla, ("transparent": transparent));
 
 $Text-colors-hsla: ();
 $Text-colors-hsla: Color-hsla($Colors, --#{$Prefix}text-alpha, null);
-$Text-colors-hsla: map.merge($Text-colors-hsla, ("muted": $Muted, "reset": inherit,));
+$Text-colors-hsla: map.merge($Text-colors-hsla, ("muted": var(--#{$Prefix}fg-muted), "reset": inherit,));
 
 $Border-colors-hsla: ();
 $Border-colors-hsla: Color-hsla($Colors, --#{$Prefix}border-alpha, null);

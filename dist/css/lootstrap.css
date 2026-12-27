@@ -229,7 +229,7 @@ table {
 caption {
   padding-top: .5rem;
   padding-bottom: .5rem;
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   text-align: left
 }
 th {
@@ -749,7 +749,7 @@ progress {
   --ls-bg-accent: hsl(250, 53%, 54%);
   --ls-fg-accent: hsl(0, 0%, 100%);
   --ls-fg-default: hsl(0, 0%, 0%);
-  --ls-fg-muted: hsl(213, 11%, 69%);
+  --ls-fg-muted: hsl(213, 11%, 42%);
   --ls-fg-link: hsl(250, 53%, 54%);
   --ls-bg-body: #f9fafb;
   --ls-bg-surface: hsl(0, 0%, 100%);
@@ -5101,15 +5101,15 @@ progress {
   height: 1.5em
 }
 .Form-control::-webkit-input-placeholder {
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   opacity: 1
 }
 .Form-control::-moz-placeholder {
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   opacity: 1
 }
 .Form-control::placeholder {
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   opacity: 1
 }
 .Form-control:disabled,
@@ -5170,7 +5170,7 @@ progress {
   padding: .375rem 0;
   margin-bottom: 0;
   line-height: 1.5;
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   background-color: transparent;
   border: solid transparent;
   border-width: 1px 0
@@ -7310,7 +7310,7 @@ textarea.Form-control-lg {
   color: hsla(0deg,0%,7%,var(--ls-text-alpha,1))!important
 }
 .Fg-muted {
-  color: #a7afb8!important
+  color: var(--ls-fg-muted)!important
 }
 .Fg-reset {
   color: inherit!important
