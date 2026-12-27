@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Added a `:focus-visible` ring to `.Btn-close` for keyboard users.
+- Added the `Color-Adjust-Lightness` Sass function.
+- Added `Btn-ripple` usage to the README, including `install` / `destroy` for buttons rendered later.
+
+### Changed
+- **Visible change:** muted text is darker in the Light theme (`#5F6A77`) and slightly lighter in the Dark theme.
+- Table captions, input placeholders, plaintext inputs and `.Fg-muted` now follow `--ls-fg-muted`.
+- Readonly `.Form-control` values use the default text color; disabled inputs stay muted.
+- `.Form-label` now has `width: 100%`.
+- `.Avatar` SVG shapes use percentages for `cy`, `rx` and `ry`.
+- Skeleton placeholder sizes are fixed values, so every build gives the same CSS.
+- Moved unused color helpers from deprecated Sass functions to `sass:color`.
+- Release version is chosen by the command: `p:live` publishes a release version, `p:beta` a beta version.
+
+### Fixed
+- **Visible change:** theme background colors were lightened where they should have been darkened. Dark and Night page
+  backgrounds are now darker than their surfaces, and Light header colors no longer exceed 100% lightness.
+- Importing the JavaScript no longer throws where there is no `document` (server-side rendering, Node).
+- `.Form-control-plaintext` placeholders now follow the theme.
+- Removed `preserveAspectRatio` from the avatar CSS, where browsers ignored it. To crop non-square images, set
+  `preserveAspectRatio="xMidYMid slice"` on the `<image>` element.
+- Fixed the sRGB formula in `wcag-safe-colors`.
+- The JavaScript banner now shows the version being released.
+
 ## [26.12.15] - 2026.12.15
 
 ### Added
