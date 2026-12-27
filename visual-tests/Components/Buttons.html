@@ -22,15 +22,6 @@
         'Btn-text', 'Btn-text Btn-rounded',
     ];
 
-    FaCheck = `<i class="fa-solid fa-check"></i>`;
-    FaUsers = `<i class="fa-solid fa-users"></i>`;
-    FaBookmark = `<i class="fa-solid fa-bookmark"></i>`;
-    FaMagnifyingGlass = `<i class="fa-solid fa-magnifying-glass"></i>`;
-    FaUser = `<i class="fa-solid fa-user"></i>`;
-    FaBell = `<i class="fa-solid fa-bell"></i>`;
-    FaHeart = `<i class="fa-solid fa-heart"></i>`;
-    FaX = `<i class="fa-solid fa-x"></i>`;
-
     Brands = [
         {Name: 'Twitter', Bg: '#55acee', FaIcon: `<i class="fa-brands fa-twitter"></i>`},
         {Name: 'Twitter', Bg: '#000', FaIcon: `<i class="fa-brands fa-x-twitter"></i>`},
@@ -128,13 +119,13 @@
                 <div class="Example-content Text-center">
 
                     <button type="button" class="Btn Btn-icon Btn-primary Btn-sm">
-                        <span class="Icon" x-html="FaCheck"></span>
+                        <i class="fa-solid fa-check"></i>
                     </button>
                     <button type="button" class="Btn Btn-icon Btn-primary">
-                        <span class="Icon" x-html="FaCheck"></span>
+                        <i class="fa-solid fa-check"></i>
                     </button>
                     <button type="button" class="Btn Btn-icon Btn-primary Btn-lg">
-                        <span class="Icon" x-html="FaCheck"></span>
+                        <i class="fa-solid fa-check"></i>
                     </button>
                     <button type="button" class="Btn Btn-sm"><span class="Label">None</span></button>
                     <button type="button" class="Btn"><span class="Label">None</span></button>
@@ -143,13 +134,13 @@
                 </div>
                 <template class="language-markup">
                     <button type="button" class="Btn Btn-icon Btn-primary Btn-sm">
-                        <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                        <i class="fa-solid fa-check"></i>
                     </button>
                     <button type="button" class="Btn Btn-icon Btn-primary">
-                        <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                        <i class="fa-solid fa-check"></i>
                     </button>
                     <button type="button" class="Btn Btn-icon Btn-primary Btn-lg">
-                        <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                        <i class="fa-solid fa-check"></i>
                     </button>
                     <button type="button" class="Btn Btn-sm"><span class="Label">None</span></button>
                     <button type="button" class="Btn"><span class="Label">None</span></button>
@@ -290,25 +281,25 @@
                     <template x-for="type in variants" :key="type">
                         <div>
                             <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
-                                <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                                <i class="fa-solid fa-check"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-secondary" :class="type">
-                                <span class="Icon"><i class="fa-solid fa-bookmark"></i></span>
+                                <i class="fa-solid fa-bookmark"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-success" :class="type">
-                                <span class="Icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-info" :class="type">
-                                <span class="Icon"><i class="fa-solid fa-user"></i></span>
+                                <i class="fa-solid fa-user"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-warning" :class="type">
-                                <span class="Icon"><i class="fa-solid fa-bell"></i></span>
+                                <i class="fa-solid fa-bell"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
-                                <span class="Icon"><i class="fa-solid fa-heart"></i></span>
+                                <i class="fa-solid fa-heart"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-danger" :class="type">
-                                <span class="Icon"><i class="fa-solid fa-x"></i></span>
+                                <i class="fa-solid fa-x"></i>
                             </button>
                         </div>
                     </template>
@@ -316,7 +307,7 @@
                 </div>
                 <template class="language-markup">
                     <button type="button" class="Btn Btn-icon [variant] Btn-primary">
-                        <span class="Icon"><i class="fa-solid fa-check"></i></span>
+                        <i class="fa-solid fa-check"></i>
                     </button>
                 </template>
                 <script type="text/plain" class="language-typescipt">
@@ -335,25 +326,25 @@
                     <template x-for="type in ['Btn-rounded Btn-outline']" :key="type">
                         <div class="Btn-group" role="group" aria-label="Basic example">
                             <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
-                                <span class="Icon" x-html="FaCheck"></span>
+                                <i class="fa-solid fa-check"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-secondary" :class="type">
-                                <span class="Icon" x-html="FaBookmark"></span>
+                                <i class="fa-solid fa-bookmark"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-success" :class="type">
-                                <span class="Icon" x-html="FaMagnifyingGlass"></span>
+                                <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-info" :class="type">
-                                <span class="Icon" x-html="FaUser"></span>
+                                <i class="fa-solid fa-user"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-warning" :class="type">
-                                <span class="Icon" x-html="FaBell"></span>
+                                <i class="fa-solid fa-bell"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
-                                <span class="Icon" x-html="FaHeart"></span>
+                                <i class="fa-solid fa-heart"></i>
                             </button>
                             <button type="button" class="Btn Btn-icon Btn-danger" :class="type">
-                                <span class="Icon" x-html="FaX"></span>
+                                <i class="fa-solid fa-x"></i>
                             </button>
                         </div>
                     </template>
@@ -363,7 +354,7 @@
                     <template x-for="type in ['Btn-rounded Btn-outline']" :key="type">
                         <div class="Btn-group" role="group" aria-label="Basic example">
                             <button type="button" class="Btn Btn-icon Btn-primary" :class="type">
-                                <span class="Icon" x-html="FaCheck"></span>
+                                <i class="fa-solid fa-check"></i>
                             </button>
                             ...
                         </div>
@@ -376,7 +367,7 @@
 
                     <template x-for="type in brands" :key="index">
                         <button type="button" class="Btn Btn-icon Fg-white" :style="{ backgroundColor: type.Bg }">
-                            <span class="Icon" x-html="type.FaIcon"></span>
+                            <span x-html="type.FaIcon"></span>
                         </button>
                     </template>
 
@@ -385,7 +376,7 @@
                     <div class="Text-center">
                         <template x-for="type in brands" :key="index">
                             <button type="button" class="Btn Btn-icon Fg-white" :style="{ backgroundColor: type.Bg }">
-                                <span class="Icon" x-html="type.FaIcon"></span>
+                                <span x-html="type.FaIcon"></span>
                             </button>
                         </template>
                     </div>
@@ -411,23 +402,23 @@
                 <div class="Example-content Text-center">
 
                     <button type="button" class="Btn Btn-success">
-                        <span class="Icon ME-2" x-html="FaCheck"></span>
-                        <span class="Label">Success</span>
+                        <i class="fa-solid fa-check"></i>
+                        <span class="MS-2 Label">Success</span>
                     </button>
                     <button type="button" class="Btn Btn-success">
-                        <span class="Label">Success</span>
-                        <span class="Icon MS-2" x-html="FaCheck"></span>
+                        <span class="ME-2 Label">Success</span>
+                        <i class="fa-solid fa-check"></i>
                     </button>
 
                 </div>
                 <template class="language-markup">
                     <button type="button" class="Btn Btn-success">
-                        <span class="Icon ME-2"><i class="fa-solid fa-check"></i></span>
-                        <span class="Label">Success</span>
+                        <i class="fa-solid fa-check"></i>
+                        <span class="MS-2 Label">Success</span>
                     </button>
                     <button type="button" class="Btn Btn-success">
-                        <span class="Label">Success</span>
-                        <span class="Icon MS-2"><i class="fa-solid fa-check"></i></span>
+                        <span class="ME-2 Label">Success</span>
+                        <i class="fa-solid fa-check"></i>
                     </button>
                 </template>
 
@@ -437,16 +428,16 @@
                 <div class="Example-content Text-center">
 
                     <a class="Btn Btn-ripple Btn-outline Btn-primary" role="button">
-                        <span class="Icon ME-2" x-html="FaUsers"></span>
-                        <span class="Label">Messages</span>
+                        <i class="fa-solid fa-users"></i>
+                        <span class="MS-2 Label">Messages</span>
                         <span class="Badge Badge-rounded Badge-danger MS-2">8</span>
                     </a>
 
                 </div>
                 <template class="language-markup">
                     <a class="Btn Btn-ripple Btn-outline Btn-primary" role="button">
-                        <span class="Icon ME-2"><i class="fa-solid fa-users"></i></span>
-                        <span class="Label">Messages</span>
+                        <i class="fa-solid fa-users"></i>
+                        <span class="MS-2 Label">Messages</span>
                         <span class="Badge Badge-rounded Badge-danger MS-2">8</span>
                     </a>
                 </template>
