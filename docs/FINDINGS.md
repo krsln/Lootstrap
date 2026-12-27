@@ -17,9 +17,10 @@ repository hygiene are handled through normal changes and are not tracked here.
 |------------|--------------------------------------------------------|----------|-------------|
 | F-SCSS-002 | Form partials in `Forms/ToDo` are excluded from output | medium   | scss/       |
 | F-SCSS-003 | Vague TODO marker in `_card.scss`                      | low      | scss/       |
-| F-SCSS-005 | Wrong sRGB formula in unused `wcag-safe-colors`        | low      | scss/       |
 | F-SCSS-006 | Muted foreground color has low contrast                | medium   | scss/       |
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast           | low      | scss/       |
+| F-SCSS-008 | `find-safe-color` can miss the requested ratio         | low      | scss/       |
+| F-SCSS-009 | Unused helpers call deprecated Sass functions          | low      | scss/       |
 | F-JS-001   | Ripple is not bound to buttons added later             | medium   | javascript/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
@@ -44,15 +45,6 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Impact: the intended work cannot be acted on without knowing what to improve.
 - Fix: state what to improve (or turn it into an entry here), or delete the marker.
 
-### F-SCSS-005 — Wrong sRGB formula in unused `wcag-safe-colors`
-
-- Severity: low
-- Location: `scss/Abstracts/Functions/Text-color/_wcag-safe-colors.scss:16`
-- Verified: compared with the WCAG relative luminance definition, which divides `(c + 0.055)` by `1.055` before the
-  power. The only call, in `_text-color.scss:46`, is commented out.
-- Impact: none on the output today; contrast ratios would be wrong if the function were used.
-- Fix: add the division, or delete the file and its `@use`.
-
 ### F-SCSS-006 — Muted foreground color has low contrast
 
 - Severity: medium
@@ -68,6 +60,24 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Verified: measured on a focused `.Btn-close` in Chromium: about 2.3:1 in Light and 2.6:1 in Dark.
 - Impact: keyboard users may miss the focus position.
 - Fix: raise the ring opacity or use a solid ring color.
+
+### F-SCSS-008 — `find-safe-color` can miss the requested ratio
+
+- Severity: low
+- Location: `scss/Abstracts/Functions/Text-color/_wcag-safe-colors.scss:27-60`
+- Verified: compiled the function directly. For `#6f42c1` it returns black at 3.23:1 when 4.5:1 is requested; for
+  `#198754` it returns white at 4.53:1 when 7:1 is requested.
+- Impact: none on the output today, because it is not called. A caller would get a failing color without any warning.
+- Fix: also search in the other direction and report a failure, or delete the unused functions.
+
+### F-SCSS-009 — Unused helpers call deprecated Sass functions
+
+- Severity: low
+- Location: `Functions/Text-color/_text-color.scss:16,26-27`, `Functions/Text-color/_wcag-safe-colors.scss:21-49`,
+  `Mixins/_buttons.scss:106`, all under `scss/Abstracts/`
+- Verified: `grep`; compiling `wcag-safe-colors` directly prints the deprecation warnings.
+- Impact: none today, because nothing calls them. Calling one warns now and fails in Dart Sass 3.0.
+- Fix: move to `sass:color`, or delete the unused helpers.
 
 ## javascript/
 

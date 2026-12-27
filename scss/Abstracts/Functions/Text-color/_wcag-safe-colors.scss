@@ -13,7 +13,7 @@
   @if $colorValue <= 0.04045 {
     @return calc($colorValue / 12.92);
   } @else {
-    @return math.pow(($colorValue + 0.055), 2.4);
+    @return math.pow(math.div($colorValue + 0.055, 1.055), 2.4);
   }
 }
 
