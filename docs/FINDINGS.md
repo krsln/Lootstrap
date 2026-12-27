@@ -20,7 +20,6 @@ repository hygiene are handled through normal changes and are not tracked here.
 | F-SCSS-006 | Muted foreground color has low contrast                | medium   | scss/       |
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast           | low      | scss/       |
 | F-SCSS-008 | `find-safe-color` can miss the requested ratio         | low      | scss/       |
-| F-SCSS-009 | Unused helpers call deprecated Sass functions          | low      | scss/       |
 | F-JS-001   | Ripple is not bound to buttons added later             | medium   | javascript/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
@@ -64,20 +63,11 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 ### F-SCSS-008 — `find-safe-color` can miss the requested ratio
 
 - Severity: low
-- Location: `scss/Abstracts/Functions/Text-color/_wcag-safe-colors.scss:27-60`
+- Location: `scss/Abstracts/Functions/Text-color/_wcag-safe-colors.scss:29-62`
 - Verified: compiled the function directly. For `#6f42c1` it returns black at 3.23:1 when 4.5:1 is requested; for
   `#198754` it returns white at 4.53:1 when 7:1 is requested.
 - Impact: none on the output today, because it is not called. A caller would get a failing color without any warning.
 - Fix: also search in the other direction and report a failure, or delete the unused functions.
-
-### F-SCSS-009 — Unused helpers call deprecated Sass functions
-
-- Severity: low
-- Location: `Functions/Text-color/_text-color.scss:16,26-27`, `Functions/Text-color/_wcag-safe-colors.scss:21-49`,
-  `Mixins/_buttons.scss:106`, all under `scss/Abstracts/`
-- Verified: `grep`; compiling `wcag-safe-colors` directly prints the deprecation warnings.
-- Impact: none today, because nothing calls them. Calling one warns now and fails in Dart Sass 3.0.
-- Fix: move to `sass:color`, or delete the unused helpers.
 
 ## javascript/
 

@@ -1,5 +1,7 @@
+@use "sass:color";
 @use "sass:list";
 @use "sass:math";
+@use "../color" as *;
 
 /**
  * Color-Contrast
@@ -18,35 +20,35 @@
 }
 
 @function calculate-contrast($value1, $value2) {
-  $luminance1: (0.2126 * sRGBToLinear(red($value1))) + (0.7152 * sRGBToLinear(green($value1))) + (0.0722 * sRGBToLinear(blue($value1)));
-  $luminance2: (0.2126 * sRGBToLinear(red($value2))) + (0.7152 * sRGBToLinear(green($value2))) + (0.0722 * sRGBToLinear(blue($value2)));
+  $luminance1: (0.2126 * sRGBToLinear(math.round(color.channel($value1, "red", $space: rgb)))) + (0.7152 * sRGBToLinear(math.round(color.channel($value1, "green", $space: rgb)))) + (0.0722 * sRGBToLinear(math.round(color.channel($value1, "blue", $space: rgb))));
+  $luminance2: (0.2126 * sRGBToLinear(math.round(color.channel($value2, "red", $space: rgb)))) + (0.7152 * sRGBToLinear(math.round(color.channel($value2, "green", $space: rgb)))) + (0.0722 * sRGBToLinear(math.round(color.channel($value2, "blue", $space: rgb))));
 
   @return calc((max($luminance1, $luminance2) + 0.05) / (min($luminance1, $luminance2) + 0.05));
 }
 
 @function find-safe-color($color, $ratio: 4.5) {
-  $lightness: lightness($color);
+  $lightness: color.channel($color, "lightness", $space: hsl);
   $value: $color;
   $contrast: 0.0;
   $i: 0;
 
   @if $lightness < 50 {
-    $value: lighten($value, 5%);
+    $value: Color-adjust-lightness($value, 5%);
     $contrast: calculate-contrast($color, $value);
     $i: $i + 1;
 
     @while $contrast < $ratio and $i < 20 {
-      $value: lighten($value, 5%);
+      $value: Color-adjust-lightness($value, 5%);
       $contrast: calculate-contrast($color, $value);
       $i: $i + 1;
     }
   } @else {
-    $value: darken($value, 5%);
+    $value: Color-adjust-lightness($value, -5%);
     $contrast: calculate-contrast($color, $value);
     $i: $i + 1;
 
     @while $contrast < $ratio and $i < 20 {
-      $value: darken($value, 5%);
+      $value: Color-adjust-lightness($value, -5%);
       $contrast: calculate-contrast($color, $value);
       $i: $i + 1;
     }

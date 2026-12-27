@@ -1,3 +1,4 @@
+@use "sass:color";
 @use 'sass:math';
 
 @use "../../variables" as *;
@@ -13,7 +14,7 @@
 // Set Text Color Entirely based on bg color' lightness
 // Results are not quite accurate but OK
 @function Text-color-byLightness($color) {
-  @if (lightness($color) > 50) {
+  @if (color.channel($color, "lightness", $space: hsl) > 50) {
     @return $Color-contrast-black; //#000; Lighter background, return dark color
   } @else {
     @return $Color-contrast-white; //#fff; Darker background, return light color
@@ -23,8 +24,8 @@
 /// Set Text Color Entirely based on bg color (Black or White)
 /// Usage  => @include Text-color-byBrightness($Warning);
 @function Text-color-byBrightness($color) {
-  $color-brightness: round((red($color) * 299) + (green($color) * 587) + math.div(blue($color) * 114, 1000));
-  $light-color: round((red(#ffffff) * 299) + (green(#ffffff) * 587) + math.div(blue(#ffffff) * 114, 1000));
+  $color-brightness: round((math.round(color.channel($color, "red", $space: rgb)) * 299) + (math.round(color.channel($color, "green", $space: rgb)) * 587) + math.div(math.round(color.channel($color, "blue", $space: rgb)) * 114, 1000));
+  $light-color: round((math.round(color.channel(#ffffff, "red", $space: rgb)) * 299) + (math.round(color.channel(#ffffff, "green", $space: rgb)) * 587) + math.div(math.round(color.channel(#ffffff, "blue", $space: rgb)) * 114, 1000));
 
   @if abs($color-brightness) < math.div($light-color, 2) {
     @return $Color-contrast-white;

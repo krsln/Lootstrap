@@ -1239,8 +1239,7 @@ progress {
   width: 100%;
   height: 100%;
   x: 0;
-  y: 0;
-  preserveAspectRatio: "xMidYMid slice"
+  y: 0
 }
 .Avatar svg g text,
 .Avatar-group svg g text {

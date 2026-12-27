@@ -4,6 +4,7 @@
 @use "sass:map";
 
 @use "../variables" as *;
+@use "../Functions/color" as *;
 
 //
 // Border-radius, Padding, Font-size, Line-height
@@ -103,7 +104,10 @@
 
       &:hover, &:focus, &:active,
       &:active:focus &.active {
-        background: linear-gradient(lighten(map.get($value, start), 5%), lighten(map.get($value, end), 5%));
+        background: linear-gradient(
+                Color-adjust-lightness(map.get($value, start), 5%),
+                Color-adjust-lightness(map.get($value, end), 5%)
+        );
       }
     }
   }
