@@ -18,7 +18,6 @@ repository hygiene are handled through normal changes and are not tracked here.
 | F-SCSS-002 | Form partials in `Forms/ToDo` are excluded from output   | medium   | scss/       |
 | F-SCSS-003 | Vague TODO marker in `_card.scss`                        | low      | scss/       |
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast             | low      | scss/       |
-| F-SCSS-008 | `find-safe-color` can miss the requested ratio           | low      | scss/       |
 | F-SCSS-010 | Sass function names follow no single convention          | low      | scss/       |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
@@ -50,15 +49,6 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Verified: measured on a focused `.Btn-close` in Chromium: about 2.3:1 in Light and 2.6:1 in Dark.
 - Impact: keyboard users may miss the focus position.
 - Fix: raise the ring opacity or use a solid ring color.
-
-### F-SCSS-008 — `find-safe-color` can miss the requested ratio
-
-- Severity: low
-- Location: `scss/Abstracts/Functions/Text-color/_wcag-safe-colors.scss:29-62`
-- Verified: compiled the function directly. For `#6f42c1` it returns black at 3.23:1 when 4.5:1 is requested; for
-  `#198754` it returns white at 4.53:1 when 7:1 is requested.
-- Impact: none on the output today, because it is not called. A caller would get a failing color without any warning.
-- Fix: also search in the other direction and report a failure, or delete the unused functions.
 
 ### F-SCSS-010 — Sass function names follow no single convention
 

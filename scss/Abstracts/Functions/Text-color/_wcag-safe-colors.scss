@@ -26,39 +26,35 @@
   @return calc((max($luminance1, $luminance2) + 0.05) / (min($luminance1, $luminance2) + 0.05));
 }
 
+// Steps the lightness by 5%: first towards the likelier side, then the other way.
+// If neither side reaches $ratio, it warns and returns the best color found.
 @function find-safe-color($color, $ratio: 4.5) {
-  $lightness: color.channel($color, "lightness", $space: hsl);
-  $value: $color;
-  $contrast: 0.0;
-  $i: 0;
+  $step: -5%;
+  @if color.channel($color, "lightness", $space: hsl) < 50 {
+    $step: 5%;
+  }
 
-  @if $lightness < 50 {
-    $value: Color-Adjust-Lightness($value, 5%);
-    $contrast: calculate-contrast($color, $value);
-    $i: $i + 1;
+  $best: ($color, 1);
 
-    @while $contrast < $ratio and $i < 20 {
-      $value: Color-Adjust-Lightness($value, 5%);
+  @each $direction in ($step, -$step) {
+    $value: $color;
+
+    @for $i from 1 through 20 {
+      $value: Color-Adjust-Lightness($value, $direction);
       $contrast: calculate-contrast($color, $value);
-      $i: $i + 1;
-    }
-  } @else {
-    $value: Color-Adjust-Lightness($value, -5%);
-    $contrast: calculate-contrast($color, $value);
-    $i: $i + 1;
 
-    @while $contrast < $ratio and $i < 20 {
-      $value: Color-Adjust-Lightness($value, -5%);
-      $contrast: calculate-contrast($color, $value);
-      $i: $i + 1;
+      @if $contrast >= $ratio {
+        @return ($value, $contrast);
+      }
+      @if $contrast > list.nth($best, 2) {
+        $best: ($value, $contrast);
+      }
     }
   }
 
-  //@if $i >= 20 {
-  //  @debug "Color not safe";
-  //}
+  @warn "find-safe-color: #{$color} cannot reach #{$ratio}:1, best is #{list.nth($best, 2)}:1";
 
-  @return ($value, $contrast);
+  @return $best;
 }
 
 @function wcag-safe-colors($base-color) {
