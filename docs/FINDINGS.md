@@ -17,7 +17,6 @@ repository hygiene are handled through normal changes and are not tracked here.
 |------------|--------------------------------------------------------|----------|-------------|
 | F-SCSS-002 | Form partials in `Forms/ToDo` are excluded from output | medium   | scss/       |
 | F-SCSS-003 | Vague TODO marker in `_card.scss`                      | low      | scss/       |
-| F-SCSS-004 | `preserveAspectRatio` written as a CSS property        | low      | scss/       |
 | F-SCSS-005 | Wrong sRGB formula in unused `wcag-safe-colors`        | low      | scss/       |
 | F-SCSS-006 | Muted foreground color has low contrast                | medium   | scss/       |
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast           | low      | scss/       |
@@ -44,16 +43,6 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Verified: `grep -rn TODO scss`.
 - Impact: the intended work cannot be acted on without knowing what to improve.
 - Fix: state what to improve (or turn it into an entry here), or delete the marker.
-
-### F-SCSS-004 — `preserveAspectRatio` written as a CSS property
-
-- Severity: low
-- Location: `scss/Structure/Components/_avatar.scss:111`
-- Verified: `csstree-validator` on the compiled CSS reports an unknown property. `preserveAspectRatio` is an SVG
-  attribute, not a CSS property.
-- Impact: browsers ignore the line, so an avatar `<image>` keeps the default `xMidYMid meet` unless the markup sets the
-  attribute.
-- Fix: delete the line and set the attribute on the `<image>` element in the markup.
 
 ### F-SCSS-005 — Wrong sRGB formula in unused `wcag-safe-colors`
 
