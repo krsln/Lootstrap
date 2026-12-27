@@ -12,6 +12,35 @@
 <body>
 <div id="Header"></div>
 
+<script>
+    function placeholdersComponent() {
+        return {
+            list: [],
+
+            TestLoad() {
+                this.list = [];
+                setTimeout(() => {
+
+                    for (let i = 0; i < 3; i++) {
+                        this.list.push({
+                            id: Math.floor(Math.random() * 100) + 1,
+                            title: 'Lorem ipsum',
+                            desc: 'At vero eos et',
+                            text: 'Neque porro quisquam est qui dolorem ipsum quia...',
+                            image: `https://picsum.photos/seed/${Math.random()}/780/520`
+                        });
+                    }
+
+                }, 5000);
+            },
+
+            init() {
+                this.TestLoad();
+            }
+        };
+    }
+</script>
+
 <div class="Container" style="margin-top: 58px">
     <div class="Row G-1">
 
@@ -69,6 +98,49 @@
                         </div>
                     </div>
 
+                    <div x-data="placeholdersComponent()">
+
+                        <button class="Btn Btn-info MB-1" type="button" @click="TestLoad()">
+                            Reload
+                        </button>
+
+                        <div class="Row G-2">
+                            <template x-if="list.length">
+                                <template x-for="item in list" :key="item.id">
+                                    <div class="Col-12 Col-lg-4">
+                                        <div class="Card">
+                                            <img :src="item.image" class="Card-img-top" alt="Random Image">
+
+                                            <div class="Card-body">
+                                                <h5 class="Card-title" x-text="item.title"></h5>
+                                                <p class="Card-text" x-text="item.text"></p>
+                                                <a href="#" class="Btn Btn-primary" x-text="item.desc"></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template x-if="!list.length">
+                                <template x-for="item in 3" :key="item">
+                                    <div class="Col-12 Col-lg-4">
+                                        <div class="Card Placeholder-glow Fg-accent">
+                                            <div class="Card-img-top Placeholder Col-12" style="height: 169px"></div>
+                                            <div class="Card-body">
+                                                <h5 class="Card-title Placeholder Col-5"></h5>
+                                                <p class="Card-text Placeholder-textual">
+                                                    <span class="Placeholder Col-12"></span>
+                                                    <span class="Placeholder Col-8"></span>
+                                                </p>
+                                                <a href="#" tabindex="-1"
+                                                   class="Btn Btn-primary Disabled Placeholder Col-6"></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+
+                    </div>
                 </div>
                 <template class="language-markup">
                     <div class="Card Placeholder-glow Fg-accent" style="width: 18rem;">
@@ -84,6 +156,67 @@
                         </div>
                     </div>
                 </template>
+                <script type="text/plain" class="language-markup">
+
+                    <div class="Row G-1">
+
+                    <ng-container ngIf="list.length; else elseTemplate">
+
+                      <div class="Col-12 Col-lg-4" ngFor="let item of list">
+                        <div class="Card">
+                          <img src="https://source.unsplash.com/random/780x520?sig=1" class="Card-img-top" alt="Random Image">
+                          <div class="Card-body">
+                            <h5 class="Card-title">{{item.title}}</h5>
+                            <p class="Card-text">{{item.text}}</p>
+                            <a href="#" class="Btn Btn-primary">{{item.desc}}</a>
+                          </div>
+                        </div>
+                      </div>
+
+                    </ng-container>
+                    <ng-template #elseTemplate>
+
+                      <div class="Col-12 Col-lg-4" ngFor="let item of [1,2,3]">
+                        <div class="Card Placeholder-glow Fg-accent">
+                          <div class="Card-img-top Placeholder Col-12" style="height: 192px"></div>
+                          <div class="Card-body">
+                            <h5 class="Card-title Placeholder Col-5"></h5>
+                            <p class="Card-text Placeholder-textual">
+                              <span class="Placeholder Col-12"></span>
+                              <span class="Placeholder Col-12"></span>
+                              <span class="Placeholder Col-8"></span>
+                            </p>
+                            <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-6"></a>
+                          </div>
+                        </div>
+                      </div>
+
+                    </ng-template>
+
+                  </div>
+                </script>
+                <script type="text/plain" class="language-typescript">
+                    list = [];
+
+                    ngOnInit(): void {
+                      this.TestLoad();
+                    }
+
+                    TestLoad(): void {
+                      // https://www.freakyjolly.com/angular-skeleton-loader-gray-animation-effect-like-facebook-on-list-images-etc/
+                      this.list = [];
+                      setTimeout(() => {
+                        for (let i = 0; i < 3; i++) {
+                          this.list.push({
+                            id: Math.floor((Math.random() * 100) + 1),
+                            title: 'Lorem ipsum',
+                            desc: 'At vero eos et',
+                            text: 'Neque porro quisquam est qui dolorem ipsum quia...'
+                          });
+                        }
+                      }, 5 * 1000);
+                    }
+                </script>
 
                 <h5 class="MT-5">How it works</h5>
                 <p>
@@ -95,7 +228,8 @@
                     We apply additional styling to <code>.Btn</code>s via <code>::before</code> to ensure the <code>height</code>
                     is
                     respected.
-                    You may extend this pattern for other situations as needed, or add a <code>&nbsp;</code> within the
+                    You may extend this pattern for other situations as needed, or add a <code>&nbsp;</code> within
+                    the
                     element to
                     reflect
                     the height when actual text is rendered in its place.
@@ -106,14 +240,16 @@
                     <p aria-hidden="true">
                         <span class="Placeholder Col-6"></span>
                     </p>
-                    <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-4" aria-hidden="true"></a>
+                    <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-4"
+                       aria-hidden="true"></a>
 
                 </div>
                 <template class="language-markup">
                     <p aria-hidden="true">
                         <span class="Placeholder Col-6"></span>
                     </p>
-                    <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-4" aria-hidden="true"></a>
+                    <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-4"
+                       aria-hidden="true"></a>
                 </template>
 
                 <p class="Fg-muted">
@@ -179,7 +315,8 @@
                 <h5 class="MT-5">Sizing</h5>
                 <p>
                     The size of <code>.Placeholder</code>s are based on the typographic style of the parent element.
-                    Customize them with sizing modifiers: <code>.Placeholder-lg</code>, <code>.Placeholder-sm</code>, or
+                    Customize them with sizing modifiers: <code>.Placeholder-lg</code>, <code>.Placeholder-sm</code>,
+                    or
                     <code>.Placeholder-xs</code>.
                 </p>
 
@@ -432,6 +569,7 @@
 
 <div id="Footer"></div>
 
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
 <script src="../Shared/assets/script.js"></script>
 </body>
 </html>
