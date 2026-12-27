@@ -115,7 +115,7 @@
 
 // Same as the old lighten() / darken(): lightness stays within 0% - 100%.
 // $amount is signed: positive lightens, negative darkens.
-@function Color-adjust-lightness($color, $amount) {
+@function Color-Adjust-Lightness($color, $amount) {
   $lightness: color.channel($color, "lightness", $space: hsl);
   $target: math.max(0%, math.min(100%, $lightness + $amount));
 

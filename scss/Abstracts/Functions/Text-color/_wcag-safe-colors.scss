@@ -33,22 +33,22 @@
   $i: 0;
 
   @if $lightness < 50 {
-    $value: Color-adjust-lightness($value, 5%);
+    $value: Color-Adjust-Lightness($value, 5%);
     $contrast: calculate-contrast($color, $value);
     $i: $i + 1;
 
     @while $contrast < $ratio and $i < 20 {
-      $value: Color-adjust-lightness($value, 5%);
+      $value: Color-Adjust-Lightness($value, 5%);
       $contrast: calculate-contrast($color, $value);
       $i: $i + 1;
     }
   } @else {
-    $value: Color-adjust-lightness($value, -5%);
+    $value: Color-Adjust-Lightness($value, -5%);
     $contrast: calculate-contrast($color, $value);
     $i: $i + 1;
 
     @while $contrast < $ratio and $i < 20 {
-      $value: Color-adjust-lightness($value, -5%);
+      $value: Color-Adjust-Lightness($value, -5%);
       $contrast: calculate-contrast($color, $value);
       $i: $i + 1;
     }

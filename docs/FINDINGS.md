@@ -20,6 +20,7 @@ repository hygiene are handled through normal changes and are not tracked here.
 | F-SCSS-006 | Muted foreground color has low contrast                | medium   | scss/       |
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast           | low      | scss/       |
 | F-SCSS-008 | `find-safe-color` can miss the requested ratio         | low      | scss/       |
+| F-SCSS-010 | Sass function names follow no single convention        | low      | scss/       |
 | F-JS-001   | Ripple is not bound to buttons added later             | medium   | javascript/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
@@ -68,6 +69,16 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
   `#198754` it returns white at 4.53:1 when 7:1 is requested.
 - Impact: none on the output today, because it is not called. A caller would get a failing color without any warning.
 - Fix: also search in the other direction and report a failure, or delete the unused functions.
+
+### F-SCSS-010 — Sass function names follow no single convention
+
+- Severity: low
+- Location: `@function` declarations under `scss/Abstracts/`
+- Verified: listed all 30 declarations. At least these styles exist side by side: `Color-To-RGB`, `Color-ByLightness`,
+  `Color-contrast-best`, `find-safe-color`, `sRGBToLinear`, `Luminance`.
+- Impact: names are hard to predict, and renaming gets more costly once users of the SCSS sources call them.
+- Fix: pick one convention (`_color.scss` mostly uses `Color-Tint` / `Color-To-RGB`), rename across `scss/` and check that
+  the compiled CSS is unchanged.
 
 ## javascript/
 

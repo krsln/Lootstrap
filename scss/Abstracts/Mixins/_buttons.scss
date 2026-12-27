@@ -105,8 +105,8 @@
       &:hover, &:focus, &:active,
       &:active:focus &.active {
         background: linear-gradient(
-                Color-adjust-lightness(map.get($value, start), 5%),
-                Color-adjust-lightness(map.get($value, end), 5%)
+                Color-Adjust-Lightness(map.get($value, start), 5%),
+                Color-Adjust-Lightness(map.get($value, end), 5%)
         );
       }
     }
