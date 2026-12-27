@@ -29,6 +29,9 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Location: `scss/Structure/Forms/index.scss:2-3`, `scss/Structure/Forms/ToDo/_input-fields.scss`
 - Verified: the `@forward` lines for `ToDo/form-check` and `ToDo/input-fields` are commented out (`// TODO: visually test`), and
   `_input-fields.scss` still has open cases (empty input, input with and without placeholder).
+- Verified (partials enabled in a throwaway copy): uncommenting both lines fails to compile, because both files define
+  `$form-disabled`. After renaming one, all check, radio and switch variants rendered correctly in Light and Dark. In
+  `.Form-outline`, the label of a disabled field overlaps its value.
 - Impact: these styles never reach the compiled CSS, so the form components they describe are not available.
 - Fix: finish and enable them, or move them out of `scss/` so the source tree only contains what is built.
 
