@@ -52,7 +52,7 @@
     }
   }
 
-  @warn "find-safe-color: #{$color} cannot reach #{$ratio}:1, best is #{list.nth($best, 2)}:1";
+  @warn "Color-WCAG-Find-Safe: #{$color} cannot reach #{$ratio}:1, best is #{list.nth($best, 2)}:1";
 
   @return $best;
 }

@@ -280,7 +280,7 @@
                     math.round(color.channel($colorValue, "lightness", $space: hsl)), .75
     ));
 
-    //$border: if($fg-color == $Color-Contrast-white, Shade-color($colorValue, 10%), Tint-color($colorValue, 10%));
+    //$border: if($fg-color == $Color-contrast-white, Shade-color($colorValue, 10%), Tint-color($colorValue, 10%));
     $border: Color-Tint($colorValue, 10%);
     @if $fg-color == $Color-contrast-white {
       $border: Color-Shade($colorValue, 10%);

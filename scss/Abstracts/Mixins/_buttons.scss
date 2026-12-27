@@ -31,13 +31,13 @@
 //@mixin Buttons-regular($bg, $border) {
 //  $color: Color-Contrast($bg);
 //
-//  $hover-bg: if($color == $Color-Contrast-white, Shade-color($bg, $Btn-hover-bg-shade-amount), Tint-color($bg, $Btn-hover-bg-tint-amount));
+//  $hover-bg: if($color == $Color-contrast-white, Shade-color($bg, $Btn-hover-bg-shade-amount), Tint-color($bg, $Btn-hover-bg-tint-amount));
 //  $hover-color: Color-Contrast($hover-bg);
-//  $hover-border: if($color == $Color-Contrast-white, Shade-color($border, $Btn-hover-border-shade-amount), Tint-color($border, $Btn-hover-border-tint-amount));
+//  $hover-border: if($color == $Color-contrast-white, Shade-color($border, $Btn-hover-border-shade-amount), Tint-color($border, $Btn-hover-border-tint-amount));
 //
-//  $active-bg: if($color == $Color-Contrast-white, Shade-color($bg, $Btn-active-bg-shade-amount), Tint-color($bg, $Btn-active-bg-tint-amount));
+//  $active-bg: if($color == $Color-contrast-white, Shade-color($bg, $Btn-active-bg-shade-amount), Tint-color($bg, $Btn-active-bg-tint-amount));
 //  $active-color: Color-Contrast($active-bg);
-//  $active-border: if($color == $Color-Contrast-white, Shade-color($border, $Btn-active-border-shade-amount), Tint-color($border, $Btn-active-border-tint-amount));
+//  $active-border: if($color == $Color-contrast-white, Shade-color($border, $Btn-active-border-shade-amount), Tint-color($border, $Btn-active-border-tint-amount));
 //
 //  $disabled-bg: $bg;
 //  $disabled-border: $border;

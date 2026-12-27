@@ -44,7 +44,7 @@
   //$color: Color-Text-By-Brightness($color);
   $color: Color-Contrast-Best($color);
 
-  //$colors: wcag-safe-colors($color);
+  //$colors: Color-WCAG-Safe-Set($color);
   //$color: map.get($colors, 'wcag21-aaa-normal-color');
 
   //@return if($color, $color, inherit);
