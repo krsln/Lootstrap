@@ -28,4 +28,4 @@
 
 ## Findings
 
-- `docs/FINDINGS.md` has its own maintenance rules. If your change fixes or introduces a finding, say so in one sentence and ask before editing the file.
+- `docs/FINDINGS.md` has its own maintenance rules. Update it in the same change: remove the entry you fix, and add a verified `scss/` or `javascript/` issue that you find but do not fix. Say which IDs changed.

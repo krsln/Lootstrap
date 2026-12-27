@@ -3,7 +3,6 @@
  *
 */
 @use "sass:list";
-@use "sass:math";
 
 
 /*@formatter:off*/
@@ -55,7 +54,7 @@
     }
 
     &:last-child {
-      width: 80% - math.random(40) * 1%;
+      width: 49%;
     }
 
     @for $i from 1 through 10 {
@@ -70,30 +69,15 @@
 // Textual Effect
 //
 
-@function randomMinMax($min, $max) {
-  $rand: math.random();
-  $randomNum: $min + math.floor($rand * (($max - $min) + 1));
+// Gap positions of each variant. Fixed values, so that every build gives the same CSS.
+$textual-stops: (
+                (21%, 57%, 80%),
+                (7%, 71%, 89%),
+                (26%, 46%, 80%),
+                (15%, 59%, 80%),
+);
 
-  @return $randomNum;
-}
-
-/// Calculate n random numbers that sum y.
-@function RandomNumbersWithSum($groups:3, $total:100) {
-  $numbers: [];
-  @for $i from 1 through $groups {
-    $num: randomMinMax(20, $total - 20 - ($groups - $i));
-    @if ($i==1) {
-      $num: randomMinMax(5, 30);
-    }
-    $total: $total - $num;
-    $numbers: list.append($numbers, $num)
-  }
-  $numbers: list.append($numbers, $total);
-
-  @return $numbers;
-}
-
-.Placeholder-textual .Placeholder{
+.Placeholder-textual .Placeholder {
   $gap: 6px;
   $color: currentColor;
 
@@ -101,17 +85,16 @@
 
   @for $i from 1 to 5 {
     &:nth-child(#{$i}n) {
-      $percentages: RandomNumbersWithSum(3, 100);
-      $per1: 1% * list.nth($percentages,1);
-      $per2: $per1 + 1% * list.nth($percentages,2);
-      $per3: $per2 + 1% * list.nth($percentages,3);
+      $stops: list.nth($textual-stops, $i);
+      $per1: list.nth($stops, 1);
+      $per2: list.nth($stops, 2);
+      $per3: list.nth($stops, 3);
 
-      // this should randomize by percent up to 100% (20%, 45%, 77%, ...)
       background-image: linear-gradient(90deg,
-              $color $per1, transparent calc(#{$per1} + 1px), transparent calc(#{$per1} + #{$gap}), $color calc(#{$per1} + #{$gap}),
-              $color $per2, transparent calc(#{$per2} + 1px), transparent calc(#{$per2} + #{$gap}), $color calc(#{$per2} + #{$gap}),
-              $color $per3, transparent calc(#{$per3} + 1px), transparent calc(#{$per3} + #{$gap}), $color calc(#{$per3} + #{$gap}),
-              $color);
+      $color $per1, transparent calc(#{$per1} + 1px), transparent calc(#{$per1} + #{$gap}), $color calc(#{$per1} + #{$gap}),
+      $color $per2, transparent calc(#{$per2} + 1px), transparent calc(#{$per2} + #{$gap}), $color calc(#{$per2} + #{$gap}),
+      $color $per3, transparent calc(#{$per3} + 1px), transparent calc(#{$per3} + #{$gap}), $color calc(#{$per3} + #{$gap}),
+      $color);
     }
   }
 }
