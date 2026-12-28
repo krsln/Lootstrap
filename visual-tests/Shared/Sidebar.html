@@ -651,13 +651,15 @@
     </div>
 </div>
 
-<div class="Card Card-body" style="margin-bottom: 25rem" x-data="FillTreeItems()">
+<div class="Card Card-body" style="margin-bottom: 25rem" x-data="{ treeItems: TreeItems }">
 
     <template x-for="item in treeItems" :key="item.Content.Text">
 
         <div class="Tree-view">
             <div class="Tree-branch">
-                <div class="Tree-leaf Cursor-pointer" @click="item.Expanded = !item.Expanded">
+                <div class="Tree-chevron"><i class="gg-chevron-down"></i></div>
+                <div class="Tree-leaf Cursor-pointer" @click="item.Expanded = !item.Expanded"
+                     style="margin-left: -20px;">
                     <div class="Tree-leaf--content">
                         <i class="Tree-leaf--icon" :class="item.Content.Icon"></i>
                         <div class="Tree-leaf--label" x-text="item.Content.Text"></div>
@@ -665,12 +667,13 @@
                 </div>
             </div>
             <div class="Tree-trunk Scrollbar" style="max-height: 350px; overflow-y: auto;"
+                 :class="item.Expanded?'Expanded':''"
                  x-show="item.Expanded && item.Children?.length">
 
                 <template x-for="child in item.Children" :key="child.Data">
 
-                    <!--Todo: Active -> if opened page-->
-                    <div class="Tree-branch" :class="'Active'">
+                    <!--Todo: Tree-branch Active -> if opened page-->
+                    <div class="Tree-branch" :class="''">
                         <div class="Tree-leaf Cursor-pointer" @click="SelectedItems(child)">
                             <div class="Tree-leaf--content">
                                 <i class="Tree-leaf--icon" :class="child.Content.Icon"></i>
