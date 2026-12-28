@@ -1,0 +1,1320 @@
+/*
+// ===========================================================================
+// Forms - Checkbox / Radio / Switches
+// ===========================================================================
+*/
+/*@formatter:off*/
+/*
+// Theming
+// 2024.03.27
+*/
+/*@formatter:on*/
+/*
+// Colors
+*/
+/*
+// ===========================================================================
+// Options
+//
+// Quickly modify global styling by enabling or disabling optional features.
+// ===========================================================================
+*/
+/*@formatter:off*/
+/*@formatter:on*/
+/*
+// ===========================================================================
+// Utils
+// ===========================================================================
+*/
+/*
+// ==============================================================================================
+// Borders
+// ==============================================================================================
+*/
+/*@formatter:off*/
+/*@formatter:on*/
+/*
+// ==============================================================================================
+// Transition
+// ==============================================================================================
+*/
+/*
+// ==============================================================================================
+// Positioning
+// ==============================================================================================
+*/
+/*
+// ==============================================================================================
+// Sizing
+// ==============================================================================================
+*/
+/*
+// ==============================================================================================
+// Spacing => Margin, Padding
+// ==============================================================================================
+*/
+/**
+ * Typography
+ *
+ * Font, line-height, and color for body text, headings, and more.
+*/
+/*@formatter:off*/
+/*@formatter:on*/
+/*
+// ==============================================================================================
+// Shadow
+//
+// https://torquemag.io/2022/03/css-box-shadow-tutorial/
+// https://css-tricks.com/almanac/properties/b/box-shadow/
+// box-shadow: [horizontal offset] [vertical offset] [blur radius] [optional spread radius] [color];
+//
+// Box-shadow with rgba variable https://stackoverflow.com/questions/59250927/box-shadow-with-rgba-variable
+// --component-shadow-color: 0, 0, 0; // Has to be like this :p
+// ==============================================================================================
+*/
+/*@formatter:off*/
+/**
+ * Grid breakpoints
+ *
+ * Define the minimum dimensions at which your layout will change,
+ * adapting to different screen sizes, for use in media queries.
+*/
+/**
+ * Grid containers
+ *
+ * Define the maximum width of `.container` for different screen sizes.
+*/
+/**
+ * Grid columns
+ *
+ * Set the number of columns and specify the width of the gutters.
+*/
+/**
+ * Container padding
+ *
+*/
+/*@formatter:on*/
+/**
+ * Filter Colors
+ *
+*/
+/*#region Filter Colors */
+/*@formatter:off*/
+/*@formatter:on*/
+/*#endregion */
+/*
+// ===========================================================================
+// Forms - Checkbox / Radio / Switches
+// ===========================================================================
+*/
+/*@formatter:off*/
+/*@formatter:on*/
+/*
+// ===========================================================================
+// Forms - Checkbox / Radio / Switches
+// ===========================================================================
+*/
+/*@formatter:off*/
+/*@formatter:on*/
+/*@formatter:off*/
+/*@formatter:on*/
+/*
+// Design Approaches
+*/
+.Form-check-beta .Form-check-input, .Form-switch-material .Form-check-input, .Form-check-material .Form-check-input {
+  /* Remove default Checkbox & Radio */
+}
+.Form-check-beta [type=checkbox].Form-check-input, .Form-switch-material [type=checkbox].Form-check-input, .Form-check-material [type=checkbox].Form-check-input, .Form-check-beta [type=radio].Form-check-input, .Form-switch-material [type=radio].Form-check-input, .Form-check-material [type=radio].Form-check-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.Form-check-beta .Form-check-input, .Form-switch-material .Form-check-input, .Form-check-material .Form-check-input {
+  margin-right: 0.5rem;
+  bottom: 0.15em; /* this is a better value for different fonts! */
+}
+.Form-check-beta .Form-check-label, .Form-switch-material .Form-check-label, .Form-check-material .Form-check-label {
+  display: inline-block;
+  user-select: none;
+}
+.Form-check-beta .Form-check-label:hover, .Form-switch-material .Form-check-label:hover, .Form-check-material .Form-check-label:hover {
+  cursor: pointer;
+}
+
+.Form-check-beta [type=radio] + .Form-check-label:before, .Form-check-material [type=radio] + .Form-check-label:before, .Form-check-beta [type=radio] + .Form-check-label:after, .Form-check-material [type=radio] + .Form-check-label:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 2px;
+  width: 1.25rem;
+  height: 1.25rem;
+  z-index: 0;
+  border-radius: 50%;
+  border-style: solid;
+  border-width: 2px;
+  transition: 0.28s ease;
+}
+.Form-check-beta [type=radio] + .Form-check-label:before, .Form-check-material [type=radio] + .Form-check-label:before {
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+.Form-check-beta [type=radio] + .Form-check-label:after, .Form-check-material [type=radio] + .Form-check-label:after {
+  display: block;
+}
+
+/*
+// Material (default) Checkbox / Radio / Switches
+*/
+.Form-check-material [type=checkbox] + .Form-check-label {
+  padding-left: 30px;
+}
+.Form-check-material [type=checkbox] + .Form-check-label:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin-left: 2px;
+  width: 1.25rem;
+  height: 1.25rem;
+  z-index: 0;
+  border: 2px solid hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+  border-radius: 1px;
+  margin-top: 3px;
+  transition: 0.2s;
+}
+.Form-check-material [type=checkbox] {
+  /* Checked, Indeterminate */
+}
+.Form-check-material [type=checkbox]:checked + .Form-check-label:before {
+  top: -4px;
+  left: -5px;
+  width: 0.75rem;
+  height: 1.375rem;
+  border-style: solid;
+  border-width: 2px;
+  border-color: transparent var(--ls-bg-accent) var(--ls-bg-accent) transparent;
+  transform: rotate(40deg);
+  transform-origin: 100% 100%;
+}
+.Form-check-material [type=checkbox] {
+  /* Indeterminate */
+}
+.Form-check-material [type=checkbox].Indeterminate + .Form-check-label:before, .Form-check-material [type=checkbox]:indeterminate + .Form-check-label:before {
+  top: -11px;
+  left: -10px;
+  width: 10px;
+  height: 22px;
+  border: none;
+  border-right: 2px solid var(--ls-bg-accent);
+  transform: rotate(90deg);
+  transform-origin: 100% 100%;
+}
+.Form-check-material [type=checkbox] {
+  /* Active */
+  /* Disabled */
+}
+.Form-check-material [type=checkbox]:disabled + .Form-check-label {
+  color: hsl(213, 11%, 69%);
+  cursor: default;
+}
+.Form-check-material [type=checkbox]:disabled:checked + .Form-check-label:before {
+  border-color: transparent hsl(213, 11%, 69%) hsl(213, 11%, 69%) transparent;
+}
+.Form-check-material [type=checkbox]:disabled:not(:checked) + .Form-check-label:before {
+  border: none;
+  margin-top: 2px;
+  background-color: hsl(213, 11%, 69%);
+}
+.Form-check-material [type=checkbox]:disabled:indeterminate + .Form-check-label:before {
+  border-right: 2px solid hsl(213, 11%, 69%);
+  margin-left: 0;
+  margin-top: 0;
+  background-color: transparent;
+}
+.Form-check-material [type=radio] + .Form-check-label {
+  padding-left: 30px;
+}
+.Form-check-material [type=radio] {
+  /* Checked */
+}
+.Form-check-material [type=radio]:checked + .Form-check-label:before {
+  border-color: transparent;
+}
+.Form-check-material [type=radio]:checked + .Form-check-label:after {
+  border-color: var(--ls-bg-accent);
+  background-color: var(--ls-bg-accent);
+  z-index: 0;
+  transform: scale(1.02);
+}
+.Form-check-material [type=radio] {
+  /* Unchecked*/
+}
+.Form-check-material [type=radio]:not(:checked) + .Form-check-label:before, .Form-check-material [type=radio]:not(:checked) + .Form-check-label:after {
+  border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+}
+.Form-check-material [type=radio]:not(:checked) + .Form-check-label:after {
+  z-index: -1;
+  transform: scale(0);
+}
+.Form-check-material [type=radio] {
+  /* Disabled */
+}
+.Form-check-material [type=radio]:disabled + .Form-check-label {
+  color: hsl(213, 11%, 69%);
+  cursor: default;
+}
+.Form-check-material [type=radio]:disabled + .Form-check-label:before {
+  background-color: transparent;
+  border-color: hsl(213, 11%, 69%);
+}
+.Form-check-material [type=radio]:disabled:not(:checked) + .Form-check-label:before {
+  border-color: hsl(213, 11%, 69%);
+}
+.Form-check-material [type=radio]:disabled:checked + .Form-check-label:after {
+  background-color: hsl(213, 11%, 69%);
+  border-color: hsl(213, 11%, 69%);
+}
+
+.Form-switch-material {
+  /* Input */
+}
+.Form-switch-material input[type=checkbox] + .Form-check-label:before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+.Form-switch-material input[type=checkbox] + .Form-check-label:after {
+  content: "";
+  display: block;
+  position: absolute;
+}
+.Form-switch-material input[type=checkbox] + .Form-check-label {
+  /* Track */
+}
+.Form-switch-material input[type=checkbox] + .Form-check-label:before {
+  margin: 5px 8px 0 2px;
+  border-radius: 7px;
+  width: 40px;
+  height: 15px;
+  background-color: hsl(213, 11%, 69%);
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+  transition: background-color 0.2s, opacity 0.2s;
+}
+.Form-switch-material input[type=checkbox] + .Form-check-label {
+  /* Thumb */
+}
+.Form-switch-material input[type=checkbox] + .Form-check-label:after {
+  top: 2px;
+  left: 0;
+  border-radius: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+  background-color: var(--ls-bg-surface);
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+  transition: background-color 0.2s, transform 0.2s;
+}
+.Form-switch-material input[type=checkbox] {
+  /* Checked */
+}
+.Form-switch-material input[type=checkbox]:checked + .Form-check-label:before {
+  background-color: hsla(var(--ls-bg-accent-hsl), 0.6);
+}
+.Form-switch-material input[type=checkbox]:checked + .Form-check-label:after {
+  border-color: var(--ls-bg-accent);
+  background-color: var(--ls-bg-accent);
+  transform: translateX(24px);
+}
+.Form-switch-material input[type=checkbox]:checked:active + .Form-check-label:before {
+  background-color: hsl(213, 11%, 69%);
+}
+.Form-switch-material input[type=checkbox]:checked:disabled + .Form-check-label:before {
+  background-color: hsla(var(--ls-bg-accent-hsl), 0.6);
+}
+.Form-switch-material input[type=checkbox] {
+  /* Active */
+}
+.Form-switch-material input[type=checkbox]:active + .Form-check-label:before {
+  background-color: hsla(var(--ls-bg-accent-hsl), 0.6);
+}
+.Form-switch-material input[type=checkbox] {
+  /* Disabled */
+}
+.Form-switch-material input[type=checkbox]:disabled + .Form-check-label {
+  color: hsl(213, 11%, 69%);
+  opacity: 0.38;
+  cursor: default;
+}
+.Form-switch-material input[type=checkbox]:disabled + .Form-check-label:before {
+  background-color: hsl(213, 11%, 69%);
+}
+
+.Form-check-material {
+  position: relative;
+  display: block;
+}
+
+.Form-switch-material {
+  position: relative;
+  display: block;
+}
+
+/*
+// Alpha ::> Checkbox / Radio / Switches
+// Remove default checkbox & create with pseudo classes under label
+// Circular effect after click
+*/
+.Form-check-alpha .Form-check-input, .Form-switch-alpha .Form-check-input {
+  left: -10px;
+  top: -8px;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: hsl(213, 11%, 69%);
+  border-radius: 50%;
+  transform: scale(1);
+  transition: opacity 0.3s, transform 0.2s;
+  /* Remove default Checkbox & Radio */
+}
+.Form-check-alpha .Form-check-input[type=checkbox], .Form-switch-alpha .Form-check-input[type=checkbox], .Form-check-alpha .Form-check-input[type=radio], .Form-switch-alpha .Form-check-input[type=radio] {
+  position: absolute;
+  display: block;
+  appearance: none;
+  box-shadow: none;
+  outline: none;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.Form-check-alpha .Form-check-input, .Form-switch-alpha .Form-check-input {
+  /* Hover, Focus */
+}
+.Form-check-alpha .Form-check-input:focus, .Form-switch-alpha .Form-check-input:focus {
+  opacity: 0.12;
+}
+.Form-check-alpha .Form-check-label, .Form-switch-alpha .Form-check-label {
+  display: inline-block;
+  user-select: none;
+}
+.Form-check-alpha .Form-check-label:hover, .Form-switch-alpha .Form-check-label:hover {
+  cursor: pointer;
+}
+.Form-check-alpha .Form-check-label:before, .Form-switch-alpha .Form-check-label:before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+.Form-check-alpha .Form-check-label:after, .Form-switch-alpha .Form-check-label:after {
+  content: "";
+  display: block;
+  position: absolute;
+}
+
+.Form-check-alpha {
+  /* Input */
+}
+.Form-check-alpha input[type=checkbox] + .Form-check-label {
+  /* Box */
+}
+.Form-check-alpha input[type=checkbox] + .Form-check-label:before {
+  margin: 3px 11px 3px 1px;
+  border-radius: 2px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.Form-check-alpha input[type=checkbox] + .Form-check-label {
+  /* Checkmark */
+}
+.Form-check-alpha input[type=checkbox] + .Form-check-label:after {
+  top: 3px;
+  left: 1px;
+  width: 0.875rem;
+  height: 0.4166666667rem;
+  border: solid 2px transparent;
+  border-right: none;
+  border-top: none;
+  transform: translate(3px, 4px) rotate(-45deg);
+}
+.Form-check-alpha input[type=checkbox] {
+  /* Checked, Indeterminate */
+}
+.Form-check-alpha input[type=checkbox]:checked, .Form-check-alpha input[type=checkbox]:indeterminate {
+  background-color: var(--ls-bg-accent);
+}
+.Form-check-alpha input[type=checkbox]:checked + .Form-check-label:before, .Form-check-alpha input[type=checkbox]:indeterminate + .Form-check-label:before {
+  border-color: var(--ls-bg-accent);
+  background-color: var(--ls-bg-accent);
+}
+.Form-check-alpha input[type=checkbox]:checked + .Form-check-label:after, .Form-check-alpha input[type=checkbox]:indeterminate + .Form-check-label:after {
+  border-color: var(--ls-fg-accent);
+}
+.Form-check-alpha input[type=checkbox]:checked:disabled + .Form-check-label:before, .Form-check-alpha input[type=checkbox]:indeterminate:disabled + .Form-check-label:before {
+  border-color: transparent;
+  background-color: currentColor;
+}
+.Form-check-alpha input[type=checkbox]:indeterminate + .Form-check-label:after {
+  left: 0;
+  border-left: none;
+  transform: translate(4px, 3px);
+}
+.Form-check-alpha input[type=checkbox] {
+  /* Active */
+}
+.Form-check-alpha input[type=checkbox]:not(:disabled):active {
+  opacity: 1;
+  transform: scale(0);
+  transition: transform 0s, opacity 0s;
+}
+.Form-check-alpha input[type=checkbox]:not(:disabled):active + .Form-check-label:before {
+  border-color: var(--ls-bg-accent);
+}
+.Form-check-alpha input[type=checkbox]:not(:disabled):active:checked + .Form-check-label:before {
+  border-color: transparent;
+  background-color: hsla(var(--ls-bg-accent-hsl), 0.6);
+}
+.Form-check-alpha input[type=checkbox] {
+  /* Disabled */
+}
+.Form-check-alpha input[type=checkbox]:disabled {
+  opacity: 0;
+}
+.Form-check-alpha input[type=checkbox]:disabled + .Form-check-label {
+  color: hsl(213, 11%, 69%);
+  cursor: initial;
+}
+.Form-check-alpha input[type=checkbox]:disabled + .Form-check-label:before {
+  border-color: currentColor;
+}
+.Form-check-alpha {
+  /* Input */
+}
+.Form-check-alpha input[type=radio] + .Form-check-label {
+  /* Circle */
+}
+.Form-check-alpha input[type=radio] + .Form-check-label:before {
+  margin: 2px 10px 2px 0;
+  border-radius: 50%;
+  transition: border-color 0.2s;
+}
+.Form-check-alpha input[type=radio] + .Form-check-label {
+  /* Check */
+}
+.Form-check-alpha input[type=radio] + .Form-check-label:after {
+  top: 2px;
+  left: 0;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  background-color: var(--ls-bg-accent);
+  transform: translate(5px, 5px) scale(0);
+  transition: transform 0.2s;
+}
+.Form-check-alpha input[type=radio] {
+  /* Checked */
+}
+.Form-check-alpha input[type=radio]:checked {
+  background-color: var(--ls-bg-accent);
+}
+.Form-check-alpha input[type=radio]:checked + .Form-check-label:before {
+  border-color: var(--ls-bg-accent);
+}
+.Form-check-alpha input[type=radio]:checked + .Form-check-label:after {
+  transform: translate(5px, 5px) scale(1);
+}
+.Form-check-alpha input[type=radio] {
+  /* Active */
+}
+.Form-check-alpha input[type=radio]:not(:disabled):active {
+  opacity: 1;
+  transform: scale(0);
+  transition: transform 0s, opacity 0s;
+}
+.Form-check-alpha input[type=radio]:not(:disabled):active + .Form-check-label:before {
+  background-color: var(--ls-bg-accent);
+}
+.Form-check-alpha input[type=radio] {
+  /* Disabled */
+}
+.Form-check-alpha input[type=radio]:disabled {
+  opacity: 0;
+}
+.Form-check-alpha input[type=radio]:disabled + .Form-check-label {
+  color: hsl(213, 11%, 69%);
+  cursor: initial;
+}
+.Form-check-alpha input[type=radio]:disabled + .Form-check-label:before {
+  border-color: currentColor;
+}
+.Form-check-alpha input[type=radio]:disabled + .Form-check-label:after {
+  background-color: currentColor;
+}
+.Form-check-alpha {
+  /* Label */
+}
+.Form-check-alpha .Form-check-label:before {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid hsla(var(--ls-bg-accent-hsl), 0.6);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.Form-switch-alpha input[type=checkbox] + .Form-check-label {
+  /* Track */
+}
+.Form-switch-alpha input[type=checkbox] + .Form-check-label:before {
+  margin: 5px 8px 0 0;
+  border-radius: 7px;
+  width: 36px;
+  height: 14px;
+  background-color: hsl(213, 11%, 69%);
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+  transition: background-color 0.2s, opacity 0.2s;
+}
+.Form-switch-alpha input[type=checkbox] + .Form-check-label {
+  /* Thumb */
+}
+.Form-switch-alpha input[type=checkbox] + .Form-check-label:after {
+  top: 2px;
+  left: 0;
+  border-radius: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+  background-color: var(--ls-bg-surface);
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+  transition: background-color 0.2s, transform 0.2s;
+}
+.Form-switch-alpha input[type=checkbox] {
+  /* Checked */
+}
+.Form-switch-alpha input[type=checkbox]:checked {
+  left: 6px;
+  background-color: var(--ls-bg-accent);
+}
+.Form-switch-alpha input[type=checkbox]:checked + .Form-check-label:before {
+  background-color: hsla(var(--ls-bg-accent-hsl), 0.6);
+}
+.Form-switch-alpha input[type=checkbox]:checked + .Form-check-label:after {
+  border-color: var(--ls-bg-accent);
+  background-color: var(--ls-bg-accent);
+  transform: translateX(16px);
+}
+.Form-switch-alpha input[type=checkbox]:checked:active + .Form-check-label:before {
+  background-color: hsl(213, 11%, 69%);
+}
+.Form-switch-alpha input[type=checkbox]:checked:disabled + .Form-check-label:before {
+  background-color: hsla(var(--ls-bg-accent-hsl), 0.6);
+}
+.Form-switch-alpha input[type=checkbox] {
+  /* Active */
+}
+.Form-switch-alpha input[type=checkbox]:active {
+  opacity: 1;
+  transform: scale(0);
+  transition: transform 0s, opacity 0s;
+}
+.Form-switch-alpha input[type=checkbox]:active + .Form-check-label:before {
+  background-color: hsla(var(--ls-bg-accent-hsl), 0.6);
+}
+.Form-switch-alpha input[type=checkbox] {
+  /* Disabled */
+}
+.Form-switch-alpha input[type=checkbox]:disabled {
+  opacity: 0;
+}
+.Form-switch-alpha input[type=checkbox]:disabled + .Form-check-label {
+  color: hsl(213, 11%, 69%);
+  opacity: 0.38;
+  cursor: default;
+}
+.Form-switch-alpha input[type=checkbox]:disabled + .Form-check-label:before {
+  background-color: hsl(213, 11%, 69%);
+}
+
+.Form-check-alpha, .Form-switch-alpha {
+  position: relative;
+  display: block;
+  line-height: 1.5;
+  z-index: 0;
+  /* Hover, Focus */
+}
+.Form-check-alpha:hover > input, .Form-switch-alpha:hover > input {
+  opacity: 0.04;
+}
+.Form-check-alpha:hover > input:focus, .Form-switch-alpha:hover > input:focus {
+  opacity: 0.16;
+}
+
+/*
+// Beta ::> Checkbox / Radio / Switches
+// Remove default checkbox & create with pseudo classes under label
+*/
+.Form-check-beta [type=checkbox] + .Form-check-label:after, .Form-check-beta [type=checkbox] + .Form-check-label:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  /* .1s delay is for check animation */
+  transition: border 0.25s, background-color 0.25s, width 0.2s 0.1s, height 0.2s 0.1s, top 0.2s 0.1s, left 0.2s 0.1s;
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 1px;
+  margin-top: 3px;
+}
+.Form-check-beta [type=checkbox] + .Form-check-label:after {
+  border-radius: 2px;
+  height: 1.25rem;
+  width: 1.25rem;
+}
+.Form-check-beta [type=checkbox] + .Form-check-label:before {
+  transform: rotateZ(37deg);
+  transform-origin: 100% 100%;
+}
+.Form-check-beta [type=checkbox] {
+  /* Checked, Indeterminate */
+}
+.Form-check-beta [type=checkbox]:checked + .Form-check-label:before {
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 16px;
+  border-top: 2px solid transparent;
+  border-left: 2px solid transparent;
+  border-right: 2px solid var(--ls-bg-accent);
+  border-bottom: 2px solid var(--ls-bg-accent);
+  z-index: 1;
+}
+.Form-check-beta [type=checkbox]:checked + .Form-check-label:after {
+  top: 0;
+  border-color: var(--ls-bg-accent);
+  background-color: transparent;
+  z-index: 0;
+}
+.Form-check-beta [type=checkbox]:not(:checked) + .Form-check-label:before {
+  width: 0;
+  height: 0;
+  border: 3px solid transparent;
+  left: 6px;
+  top: 10px;
+}
+.Form-check-beta [type=checkbox]:not(:checked) + .Form-check-label:after {
+  background-color: transparent;
+  border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+  top: 0;
+  z-index: 0;
+}
+.Form-check-beta [type=checkbox] {
+  /* Indeterminate */
+}
+.Form-check-beta [type=checkbox].Indeterminate + .Form-check-label:before, .Form-check-beta [type=checkbox]:indeterminate + .Form-check-label:before {
+  top: -3px;
+  left: -8px;
+  width: 11px;
+  height: 14px;
+  border: none;
+  border-right: 2px solid var(--ls-bg-accent);
+  transform: rotate(90deg);
+  transform-origin: 100% 100%;
+  z-index: 1;
+}
+.Form-check-beta [type=checkbox].Indeterminate + .Form-check-label:after, .Form-check-beta [type=checkbox]:indeterminate + .Form-check-label:after {
+  border-color: var(--ls-bg-accent);
+}
+.Form-check-beta [type=checkbox] {
+  /* Active */
+  /* Disabled */
+}
+.Form-check-beta [type=checkbox]:disabled + .Form-check-label {
+  color: hsl(213, 11%, 69%);
+  cursor: default;
+}
+.Form-check-beta [type=checkbox]:disabled:not(:checked) + .Form-check-label:before {
+  background-color: transparent;
+}
+.Form-check-beta [type=checkbox]:disabled:not(:checked) + .Form-check-label:after {
+  border-color: transparent;
+  background-color: hsl(213, 11%, 69%);
+}
+.Form-check-beta [type=checkbox]:disabled:checked + .Form-check-label:before {
+  background-color: transparent;
+  border-top: 2px solid transparent;
+  border-left: 2px solid transparent;
+  border-right: 2px solid var(--ls-fg-accent);
+  border-bottom: 2px solid var(--ls-fg-accent);
+}
+.Form-check-beta [type=checkbox]:disabled:checked + .Form-check-label:after {
+  background-color: hsl(213, 11%, 69%);
+  border-color: hsl(213, 11%, 69%);
+}
+.Form-check-beta [type=checkbox] + .Form-check-label {
+  padding-left: 30px;
+}
+.Form-check-beta [type=checkbox] {
+  /* Checked, Indeterminate */
+}
+.Form-check-beta [type=checkbox]:checked + .Form-check-label:before {
+  border-top: 2px solid transparent;
+  border-left: 2px solid transparent;
+  border-right: 2px solid var(--ls-fg-accent);
+  border-bottom: 2px solid var(--ls-fg-accent);
+}
+.Form-check-beta [type=checkbox]:checked + .Form-check-label:after {
+  background-color: var(--ls-bg-accent);
+}
+.Form-check-beta [type=checkbox] {
+  /* Indeterminate */
+}
+.Form-check-beta [type=checkbox].Indeterminate + .Form-check-label:before, .Form-check-beta [type=checkbox]:indeterminate + .Form-check-label:before {
+  border-right: 2px solid var(--ls-fg-accent);
+}
+.Form-check-beta [type=checkbox].Indeterminate + .Form-check-label:after, .Form-check-beta [type=checkbox]:indeterminate + .Form-check-label:after {
+  background-color: var(--ls-bg-accent);
+}
+.Form-check-beta [type=checkbox] {
+  /* Active */
+  /* Disabled */
+}
+.Form-check-beta [type=checkbox]:disabled:checked + .Form-check-label:after {
+  background-color: hsl(213, 11%, 69%);
+}
+.Form-check-beta [type=radio] + .Form-check-label {
+  padding-left: 30px;
+}
+.Form-check-beta [type=radio] + .Form-check-label:after {
+  transform: scale(0.5);
+}
+.Form-check-beta [type=radio] + .Form-check-label:before {
+  border-color: var(--ls-bg-accent);
+}
+.Form-check-beta [type=radio] {
+  /* Checked */
+}
+.Form-check-beta [type=radio]:checked + .Form-check-label:before {
+  border-color: var(--ls-bg-accent);
+}
+.Form-check-beta [type=radio]:checked + .Form-check-label:after {
+  border-color: var(--ls-bg-accent);
+  background-color: var(--ls-bg-accent);
+  z-index: 0;
+}
+.Form-check-beta [type=radio] {
+  /* Unchecked*/
+}
+.Form-check-beta [type=radio]:not(:checked) + .Form-check-label:before, .Form-check-beta [type=radio]:not(:checked) + .Form-check-label:after {
+  border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+}
+.Form-check-beta [type=radio]:not(:checked) + .Form-check-label:before {
+  background-color: transparent;
+  border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+}
+.Form-check-beta [type=radio]:not(:checked) + .Form-check-label:after {
+  z-index: -1;
+  transform: scale(0);
+}
+.Form-check-beta [type=radio] {
+  /* Disabled */
+}
+.Form-check-beta [type=radio]:disabled + .Form-check-label {
+  color: hsl(213, 11%, 69%);
+}
+.Form-check-beta [type=radio]:disabled + .Form-check-label:before {
+  background-color: transparent;
+  border-color: hsl(213, 11%, 69%);
+}
+.Form-check-beta [type=radio]:disabled:not(:checked) + .Form-check-label:before {
+  border-color: hsl(213, 11%, 69%);
+}
+.Form-check-beta [type=radio]:disabled:checked + .Form-check-label:after {
+  background-color: hsl(213, 11%, 69%);
+}
+
+.Form-check-beta {
+  position: relative;
+  display: block;
+}
+
+.Switch-beta {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  user-select: none;
+}
+.Switch-beta label input[type=checkbox] {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.Switch-beta label input[type=checkbox]:checked ~ .Lever {
+  background-color: var(--ls-bg-surface);
+}
+.Switch-beta label input[type=checkbox]:checked ~ .Lever:after {
+  background-color: var(--ls-bg-accent);
+  left: 24px;
+}
+.Switch-beta label input[type=checkbox]:checked:disabled + .Lever {
+  background-color: var(--ls-bg-surface);
+}
+.Switch-beta label input[type=checkbox]:checked:not(:disabled) ~ .Lever:active:after {
+  box-shadow: 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+}
+.Switch-beta label input[type=checkbox]:not(:disabled) ~ .Lever:active:after {
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+}
+.Switch-beta label input[type=checkbox]:disabled + .Lever {
+  cursor: default;
+}
+.Switch-beta label input[type=checkbox]:disabled + .Lever:after, .Switch-beta label input[type=checkbox]:disabled:checked + .Lever:after {
+  background-color: hsl(213, 11%, 69%);
+}
+.Switch-beta label .Lever {
+  content: "";
+  display: inline-block;
+  position: relative;
+  width: 40px;
+  height: 15px;
+  background-color: hsla(var(--ls-contrast-hsl), 0.02);
+  border-radius: 15px;
+  transition: background 0.3s ease;
+  vertical-align: middle;
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+}
+.Switch-beta label .Lever:after {
+  content: "";
+  position: absolute;
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--ls-bg-surface);
+  border: 1px solid hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+  top: -3px;
+  transition: left 0.3s ease, background 0.3s ease, box-shadow 0.1s ease;
+}
+
+/*
+// Horizontal Checkbox / Radio / Switches
+*/
+.Form-check, .Form-check-material,
+.Form-check-alpha, .Form-check-beta {
+  position: relative;
+  display: block;
+}
+
+.Form-check-inline {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0;
+  margin-right: 0.75rem;
+}
+
+/*
+// ===========================================================================
+// Forms - Text Inputs + Textarea
+// ===========================================================================
+*/
+/*
+// Sizing
+*/
+.Form-material, .Form-outline,
+.Form {
+  /*
+  // Regular Size
+  */
+}
+.Form-material .Form-control, .Form-material .Form-select, .Form-outline .Form-control, .Form-outline .Form-select,
+.Form .Form-control,
+.Form .Form-select {
+  padding: 4px 0;
+  font-size: 1rem;
+}
+.Form-material .Form-control + .Form-label, .Form-material .Form-select + .Form-label, .Form-outline .Form-control + .Form-label, .Form-outline .Form-select + .Form-label,
+.Form .Form-control + .Form-label,
+.Form .Form-select + .Form-label {
+  font-size: 1rem;
+}
+.Form-material, .Form-outline,
+.Form {
+  /*
+  // Small Size
+  */
+}
+.Form-material .Form-control-sm, .Form-material .Form-outline .Form-control-sm, .Form-outline .Form-material .Form-control-sm,
+.Form-material .Form .Form-control-sm,
+.Form .Form-material .Form-control-sm, .Form-material.Form-sm .Form-control, .Form-material.Form-sm .Form-select,
+.Form-material.Form-sm .Form-control-sm, .Form-outline .Form-control-sm,
+.Form-outline .Form .Form-control-sm,
+.Form .Form-outline .Form-control-sm, .Form-outline.Form-sm .Form-control, .Form-outline.Form-sm .Form-select,
+.Form-outline.Form-sm .Form-control-sm,
+.Form .Form-control-sm,
+.Form.Form-sm .Form-control,
+.Form.Form-sm .Form-select,
+.Form.Form-sm .Form-control-sm {
+  padding: 3px 0;
+  font-size: 0.875rem;
+}
+.Form-material .Form-control-sm + .Form-label, .Form-material.Form-sm .Form-control + .Form-label, .Form-material.Form-sm .Form-select + .Form-label, .Form-outline .Form-control-sm + .Form-label, .Form-outline.Form-sm .Form-control + .Form-label, .Form-outline.Form-sm .Form-select + .Form-label,
+.Form .Form-control-sm + .Form-label,
+.Form.Form-sm .Form-control + .Form-label,
+.Form.Form-sm .Form-select + .Form-label {
+  font-size: 0.875rem;
+}
+.Form-material, .Form-outline,
+.Form {
+  /*
+  // Large Size
+  */
+}
+.Form-material .Form-control-lg, .Form-material .Form-outline .Form-control-lg, .Form-outline .Form-material .Form-control-lg,
+.Form-material .Form .Form-control-lg,
+.Form .Form-material .Form-control-lg, .Form-material.Form-lg .Form-control, .Form-material.Form-lg .Form-select,
+.Form-material.Form-lg .Form-control-lg, .Form-outline .Form-control-lg,
+.Form-outline .Form .Form-control-lg,
+.Form .Form-outline .Form-control-lg, .Form-outline.Form-lg .Form-control, .Form-outline.Form-lg .Form-select,
+.Form-outline.Form-lg .Form-control-lg,
+.Form .Form-control-lg,
+.Form.Form-lg .Form-control,
+.Form.Form-lg .Form-select,
+.Form.Form-lg .Form-control-lg {
+  padding: 5px 0;
+  font-size: 1.25rem;
+}
+.Form-material .Form-control-lg + .Form-label, .Form-material.Form-lg .Form-control + .Form-label, .Form-material.Form-lg .Form-select + .Form-label, .Form-outline .Form-control-lg + .Form-label, .Form-outline.Form-lg .Form-control + .Form-label, .Form-outline.Form-lg .Form-select + .Form-label,
+.Form .Form-control-lg + .Form-label,
+.Form.Form-lg .Form-control + .Form-label,
+.Form.Form-lg .Form-select + .Form-label {
+  font-size: 1.25rem;
+}
+/*
+// Material (default) inputs
+*/
+.Form,
+.Form-material {
+  position: relative;
+  margin: 1rem 0;
+  line-height: 1.5;
+}
+.Form textarea,
+.Form-material textarea {
+  padding: 5px;
+}
+.Form,
+.Form-material {
+  /* Input, Textarea */
+}
+.Form input, .Form textarea, .Form select,
+.Form-material input,
+.Form-material textarea,
+.Form-material select {
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  box-sizing: content-box;
+  outline: none;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.Form .Form-control:focus:not([readonly]), .Form .Form-textarea:focus:not([readonly]), .Form .Form-select:focus:not([readonly]),
+.Form-material .Form-control:focus:not([readonly]),
+.Form-material .Form-textarea:focus:not([readonly]),
+.Form-material .Form-select:focus:not([readonly]) {
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+  border-color: var(--ls-bg-accent);
+}
+.Form .Form-control:focus:not([readonly]) + label, .Form .Form-textarea:focus:not([readonly]) + label, .Form .Form-select:focus:not([readonly]) + label,
+.Form-material .Form-control:focus:not([readonly]) + label,
+.Form-material .Form-textarea:focus:not([readonly]) + label,
+.Form-material .Form-select:focus:not([readonly]) + label {
+  color: var(--ls-bg-accent);
+}
+.Form .Form-control, .Form .Form-textarea, .Form .Form-select,
+.Form-material .Form-control,
+.Form-material .Form-textarea,
+.Form-material .Form-select {
+  /* active state */
+}
+.Form .Form-control:placeholder-shown ~ .Form-label, .Form .Form-control:required:valid ~ .Form-label, .Form .Form-control:not(:required) ~ .Form-label, .Form .Form-control:focus ~ .Form-label, .Form .Form-textarea:placeholder-shown ~ .Form-label, .Form .Form-textarea:required:valid ~ .Form-label, .Form .Form-textarea:not(:required) ~ .Form-label, .Form .Form-textarea:focus ~ .Form-label, .Form .Form-select:placeholder-shown ~ .Form-label, .Form .Form-select:required:valid ~ .Form-label, .Form .Form-select:not(:required) ~ .Form-label, .Form .Form-select:focus ~ .Form-label,
+.Form-material .Form-control:placeholder-shown ~ .Form-label,
+.Form-material .Form-control:required:valid ~ .Form-label,
+.Form-material .Form-control:not(:required) ~ .Form-label,
+.Form-material .Form-control:focus ~ .Form-label,
+.Form-material .Form-textarea:placeholder-shown ~ .Form-label,
+.Form-material .Form-textarea:required:valid ~ .Form-label,
+.Form-material .Form-textarea:not(:required) ~ .Form-label,
+.Form-material .Form-textarea:focus ~ .Form-label,
+.Form-material .Form-select:placeholder-shown ~ .Form-label,
+.Form-material .Form-select:required:valid ~ .Form-label,
+.Form-material .Form-select:not(:required) ~ .Form-label,
+.Form-material .Form-select:focus ~ .Form-label {
+  transform: translateY(-85%);
+}
+.Form .Form-control:not(:disabled):not(:read-only), .Form .Form-textarea:not(:disabled):not(:read-only), .Form .Form-select:not(:disabled):not(:read-only),
+.Form-material .Form-control:not(:disabled):not(:read-only),
+.Form-material .Form-textarea:not(:disabled):not(:read-only),
+.Form-material .Form-select:not(:disabled):not(:read-only) {
+  /* Hover */
+}
+.Form .Form-control:not(:disabled):not(:read-only):hover, .Form .Form-textarea:not(:disabled):not(:read-only):hover, .Form .Form-select:not(:disabled):not(:read-only):hover,
+.Form-material .Form-control:not(:disabled):not(:read-only):hover,
+.Form-material .Form-textarea:not(:disabled):not(:read-only):hover,
+.Form-material .Form-select:not(:disabled):not(:read-only):hover {
+  border-bottom-color: var(--ls-bg-accent);
+}
+.Form .Form-control:not(:disabled):not(:read-only), .Form .Form-textarea:not(:disabled):not(:read-only), .Form .Form-select:not(:disabled):not(:read-only),
+.Form-material .Form-control:not(:disabled):not(:read-only),
+.Form-material .Form-textarea:not(:disabled):not(:read-only),
+.Form-material .Form-select:not(:disabled):not(:read-only) {
+  /* Focus */
+}
+.Form .Form-control:not(:disabled):not(:read-only):focus + .Form-label, .Form .Form-textarea:not(:disabled):not(:read-only):focus + .Form-label, .Form .Form-select:not(:disabled):not(:read-only):focus + .Form-label,
+.Form-material .Form-control:not(:disabled):not(:read-only):focus + .Form-label,
+.Form-material .Form-textarea:not(:disabled):not(:read-only):focus + .Form-label,
+.Form-material .Form-select:not(:disabled):not(:read-only):focus + .Form-label {
+  color: var(--ls-bg-accent);
+}
+.Form .Form-control, .Form .Form-textarea, .Form .Form-select,
+.Form-material .Form-control,
+.Form-material .Form-textarea,
+.Form-material .Form-select {
+  /* Disabled */
+}
+.Form .Form-control:disabled, .Form .Form-textarea:disabled, .Form .Form-select:disabled,
+.Form-material .Form-control:disabled,
+.Form-material .Form-textarea:disabled,
+.Form-material .Form-select:disabled {
+  color: hsl(213, 11%, 69%);
+}
+.Form .Form-control:disabled + .Form-label, .Form .Form-textarea:disabled + .Form-label, .Form .Form-select:disabled + .Form-label,
+.Form-material .Form-control:disabled + .Form-label,
+.Form-material .Form-textarea:disabled + .Form-label,
+.Form-material .Form-select:disabled + .Form-label {
+  color: hsl(213, 11%, 69%);
+}
+.Form .Form-select,
+.Form-material .Form-select {
+  padding: 5px;
+}
+.Form .Form-select > option,
+.Form-material .Form-select > option {
+  color: var(--ls-fg-default);
+  background: var(--ls-bg-surface);
+  padding: 0.5rem;
+  margin: 3px 0;
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+}
+.Form .Form-select > option:checked,
+.Form-material .Form-select > option:checked {
+  background: var(--ls-bg-accent);
+  color: var(--ls-fg-accent);
+}
+.Form .Form-select > option:hover, .Form .Form-select > option:active,
+.Form-material .Form-select > option:hover,
+.Form-material .Form-select > option:active {
+  color: var(--ls-fg-default);
+  background-color: var(--ls-bg-surface);
+}
+.Form .Form-select,
+.Form-material .Form-select {
+  /* active state */
+}
+.Form .Form-select ~ .Form-label,
+.Form-material .Form-select ~ .Form-label {
+  transform: translateY(-85%);
+}
+.Form .Form-textarea,
+.Form-material .Form-textarea {
+  /*
+  // How to set a bottom border for every row in a textarea?
+  // You can use gradient as the background image to get an effect that looks like underline:
+  */
+  --ls-border-alpha: .3;
+  line-height: 2em;
+  background-image: linear-gradient(transparent, transparent calc(2em - 1px), hsla(var(--ls-border-hsl), var(--ls-border-alpha)) 0px);
+  background-size: 100% 2em;
+}
+.Form .Form-textarea:focus:not([readonly]),
+.Form-material .Form-textarea:focus:not([readonly]) {
+  background-image: linear-gradient(transparent, transparent calc(2em - 1px), hsla(var(--ls-border-hsl), var(--ls-border-alpha)) 0px);
+  background-size: 100% 2em;
+}
+.Form .Form-label,
+.Form-material .Form-label {
+  position: absolute;
+  display: block;
+  width: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  color: hsla(var(--ls-bg-accent-hsl), 0.6);
+  cursor: text;
+  transition: transform 0.2s ease-out, color 0.2s ease-out;
+}
+
+/*
+// Outline Style inputs
+*/
+.Form-outline {
+  position: relative;
+  display: block;
+  margin: 0.5rem 0;
+  padding-top: 6px;
+  line-height: 1.5;
+  /* Input, Textarea */
+}
+.Form-outline input, .Form-outline textarea, .Form-outline select {
+  width: 100%;
+  height: inherit;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: transparent;
+  border-radius: 4px;
+  border: 1px solid hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.Form-outline {
+  /* Hover */
+}
+.Form-outline:hover .Form-control:not(:disabled):not(:focus):not(:placeholder-shown) {
+  border-color: hsla(var(--ls-bg-accent-hsl), 0.87);
+}
+.Form-outline:hover .Form-control:not(:disabled):not(:focus):not(:placeholder-shown) + .Form-label:before, .Form-outline:hover .Form-control:not(:disabled):not(:focus):not(:placeholder-shown) + .Form-label:after {
+  border-top-color: hsla(var(--ls-bg-accent-hsl), 0.87);
+}
+.Form-outline:hover .Form-control:not(:disabled):placeholder-shown {
+  border-color: transparent hsla(var(--ls-bg-accent-hsl), 0.87) hsla(var(--ls-bg-accent-hsl), 0.87);
+}
+.Form-outline:hover .Form-control:not(:disabled):placeholder-shown + .Form-label:before, .Form-outline:hover .Form-control:not(:disabled):placeholder-shown + .Form-label:after {
+  border-top-color: hsla(var(--ls-bg-accent-hsl), 0.87);
+}
+.Form-outline:hover .Form-control:not(:disabled):required:valid, .Form-outline:hover .Form-control:not(:disabled):valid {
+  border-color: transparent hsla(var(--ls-bg-accent-hsl), 0.87) hsla(var(--ls-bg-accent-hsl), 0.87);
+}
+.Form-outline:hover .Form-control:not(:disabled):required:valid + .Form-label:before, .Form-outline:hover .Form-control:not(:disabled):required:valid + .Form-label:after, .Form-outline:hover .Form-control:not(:disabled):valid + .Form-label:before, .Form-outline:hover .Form-control:not(:disabled):valid + .Form-label:after {
+  border-top-color: hsla(var(--ls-bg-accent-hsl), 0.87);
+}
+.Form-outline .Form-control, .Form-outline .Form-textarea, .Form-outline .Form-select {
+  /* Corners */
+}
+.Form-outline .Form-control + .Form-label:before, .Form-outline .Form-control + .Form-label:after, .Form-outline .Form-textarea + .Form-label:before, .Form-outline .Form-textarea + .Form-label:after, .Form-outline .Form-select + .Form-label:before, .Form-outline .Form-select + .Form-label:after {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  min-width: 10px;
+  height: 8px;
+  margin-top: 6px;
+  border-top: 1px solid transparent;
+  pointer-events: none;
+  box-shadow: inset 0 1px transparent;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.Form-outline .Form-control + .Form-label:before, .Form-outline .Form-textarea + .Form-label:before, .Form-outline .Form-select + .Form-label:before {
+  margin-right: 4px;
+  border-left: solid 1px transparent;
+  border-radius: 4px 0;
+}
+.Form-outline .Form-control + .Form-label:after, .Form-outline .Form-textarea + .Form-label:after, .Form-outline .Form-select + .Form-label:after {
+  flex-grow: 1;
+  margin-left: 4px;
+  border-right: solid 1px transparent;
+  border-radius: 0 4px;
+}
+.Form-outline .Form-control, .Form-outline .Form-textarea, .Form-outline .Form-select {
+  /* active state */
+}
+.Form-outline .Form-control:placeholder-shown ~ .Form-label, .Form-outline .Form-control:required:valid ~ .Form-label, .Form-outline .Form-control:not(:required) ~ .Form-label, .Form-outline .Form-control:focus ~ .Form-label, .Form-outline .Form-textarea:placeholder-shown ~ .Form-label, .Form-outline .Form-textarea:required:valid ~ .Form-label, .Form-outline .Form-textarea:not(:required) ~ .Form-label, .Form-outline .Form-textarea:focus ~ .Form-label, .Form-outline .Form-select:placeholder-shown ~ .Form-label, .Form-outline .Form-select:required:valid ~ .Form-label, .Form-outline .Form-select:not(:required) ~ .Form-label, .Form-outline .Form-select:focus ~ .Form-label {
+  line-height: 15px;
+}
+.Form-outline .Form-control:placeholder-shown, .Form-outline .Form-textarea:placeholder-shown, .Form-outline .Form-select:placeholder-shown {
+  border-color: transparent hsla(var(--ls-bg-accent-hsl), 0.38) hsla(var(--ls-bg-accent-hsl), 0.38);
+}
+.Form-outline .Form-control:placeholder-shown + .Form-label:before, .Form-outline .Form-control:placeholder-shown + .Form-label:after, .Form-outline .Form-textarea:placeholder-shown + .Form-label:before, .Form-outline .Form-textarea:placeholder-shown + .Form-label:after, .Form-outline .Form-select:placeholder-shown + .Form-label:before, .Form-outline .Form-select:placeholder-shown + .Form-label:after {
+  border-top-color: hsla(var(--ls-bg-accent-hsl), 0.38);
+}
+.Form-outline .Form-control:required:valid, .Form-outline .Form-control:valid, .Form-outline .Form-textarea:required:valid, .Form-outline .Form-textarea:valid, .Form-outline .Form-select:required:valid, .Form-outline .Form-select:valid {
+  border-color: transparent hsla(var(--ls-bg-accent-hsl), 0.38) hsla(var(--ls-bg-accent-hsl), 0.38);
+}
+.Form-outline .Form-control:required:valid + .Form-label:before, .Form-outline .Form-control:required:valid + .Form-label:after, .Form-outline .Form-control:valid + .Form-label:before, .Form-outline .Form-control:valid + .Form-label:after, .Form-outline .Form-textarea:required:valid + .Form-label:before, .Form-outline .Form-textarea:required:valid + .Form-label:after, .Form-outline .Form-textarea:valid + .Form-label:before, .Form-outline .Form-textarea:valid + .Form-label:after, .Form-outline .Form-select:required:valid + .Form-label:before, .Form-outline .Form-select:required:valid + .Form-label:after, .Form-outline .Form-select:valid + .Form-label:before, .Form-outline .Form-select:valid + .Form-label:after {
+  border-top-color: hsla(var(--ls-bg-accent-hsl), 0.38);
+}
+.Form-outline .Form-control, .Form-outline .Form-textarea, .Form-outline .Form-select {
+  /* Focus */
+}
+.Form-outline .Form-control:focus, .Form-outline .Form-textarea:focus, .Form-outline .Form-select:focus {
+  border-color: transparent var(--ls-bg-accent) var(--ls-bg-accent);
+  box-shadow: inset 1px 0 var(--ls-bg-accent), inset -1px 0 var(--ls-bg-accent), inset 0 -1px var(--ls-bg-accent);
+  outline: none;
+}
+.Form-outline .Form-control:focus + .Form-label, .Form-outline .Form-textarea:focus + .Form-label, .Form-outline .Form-select:focus + .Form-label {
+  color: var(--ls-bg-accent);
+}
+.Form-outline .Form-control:focus + .Form-label:before, .Form-outline .Form-control:focus + .Form-label:after, .Form-outline .Form-textarea:focus + .Form-label:before, .Form-outline .Form-textarea:focus + .Form-label:after, .Form-outline .Form-select:focus + .Form-label:before, .Form-outline .Form-select:focus + .Form-label:after {
+  border-top-color: var(--ls-bg-accent);
+  box-shadow: inset 0 1px var(--ls-bg-accent);
+}
+.Form-outline .Form-control, .Form-outline .Form-textarea, .Form-outline .Form-select {
+  /* Disabled */
+}
+.Form-outline .Form-control:disabled, .Form-outline .Form-control:disabled + .Form-label, .Form-outline .Form-textarea:disabled, .Form-outline .Form-textarea:disabled + .Form-label, .Form-outline .Form-select:disabled, .Form-outline .Form-select:disabled + .Form-label {
+  color: hsla(var(--ls-bg-accent-hsl), 0.38);
+  pointer-events: none;
+}
+.Form-outline .Form-select {
+  padding: 5px;
+}
+.Form-outline .Form-select > option {
+  padding: 0.5rem;
+  margin: 3px 0;
+  box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+}
+.Form-outline .Form-select > option:checked {
+  background: var(--ls-bg-accent);
+  color: var(--ls-fg-accent);
+}
+.Form-outline .Form-select > option:hover, .Form-outline .Form-select > option:active {
+  color: var(--ls-fg-default);
+  background-color: var(--ls-bg-surface);
+}
+.Form-outline .Form-select {
+  /* active state */
+}
+.Form-outline .Form-select ~ .Form-label {
+  line-height: 15px;
+}
+.Form-outline .Form-textarea {
+  /*
+  // How to set a bottom border for every row in a textarea?
+  // You can use gradient as the background image to get an effect that looks like underline:
+  */
+  --ls-border-alpha: .3;
+  line-height: 2em;
+  background-image: linear-gradient(transparent, transparent calc(2em - 1px), hsla(var(--ls-border-hsl), var(--ls-border-alpha)) 0px);
+  background-size: 100% 2em;
+}
+.Form-outline .Form-textarea:focus:not([readonly]) {
+  background-image: linear-gradient(transparent, transparent calc(2em - 1px), hsla(var(--ls-border-hsl), var(--ls-border-alpha)) 0px);
+  background-size: 100% 2em;
+}
+.Form-outline .Form-label {
+  position: absolute;
+  display: flex;
+  width: 100%;
+  max-height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  color: hsla(var(--ls-bg-accent-hsl), 0.6);
+  cursor: text;
+  line-height: 50px;
+  transition: color 0.2s, font-size 0.2s, line-height 0.2s;
+}
+
+/*# sourceMappingURL=Form-old.css.map */

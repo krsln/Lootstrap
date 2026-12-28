@@ -34,7 +34,7 @@
     "sass:Watch": "sass --watch scss/lootstrap.scss:dist/css/lootstrap.css scss/lootstrap-basic.scss:dist/css/lootstrap-basic.css",
     "/************        Test        ************/": " --- End --- ",
     "testTODO": "",
-    "sass:Watch-Color": "sass  --watch playground/Colors/:playground/Colors/",
+    "sass:Watch-Color": "sass  --watch playground/Colors/:playground/Colors/ playground/Forms/:playground/Forms/",
     "/************        Check        ************/": " --- End --- ",
     "check:visual": "node build/CheckVisual.mjs",
     "/************        / PUBLISH /        ************/": " --- End --- ",

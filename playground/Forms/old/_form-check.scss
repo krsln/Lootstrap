@@ -5,11 +5,12 @@
 */
 @use 'sass:math';
 
-@use "../../../Abstracts/variables" as *;
-@use "../../../Abstracts/structural-variables" as *;
+@use "../../../scss/Abstracts/variables" as *;
+@use "../../../scss/Abstracts/structural-variables" as *;
+
 
 $checkbox-size: 1.25rem; //20px
-$form-disabled: $Muted;
+$form-check-disabled: $Muted;
 
 /*
 // Design Approaches
@@ -139,23 +140,23 @@ $form-disabled: $Muted;
     /* Disabled */
     &:disabled {
       + .Form-check-label {
-        color: $form-disabled;
+        color: $form-check-disabled;
         cursor: default;
       }
 
       &:checked + .Form-check-label:before {
-        border-color: transparent $form-disabled $form-disabled transparent;
+        border-color: transparent $form-check-disabled $form-check-disabled transparent;
       }
 
       &:not(:checked) + .Form-check-label:before {
         border: none;
         //margin-left: 2px;
         margin-top: 2px;
-        background-color: $form-disabled;
+        background-color: $form-check-disabled;
       }
 
       &:indeterminate + .Form-check-label:before {
-        border-right: 2px solid $form-disabled;
+        border-right: 2px solid $form-check-disabled;
         margin-left: 0;
         margin-top: 0;
         background-color: transparent;
@@ -203,22 +204,22 @@ $form-disabled: $Muted;
     /* Disabled */
     &:disabled {
       + .Form-check-label {
-        color: $form-disabled;
+        color: $form-check-disabled;
         cursor: default;
 
         &:before {
           background-color: transparent;
-          border-color: $form-disabled;
+          border-color: $form-check-disabled;
         }
       }
 
       &:not(:checked) + .Form-check-label:before {
-        border-color: $form-disabled;
+        border-color: $form-check-disabled;
       }
 
       &:checked + .Form-check-label:after {
-        background-color: $form-disabled;
-        border-color: $form-disabled;
+        background-color: $form-check-disabled;
+        border-color: $form-check-disabled;
       }
 
     }
@@ -251,7 +252,7 @@ $form-disabled: $Muted;
         border-radius: 7px;
         width: 40px;
         height: 15px;
-        background-color: $form-disabled;
+        background-color: $form-check-disabled;
         box-shadow: $Shadow-inset;
         transition: background-color 0.2s, opacity 0.2s;
       }
@@ -284,7 +285,7 @@ $form-disabled: $Muted;
       }
 
       &:active + .Form-check-label:before {
-        background-color: $form-disabled;
+        background-color: $form-check-disabled;
       }
 
       &:disabled + .Form-check-label:before {
@@ -302,12 +303,12 @@ $form-disabled: $Muted;
     /* Disabled */
     &:disabled {
       + .Form-check-label {
-        color: $form-disabled;
+        color: $form-check-disabled;
         opacity: 0.38;
         cursor: default;
 
         &:before {
-          background-color: $form-disabled;
+          background-color: $form-check-disabled;
         }
       }
     }
@@ -344,7 +345,7 @@ $form-disabled: $Muted;
 
     width: $checkbox-size * 2;
     height: $checkbox-size * 2;
-    background-color: $form-disabled;
+    background-color: $form-check-disabled;
 
     border-radius: 50%;
     transform: scale(1);
@@ -465,7 +466,7 @@ $form-disabled: $Muted;
       opacity: 0;
 
       + .Form-check-label {
-        color: $form-disabled;
+        color: $form-check-disabled;
         cursor: initial;
 
         &:before {
@@ -531,7 +532,7 @@ $form-disabled: $Muted;
       opacity: 0;
 
       + .Form-check-label {
-        color: $form-disabled;
+        color: $form-check-disabled;
         cursor: initial;
 
         &:before {
@@ -572,7 +573,7 @@ $form-disabled: $Muted;
         border-radius: 7px;
         width: 36px;
         height: 14px;
-        background-color: $form-disabled;
+        background-color: $form-check-disabled;
         box-shadow: $Shadow-inset;
         transition: background-color 0.2s, opacity 0.2s;
       }
@@ -607,7 +608,7 @@ $form-disabled: $Muted;
       }
 
       &:active + .Form-check-label:before {
-        background-color: $form-disabled;
+        background-color: $form-check-disabled;
       }
 
       &:disabled + .Form-check-label:before {
@@ -631,12 +632,12 @@ $form-disabled: $Muted;
       opacity: 0;
 
       + .Form-check-label {
-        color: $form-disabled;
+        color: $form-check-disabled;
         opacity: 0.38;
         cursor: default;
 
         &:before {
-          background-color: $form-disabled;
+          background-color: $form-check-disabled;
         }
       }
     }
@@ -773,19 +774,19 @@ $form-disabled: $Muted;
     /* Disabled */
     &:disabled {
       + .Form-check-label {
-        color: $form-disabled;
+        color: $form-check-disabled;
         cursor: default;
       }
 
       &:not(:checked) {
         + .Form-check-label:before {
           background-color: transparent;
-          //border-color: $form-disabled;
+          //border-color: $form-check-disabled;
         }
 
         + .Form-check-label:after {
           border-color: transparent;
-          background-color: $form-disabled;
+          background-color: $form-check-disabled;
         }
       }
 
@@ -799,8 +800,8 @@ $form-disabled: $Muted;
         }
 
         + .Form-check-label:after {
-          background-color: $form-disabled;
-          border-color: $form-disabled;
+          background-color: $form-check-disabled;
+          border-color: $form-check-disabled;
         }
       }
     }
@@ -843,7 +844,7 @@ $form-disabled: $Muted;
     &:disabled {
       &:checked {
         + .Form-check-label:after {
-          background-color: $form-disabled;
+          background-color: $form-check-disabled;
         }
       }
     }
@@ -901,20 +902,20 @@ $form-disabled: $Muted;
     /* Disabled */
     &:disabled {
       + .Form-check-label {
-        color: $form-disabled;
+        color: $form-check-disabled;
 
         &:before {
           background-color: transparent;
-          border-color: $form-disabled;
+          border-color: $form-check-disabled;
         }
       }
 
       &:not(:checked) + .Form-check-label:before {
-        border-color: $form-disabled;
+        border-color: $form-check-disabled;
       }
 
       &:checked + .Form-check-label:after {
-        background-color: $form-disabled;
+        background-color: $form-check-disabled;
       }
 
     }
@@ -973,7 +974,7 @@ $form-disabled: $Muted;
 
       &:disabled + .Lever:after,
       &:disabled:checked + .Lever:after {
-        background-color: $form-disabled;
+        background-color: $form-check-disabled;
       }
     }
 

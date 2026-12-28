@@ -26,7 +26,7 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 ### F-SCSS-002 — Form partials in `Forms/ToDo` are excluded from output
 
 - Severity: medium
-- Location: `scss/Structure/Forms/index.scss:2-3`, `scss/Structure/Forms/ToDo/_input-fields.scss`
+- Location: `scss/Structure/Forms/index.scss:2-3`, `../playground/Forms/old/_input-fields.scss`
 - Verified: the `@forward` lines for `ToDo/form-check` and `ToDo/input-fields` are commented out (`// TODO: visually test`), and
   `_input-fields.scss` still has open cases (empty input, input with and without placeholder).
 - Verified (partials enabled in a throwaway copy): uncommenting both lines fails to compile, because both files define
