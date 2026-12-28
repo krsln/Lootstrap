@@ -151,7 +151,8 @@ function analyzePage(file) {
     const references = [];
     for (const match of markup.matchAll(/<(link|script|img|a)\b([^>]*)>/gi)) {
         const tag = match[1].toLowerCase();
-        const attr = match[2].match(tag === 'link' || tag === 'a' ? /\bhref\s*=\s*["']([^"']*)["']/i : /\bsrc\s*=\s*["']([^"']*)["']/i);
+        // plain attributes only: bound ones such as :src or [href] hold expressions, not paths
+        const attr = match[2].match(tag === 'link' || tag === 'a' ? /(?:^|\s)href\s*=\s*["']([^"']*)["']/i : /(?:^|\s)src\s*=\s*["']([^"']*)["']/i);
         if (!attr || !attr[1] || isExternal(attr[1]) || /^(?:javascript|mailto|data):/i.test(attr[1])) continue;
 
         if (tag === 'link' && /\brel\s*=\s*["']stylesheet["']/i.test(match[2])) stylesheets.push(attr[1]);
