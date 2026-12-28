@@ -11,9 +11,21 @@
 
     <style>
         .Blockquote {
+            font-size: 1.25rem;
+        }
+
+        .Blockquote p {
+            margin-bottom: 0.5rem;
         }
 
         .Blockquote-footer {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--ls-fg-muted);
+        }
+
+        .Blockquote-footer::before {
+            content: "\2014\00A0";
         }
     </style>
 </head>
