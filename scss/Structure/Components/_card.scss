@@ -171,17 +171,14 @@
 
 //
 // Horizontal
-// TODO: improve
 //
 
 .Card-horizontal {
   flex-direction: row;
 
-  .Card-img:not(:empty) {
-    width: 40%;
-  }
-
   .Card-img {
+    width: 40%;
+    object-fit: cover; // fills the column without distorting the image
     border-top-right-radius: 0;
     border-bottom-left-radius: $Card-border-radius;
   }
@@ -198,22 +195,16 @@
    * https://gist.github.com/gokulkrishh/242e68d1ee94ad05f488
    */
   @media (min-width: 320px) and (max-width: 480px) {
+    flex-direction: column;
 
-    .Card-horizontal {
-      flex-direction: column;
+    .Card-body {
+      width: 100%;
+    }
 
-      .Card-body {
-        width: 100%;
-      }
-
-      .Card-img {
-        border-bottom-left-radius: 0;
-        border-top-right-radius: $Card-border-radius;
-
-        &:not(:empty) {
-          width: 100%;
-        }
-      }
+    .Card-img {
+      border-bottom-left-radius: 0;
+      border-top-right-radius: $Card-border-radius;
+      width: 100%;
     }
   }
 }

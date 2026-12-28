@@ -13,36 +13,14 @@ repository hygiene are handled through normal changes and are not tracked here.
 
 ## Summary
 
-| ID         | Title                                                    | Severity | Area        |
-|------------|----------------------------------------------------------|----------|-------------|
-| F-SCSS-002 | Form partials in `Forms/ToDo` are excluded from output   | medium   | scss/       |
-| F-SCSS-003 | Vague TODO marker in `_card.scss`                        | low      | scss/       |
-| F-SCSS-007 | Button focus ring has less than 3:1 contrast             | low      | scss/       |
+| ID         | Title                                                           | Severity | Area  |
+|------------|-----------------------------------------------------------------|----------|-------|
+| F-SCSS-007 | Button focus ring has less than 3:1 contrast                    | low      | scss/ |
+| F-SCSS-012 | Horizontal card with the image on the right rounds left corners | low      | scss/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
 
 ## scss/
-
-### F-SCSS-002 — Form partials in `Forms/ToDo` are excluded from output
-
-- Severity: medium
-- Location: `scss/Structure/Forms/index.scss:2-3`, `../playground/Forms/old/_input-fields.scss`
-- Verified: the `@forward` lines for `ToDo/form-check` and `ToDo/input-fields` are commented out (`// TODO: visually test`), and
-  `_input-fields.scss` still has open cases (empty input, input with and without placeholder).
-- Verified (partials enabled in a throwaway copy): uncommenting both lines fails to compile, because both files define
-  `$form-disabled`. After renaming one, all check, radio and switch variants rendered correctly in Light and Dark. In
-  `.Form-outline`, the label of a disabled field overlaps its value.
-- Impact: these styles never reach the compiled CSS, so the form components they describe are not available.
-- Fix: finish and enable them, or move them out of `scss/` so the source tree only contains what is built.
-
-### F-SCSS-003 — Vague TODO marker in `_card.scss`
-
-- Severity: low
-- Location:
-  - `scss/Structure/Components/_card.scss:174` (empty `TODO: ...`)
-- Verified: `grep -rn TODO scss`.
-- Impact: the intended work cannot be acted on without knowing what to improve.
-- Fix: state what to improve (or turn it into an entry here), or delete the marker.
 
 ### F-SCSS-007 — Button focus ring has less than 3:1 contrast
 
@@ -51,6 +29,15 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Verified: measured on a focused `.Btn-close` in Chromium: about 2.3:1 in Light and 2.6:1 in Dark.
 - Impact: keyboard users may miss the focus position.
 - Fix: raise the ring opacity or use a solid ring color.
+
+### F-SCSS-012 — Horizontal card with the image on the right rounds left corners
+
+- Severity: low
+- Location: `scss/Structure/Components/_card.scss` (`.Card-horizontal .Card-img`)
+- Verified: in Chromium, an image placed after `.Card-body` has a radius on its top-left and bottom-left corners and none
+  on the top-right.
+- Impact: the corners do not follow the card outline when the image is on the right.
+- Fix: choose the rounded corners by position, for example with `:first-child` and `:last-child`.
 
 ## javascript/
 
