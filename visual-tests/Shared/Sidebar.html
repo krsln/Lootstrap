@@ -669,7 +669,8 @@
 
                 <template x-for="child in item.Children" :key="child.Data">
 
-                    <div class="Tree-branch">
+                    <!--Todo: Active -> if opened page-->
+                    <div class="Tree-branch" :class="'Active'">
                         <div class="Tree-leaf Cursor-pointer" @click="SelectedItems(child)">
                             <div class="Tree-leaf--content">
                                 <i class="Tree-leaf--icon" :class="child.Content.Icon"></i>
