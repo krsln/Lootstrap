@@ -176,11 +176,26 @@
 .Card-horizontal {
   flex-direction: row;
 
-  .Card-img {
+  // the image can be a direct child, or an <img> inside a .Card-img wrapper
+  > .Card-img {
     width: 40%;
     object-fit: cover; // fills the column without distorting the image
-    border-top-right-radius: 0;
-    border-bottom-left-radius: $Card-border-radius;
+
+    > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+  }
+
+  // round only the outer corners, on whichever side the image is
+  > .Card-img:first-child {
+    border-radius: $Card-inner-border-radius 0 0 $Card-inner-border-radius;
+  }
+
+  > .Card-img:last-child {
+    border-radius: 0 $Card-inner-border-radius $Card-inner-border-radius 0;
   }
 
   .Card-body {
@@ -201,10 +216,16 @@
       width: 100%;
     }
 
-    .Card-img {
-      border-bottom-left-radius: 0;
-      border-top-right-radius: $Card-border-radius;
+    > .Card-img {
       width: 100%;
+    }
+
+    > .Card-img:first-child {
+      border-radius: $Card-inner-border-radius $Card-inner-border-radius 0 0;
+    }
+
+    > .Card-img:last-child {
+      border-radius: 0 0 $Card-inner-border-radius $Card-inner-border-radius;
     }
   }
 }
