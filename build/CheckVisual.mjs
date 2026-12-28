@@ -11,7 +11,6 @@
  * Usage:
  *   npm run check:visual                  check, exit code 1 on errors
  *   npm run check:visual -- --coverage    also list library classes that no page uses
- *   npm run check:visual -- --all         also check the folders listed in EXCLUDE_DIRS
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,8 +26,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES_DIR = 'visual-tests';
 const SIDEBAR = 'visual-tests/Shared/Sidebar.html';
 
-// Folders (relative to PAGES_DIR) that are not checked. Components is out of scope for now; Shared holds partials.
-const EXCLUDE_DIRS = ['Components', 'Shared'];
+// Folders (relative to PAGES_DIR) that are not checked. Shared holds partials.
+const EXCLUDE_DIRS = ['Shared'];
 
 // A linked stylesheet whose file name is a key here is compiled from the given SCSS entry instead of being read.
 const SCSS_ENTRIES = {
@@ -41,7 +40,6 @@ const IGNORED_CLASSES = [/^fa[srbld]?(-|$)/, /^language-/, /^token$/, /^line-num
 
 const args = new Set(process.argv.slice(2));
 const COVERAGE = args.has('--coverage');
-const INCLUDE_ALL = args.has('--all');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -57,7 +55,7 @@ function listPages(dir) {
         const relative = path.relative(path.join(ROOT, PAGES_DIR), full).split(path.sep).join('/');
 
         if (entry.isDirectory()) {
-            if (INCLUDE_ALL ? relative === 'Shared' : EXCLUDE_DIRS.includes(relative)) continue;
+            if (EXCLUDE_DIRS.includes(relative)) continue;
             result.push(...listPages(full));
         } else if (entry.name.endsWith('.html')) {
             result.push(full);
@@ -234,7 +232,6 @@ for (const page of pages) {
 }
 
 console.log(`\n${pages.length} pages checked: ${errorCount} error(s), ${warningCount} warning(s).`);
-if (!INCLUDE_ALL) console.log(`Skipped folders: ${EXCLUDE_DIRS.join(', ')} (use --all to include them).`);
 
 // ---------------------------------------------------------------------------
 // Coverage
