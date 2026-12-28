@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<script>
+    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
+    const Themes = ['None', 'Success', 'Info', 'Warning', 'Danger'];
+
+    const IconsFa = {
+        'None': `<i class="fa-solid fa-bell"></i>`,
+        'Success': `<i class="fa-solid fa-check"></i>`,
+        'Info': `<i class="fa-solid fa-circle-info"></i>`,
+        'Warning': `<i class="fa-solid fa-circle-exclamation"></i>`,
+        'Danger': `<i class="fa-solid fa-circle-xmark"></i>`,
+    };
+
+    const IconsHTML = {
+        'None': `<span>🔔</span>`,
+        'Success': `<span>✓</span>`,
+        'Info': `<span>ℹ</span>`,
+        'Warning': `<span>⚠</span>`,
+        'Danger': `<span>✕</span>`,
+    };
+</script>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Cards</h4>
+                <p>
+                    Card is a responsive content container with an extensible option for headers, footers, images, and a
+                    wide variety of
+                    content.
+                    Many examples and tutorials.
+                </p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" [href]="'https://krsln.github.io/Showcase/Lootstrap-angular/Card'">Ng
+                        Card</a>
+                </p>
+
+                <h4 class="MT-5">Basic examples</h4>
+
+                <h5 class="MT-5">Simple</h5>
+                <p>
+                    Use the following simple Card component with a title and a description:
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="max-width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">Some quick example text to build on the Card title and make up the bulk
+                                of the Card's
+                                content.</p>
+                            <button type="button" class="Btn Btn-primary">Button</button>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="max-width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">Some quick example text to build on the Card title and make up the bulk
+                                of the Card's
+                                content.</p>
+                            <button type="button" class="Btn Btn-primary">Button</button>
+                        </div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Image</h5>
+                <p>
+                    Use the following example of a Card element with an image for blog posts, user Cards, and many more:
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="max-width: 20rem;">
+                        <img class="Card-img-top" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">
+                                Some quick example text to build on the Card title and make up the bulk of the Card's
+                                content.
+                            </p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="max-width: 20rem;">
+                        <img class="Card-img-top" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">
+                                Some quick example text to build on the Card title and make up the bulk of the Card's
+                                content.
+                            </p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Header and footer</h5>
+                <p>
+                    Add optional header and footer sections to the Card.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card Text-center" style="max-width: 20rem;">
+                        <div class="Card-header">Featured</div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                        <div class="Card-footer Fg-muted">2 days ago</div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card Text-center" style="max-width: 20rem;">
+                        <div class="Card-header">Featured</div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                        <div class="Card-footer Fg-muted">2 days ago</div>
+                    </div>
+                </template>
+
+
+                <h4 class="MT-5">Content types</h4>
+                <p>
+                    Cards support a wide variety of content, including images, text, list groups, links, and more.
+                    Below are examples of what’s supported.
+                </p>
+                <h5 class="MT-5">Body</h5>
+                <p>
+                    The building block of a Card is the <code>.Card-body</code>. Use it whenever you need a
+                    padded section within a Card.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card">
+                        <div class="Card-body">This is some text within a Card body.</div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card">
+                        <div class="Card-body">This is some text within a Card body.</div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Titles, text, and links</h5>
+                <p>
+                    Card titles are used by adding <code>.Card-title</code> to a <code>&lt;h*&gt;</code> tag. In
+                    the same way, links are added and placed next to each other by adding
+                    <code>.Card-link</code> to an <code>&lt;a&gt;</code> tag.
+                </p>
+                <p>
+                    Subtitles are used by adding a <code>.Card-subtitle</code> to a <code>&lt;h*&gt;</code> tag.
+                    If the <code>.Card-title</code> and the <code>.Card-subtitle</code> items are placed in a
+                    <code>.Card-body</code> item, the Card title and subtitle are aligned nicely.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <h6 class="Card-subtitle MB-2 Fg-muted">Card subtitle</h6>
+                            <p class="Card-text">Some quick example text to build on the Card title and make up the bulk
+                                of the Card's
+                                content.</p>
+                            <a href="#" class="Card-link">Card link</a>
+                            <a href="#" class="Card-link">Another link</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <h6 class="Card-subtitle MB-2 Fg-muted">Card subtitle</h6>
+                            <p class="Card-text">Some quick example text to build on the Card title and make up the bulk
+                                of the Card's
+                                content.</p>
+                            <a href="#" class="Card-link">Card link</a>
+                            <a href="#" class="Card-link">Another link</a>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Images</h5>
+                <p>
+                    <code>.Card-img-top</code> places an image to the top of the Card. With
+                    <code>.Card-text</code>, text can be added to the Card. Text within
+                    <code>.Card-text</code> can also be styled with the standard HTML tags.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <img class="Card-img-top" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                        <div class="Card-body">
+                            <p class="Card-text">
+                                Some quick example text to build on the Card title and make up the bulk of the Card's
+                                content.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <img class="Card-img-top" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                        <div class="Card-body">
+                            <p class="Card-text">
+                                Some quick example text to build on the Card title and make up the bulk of the Card's
+                                content.
+                            </p>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">List</h5>
+                <p>
+                    Create lists of content in a Card with a flush list group.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <ul class="List List-flush">
+                            <li class="List-item">Cras justo odio</li>
+                            <li class="List-item">Dapibus ac facilisis in</li>
+                            <li class="List-item">Vestibulum at eros</li>
+                        </ul>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <ul class="List List-flush">
+                            <li class="List-item">Cras justo odio</li>
+                            <li class="List-item">Dapibus ac facilisis in</li>
+                            <li class="List-item">Vestibulum at eros</li>
+                        </ul>
+                    </div>
+                </template>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <div class="Card-header">Featured</div>
+                        <ul class="List List-flush">
+                            <li class="List-item">Cras justo odio</li>
+                            <li class="List-item">Dapibus ac facilisis in</li>
+                            <li class="List-item">Vestibulum at eros</li>
+                        </ul>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <div class="Card-header">Featured</div>
+                        <ul class="List List-flush">
+                            <li class="List-item">Cras justo odio</li>
+                            <li class="List-item">Dapibus ac facilisis in</li>
+                            <li class="List-item">Vestibulum at eros</li>
+                        </ul>
+                    </div>
+                </template>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <ul class="List List-flush">
+                            <li class="List-item">Cras justo odio</li>
+                            <li class="List-item">Dapibus ac facilisis in</li>
+                            <li class="List-item">Vestibulum at eros</li>
+                        </ul>
+                        <div class="Card-footer">
+                            Card footer
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <ul class="List List-flush">
+                            <li class="List-item">Cras justo odio</li>
+                            <li class="List-item">Dapibus ac facilisis in</li>
+                            <li class="List-item">Vestibulum at eros</li>
+                        </ul>
+                        <div class="Card-footer">
+                            Card footer
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Kitchen sink</h5>
+                <p>
+                    Mix and match multiple content types to create the Card you need, or throw everything in
+                    there. Shown below are image styles, blocks, text styles, and a list group—all wrapped in a
+                    fixed-width Card.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <img class="Card-img-top" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">Some quick example text to build on the Card title and make up the bulk
+                                of the Card's
+                                content.</p>
+                        </div>
+                        <ul class="List List-flush">
+                            <li class="List-item">Cras justo odio</li>
+                            <li class="List-item">Dapibus ac facilisis in</li>
+                            <li class="List-item">Vestibulum at eros</li>
+                        </ul>
+                        <div class="Card-body">
+                            <a href="#" class="Card-link">Card link</a>
+                            <a href="#" class="Card-link">Another link</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <img class="Card-img-top" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">Some quick example text to build on the Card title and make up the bulk
+                                of the Card's content.</p>
+                        </div>
+                        <ul class="List List-flush">
+                            <li class="List-item">Cras justo odio</li>
+                            <li class="List-item">Dapibus ac facilisis in</li>
+                            <li class="List-item">Vestibulum at eros</li>
+                        </ul>
+                        <div class="Card-body">
+                            <a href="#" class="Card-link">Card link</a>
+                            <a href="#" class="Card-link">Another link</a>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Header and footer</h5>
+                <p>
+                    Add an optional header and/or footer within a Card.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <div class="Card-header">Featured</div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <div class="Card-header">Featured</div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+                </template>
+
+                <p>
+                    Card headers can be styled by adding <code>.Card-header</code> to <code>&lt;h*&gt;</code> elements.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <h5 class="Card-header">Featured</h5>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <h5 class="Card-header">Featured</h5>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+                </template>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <h5 class="Card-header">Quote</h5>
+                        <div class="Card-body">
+                            <blockquote class="Blockquote MB-0">
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a
+                                    ante.</p>
+                                <footer class="Blockquote-footer">Someone famous in <cite title="Source Title">Source
+                                    Title</cite></footer>
+                            </blockquote>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <h5 class="Card-header">Quote</h5>
+                        <div class="Card-body">
+                            <blockquote class="Blockquote MB-0">
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a
+                                    ante.</p>
+                                <footer class="Blockquote-footer">Someone famous in <cite title="Source Title">Source
+                                    Title</cite></footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </template>
+
+                <div class="Example-content">
+
+                    <div class="Card Text-center" style="width: 20rem;">
+                        <div class="Card-header">Featured</div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                        <div class="Card-footer Fg-muted">2 days ago</div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card Text-center" style="width: 20rem;">
+                        <div class="Card-header">Featured</div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                        <div class="Card-footer Fg-muted">2 days ago</div>
+                    </div>
+                </template>
+
+
+                <h4 class="MT-5">Sizing</h4>
+                <p>
+                    Cards assume no specific <code>width</code> to start, so they’ll be 100% wide unless
+                    otherwise stated. You can change this as needed with custom CSS, grid classes, grid Sass
+                    mixins, or utilities.
+                </p>
+
+                <h5 class="MT-5">Using grid markup</h5>
+                <p>
+                    Using the grid, wrap Cards in columns and rows as needed.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card">
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Special title treatment</h5>
+                                    <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                        content.</p>
+                                    <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card">
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Special title treatment</h5>
+                                    <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                        content.</p>
+                                    <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Row">
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card">
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Special title treatment</h5>
+                                    <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                        content.</p>
+                                    <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card">
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Special title treatment</h5>
+                                    <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                        content.</p>
+                                    <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Using utilities</h5>
+                <p>
+                    Use our handful of <a [routerLink]="'/Lootstrap/Utils/Sizing'">available sizing utilities</a> to
+                    quickly set a
+                    Card’s width.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card W-75">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="Card W-50">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card W-75">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="Card W-50">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Using custom CSS</h5>
+                <p>
+                    Use custom CSS in your stylesheets or as inline styles to set a width.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Text alignment</h5>
+                <p>
+                    You can quickly change the text alignment of any Card—in its entirety or specific parts—with our <a
+                        [routerLink]="'/Lootstrap/Utils/Text/#text-alignment'">text align classes</a>.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card MB-2" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                    <div class="Card MB-2 Text-center" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                    <div class="Card MB-2 Text-end" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card MB-2" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                    <div class="Card MB-2 Text-center" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                    <div class="Card MB-2 Text-end" style="width: 20rem;">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Button</a>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Navigation</h5>
+
+                <p>
+                    Add some Navigation to a Card’s header (or block) with MDB
+                    <a href="/Lootstrap/Navigation/Pills/">pills</a> or
+                    <a href="/Lootstrap/Navigation/Tabs/">tabs</a> components.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card Text-center">
+                        <div class="Card-header">
+                            <ul class="Nav Nav-tabs Card-header-tabs">
+                                <li class="Nav-item">
+                                    <a class="Nav-link Active" aria-current="true" href="#">Active</a>
+                                </li>
+                                <li class="Nav-item">
+                                    <a class="Nav-link" href="#">Link</a>
+                                </li>
+                                <li class="Nav-item">
+                                    <a class="Nav-link disabled">Disabled</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card Text-center">
+                        <div class="Card-header">
+                            <ul class="Nav Nav-tabs Card-header-tabs">
+                                <li class="Nav-item">
+                                    <a class="Nav-link Active" aria-current="true" href="#">Active</a>
+                                </li>
+                                <li class="Nav-item">
+                                    <a class="Nav-link" href="#">Link</a>
+                                </li>
+                                <li class="Nav-item">
+                                    <a class="Nav-link disabled">Disabled</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+                </template>
+
+                <div class="Example-content">
+
+                    <div class="Card Text-center">
+                        <div class="Card-header">
+                            <ul class="Nav Nav-pills Card-header-pills">
+                                <li class="Nav-item">
+                                    <a class="Nav-link Active" aria-current="true" href="#">Active</a>
+                                </li>
+                                <li class="Nav-item">
+                                    <a class="Nav-link" href="#">Link</a>
+                                </li>
+                                <li class="Nav-item">
+                                    <a class="Nav-link disabled">Disabled</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card Text-center">
+                        <div class="Card-header">
+                            <ul class="Nav Nav-pills Card-header-pills">
+                                <li class="Nav-item">
+                                    <a class="Nav-link Active" aria-current="true" href="#">Active</a>
+                                </li>
+                                <li class="Nav-item">
+                                    <a class="Nav-link" href="#">Link</a>
+                                </li>
+                                <li class="Nav-item">
+                                    <a class="Nav-link disabled">Disabled</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Special title treatment</h5>
+                            <p class="Card-text">With supporting text below as a natural lead-in to additional
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h4 class="MT-5">Images</h4>
+                <p>
+                    Cards include a few options for working with images. Choose from appending “image caps” at
+                    either end of a Card, overlaying images with Card content, or simply embedding the image in a
+                    Card.
+                </p>
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    Similar to headers and footers, Cards can include top and bottom “image caps”—images at the
+                    top or bottom of a Card.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card MB-3">
+                        <img class="Card-img-top" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">
+                                This is a wider Card with supporting text below as a natural lead-in to additional
+                                content. This content is a little bit longer.
+                            </p>
+                            <p class="Card-text">
+                                <small class="Fg-muted">Last updated 3min ago</small>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="Card">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">
+                                This is a wider Card with supporting text below as a natural lead-in to additional
+                                content. This content is a little bit longer.
+                            </p>
+                            <p class="Card-text">
+                                <small class="Fg-muted">Last updated 3 mins ago</small>
+                            </p>
+                        </div>
+                        <img class="Card-img-bottom" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card MB-3">
+                        <img class="Card-img-top" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">
+                                This is a wider Card with supporting text below as a natural lead-in to additional
+                                content. This content is a little bit longer.
+                            </p>
+                            <p class="Card-text">
+                                <small class="Fg-muted">Last updated 3min ago</small>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="Card">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">
+                                This is a wider Card with supporting text below as a natural lead-in to additional
+                                content. This content is a little bit longer.
+                            </p>
+                            <p class="Card-text">
+                                <small class="Fg-muted">Last updated 3 mins ago</small>
+                            </p>
+                        </div>
+                        <img class="Card-img-bottom" src="https://picsum.photos/940/400?random=1"
+                             alt="Random Img"/>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Image overlays</h5>
+                <p>
+                    Turn an image into a Card background and overlay your Card’s text.
+                    Depending on the image, you may or may not need additional styles or utilities.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card">
+                        <img class="Card-img" src="https://picsum.photos/seed/nature/940/400"
+                             alt="Random nature"/>
+                        <div class="Card-img-overlay">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">
+                                This is a wider Card with supporting text below as a natural lead-in to additional
+                                content. This content is a little bit longer.
+                            </p>
+                            <p class="Card-text">
+                                <small class="Fg-muted">Last updated 3 min ago</small>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card">
+                        <img class="Card-img" src="https://picsum.photos/940/400?random=1" alt="Random Img"/>
+                        <div class="Card-img-overlay">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">
+                                This is a wider Card with supporting text below as a natural lead-in to additional
+                                content. This content is a little bit longer.
+                            </p>
+                            <p class="Card-text">
+                                <small class="Fg-muted">Last updated 3 min ago</small>
+                            </p>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Horizontal</h5>
+                <p>
+                    Using a combination of grid and utility classes, Cards can be made horizontal in a
+                    mobile-friendly and responsive way. In the example below, we remove the grid gutters with
+                    <code>.G-0</code> and use <code>.Col-md-*</code> classes to make the Card horizontal at the
+                    <code>md</code> breakpoint. Further adjustments may be needed depending on your Card content.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card MB-3" style="max-width: 540px;">
+                        <div class="Row G-0">
+                            <div class="Col-md-4">
+                                <img class="Img-fluid Rounded-start"
+                                     src="https://picsum.photos/940/400?random=1" alt="Random Img"/>
+                            </div>
+                            <div class="Col-md-8">
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Card title</h5>
+                                    <p class="Card-text">This is a wider Card with supporting text below as a natural
+                                        lead-in to additional
+                                        content. This content is a little bit longer.</p>
+                                    <p class="Card-text"><small class="Fg-muted">Last updated 3 min ago</small></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Card Card-horizontal">
+                        <div class="Card-img">
+                            <img class="Card-img" src="https://picsum.photos/940/400?random=1" alt="Random Img">
+                        </div>
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">This is a wider Card with supporting text below as a natural
+                                lead-in to additional
+                                content. This content is a little bit longer.</p>
+                            <p class="Card-text"><small class="Fg-muted">Last updated 3 min ago</small></p>
+                        </div>
+                    </div>
+                    <div class="Card Card-horizontal">
+                        <div class="Card-body">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">Some quick example text to build on the Card title and make up the bulk
+                                of the Card's
+                                content.</p>
+                            <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                        </div>
+                        <div class="Card-img">
+                            <img class="Card-img" src="https://picsum.photos/940/400?random=1" alt="Random Img">
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card">
+                        <img class="Card-img" src="https://picsum.photos/940/400?random=1" alt="Random Img"/>
+                        <div class="Card-img-overlay">
+                            <h5 class="Card-title">Card title</h5>
+                            <p class="Card-text">
+                                This is a wider Card with supporting text below as a natural lead-in to additional
+                                content. This content is a little bit longer.
+                            </p>
+                            <p class="Card-text">
+                                <small class="Fg-muted">Last updated 3 min ago</small>
+                            </p>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h4 class="MT-5">Card styles</h4>
+                <p>Cards include various options for customizing their backgrounds, borders, and color.</p>
+
+                <h5 class="MT-5">Background and color</h5>
+                <p>
+                    Use
+                    <a [routerLink]="'/Lootstrap/Content-styles/Colors'">text and background utilities</a>
+                    to change the appearance of a Card.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Row G-1">
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-primary Fg-white">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Primary Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-danger Fg-white">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Danger Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-warning Fg-dark">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Warning Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-info Fg-dark">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Info Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-light Fg-dark">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Light Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-dark Fg-white">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Dark Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Row G-1">
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-primary Fg-white">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Primary Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-danger Fg-white">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Danger Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-warning Fg-dark">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Warning Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-info Fg-dark">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Info Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-light Fg-dark">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Light Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bg-dark Fg-white">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Dark Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Border</h5>
+                <p>
+                    Use
+                    <a [routerLink]="'/Lootstrap/Content-styles/Borders'">border utilities</a> to change just the
+                    <code>border-color</code> of a Card. Note that you can put
+                    <code [innerHtml]="'.Fg-{color}'"></code> classes on the parent <code>.Card</code> or a subset of
+                    the
+                    Card’s contents as shown below.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Row G-1">
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-primary">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-primary">
+                                    <h5 class="Card-title">Primary Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-danger">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-danger">
+                                    <h5 class="Card-title">Danger Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-warning">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-warning">
+                                    <h5 class="Card-title">Warning Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-info">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-info">
+                                    <h5 class="Card-title">Info Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-light">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Light Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-dark">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-dark">
+                                    <h5 class="Card-title">Dark Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's
+                                        content.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Row G-1">
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-primary">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-primary">
+                                    <h5 class="Card-title">Primary Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-danger">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-danger">
+                                    <h5 class="Card-title">Danger Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-warning">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-warning">
+                                    <h5 class="Card-title">Warning Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-info">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-info">
+                                    <h5 class="Card-title">Info Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-light">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body">
+                                    <h5 class="Card-title">Light Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-sm-6">
+                            <div class="Card Bc-dark">
+                                <div class="Card-header">Header</div>
+                                <div class="Card-body Fg-dark">
+                                    <h5 class="Card-title">Dark Card title</h5>
+                                    <p class="Card-text">Some quick example text to build on the Card title and make up
+                                        the bulk of the Card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Mixins utilities</h5>
+                <p>
+                    You can also change the borders on the Card header and footer as needed, and even remove
+                    their <code>background-color</code> with <code>.Bg-transparent</code>.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Card Border Bc-success Shadow-0 MB-3" style="max-width: 18rem;">
+                        <div class="Card-header Bg-transparent Bc-success">Header</div>
+                        <div class="Card-body Fg-success">
+                            <h5 class="Card-title">Success Card title</h5>
+                            <p class="Card-text">Some quick example text to build on the Card title and make up the bulk
+                                of the Card's
+                                content.</p>
+                        </div>
+                        <div class="Card-footer Bg-transparent Bc-success">Footer</div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card Border Bc-success Shadow-0 MB-3" style="max-width: 18rem;">
+                        <div class="Card-header Bg-transparent Bc-success">Header</div>
+                        <div class="Card-body Fg-success">
+                            <h5 class="Card-title">Success Card title</h5>
+                            <p class="Card-text">Some quick example text to build on the Card title and make up the bulk
+                                of the Card's content.</p>
+                        </div>
+                        <div class="Card-footer Bg-transparent Bc-success">Footer</div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <script type="text/plain" class="language-scss">
+
+                    $Card-bg                        : $Bg-surface;
+                    $Card-color                     : $Fg-surface;
+                    $Card-border-width              : $Border-width !default;
+                    $Card-border-color              : rgba($Black, .01);
+                    $Card-border-radius             : $Border-radius !default;
+                    $Card-inner-border-radius       : calc(#{$Border-radius} - #{$Card-border-width}) !default;
+                    $Card-margin-bottom             : .50rem;
+                    $Card-box-shadow                : $Shadow;
+                    $Card-spacer-y                  : $Spacer !default;
+                    $Card-spacer-x                  : $Spacer !default;
+                    $Card-title-spacer-y            : $Spacer * .5 !default;
+                    $Card-cap-padding-y             : $Card-spacer-y * .5 !default;
+                    $Card-cap-padding-x             : $Card-spacer-x !default;
+                    $Card-cap-bg                    : hsla($Bg-accent-hsl, .05) !default;
+                    $Card-cap-color                 : null !default;
+                    $Card-img-overlay-padding       : $Spacer !default;
+                </script>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
