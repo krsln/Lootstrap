@@ -651,118 +651,40 @@
     </div>
 </div>
 
+<div class="Card Card-body" style="margin-bottom: 25rem" x-data="FillTreeItems()">
+
+    <template x-for="item in treeItems" :key="item.Content.Text">
+
+        <div class="Tree-view">
+            <div class="Tree-branch">
+                <div class="Tree-leaf Cursor-pointer" @click="item.Expanded = !item.Expanded">
+                    <div class="Tree-leaf--content">
+                        <i class="Tree-leaf--icon" :class="item.Content.Icon"></i>
+                        <div class="Tree-leaf--label" x-text="item.Content.Text"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="Tree-trunk Scrollbar" style="max-height: 350px; overflow-y: auto;"
+                 x-show="item.Expanded && item.Children?.length">
+
+                <template x-for="child in item.Children" :key="child.Data">
+
+                    <div class="Tree-branch">
+                        <div class="Tree-leaf Cursor-pointer" @click="SelectedItems(child)">
+                            <div class="Tree-leaf--content">
+                                <i class="Tree-leaf--icon" :class="child.Content.Icon"></i>
+                                <div class="Tree-leaf--label" x-text="child.Content.Text"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </template>
+            </div>
+        </div>
+
+    </template>
+
+</div>
+
 <script>
-    let l = '/Layout/';
-    let f = '/Forms/';
-    let c = '/Components/';
-    let u = '/Utilities/';
-
-    // NOTE: not created pages stay commented!
-    TreeItems = [
-        // {
-        //     Content: {Text: 'Overview', Icon: 'fa-solid fa-house'},
-        //     Data: '/Overview/', Expanded: true
-        // },
-        // {
-        //     Content: {Text: 'Anim', Icon: 'fa-solid fa-bomb'},
-        //     Data: '/Anim/', Expanded: true
-        // },
-        {
-            Content: {Text: 'R&D', Icon: 'fa-solid fa-folder'}, Expanded: false,
-            Children: [
-                // TODO playground pages
-            ]
-        },
-        // {
-        //     Content: {Text: 'Layout', Icon: 'fa-solid fa-folder'}, Expanded: false,
-        //     Children: [
-        //         {Data: l.concat('Breakpoints'), Content: {Text: 'Breakpoints', Icon: 'fa-regular fa-file',},},
-        //         {Data: l.concat('Containers'), Content: {Text: 'Containers', Icon: 'fa-regular fa-file',},},
-        //         {Data: l.concat('Grid'), Content: {Text: 'Grid system', Icon: 'fa-regular fa-file',},},
-        //         {Data: l.concat('Columns'), Content: {Text: 'Columns', Icon: 'fa-regular fa-file',},},
-        //         {Data: l.concat('Gutters'), Content: {Text: 'Gutters', Icon: 'fa-regular fa-file',},},
-        //     ]
-        // },
-        // {
-        //     Content: {Text: 'Forms', Icon: 'fa-solid fa-folder'}, Expanded: false,
-        //     Children: [
-        //         {Data: f.concat('FormControl'), Content: {Text: 'Form Control', Icon: 'fa-regular fa-file',},},
-        //         {Data: f.concat('FormControlGroup'), Content: {Text: 'Input group', Icon: 'fa-regular fa-file',},},
-        //         {Data: f.concat('Select'), Content: {Text: 'Select', Icon: 'fa-regular fa-file',},},
-        //         {
-        //             Data: f.concat('ChoiceCheckbox'),
-        //             Content: {Text: 'Choice | Checkbox', Icon: 'fa-regular fa-file',},
-        //         },
-        //         {Data: f.concat('ChoiceRadio'), Content: {Text: 'Choice | Radio', Icon: 'fa-regular fa-file',},},
-        //         {Data: f.concat('ChoiceSwitch'), Content: {Text: 'Choice | Switch', Icon: 'fa-regular fa-file',},},
-        //         {Data: f.concat('Range'), Content: {Text: 'Range', Icon: 'fa-regular fa-file',},},
-        //         {Data: f.concat('File'), Content: {Text: 'File', Icon: 'fa-regular fa-file',},},
-        //     ]
-        // },
-        {
-            Content: {Text: 'Components', Icon: 'fa-solid fa-folder'}, Expanded: true,
-            Children: [
-                {Data: c.concat('Accordion'), Content: {Text: 'Accordion', Icon: 'fa-regular fa-file',},},
-                {Data: c.concat('Alerts'), Content: {Text: 'Alerts', Icon: 'fa-regular fa-file',},},
-                {Data: c.concat('Avatar'), Content: {Text: 'Avatar', Icon: 'fa-regular fa-file',},},
-                {Data: c.concat('Badge'), Content: {Text: 'Badge', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Breadcrumb'), Content: {Text: 'Breadcrumb', Icon: 'fa-regular fa-file',},},
-                {Data: c.concat('Buttons'), Content: {Text: 'Buttons', Icon: 'fa-regular fa-file',},},
-                {Data: c.concat('Button-group'), Content: {Text: 'Button group', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Close-button'), Content: {Text: 'Close button', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Calendar'), Content: {Text: 'Calendar', Icon: 'fa-regular fa-file',},},
-                {Data: c.concat('Card'), Content: {Text: 'Card', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Caret'), Content: {Text: 'Caret', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Carousel'), Content: {Text: 'Carousel', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Classified'), Content: {Text: 'Classified', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Dropdowns'), Content: {Text: 'Dropdowns', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('List'), Content: {Text: 'List', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Loader'), Content: {Text: 'Loader', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Modal'), Content: {Text: 'Modal', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Navbar'), Content: {Text: 'Navbar', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('NavPills'), Content: {Text: 'Nav | Pills', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('NavTabs'), Content: {Text: 'Nav | Tabs', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Pagination'), Content: {Text: 'Pagination', Icon: 'fa-regular fa-file',},},
-                {Data: c.concat('Placeholders'), Content: {Text: 'Placeholders', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Progress'), Content: {Text: 'Progress', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Rating'), Content: {Text: 'Rating', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Scrollbar'), Content: {Text: 'Scrollbar', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Sidenav'), Content: {Text: 'Sidenav', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Spinners'), Content: {Text: 'Spinners', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Tables'), Content: {Text: 'Tables', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Timeline'), Content: {Text: 'Timeline', Icon: 'fa-regular fa-file',},},
-                {Data: c.concat('Toasts'), Content: {Text: 'Toasts', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('Tooltips'), Content: {Text: 'Tooltips', Icon: 'fa-regular fa-file',},},
-                // {Data: c.concat('TreeView'), Content: {Text: 'TreeView', Icon: 'fa-regular fa-file',},},
-            ]
-        },
-        {
-            Content: {Text: 'Utilities', Icon: 'fa-solid fa-folder'}, Expanded: false,
-            Children: [
-                // {Data: u.concat('API'), Content: {Text: 'API', Icon: 'fa-regular fa-file',},},
-                {Data: u.concat('Background'), Content: {Text: 'Background', Icon: 'fa-regular fa-file',},},
-                {Data: u.concat('Borders'), Content: {Text: 'Borders', Icon: 'fa-regular fa-file',},},
-                {Data: u.concat('Colors'), Content: {Text: 'Colors', Icon: 'fa-regular fa-file',},},
-                {Data: u.concat('Display'), Content: {Text: 'Display', Icon: 'fa-regular fa-file',},},
-                // {Data: u.concat('Filters'), Content: {Text: 'Filters', Icon: 'fa-regular fa-file',},},
-                // {Data: u.concat('Flex'), Content: {Text: 'Flex', Icon: 'fa-regular fa-file',},},
-                // {Data: u.concat('Float'), Content: {Text: 'Float', Icon: 'fa-regular fa-file',},},
-                {Data: u.concat('Opacity'), Content: {Text: 'Opacity', Icon: 'fa-regular fa-file',},},
-                // {Data: u.concat('Overflow'), Content: {Text: 'Overflow', Icon: 'fa-regular fa-file',},},
-                // {Data: u.concat('Position'), Content: {Text: 'Position', Icon: 'fa-regular fa-file',},},
-                {Data: u.concat('Shadows'), Content: {Text: 'Shadows', Icon: 'fa-regular fa-file',},},
-                {Data: u.concat('Sizing'), Content: {Text: 'Sizing', Icon: 'fa-regular fa-file',},},
-                {Data: u.concat('Spacing'), Content: {Text: 'Spacing', Icon: 'fa-regular fa-file',},},
-                // {Data: u.concat('Text'), Content: {Text: 'Text', Icon: 'fa-regular fa-file',},},
-                // {Data: u.concat('Visibility'), Content: {Text: 'Visibility', Icon: 'fa-regular fa-file',},},
-            ]
-        },
-    ];
-
-  // SelectedItems(results: TreeItem[]) {
-  //   // console.log('SelectedItems', results);
-  //   if (results?.[0]?.Data) {
-  //     this.router.navigate([results[0].Data]).then();
-  //   }
-  // }
 </script>

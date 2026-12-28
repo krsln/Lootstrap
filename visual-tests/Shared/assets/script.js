@@ -8,6 +8,11 @@ const prismScript = document.createElement('script');
 prismScript.src = new URL('./js/prism-init.js', SCRIPT_URL).href;
 document.body.appendChild(prismScript);
 
+// sidebar.js
+const sidebarScript = document.createElement('script');
+sidebarScript.src = new URL('./js/sidebar.js', SCRIPT_URL).href;
+document.body.appendChild(sidebarScript);
+
 function SetBaseURL(container, baseURL) {
     container.querySelectorAll("[href], [src]").forEach(element => {
         ["href", "src"].forEach(attribute => {
