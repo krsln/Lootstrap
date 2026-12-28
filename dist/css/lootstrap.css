@@ -2226,30 +2226,43 @@ progress {
 .Card-horizontal {
   flex-direction: row
 }
-.Card-horizontal .Card-img:not(:empty) {
-  width: 40%
+.Card-horizontal > .Card-img {
+  width: 40%;
+  -o-object-fit: cover;
+  object-fit: cover
 }
-.Card-horizontal .Card-img {
-  border-top-right-radius: 0;
-  border-bottom-left-radius: .25rem
+.Card-horizontal > .Card-img > img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  border-radius: inherit
+}
+.Card-horizontal > .Card-img:first-child {
+  border-radius: calc(.25rem - 1px) 0 0 calc(.25rem - 1px)
+}
+.Card-horizontal > .Card-img:last-child {
+  border-radius: 0 calc(.25rem - 1px) calc(.25rem - 1px) 0
 }
 .Card-horizontal .Card-body {
   width: 60%;
   padding: .5rem 1rem
 }
 @media (min-width:320px) and (max-width:480px) {
-  .Card-horizontal .Card-horizontal {
+  .Card-horizontal {
     flex-direction: column
   }
-  .Card-horizontal .Card-horizontal .Card-body {
+  .Card-horizontal .Card-body {
     width: 100%
   }
-  .Card-horizontal .Card-horizontal .Card-img {
-    border-bottom-left-radius: 0;
-    border-top-right-radius: .25rem
-  }
-  .Card-horizontal .Card-horizontal .Card-img:not(:empty) {
+  .Card-horizontal > .Card-img {
     width: 100%
+  }
+  .Card-horizontal > .Card-img:first-child {
+    border-radius: calc(.25rem - 1px) calc(.25rem - 1px) 0 0
+  }
+  .Card-horizontal > .Card-img:last-child {
+    border-radius: 0 0 calc(.25rem - 1px) calc(.25rem - 1px)
   }
 }
 .Caret-bottom,
