@@ -49,7 +49,7 @@ TreeItems = [
         Content: {Text: 'Components', Icon: 'fa-solid fa-folder'}, Expanded: true,
         Children: [
             {Data: c.concat('Accordion'), Content: {Text: 'Accordion', Icon: 'fa-regular fa-file',},},
-            {Data: c.concat('Alerts'), Content: {Text: 'Alerts', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Alert'), Content: {Text: 'Alerts', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Avatar'), Content: {Text: 'Avatar', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Badge'), Content: {Text: 'Badge', Icon: 'fa-regular fa-file',},},
             // {Data: c.concat('Breadcrumb'), Content: {Text: 'Breadcrumb', Icon: 'fa-regular fa-file',},},
