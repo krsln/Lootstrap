@@ -4,7 +4,7 @@
 
         <div class="Tree-view">
             <div class="Tree-branch">
-                <div class="Tree-chevron"><i class="gg-chevron-down"></i></div>
+                <div class="Tree-chevron"><i :class="item.Expanded?'gg-chevron-down':'gg-chevron-right'"></i></div>
                 <div class="Tree-leaf Cursor-pointer" @click="item.Expanded = !item.Expanded"
                      style="margin-left: -20px;">
                     <div class="Tree-leaf--content">
