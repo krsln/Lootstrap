@@ -147,14 +147,14 @@ window.FillTreeItems = () => ({
  */
 
 /**
- * @param {TreeItem} child
- * @param {string} parentName
- * @returns {void}
+ * @param {TreeItem} item
+ * @param {TreeItem} selected
+ * @returns {string}
  */
-function SelectedItems(child, parentName) {
+function GetTreeItemUrl(item, selected) {
     let prefix = '';
 
-    switch (parentName) {
+    switch (item.Content.Text) {
         case 'R&D Color':
         case 'R&D Components':
         case 'R&D Forms':
@@ -167,15 +167,48 @@ function SelectedItems(child, parentName) {
             break;
 
         default:
-            console.warn('Unknown parent:', parentName);
-            return;
+            return '';
     }
 
-    const url = `${prefix}${child.Data}.html`;
+    return `${prefix}${selected.Data}.html`;
+}
 
-    // console.log('SelectedItems', child);
-    // console.log('Parent:', parentName);
-    console.log('URL:', url);
+/**
+ * @param {TreeItem} item
+ * @param {TreeItem} selected
+ * @returns {boolean}
+ */
+function IsActive(item, selected) {
+    const targetUrl = GetTreeItemUrl(item, selected);
+
+    if (!targetUrl) return false;
+
+    return window.location.pathname.replace(/\/$/, '') ===
+        targetUrl.replace(/\/$/, '');
+}
+
+/**
+ * @param {TreeItem} item
+ * @returns {boolean}
+ */
+function IsExpanded(item) {
+    return item.Children?.some(child => IsActive(item, child)) ?? false;
+}
+
+/**
+ * @param {TreeItem} item
+ * @param {TreeItem} selected
+ * @returns {void}
+ */
+function SelectedItems(item, selected) {
+    const url = GetTreeItemUrl(item, selected);
+
+    if (!url) {
+        console.warn('Unknown parent:', item.Content.Text);
+        return;
+    }
+
+    item.Expanded = true;
 
     window.location.href = url;
 }
