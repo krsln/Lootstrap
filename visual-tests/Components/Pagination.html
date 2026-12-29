@@ -300,31 +300,41 @@
                     <!--Large-->
                     <nav aria-label="Page navigation example">
                         <ul class="Pagination Pagination-lg Justify-content-center MY-2">
-                            <template x-for="i in [1,2,3,4,5]" :key="i">
-                                <li class="Page-item"
-                                    :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
-                                    <a class="Page-link"><span x-text="i"></span>
-                                        <template x-if="i==1">
-                                            <span class="Visually-hidden">(current)</span>
-                                        </template>
-                                    </a>
-                                </li>
-                            </template>
+                            <li class="Page-item Active" aria-current="page">
+                                <a class="Page-link">1 <span class="Visually-hidden">(current)</span></a>
+                            </li>
+                            <li class="Page-item">
+                                <a class="Page-link">2</a>
+                            </li>
+                            <li class="Page-item">
+                                <a class="Page-link">3</a>
+                            </li>
+                            <li class="Page-item">
+                                <a class="Page-link">4</a>
+                            </li>
+                            <li class="Page-item">
+                                <a class="Page-link">5</a>
+                            </li>
                         </ul>
                     </nav>
                     <!--Small-->
                     <nav aria-label="Page navigation example">
                         <ul class="Pagination Pagination-sm Justify-content-center MY-2">
-                            <template x-for="i in [1,2,3,4,5]" :key="i">
-                                <li class="Page-item"
-                                    :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
-                                    <a class="Page-link"><span x-text="i"></span>
-                                        <template x-if="i==1">
-                                            <span class="Visually-hidden">(current)</span>
-                                        </template>
-                                    </a>
-                                </li>
-                            </template>
+                            <li class="Page-item Active" aria-current="page">
+                                <a class="Page-link">1 <span class="Visually-hidden">(current)</span></a>
+                            </li>
+                            <li class="Page-item">
+                                <a class="Page-link">2</a>
+                            </li>
+                            <li class="Page-item">
+                                <a class="Page-link">3</a>
+                            </li>
+                            <li class="Page-item">
+                                <a class="Page-link">4</a>
+                            </li>
+                            <li class="Page-item">
+                                <a class="Page-link">5</a>
+                            </li>
                         </ul>
                     </nav>
 
