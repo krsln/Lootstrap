@@ -129,11 +129,28 @@ window.FillTreeItems = () => ({
  * @returns {void}
  */
 function SelectedItems(child, parentName) {
-    console.log('SelectedItems', child);
-    console.log(`${child.Data}.html`);
-    console.log(parentName);
+    let prefix = '';
 
-    // if (results?.[0]?.Data) {
-    //     this.router.navigate([results[0].Data]).then();
-    // }
+    switch (parentName) {
+        case 'R&D':
+            prefix = '../../playground';
+            break;
+
+        case 'Components':
+        case 'Utilities':
+            prefix = '..';
+            break;
+
+        default:
+            console.warn('Unknown parent:', parentName);
+            return;
+    }
+
+    const url = `${prefix}${child.Data}.html`;
+
+    // console.log('SelectedItems', child);
+    // console.log('Parent:', parentName);
+    console.log('URL:', url);
+
+    window.location.href = url;
 }
