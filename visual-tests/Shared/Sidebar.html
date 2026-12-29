@@ -1,7 +1,6 @@
 <div class="Card Card-body Sidebar-sticky" style="width: 100%" x-data="FillTreeItems()">
 
     <template x-for="item in treeItems" :key="item.Content.Text">
-
         <div class="Tree-view">
             <div class="Tree-branch">
                 <div class="Tree-chevron"><i :class="item.Expanded?'gg-chevron-down':'gg-chevron-right'"></i></div>
@@ -16,9 +15,7 @@
             <div class="Tree-trunk Scrollbar" style="max-height: 350px; overflow-y: auto;"
                  :class="{ 'Expanded': item.Expanded }"
                  x-show="item.Expanded && item.Children?.length">
-
                 <template x-for="child in item.Children" :key="child.Data">
-
                     <div class="Tree-branch" :class="{ 'Active': child.Active }">
                         <div class="Tree-leaf Cursor-pointer" @click="SelectedItems(item, child)">
                             <div class="Tree-leaf--content">
@@ -27,14 +24,9 @@
                             </div>
                         </div>
                     </div>
-
                 </template>
             </div>
         </div>
-
     </template>
 
 </div>
-
-<script>
-</script>
