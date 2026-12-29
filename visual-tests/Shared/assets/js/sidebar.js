@@ -109,8 +109,30 @@ window.FillTreeItems = () => ({
     treeItems: TreeItems
 });
 
-function SelectedItems(results) {
-    console.log('SelectedItems', results);
+/**
+ * @typedef {Object} TreeItemContent
+ * @property {string} Text
+ * @property {string} Icon
+ */
+
+/**
+ * @typedef {Object} TreeItem
+ * @property {string} [Data]
+ * @property {TreeItemContent} Content
+ * @property {boolean} [Expanded]
+ * @property {TreeItem[]} [Children]
+ */
+
+/**
+ * @param {TreeItem} child
+ * @param {string} parentName
+ * @returns {void}
+ */
+function SelectedItems(child, parentName) {
+    console.log('SelectedItems', child);
+    console.log(`${child.Data}.html`);
+    console.log(parentName);
+
     // if (results?.[0]?.Data) {
     //     this.router.navigate([results[0].Data]).then();
     // }
