@@ -6,7 +6,7 @@
  *   - every class used in a page is defined in the stylesheet(s) the page links (catches renamed / removed classes)
  *   - local links, scripts, stylesheets and images resolve
  *   - basic page hygiene (charset, lang, viewport, title)
- *   - every page is reachable from Shared/Sidebar.html (warning)
+ *   - every page is listed in the sidebar menu, Shared/assets/js/sidebar.js (warning)
  *
  * Usage:
  *   npm run check:visual                  check, exit code 1 on errors
@@ -14,7 +14,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import postcss from 'postcss';
 import * as sass from 'sass';
 
@@ -24,7 +25,7 @@ import * as sass from 'sass';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES_DIR = 'visual-tests';
-const SIDEBAR = 'visual-tests/Shared/Sidebar.html';
+const SIDEBAR = 'visual-tests/Shared/assets/js/sidebar.js';
 
 // Folders (relative to PAGES_DIR) that are not checked. Shared holds partials.
 const EXCLUDE_DIRS = ['Shared'];
@@ -202,20 +203,21 @@ function analyzePage(file) {
 
 const pages = listPages(path.join(ROOT, PAGES_DIR)).map(analyzePage);
 
-// Reachability from the sidebar.
+// Reachability from the sidebar. The menu is data in a browser script, so run it and ask it for its links.
 if (fs.existsSync(path.join(ROOT, SIDEBAR))) {
-    const sidebar = fs.readFileSync(path.join(ROOT, SIDEBAR), 'utf8');
+    const file = path.join(ROOT, SIDEBAR);
+    const menu = vm.createContext({URL, window: {}, document: {currentScript: {src: pathToFileURL(file).href}}});
+    vm.runInContext(fs.readFileSync(file, 'utf8'), menu, {filename: file});
+
     const linked = new Set(
-        [...sidebar.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)]
-            .map((m) => m[1])
-            .filter((url) => !isExternal(url))
-            .map((url) => resolveLocal(url, path.dirname(path.join(ROOT, SIDEBAR))))
+        menu.TreeItems.flatMap((item) => (item.Children ?? []).map((child) => menu.GetTreeItemUrl(item, child)))
             .filter(Boolean)
+            .map((url) => fileURLToPath(new URL(url, 'file:///')))
     );
     for (const page of pages) {
         const name = path.basename(page.file);
         if (name === 'index.html' || name.startsWith('_') || linked.has(page.file)) continue;
-        page.warnings.push('not linked from Shared/Sidebar.html');
+        page.warnings.push('not listed in the sidebar menu');
     }
 }
 

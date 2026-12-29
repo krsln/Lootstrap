@@ -1,3 +1,6 @@
+// Repository root, taken from this script's location, so the links work whatever folder the server starts in.
+const ROOT_URL = new URL('../../../../', document.currentScript.src);
+
 let l = '/Layout/';
 let f = '/Forms/';
 let c = '/Components/';
@@ -165,7 +168,7 @@ window.FillTreeItems = () => {
         return {
             ...item,
             Children: children,
-            Expanded: children.some(child => child.Active)
+            Expanded: item.Expanded || children.some(child => child.Active)
         };
     });
 
@@ -184,12 +187,12 @@ function GetTreeItemUrl(item, selected) {
         case 'R&D Color':
         case 'R&D Components':
         case 'R&D Forms':
-            prefix = '/Lootstrap/playground';
+            prefix = new URL('playground', ROOT_URL).pathname;
             break;
 
         case 'Components':
         case 'Utilities':
-            prefix = '/Lootstrap/visual-tests';
+            prefix = new URL('visual-tests', ROOT_URL).pathname;
             break;
 
         default:
