@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pagination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Pagination</h4>
+                <p>
+                    Documentation and examples for showing pagination to indicate a series of related content exists
+                    across multiple pages.
+                </p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Pagination">Ng
+                        Pagination</a>
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    Pagination is built with list HTML elements so screen readers can announce the number of
+                    available links. Use a wrapping <code>&lt;nav&gt;</code> element to identify it as a
+                    navigation section to screen readers and other assistive technologies.
+                </p>
+                <p>
+                    In addition, as pages likely have more than one such navigation section, it’s advisable to
+                    provide a descriptive <code>aria-label</code> for the <code>&lt;nav&gt;</code> to reflect its
+                    purpose. For example, if the pagination component is used to navigate between a set of search
+                    results, an appropriate label could be <code>aria-label="Search results pages"</code>.
+                </p>
+                <div class="Example-content">
+
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Justify-content-center MY-2">
+                            <li class="Page-arrow"><a class="Page-link">Prev</a></li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow"><a class="Page-link">Next</a></li>
+                        </ul>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Justify-content-center MY-2">
+                            <li class="Page-arrow"><a class="Page-link">Prev</a></li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow"><a class="Page-link">Next</a></li>
+                        </ul>
+                    </nav>
+                </template>
+
+
+                <h5 class="MT-5">Icons</h5>
+                <p>
+                    Looking to use an icon or symbol in place of text for some pagination links? Be sure to
+                    provide proper screen reader support with <code>aria</code> attributes.
+                </p>
+
+                <div class="Example-content">
+
+                    <p>Html Symbol</p>
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Justify-content-center MY-2">
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <div aria-hidden="true">&laquo;</div>
+                                </a>
+                            </li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <p>Fa Icon</p>
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Justify-content-center MY-2">
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-double-left"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-left"></i></span>
+                                </a>
+                            </li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-right"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-double-right"></i></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Justify-content-center MY-2">
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-circle-arrow-left"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-circle-chevron-left"></i></span>
+                                </a>
+                            </li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-circle-chevron-right"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-circle-arrow-right"></i></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Justify-content-center MY-2">
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true">«</span>
+                                </a>
+                            </li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true">»</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <p>Fa Icon</p>
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Justify-content-center MY-2">
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-double-left"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-left"></i></span>
+                                </a>
+                            </li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-right"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-double-right"></i></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </template>
+
+
+                <h5 class="MT-5">Disabled and active states</h5>
+                <p>
+                    Pagination links are customizable for different circumstances. Use <code>.Disabled</code> for
+                    links that appear un-clickable and <code>.Active</code> to indicate the current page.
+                </p>
+                <p>
+                    While the <code>.Disabled</code> class uses <code>pointer-events: none</code> to
+                    <em>try</em> to disable the link functionality of <code>&lt;a&gt;</code>s, that CSS property
+                    is not yet standardized and doesn’t account for keyboard navigation. As such, you should
+                    always add <code>tabindex="-1"</code> on disabled links and use custom JavaScript to fully
+                    disable their functionality.
+                </p>
+
+                <div class="Example-content">
+
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Justify-content-center MY-2">
+                            <li class="Page-arrow Disabled"><a class="Page-link">Prev</a></li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item"
+                                    :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
+                                    <a class="Page-link"><span x-text="i"></span>
+                                        <template x-if="i==1">
+                                            <span class="Visually-hidden">(current)</span>
+                                        </template>
+                                    </a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow"><a class="Page-link">Next</a></li>
+                        </ul>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Justify-content-center MY-2">
+                            <li class="Page-arrow Disabled"><a class="Page-link">Prev</a></li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item"
+                                    :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
+                                    <a class="Page-link"><span x-text="i"></span>
+                                        <template x-if="i==1">
+                                            <span class="Visually-hidden">(current)</span>
+                                        </template>
+                                    </a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow"><a class="Page-link">Next</a></li>
+                        </ul>
+                    </nav>
+                </template>
+
+
+                <h5 class="MT-5">Sizing</h5>
+                <p>
+                    Fancy larger or smaller pagination? Add <code>.Pagination-lg</code> or <code>.Pagination-sm</code>
+                    for additional
+                    sizes.
+                </p>
+
+                <div class="Example-content">
+
+                    <!--Large-->
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-lg Justify-content-center MY-2">
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item"
+                                    :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
+                                    <a class="Page-link"><span x-text="i"></span>
+                                        <template x-if="i==1">
+                                            <span class="Visually-hidden">(current)</span>
+                                        </template>
+                                    </a>
+                                </li>
+                            </template>
+                        </ul>
+                    </nav>
+                    <!--Small-->
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-sm Justify-content-center MY-2">
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item"
+                                    :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
+                                    <a class="Page-link"><span x-text="i"></span>
+                                        <template x-if="i==1">
+                                            <span class="Visually-hidden">(current)</span>
+                                        </template>
+                                    </a>
+                                </li>
+                            </template>
+                        </ul>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+                    <!--Large-->
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-lg Justify-content-center MY-2">
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item"
+                                    :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
+                                    <a class="Page-link"><span x-text="i"></span>
+                                        <template x-if="i==1">
+                                            <span class="Visually-hidden">(current)</span>
+                                        </template>
+                                    </a>
+                                </li>
+                            </template>
+                        </ul>
+                    </nav>
+                    <!--Small-->
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-sm Justify-content-center MY-2">
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item"
+                                    :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
+                                    <a class="Page-link"><span x-text="i"></span>
+                                        <template x-if="i==1">
+                                            <span class="Visually-hidden">(current)</span>
+                                        </template>
+                                    </a>
+                                </li>
+                            </template>
+                        </ul>
+                    </nav>
+                </template>
+
+
+                <h5 class="MT-5">Shape</h5>
+                <p>Add <code>.Pagination-circle</code> class to change the shape to a circle.</p>
+
+                <div class="Example-content">
+
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-circle Justify-content-center MY-2">
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-double-left"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-left"></i></span>
+                                </a>
+                            </li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item" :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
+                                    <a class="Page-link"><span x-text="i"></span>
+                                        <template x-if="i==1">
+                                            <span class="Visually-hidden">(current)</span>
+                                        </template>
+                                    </a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-right"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-double-right"></i></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-circle Justify-content-center MY-2">
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-double-left"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-left"></i></span>
+                                </a>
+                            </li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item" :class="{ 'Active': i==1 }" :aria-current="i==1?'page':null">
+                                    <a class="Page-link"><span x-text="i"></span>
+                                        <template x-if="i==1">
+                                            <span class="Visually-hidden">(current)</span>
+                                        </template>
+                                    </a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-right"></i></span>
+                                </a>
+                            </li>
+                            <li class="Page-arrow">
+                                <a class="Page-link" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa-solid fa-angle-double-right"></i></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </template>
+
+                <h5 class="MT-5">Alignment</h5>
+                <p>
+                    Change the alignment of pagination components with
+                    <a href="https://mdbootstrap.com/docs/standard/layout/flexbox/">flexbox utilities</a>.
+                </p>
+                <p>Use <code>.Justify-content-center</code> class to center the pagination.</p>
+
+                <div class="Example-content">
+
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-circle Justify-content-center MY-2">
+                            <li class="Page-arrow Disabled"><a class="Page-link">Prev</a></li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow"><a class="Page-link">Next</a></li>
+                        </ul>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-circle Justify-content-center MY-2">
+                            <li class="Page-arrow Disabled"><a class="Page-link">Prev</a></li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow"><a class="Page-link">Next</a></li>
+                        </ul>
+                    </nav>
+                </template>
+
+                <p>Use <code>.Justify-content-end</code> class to align the pagination to the right.</p>
+
+                <div class="Example-content">
+
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-circle Justify-content-end MY-2">
+                            <li class="Page-arrow Disabled"><a class="Page-link">Prev</a></li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow"><a class="Page-link">Next</a></li>
+                        </ul>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+                    <nav aria-label="Page navigation example">
+                        <ul class="Pagination Pagination-circle Justify-content-end MY-2">
+                            <li class="Page-arrow Disabled"><a class="Page-link">Prev</a></li>
+
+                            <template x-for="i in [1,2,3,4,5]" :key="i">
+                                <li class="Page-item">
+                                    <a class="Page-link" x-text="i"></a>
+                                </li>
+                            </template>
+
+                            <li class="Page-arrow"><a class="Page-link">Next</a></li>
+                        </ul>
+                    </nav>
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
