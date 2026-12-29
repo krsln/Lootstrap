@@ -54,12 +54,12 @@
                 </div>
             </div>
             <div class="Tree-trunk Scrollbar" style="max-height: 350px; overflow-y: auto;"
-                 :class="{ 'Expanded': IsExpanded(item) }"
+                 :class="{ 'Expanded': item.Expanded }"
                  x-show="item.Expanded && item.Children?.length">
 
                 <template x-for="child in item.Children" :key="child.Data">
 
-                    <div class="Tree-branch" :class="{ 'Active': IsActive(item, child) }">
+                    <div class="Tree-branch" :class="{ 'Active': child.Active }">
                         <div class="Tree-leaf Cursor-pointer" @click="SelectedItems(item, child)">
                             <div class="Tree-leaf--content">
                                 <i class="Tree-leaf--icon" :class="child.Content.Icon"></i>

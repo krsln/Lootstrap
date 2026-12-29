@@ -128,10 +128,6 @@ TreeItems = [
     },
 ];
 
-window.FillTreeItems = () => ({
-    treeItems: TreeItems
-});
-
 /**
  * @typedef {Object} TreeItemContent
  * @property {string} Text
@@ -145,6 +141,36 @@ window.FillTreeItems = () => ({
  * @property {boolean} [Expanded]
  * @property {TreeItem[]} [Children]
  */
+
+/**
+ * @returns {TreeItem[]}
+ */
+window.FillTreeItems = () => {
+    const currentPath = window.location.pathname.replace(/\/$/, '');
+
+    const treeItems = TreeItems.map(item => {
+        const children = (item.Children ?? []).map(child => {
+            const targetUrl = GetTreeItemUrl(item, child);
+
+            const targetPath = targetUrl
+                ? new URL(targetUrl, window.location.origin).pathname.replace(/\/$/, '')
+                : '';
+
+            return {
+                ...child,
+                Active: targetPath === currentPath
+            };
+        });
+
+        return {
+            ...item,
+            Children: children,
+            Expanded: children.some(child => child.Active)
+        };
+    });
+
+    return { treeItems };
+};
 
 /**
  * @param {TreeItem} item
@@ -176,31 +202,9 @@ function GetTreeItemUrl(item, selected) {
 /**
  * @param {TreeItem} item
  * @param {TreeItem} selected
- * @returns {boolean}
- */
-function IsActive(item, selected) {
-    const targetUrl = GetTreeItemUrl(item, selected);
-
-    if (!targetUrl) return false;
-
-    return window.location.pathname.replace(/\/$/, '') ===
-        targetUrl.replace(/\/$/, '');
-}
-
-/**
- * @param {TreeItem} item
- * @returns {boolean}
- */
-function IsExpanded(item) {
-    return item.Children?.some(child => IsActive(item, child)) ?? false;
-}
-
-/**
- * @param {TreeItem} item
- * @param {TreeItem} selected
  * @returns {void}
  */
-function SelectedItems(item, selected) {
+window.SelectedItems = function (item, selected) {
     const url = GetTreeItemUrl(item, selected);
 
     if (!url) {
@@ -208,7 +212,5 @@ function SelectedItems(item, selected) {
         return;
     }
 
-    item.Expanded = true;
-
     window.location.href = url;
-}
+};
