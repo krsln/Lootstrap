@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <title>Alert Basic (css)</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/dist/css/lootstrap-basic.css">
+    <link rel="stylesheet" href="../../../visual-tests/Shared/assets/style.css">
 
     <style>
 
@@ -352,6 +354,7 @@
     </style>
 </head>
 <body>
+<div id="Header"></div>
 
 <script>
     const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
@@ -374,10 +377,11 @@
     };
 </script>
 
-<div class="Container" style="margin-top: 8px">
+<div class="Container" style="margin-top: 58px">
     <div class="Row G-1">
 
-        <div class="Col-12">
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
 
             <div class="Border P-3 Bg-white" x-data="{ themes: Themes, colors: Colors }">
                 <h4 class="MB-4 Border-bottom">Alert Basic</h4>
@@ -638,7 +642,8 @@
                                 <div class="Alert Alert-blurry Alert-dismissible D-flex Align-items-center"
                                      :class="`Alert-${color.toLowerCase()}`" role="alert">
                                     <div class="Alert-icon" x-html="`${IconsFa[color]}`"></div>
-                                    <div class="Alert-text" x-text="`A simple ${color} alert with \`.Alert-blurry\` class.`"></div>
+                                    <div class="Alert-text"
+                                         x-text="`A simple ${color} alert with \`.Alert-blurry\` class.`"></div>
                                     <div>
                                         <div class="Countdown">00:00</div>
                                         <button class="Btn-close"></button>
@@ -658,7 +663,7 @@
     </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+<script src="../../../visual-tests/Shared/assets/script.js"></script>
 </body>
 </html>
 

@@ -1,17 +1,28 @@
-// Location of this script (document.currentScript is only available while the script is first evaluated).
+// Location of this script.
 const SCRIPT_URL = document.currentScript.src;
-// Shared/ folder, derived from the script location so no server root or folder name is hard-coded.
 const SHARED_URL = new URL('../', SCRIPT_URL);
 
-// Prism.js
-const prismScript = document.createElement('script');
-prismScript.src = new URL('./js/prism-init.js', SCRIPT_URL).href;
-document.body.appendChild(prismScript);
+// Dynamically load scripts in the required order.
+function LoadScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Failed to load: ${src}`));
+        document.head.appendChild(script);
+    });
+}
 
-// sidebar.js
-const sidebarScript = document.createElement('script');
-sidebarScript.src = new URL('./js/sidebar.js', SCRIPT_URL).href;
-document.body.appendChild(sidebarScript);
+// Prism.js, Sidebar.js and Alpine.js.
+Promise.all([
+    LoadScript(new URL('./js/prism-init.js', SCRIPT_URL).href),
+    LoadScript(new URL('./js/sidebar.js', SCRIPT_URL).href)
+])
+    .then(() => LoadScript(
+        'https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js'
+    ))
+    .catch(console.error);
+
 
 function SetBaseURL(container, baseURL) {
     container.querySelectorAll("[href], [src]").forEach(element => {

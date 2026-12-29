@@ -3,6 +3,8 @@ let f = '/Forms/';
 let c = '/Components/';
 let u = '/Utilities/';
 
+let rc = '/Colors/';
+
 // NOTE: not created pages stay commented!
 TreeItems = [
     // {
@@ -14,9 +16,30 @@ TreeItems = [
     //     Data: '/Anim/', Expanded: true
     // },
     {
-        Content: {Text: 'R&D', Icon: 'fa-solid fa-folder'}, Expanded: false,
+        Content: {Text: 'R&D Color', Icon: 'fa-solid fa-folder'}, Expanded: false,
         Children: [
-            // TODO playground pages
+            {Data: rc.concat('Mixer/index'), Content: {Text: 'Color Mixer', Icon: 'fa-regular fa-file',},},
+            {Data: rc.concat('Colors'), Content: {Text: 'Colors Result', Icon: 'fa-regular fa-file',},},
+        ]
+    },
+    {
+        Content: {Text: 'R&D Components', Icon: 'fa-solid fa-folder'}, Expanded: false,
+        Children: [
+            {Data: c.concat('Alert/Alert-basic'), Content: {Text: 'Alert-basic', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Alert/Alert-demo'), Content: {Text: 'Alert-demo', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Badge/Badge-basic'), Content: {Text: 'Badge-basic', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Badge/Badge-demo'), Content: {Text: 'Badge-demo', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Buttons/Btn-basic'), Content: {Text: 'Btn-basic', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Buttons/Btn-demo'), Content: {Text: 'Btn-demo', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Buttons/Btn-group-demo'), Content: {Text: 'Btn-group-demo', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Toasts/Toasts-basic'), Content: {Text: 'Toasts-basic', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Toasts/Toasts-demo'), Content: {Text: 'Toasts-demo', Icon: 'fa-regular fa-file',},},
+        ]
+    },
+    {
+        Content: {Text: 'R&D Forms', Icon: 'fa-solid fa-folder'}, Expanded: false,
+        Children: [
+            {Data: f.concat('Forms-old'), Content: {Text: 'Forms (old)', Icon: 'fa-regular fa-file',},},
         ]
     },
     // {
@@ -132,13 +155,15 @@ function SelectedItems(child, parentName) {
     let prefix = '';
 
     switch (parentName) {
-        case 'R&D':
-            prefix = '../../playground';
+        case 'R&D Color':
+        case 'R&D Components':
+        case 'R&D Forms':
+            prefix = '/Lootstrap/playground';
             break;
 
         case 'Components':
         case 'Utilities':
-            prefix = '..';
+            prefix = '/Lootstrap/visual-tests';
             break;
 
         default:

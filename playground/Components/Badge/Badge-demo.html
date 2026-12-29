@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <title>Badge Demo (scss)</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../../../visual-tests/Shared/assets/style.css">
 </head>
 <body>
+<div id="Header"></div>
 
 <script>
     const Themes = ['Success', 'Info', 'Warning', 'Danger'];
@@ -15,10 +18,11 @@
     const Variants = ['Badge-outline', 'Badge-rounded', 'Badge-rounded Badge-outline'];
 </script>
 
-<div class="Container" style="margin-top: 8px">
+<div class="Container" style="margin-top: 58px">
     <div class="Row G-1">
 
-        <div class="Col-12">
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
 
             <div class="Card Card-body" x-data="{ themes: Themes, colors: Colors, variants: Variants }">
                 <h4 class="Card-title Border-bottom">Badge Demo</h4>
@@ -130,6 +134,6 @@
     </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+<script src="../../../visual-tests/Shared/assets/script.js"></script>
 </body>
 </html>
