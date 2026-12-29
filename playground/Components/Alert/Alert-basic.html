@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/dist/css/lootstrap-basic.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
     <link rel="stylesheet" href="../../../visual-tests/Shared/assets/style.css">
 
     <style>
 
-        .Alert {
+        .TAlert {
             /*init*/
             --ls-alert-bg: var(--ls-bg-hue);
             --ls-alert-color: var(--ls-fg-hue);
@@ -21,7 +21,7 @@
             --ls-alert-border: 1px solid var(--ls-alert-border-color);
         }
 
-        .Alert {
+        .TAlert {
             position: relative;
             display: block;
             overflow: hidden;
@@ -43,7 +43,7 @@
             box-shadow: 0 1px 3px hsla(var(--ls-shadow-hsl), .12), 0 1px 2px hsla(var(--ls-shadow-hsl), .24);
 
 
-            .Alert-text {
+            .TAlert-text {
                 .Alert-heading {
                     display: block;
                     color: inherit;
@@ -53,7 +53,7 @@
                 }
             }
 
-            .Alert-icon {
+            .TAlert-icon {
                 color: var(--ls-alert-icon-color);
                 font-size: 160%;
 
@@ -62,11 +62,11 @@
             }
         }
 
-        .Alert-pill {
+        .TAlert-pill {
             border-radius: 50rem 0 50rem 50rem !important;
         }
 
-        .Alert-outline {
+        .TAlert-outline {
             --ls-alert-outline-bg: inherit;
             --ls-alert-outline-color: inherit;
             --ls-alert-outline-border-color: var(--ls-bg-accent);
@@ -79,12 +79,12 @@
 
             padding: 1.188rem 1.120rem;
 
-            .Alert-icon {
+            .TAlert-icon {
                 color: var(--ls-alert-outline-icon-color);
             }
         }
 
-        .Alert-dismissible {
+        .TAlert-dismissible {
             .Countdown {
                 position: absolute;
                 padding: 0.05rem 0.25rem 0.05rem;
@@ -127,7 +127,7 @@
             }
         }
 
-        .Alert-blurry {
+        .TAlert-blurry {
             --ls-alert-bg-hsl: 0deg, 0%, 100%;
 
             background: hsla(var(--ls-alert-bg-hsl), 0.7);
@@ -139,31 +139,8 @@
 
     </style>
     <style>
-        .Theme-light, :root {
-            --ls-contrast-hsl: 0deg, 0%, 0%;
-            --ls-bg-hue-hsl: 220deg, 27%, 98%;
-            --ls-bg-hue: hsl(220, 27%, 98%);
-            --ls-fg-hue: hsl(0, 0%, 0%);
-            --ls-bg-accent-hsl: 250deg, 53%, 54%;
-            --ls-bg-accent: hsl(250, 53%, 54%);
-            --ls-fg-accent: hsl(0, 0%, 100%);
-            --ls-fg-default: hsl(0, 0%, 0%);
-            --ls-fg-muted: hsl(213, 11%, 69%);
-            --ls-fg-link: hsl(250, 53%, 54%);
-            --ls-bg-body: #f9fafb;
-            --ls-bg-surface: hsl(0, 0%, 100%);
-            --ls-bg-secondary: #fcfcfd;
-            --ls-bg-foremost: #f5f7f9;
-            --ls-bg-header: #eff1f6;
-            --ls-bg-sub-header: #e8ecf2;
-            --ls-border-hsl: 220deg, 27%, 88%;
-            --ls-shadow-hsl: 240deg, 7%, 18%;
-            --ls-gradient: linear-gradient(180deg, hsla(0, 0%, 100%, 0.15), hsla(0, 0%, 100%, 0));
-            color-scheme: light;
-        }
-
         /*Themes*/
-        .Alert-primary {
+        .TAlert-primary {
             --ls-alert-bg-hsl: 250deg, 53%, 66%;
             --ls-alert-bg: #8879d6;
             --ls-alert-color: hsl(0, 0%, 100%);
@@ -175,11 +152,11 @@
             --ls-alert-outline-border-color: #4935ac;
         }
 
-        .Alert-primary:not(.Alert-outline) .Btn-close {
+        .TAlert-primary:not(.TAlert-outline) .Btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
         }
 
-        .Alert-secondary {
+        .TAlert-secondary {
             --ls-alert-bg-hsl: 220deg, 10%, 76%;
             --ls-alert-bg: #bcc0c8;
             --ls-alert-color: hsl(0, 0%, 0%);
@@ -191,11 +168,11 @@
             --ls-alert-outline-border-color: #89919f;
         }
 
-        .Alert-secondary:not(.Alert-outline) .Btn-close {
+        .TAlert-secondary:not(.TAlert-outline) .Btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
         }
 
-        .Alert-success {
+        .TAlert-success {
             --ls-alert-bg-hsl: 138deg, 29%, 47%;
             --ls-alert-bg: #559a6a;
             --ls-alert-color: hsl(0, 0%, 100%);
@@ -207,11 +184,11 @@
             --ls-alert-outline-border-color: #124e24;
         }
 
-        .Alert-success:not(.Alert-outline) .Btn-close {
+        .TAlert-success:not(.TAlert-outline) .Btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
         }
 
-        .Alert-info {
+        .TAlert-info {
             --ls-alert-bg-hsl: 196deg, 73%, 68%;
             --ls-alert-bg: #70c8e9;
             --ls-alert-color: hsl(0, 0%, 0%);
@@ -223,11 +200,11 @@
             --ls-alert-outline-border-color: #1f9ed1;
         }
 
-        .Alert-info:not(.Alert-outline) .Btn-close {
+        .TAlert-info:not(.TAlert-outline) .Btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
         }
 
-        .Alert-warning {
+        .TAlert-warning {
             --ls-alert-bg-hsl: 42deg, 96%, 67%;
             --ls-alert-bg: #fccb5a;
             --ls-alert-color: hsl(0, 0%, 0%);
@@ -239,11 +216,11 @@
             --ls-alert-outline-border-color: #e6a205;
         }
 
-        .Alert-warning:not(.Alert-outline) .Btn-close {
+        .TAlert-warning:not(.TAlert-outline) .Btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
         }
 
-        .Alert-danger {
+        .TAlert-danger {
             --ls-alert-bg-hsl: 356deg, 58%, 60%;
             --ls-alert-bg: #d55f66;
             --ls-alert-color: hsl(0, 0%, 100%);
@@ -255,11 +232,11 @@
             --ls-alert-outline-border-color: #9d2028;
         }
 
-        .Alert-danger:not(.Alert-outline) .Btn-close {
+        .TAlert-danger:not(.TAlert-outline) .Btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
         }
 
-        .Alert-light {
+        .TAlert-light {
             --ls-alert-bg-hsl: 240deg, 14%, 99%;
             --ls-alert-bg: #fbfbfc;
             --ls-alert-color: hsl(0, 0%, 0%);
@@ -271,7 +248,7 @@
             --ls-alert-outline-border-color: #d8dee9;
         }
 
-        .Alert-dark {
+        .TAlert-dark {
             --ls-alert-bg-hsl: 216deg, 3%, 37%;
             --ls-alert-bg: #5c5e61;
             --ls-alert-color: hsl(0, 0%, 100%);
@@ -283,11 +260,11 @@
             --ls-alert-outline-border-color: #0e0f11;
         }
 
-        .Alert-dark:not(.Alert-outline) .Btn-close {
+        .TAlert-dark:not(.TAlert-outline) .Btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
         }
 
-        .Alert-night {
+        .TAlert-night {
             --ls-alert-bg-hsl: 0deg, 0%, 30%;
             --ls-alert-bg: #4d4d4d;
             --ls-alert-color: hsl(0, 0%, 100%);
@@ -299,57 +276,8 @@
             --ls-alert-outline-border-color: black;
         }
 
-        .Alert-night:not(.Alert-outline) .Btn-close {
+        .TAlert-night:not(.TAlert-outline) .Btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
-        }
-
-        .Bg-gradient {
-            background-image: var(--ls-gradient) !important;
-        }
-
-        .Btn-close {
-            display: inline-block;
-            box-sizing: content-box;
-            width: 1em;
-            height: 1em;
-            color: inherit;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23.17 23.17'%3E%3Crect fill='currentColor' x='-4' y='10.2' width='31.17' height='2.77' rx='1' transform='translate(-4.8 11.58) rotate(-45)'/%3E%3Crect fill='currentColor' x='10.2' y='-4' width='2.77' height='31.17' rx='1' transform='translate(-4.8 11.58) rotate(-45)'/%3E%3C/svg%3E") no-repeat center;
-            background-size: contain;
-            background-clip: inherit;
-            padding: .25em;
-            opacity: .5;
-            border: 0;
-            border-radius: .25rem;
-        }
-
-        .Progress {
-            --ls-progress-height: .75rem;
-            --ls-progress-font-size: .75rem;
-            --ls-progress-bg: #eee;
-            --ls-progress-border-radius: .25rem;
-            --ls-progress-box-shadow: inset 0 1px 3px hsla(var(--ls-shadow-hsl), .12), inset 0 1px 2px hsla(var(--ls-shadow-hsl), .24);
-            --ls-progress-bar-color: var(--ls-fg-accent);
-            --ls-progress-bar-bg: var(--ls-bg-accent);
-            --ls-progress-bar-transition: width .6s ease;
-            display: flex;
-            overflow: hidden;
-            height: var(--ls-progress-height);
-            font-family: var(--ls-font-sans-serif);
-            font-size: var(--ls-progress-font-size);
-            background-color: var(--ls-progress-bg);
-            border-radius: var(--ls-progress-border-radius);
-        }
-
-        .Progress-bar {
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            justify-content: center;
-            text-align: center;
-            white-space: nowrap;
-            color: var(--ls-progress-bar-color);
-            background-color: var(--ls-progress-bar-bg);
-            transition: var(--ls-progress-bar-transition);
         }
     </style>
 </head>
@@ -391,9 +319,9 @@
 
                     <div class="Col-12 Col-lg-6">
                         <h4>Additional Content</h4>
-                        <div class="Alert Alert-success" role="alert">
-                            <div class="Alert-text">
-                                <h5 class="Alert-heading">Well done!</h5>
+                        <div class="TAlert TAlert-success" role="alert">
+                            <div class="TAlert-text">
+                                <h5 class="TAlert-heading">Well done!</h5>
                                 <p>Aww yeah, you successfully read this important alert message. This example text is
                                     going to
                                     run a bit longer so that you can see how spacing within an alert works with this
@@ -408,16 +336,16 @@
                     </div>
                     <div class="Col-12 Col-lg-6">
                         <h4>Additional Content</h4>
-                        <div class="Alert Alert-danger" role="alert">
-                            <div class="Alert-text">
-                                <h5 class="Alert-heading">Danger!</h5>
+                        <div class="TAlert TAlert-danger" role="alert">
+                            <div class="TAlert-text">
+                                <h5 class="TAlert-heading">Danger!</h5>
                                 <span>A simple Danger alert—check it out!</span>
                             </div>
                         </div>
-                        <div class="Alert Alert-danger D-flex Align-items-center" role="alert">
-                            <div class="Alert-icon"><i class="fa-solid fa-circle-xmark"></i></div>
-                            <div class="Alert-text">
-                                <h5 class="Alert-heading">Danger!</h5>
+                        <div class="TAlert TAlert-danger D-flex Align-items-center" role="alert">
+                            <div class="TAlert-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                            <div class="TAlert-text">
+                                <h5 class="TAlert-heading">Danger!</h5>
                                 <span>A simple Danger alert—check it out!</span>
                             </div>
                         </div>
@@ -425,12 +353,12 @@
                     <div class="Col-12 Col-lg-6">
                         <h4>Basic</h4>
                         <div class="Border M-1 P-2 Text-center">
-                            <div class="Alert" role="alert">
-                                <div class="Alert-text">A simple alert—check it out!</div>
+                            <div class="TAlert" role="alert">
+                                <div class="TAlert-text">A simple alert—check it out!</div>
                             </div>
                             <template x-for="color in colors" :key="color">
-                                <div class="Alert" :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                    <div class="Alert-text" x-text="`A simple ${color} alert—check it out!`"></div>
+                                <div class="TAlert" :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-text" x-text="`A simple ${color} alert—check it out!`"></div>
                                 </div>
                             </template>
                         </div>
@@ -438,12 +366,12 @@
                     <div class="Col-12 Col-lg-6">
                         <h4>Outline</h4>
                         <div class="Border M-1 P-2 Text-center">
-                            <div class="Alert Alert-outline" role="alert">
-                                <div class="Alert-text">A simple alert with `.Alert-outline` class.</div>
+                            <div class="TAlert TAlert-outline" role="alert">
+                                <div class="TAlert-text">A simple alert with `.Alert-outline` class.</div>
                             </div>
                             <template x-for="color in colors" :key="color">
-                                <div class="Alert Alert-outline" :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                    <div class="Alert-text"
+                                <div class="TAlert TAlert-outline" :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-text"
                                          x-text="`A simple ${color} alert with \`.Alert-outline\` class!`"></div>
                                 </div>
                             </template>
@@ -452,12 +380,12 @@
                     <div class="Col-12 Col-lg-6">
                         <h4>Gradient</h4>
                         <div class="Border M-1 P-2 Text-center">
-                            <div class="Alert Bg-gradient" role="alert">
-                                <div class="Alert-text">A simple alert with `.Bg-gradient` class.</div>
+                            <div class="TAlert Bg-gradient" role="alert">
+                                <div class="TAlert-text">A simple alert with `.Bg-gradient` class.</div>
                             </div>
                             <template x-for="color in colors" :key="color">
-                                <div class="Alert Bg-gradient" :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                    <div class="Alert-text"
+                                <div class="TAlert Bg-gradient" :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-text"
                                          x-text="`A simple ${color} alert with \`.Bg-gradient\` class!`"></div>
                                 </div>
                             </template>
@@ -466,12 +394,12 @@
                     <div class="Col-12 Col-lg-6">
                         <h4>Pill</h4>
                         <div class="Border M-1 P-2 Text-center">
-                            <div class="Alert Alert-pill" role="alert">
-                                <div class="Alert-text">A simple alert with `.Alert-pill` class.</div>
+                            <div class="TAlert TAlert-pill" role="alert">
+                                <div class="TAlert-text">A simple alert with `.Alert-pill` class.</div>
                             </div>
                             <template x-for="color in colors" :key="color">
-                                <div class="Alert Alert-pill" :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                    <div class="Alert-text"
+                                <div class="TAlert TAlert-pill" :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-text"
                                          x-text="`A simple ${color} alert with \`.Alert-pill\` class!`"></div>
                                 </div>
                             </template>
@@ -481,27 +409,27 @@
                     <div class="Col-12 Col-lg-6">
                         <h4>Icon Fa</h4>
                         <div class="Border M-1 P-2 Text-center">
-                            <div class="Alert D-flex Align-items-center" role="alert">
-                                <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
-                                <div class="Alert-text">An example alert with an icon</div>
+                            <div class="TAlert D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><i class="fa-solid fa-bell"></i></div>
+                                <div class="TAlert-text">An example alert with an icon</div>
                             </div>
 
                             <template x-for="color in themes" :key="color">
                                 <div>
-                                    <div class="Alert D-flex Align-items-center"
-                                         :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                        <div class="Alert-icon" x-html="`${IconsFa[color]}`"></div>
-                                        <div class="Alert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    <div class="TAlert D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
                                     </div>
-                                    <div class="Alert Alert-outline D-flex Align-items-center"
-                                         :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                        <div class="Alert-icon" x-html="`${IconsFa[color]}`"></div>
-                                        <div class="Alert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    <div class="TAlert TAlert-outline D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
                                     </div>
-                                    <div class="Alert Alert-pill D-flex Align-items-center"
-                                         :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                        <div class="Alert-icon" x-html="`${IconsFa[color]}`"></div>
-                                        <div class="Alert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    <div class="TAlert TAlert-pill D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
                                     </div>
                                 </div>
                             </template>
@@ -510,27 +438,27 @@
                     <div class="Col-12 Col-lg-6">
                         <h4>Icon Html</h4>
                         <div class="Border M-1 P-2 Text-center">
-                            <div class="Alert D-flex Align-items-center" role="alert">
-                                <div class="Alert-icon"><span>🔔</span></div>
-                                <div class="Alert-text">An example alert with an icon</div>
+                            <div class="TAlert D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><span>🔔</span></div>
+                                <div class="TAlert-text">An example alert with an icon</div>
                             </div>
 
                             <template x-for="color in themes" :key="color">
                                 <div>
-                                    <div class="Alert D-flex Align-items-center"
-                                         :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                        <div class="Alert-icon" x-html="`${IconsHTML[color]}`"></div>
-                                        <div class="Alert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    <div class="TAlert D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
                                     </div>
-                                    <div class="Alert Alert-outline D-flex Align-items-center"
-                                         :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                        <div class="Alert-icon" x-html="`${IconsHTML[color]}`"></div>
-                                        <div class="Alert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    <div class="TAlert Alert-outline D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
                                     </div>
-                                    <div class="Alert Alert-pill D-flex Align-items-center"
-                                         :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                        <div class="Alert-icon" x-html="`${IconsHTML[color]}`"></div>
-                                        <div class="Alert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    <div class="TAlert Alert-pill D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
                                     </div>
                                 </div>
                             </template>
@@ -541,9 +469,9 @@
                     <div class="Col-12 Col-lg-6">
                         <h4>Dismissible</h4>
                         <div class="Border M-1 P-2 Text-center">
-                            <div class="Alert Alert-dismissible D-flex Align-items-center" role="alert">
-                                <div class="Alert-icon"><span>🔔</span></div>
-                                <div class="Alert-text">A simple alert—check it out!</div>
+                            <div class="TAlert TAlert-dismissible D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><span>🔔</span></div>
+                                <div class="TAlert-text">A simple alert—check it out!</div>
                                 <div>
                                     <div class="Countdown">00:00</div>
                                     <button class="Btn-close"></button>
@@ -553,10 +481,10 @@
                                 </div>
                             </div>
                             <template x-for="color in themes" :key="color">
-                                <div class="Alert Alert-dismissible D-flex Align-items-center"
-                                     :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                    <div class="Alert-icon" x-html="`${IconsHTML[color]}`"></div>
-                                    <div class="Alert-text" x-text="`A simple ${color} alert—check it out!`"></div>
+                                <div class="TAlert TAlert-dismissible D-flex Align-items-center"
+                                     :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                    <div class="TAlert-text" x-text="`A simple ${color} alert—check it out!`"></div>
                                     <div>
                                         <div class="Countdown">00:00</div>
                                         <button class="Btn-close"></button>
@@ -571,10 +499,10 @@
                     <div class="Col-12 Col-lg-6">
                         <h4>Dismissible With Header</h4>
                         <div class="Border M-1 P-2 Text-center">
-                            <div class="Alert Alert-dismissible D-flex Align-items-center" role="alert">
-                                <div class="Alert-icon"><span>🔔</span></div>
-                                <div class="Alert-text">
-                                    <div class="Alert-heading FW-bolder FS-6">Regular!</div>
+                            <div class="TAlert TAlert-dismissible D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><span>🔔</span></div>
+                                <div class="TAlert-text">
+                                    <div class="TAlert-heading FW-bolder FS-6">Regular!</div>
                                     <span>A simple alert—check it out!</span>
                                 </div>
                                 <div>
@@ -586,11 +514,11 @@
                                 </div>
                             </div>
                             <template x-for="color in themes" :key="color">
-                                <div class="Alert Alert-dismissible D-flex Align-items-center"
-                                     :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                    <div class="Alert-icon" x-html="`${IconsHTML[color]}`"></div>
-                                    <div class="Alert-text">
-                                        <div class="Alert-heading FW-bolder FS-6" x-text="color"></div>
+                                <div class="TAlert TAlert-dismissible D-flex Align-items-center"
+                                     :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                    <div class="TAlert-text">
+                                        <div class="TAlert-heading FW-bolder FS-6" x-text="color"></div>
                                         <span x-text="`A simple ${color} alert—check it out!`"></span>
                                     </div>
                                     <div>
@@ -610,15 +538,15 @@
                     <div class="Col-12 Col-lg-6">
                         <h4 class="Bg-white">Blurry</h4>
                         <div class="Border M-1 P-5 Text-center">
-                            <div class="Alert Alert-blurry D-flex Align-items-center" role="alert">
-                                <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
-                                <div class="Alert-text">A simple alert with `.Alert-blurry` class.</div>
+                            <div class="TAlert TAlert-blurry D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><i class="fa-solid fa-bell"></i></div>
+                                <div class="TAlert-text">A simple alert with `.Alert-blurry` class.</div>
                             </div>
                             <template x-for="color in themes" :key="color">
-                                <div class="Alert Alert-blurry D-flex Align-items-center"
-                                     :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                    <div class="Alert-icon" x-html="`${IconsFa[color]}`"></div>
-                                    <div class="Alert-text"
+                                <div class="TAlert Alert-blurry D-flex Align-items-center"
+                                     :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                    <div class="TAlert-text"
                                          x-text="`A simple ${color} alert with \`.Alert-blurry\` class.`"></div>
                                 </div>
                             </template>
@@ -627,9 +555,9 @@
                     <div class="Col-12 Col-lg-6">
                         <h4 class="Bg-white">Blurry & Dismissible</h4>
                         <div class="Border M-1 P-5 Text-center">
-                            <div class="Alert Alert-blurry Alert-dismissible D-flex Align-items-center" role="alert">
-                                <div class="Alert-icon"><i class="fa-solid fa-bell"></i></div>
-                                <div class="Alert-text">A simple alert with `.Alert-blurry` class.</div>
+                            <div class="TAlert TAlert-blurry TAlert-dismissible D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><i class="fa-solid fa-bell"></i></div>
+                                <div class="TAlert-text">A simple alert with `.Alert-blurry` class.</div>
                                 <div>
                                     <div class="Countdown">00:00</div>
                                     <button class="Btn-close"></button>
@@ -639,10 +567,10 @@
                                 </div>
                             </div>
                             <template x-for="color in themes" :key="color">
-                                <div class="Alert Alert-blurry Alert-dismissible D-flex Align-items-center"
-                                     :class="`Alert-${color.toLowerCase()}`" role="alert">
-                                    <div class="Alert-icon" x-html="`${IconsFa[color]}`"></div>
-                                    <div class="Alert-text"
+                                <div class="TAlert TAlert-blurry TAlert-dismissible D-flex Align-items-center"
+                                     :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                    <div class="TAlert-text"
                                          x-text="`A simple ${color} alert with \`.Alert-blurry\` class.`"></div>
                                     <div>
                                         <div class="Countdown">00:00</div>
