@@ -40,7 +40,7 @@
                     We ask that you include modal headers with dismiss actions whenever possible, or provide another
                     explicit dismiss action.
                 </p>
-                <div class="Example-content">
+                <div class="Example-content" id="ex_modal_basic">
 
                     <div class="Modal" tabindex="-1" style="position: static; display: block; height: auto;">
                         <div class="Modal-dialog">
@@ -64,29 +64,8 @@
                     </div>
 
                 </div>
+                <template class="language-markup" x-html="ex_modal_basic.innerHTML"></template>
 
-                <template class="language-markup">
-                    <div class="Modal" tabindex="-1" style="position: static; display: block; height: auto;">
-                        <div class="Modal-dialog">
-                            <div class="Modal-content">
-                                <div class="Modal-header">
-                                    <h5 class="Modal-title">Modal title</h5>
-                                    <button type="button" class="Btn-close" data-ls-dismiss="Modal"
-                                            aria-label="Close"></button>
-                                </div>
-                                <div class="Modal-body">
-                                    <p>Modal body text goes here.</p>
-                                </div>
-                                <div class="Modal-footer">
-                                    <button type="button" class="Btn Btn-sm Btn-secondary" data-ls-dismiss="Modal">
-                                        Close
-                                    </button>
-                                    <button type="button" class="Btn Btn-sm Btn-primary">Save changes</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </template>
 
                 <h5 class="MT-5">Live demo</h5>
                 <p>Open and close the modal. Alpine toggles the <code>.Show</code> class.</p>
