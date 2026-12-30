@@ -72,6 +72,8 @@
                 <div class="Example-content" x-data="{ open: false }" @keydown.escape.window="open = false">
                     <button type="button" class="Btn Btn-primary" @click="open = true">Open modal</button>
 
+                    <div class="Modal-backdrop" x-show="open" style="display: none"></div>
+
                     <div class="Modal Fade" tabindex="-1" role="dialog" aria-modal="true"
                          aria-labelledby="LiveModalTitle"
                          :class="{ 'Show': open }" :style="{ display: open ? 'block' : 'none' }"

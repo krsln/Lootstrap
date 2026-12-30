@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the sRGB formula in `wcag-safe-colors`.
 - The JavaScript banner now shows the version being released.
 - .Card-horizontal now sizes its image correctly, rounds the outer corners and stacks on small screens.
+- Added .Modal-backdrop and the Align utilities; the navbar toggler icon is visible on light backgrounds.
 
 ## [26.12.15] - 2026.12.15
 
