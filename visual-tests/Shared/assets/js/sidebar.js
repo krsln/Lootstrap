@@ -89,7 +89,7 @@ TreeItems = [
             // {Data: c.concat('Classified'), Content: {Text: 'Classified', Icon: 'fa-regular fa-file',},},
             // {Data: c.concat('Dropdowns'), Content: {Text: 'Dropdowns', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('List'), Content: {Text: 'List', Icon: 'fa-regular fa-file',},},
-            // {Data: c.concat('Loader'), Content: {Text: 'Loader', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Loader'), Content: {Text: 'Loader', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Modal'), Content: {Text: 'Modal', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Navbar'), Content: {Text: 'Navbar', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('NavPills'), Content: {Text: 'Nav | Pills', Icon: 'fa-regular fa-file',},},
@@ -102,10 +102,10 @@ TreeItems = [
             // {Data: c.concat('Sidenav'), Content: {Text: 'Sidenav', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Spinners'), Content: {Text: 'Spinners', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Tables'), Content: {Text: 'Tables', Icon: 'fa-regular fa-file',},},
-            // {Data: c.concat('Timeline'), Content: {Text: 'Timeline', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Timeline'), Content: {Text: 'Timeline', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Toasts'), Content: {Text: 'Toasts', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Tooltips'), Content: {Text: 'Tooltips', Icon: 'fa-regular fa-file',},},
-            // {Data: c.concat('TreeView'), Content: {Text: 'TreeView', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('TreeView'), Content: {Text: 'TreeView', Icon: 'fa-regular fa-file',},},
         ]
     },
     {

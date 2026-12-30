@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TreeView</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+
+    <style>
+        /* A hook in the library: its rule in _tree-view.scss is empty, so it is not in the compiled CSS */
+        .Tree-leaf--label {
+        }
+    </style>
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">TreeView</h4>
+                <p>A tree view widget presents a hierarchical list.</p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/TreeView">Ng TreeView</a>
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+
+                <div class="Example-content" id="ex_tree_1" @click="toggleTrunk($event)">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-6 MX-auto">
+                            <div class="Tree-view">
+                                <div class="Tree-branch">
+                                    <div class="Tree-leaf Cursor-pointer">
+                                        <div class="Tree-leaf--content">
+                                            <i class="Tree-leaf--icon fa-envelope fa-solid"></i>
+                                            <div class="Tree-leaf--label">All Mail</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="Tree-branch">
+                                    <div class="Tree-leaf Cursor-pointer">
+                                        <div class="Tree-leaf--content">
+                                            <i class="Tree-leaf--icon fa-solid fa-trash"></i>
+                                            <div class="Tree-leaf--label">Trash</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="Tree-branch">
+                                    <div class="Tree-chevron"><i class="gg-chevron-down"></i></div>
+                                    <div class="Tree-leaf Cursor-pointer" style="margin-left: -20px;">
+                                        <div class="Tree-leaf--content">
+                                            <i class="Tree-leaf--icon fa-folder fa-solid"></i>
+                                            <div class="Tree-leaf--label">Categories</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="Tree-trunk Scrollbar Expanded" style="max-height: 350px; overflow-y: auto;">
+                                    <div class="Tree-branch">
+                                        <div class="Tree-leaf Cursor-pointer">
+                                            <div class="Tree-leaf--content">
+                                                <i class="Tree-leaf--icon fa-solid fa-user-group"></i>
+                                                <div class="Tree-leaf--label">Social</div>
+                                                <div class="Tree-leaf--caption">13</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="Tree-branch">
+                                        <div class="Tree-leaf Cursor-pointer">
+                                            <div class="Tree-leaf--content">
+                                                <i class="Tree-leaf--icon fa-circle-info fa-solid"></i>
+                                                <div class="Tree-leaf--label">Updates</div>
+                                                <div class="Tree-leaf--caption">2,666</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="Tree-branch">
+                                        <div class="Tree-leaf Cursor-pointer">
+                                            <div class="Tree-leaf--content">
+                                                <i class="Tree-leaf--icon fa-comments fa-solid"></i>
+                                                <div class="Tree-leaf--label">Forums</div>
+                                                <div class="Tree-leaf--caption">5,366</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="Tree-branch">
+                                        <div class="Tree-leaf Cursor-pointer">
+                                            <div class="Tree-leaf--content">
+                                                <i class="Tree-leaf--icon fa-solid fa-tag"></i>
+                                                <div class="Tree-leaf--label">Promotions</div>
+                                                <div class="Tree-leaf--caption">842</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="Tree-branch">
+                                    <div class="Tree-leaf Cursor-pointer">
+                                        <div class="Tree-leaf--content">
+                                            <i class="Tree-leaf--icon fa-folder fa-solid"></i>
+                                            <div class="Tree-leaf--label">History</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_tree_1.innerHTML"></template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script>
+    // Opens or closes the Tree-trunk that follows a branch with a chevron.
+    function toggleTrunk(event) {
+        const branch = event.target.closest('.Tree-branch');
+        const trunk = branch && branch.nextElementSibling;
+        if (!branch || !branch.querySelector('.Tree-chevron') || !trunk || !trunk.classList.contains('Tree-trunk')) return;
+
+        const open = trunk.classList.toggle('Expanded');
+        trunk.classList.toggle('Collapsed', !open);
+        branch.querySelector('.Tree-chevron i').className = open ? 'gg-chevron-down' : 'gg-chevron-right';
+    }
+</script>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Loader</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Loader</h4>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Time">Ng Time</a>
+                </p>
+
+                <h5 class="MT-5">Loader</h5>
+                <p>
+                    With svg :: path (html text):
+                </p>
+
+                <div class="Example-content" id="ex_loader_1">
+
+                    <div class="Loader Fg-red Border" role="status">
+                        <div class="Square"
+                             style="--ls-loader-per: 100; --ls-loader-status: '100%'">
+                            <div class="Centered">
+                                <span class="Loader-text"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+                                    <g>
+                                        <path class="Loader-bg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="Loader-fg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square"
+                             style="--ls-loader-per: 75; --ls-loader-status: '75%'">
+                            <div class="Centered">
+                                <span class="Loader-text"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+                                    <g>
+                                        <path class="Loader-bg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="Loader-fg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square"
+                             style="--ls-loader-per: 50; --ls-loader-status: '50%'">
+                            <div class="Centered">
+                                <span class="Loader-text"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+                                    <g>
+                                        <path class="Loader-bg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="Loader-fg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square"
+                             style="--ls-loader-per: 25; --ls-loader-status: '25%'">
+                            <div class="Centered">
+                                <span class="Loader-text"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+                                    <g>
+                                        <path class="Loader-bg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="Loader-fg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square"
+                             style="--ls-loader-per: 0; --ls-loader-status: '0%'">
+                            <div class="Centered">
+                                <span class="Loader-text"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+                                    <g>
+                                        <path class="Loader-bg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="Loader-fg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_loader_1.innerHTML"></template>
+
+                <p>
+                    With svg :: circle (html text):
+                </p>
+
+                <div class="Example-content" id="ex_loader_2">
+
+                    <div class="Loader Fg-purple Border" role="status">
+                        <div class="Square" style="--ls-loader-per: 100">
+                            <div class="Centered">
+                                <span class="Loader-text" data-ls-status="100%"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square" style="--ls-loader-per: 75">
+                            <div class="Centered">
+                                <span class="Loader-text" data-ls-status="75%"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square" style="--ls-loader-per: 50">
+                            <div class="Centered">
+                                <span class="Loader-text" data-ls-status="50%"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square" style="--ls-loader-per: 25">
+                            <div class="Centered">
+                                <span class="Loader-text" data-ls-status="25%"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square" style="--ls-loader-per: 0">
+                            <div class="Centered">
+                                <span class="Loader-text" data-ls-status="0%"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_loader_2.innerHTML"></template>
+
+                <p>
+                    With svg :: + svg text:
+                </p>
+
+                <div class="Example-content" id="ex_loader_3">
+
+                    <div class="Loader Fg-purple Border" role="status">
+                        <div class="Square" style="--ls-loader-per: 100">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="60%">100%</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square" style="--ls-loader-per: 75">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="60%">75%</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square" style="--ls-loader-per: 50">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="60%">50%</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square" style="--ls-loader-per: 25">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="60%">25%</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="Square" style="--ls-loader-per: 0">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="60%">0%</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_loader_3.innerHTML"></template>
+
+
+                <h5 class="MT-5">Clock Test</h5>
+
+                <div class="Example-content">
+
+                    <div class="Loader Fg-purple Border">
+                        <!--        Hour-->
+                        <div class="Square" role="status" style="--ls-loader-per: 58">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+                                    <g>
+                                        <path class="Loader-bg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="Loader-fg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="75%">14</text>
+                                    <text x="50%" y="75%" font-size="20%">Hour</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <!--        Min-->
+                        <div class="Square Fg-yellow" role="status" style="--ls-loader-per: 88">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="75%">53</text>
+                                    <text x="50%" y="75%" font-size="20%">Min</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <!--        Sec-->
+                        <div class="Square Fg-orange" role="status" style="--ls-loader-per: 50">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="75%">30</text>
+                                    <text x="50%" y="75%" font-size="20%">Sec</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Loader Fg-purple Border">
+                        <!--        Hour-->
+                        <div class="Square" role="status" style="--ls-loader-per: 58">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+                                    <g>
+                                        <path class="Loader-bg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="Loader-fg"
+                                              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="75%">14</text>
+                                    <text x="50%" y="75%" font-size="20%">Hour</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <!--        Min-->
+                        <div class="Square Fg-yellow" role="status" style="--ls-loader-per: 88">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="75%">53</text>
+                                    <text x="50%" y="75%" font-size="20%">Min</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <!--        Sec-->
+                        <div class="Square Fg-orange" role="status" style="--ls-loader-per: 50">
+                            <div class="Centered">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.8 35.8">
+                                    <g transform="rotate(-90.1 17.9 17.9)">
+                                        <circle class="Loader-bg" cx="17.9" cy="17.9" r="15.90"/>
+                                        <circle class="Loader-fg" cx="17.9" cy="17.9" r="15.90"/>
+                                    </g>
+                                    <text class="Loader-text" x="50%" y="50%" font-size="75%">30</text>
+                                    <text x="50%" y="75%" font-size="20%">Sec</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template class="language-typescript">
+                    timer: any;
+                    date = { hour: 0, min: 0, sec: 0, };
+
+                    ngOnInit(): void {
+                    this.timer = setInterval(() => {
+                    const d = new Date();
+                    this.date = {
+                    hour: d.getHours(),
+                    min: d.getMinutes(),
+                    sec: d.getSeconds(),
+                    };
+                    }, 1000);
+                    }
+
+                    ngOnDestroy(): void {
+                    if (this.timer) {
+                    clearInterval(this.timer);
+                    }
+                    }
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
