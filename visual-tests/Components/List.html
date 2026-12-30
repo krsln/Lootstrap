@@ -35,7 +35,7 @@
                     Build upon it with the options that follow, or with your own CSS as needed.
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_basic">
 
                     <ul class="List" style="max-width: 400px;">
                         <li class="List-item">An item</li>
@@ -46,22 +46,13 @@
                     </ul>
 
                 </div>
-
-                <template class="language-markup">
-                    <ul class="List" style="max-width: 400px;">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                        <li class="List-item">A fourth item</li>
-                        <li class="List-item">And a fifth one</li>
-                    </ul>
-                </template>
+                <template class="language-markup" x-html="ex_list_basic.innerHTML"></template>
 
 
                 <h5 class="MT-5">Active items</h5>
                 <p>Add <code>.Active</code> to a <code>.List-item</code> to indicate the current active selection.</p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_active">
 
                     <ul class="List" style="max-width: 400px;">
                         <li class="List-item Active" aria-current="true">An active item</li>
@@ -72,25 +63,18 @@
                     </ul>
 
                 </div>
+                <template class="language-markup" x-html="ex_list_active.innerHTML"></template>
 
-                <template class="language-markup">
-                    <ul class="List" style="max-width: 400px;">
-                        <li class="List-item Active" aria-current="true">An active item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                        <li class="List-item">A fourth item</li>
-                        <li class="List-item">And a fifth one</li>
-                    </ul>
-                </template>
 
                 <h5 class="MT-5">Disabled items</h5>
                 <p>
                     Add <code>.Disabled</code> to a <code>.List-item</code> to make it <em>appear</em> disabled.
-                    Note that some elements with <code>.Disabled</code> will also require custom JavaScript to fully disable their click
+                    Note that some elements with <code>.Disabled</code> will also require custom JavaScript to fully
+                    disable their click
                     events (e.g., links).
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_disabled">
 
                     <ul class="List" style="max-width: 400px;">
                         <li class="List-item Disabled" aria-disabled="true">A disabled item</li>
@@ -101,25 +85,15 @@
                     </ul>
 
                 </div>
-
-                <template class="language-markup">
-                    <ul class="List" style="max-width: 400px;">
-                        <li class="List-item Disabled" aria-disabled="true">A disabled item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                        <li class="List-item">A fourth item</li>
-                        <li class="List-item">And a fifth one</li>
-                    </ul>
-                </template>
+                <template class="language-markup" x-html="ex_list_disabled.innerHTML"></template>
 
 
                 <h4 class="MT-5">Links and buttons</h4>
                 <p>
-                    Use <code>&lt;a&gt;</code>s or <code>&lt;button&gt;</code>s to create <em>actionable</em> list group items with
-                    hover, disabled,
-                    and active states by adding <code>.List-item-action</code>. We separate these pseudo-classes to ensure list groups
-                    made of non-interactive elements (like <code>&lt;li&gt;</code>s or <code>&lt;div&gt;</code>s) don’t provide a click
-                    or tap affordance.
+                    Use <code>&lt;a&gt;</code>s or <code>&lt;button&gt;</code>s to create <em>actionable</em> list group
+                    items with hover, disabled, and active states by adding <code>.List-item-action</code>. We separate
+                    these pseudo-classes to ensure list groups made of non-interactive elements (like
+                    <code>&lt;li&gt;</code>s or <code>&lt;div&gt;</code>s) don’t provide a click or tap affordance.
                 </p>
                 <p>
                     Be sure to <strong>not use the standard <code>.btn</code> classes here</strong>.
@@ -127,67 +101,58 @@
 
                 <h5 class="MT-5">Links</h5>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_links">
 
                     <div class="List" style="max-width: 400px;">
-                        <a href="#" class="List-item List-item-action Active" aria-current="true">The current link item</a>
+                        <a href="#" class="List-item List-item-action Active" aria-current="true">
+                            The current link item
+                        </a>
                         <a href="#" class="List-item List-item-action">A second link item</a>
                         <a href="#" class="List-item List-item-action">A third link item</a>
                         <a href="#" class="List-item List-item-action">A fourth link item</a>
-                        <a href="#" class="List-item List-item-action Disabled" tabindex="-1" aria-disabled="true">A disabled link
-                            item</a>
+                        <a href="#" class="List-item List-item-action Disabled" tabindex="-1" aria-disabled="true">
+                            A disabled link item
+                        </a>
                     </div>
 
                 </div>
-
-                <template class="language-markup">
-                    <div class="List" style="max-width: 400px;">
-                        <a href="#" class="List-item List-item-action Active" aria-current="true">The current link item</a>
-                        <a href="#" class="List-item List-item-action">A second link item</a>
-                        <a href="#" class="List-item List-item-action">A third link item</a>
-                        <a href="#" class="List-item List-item-action">A fourth link item</a>
-                        <a href="#" class="List-item List-item-action Disabled" tabindex="-1" aria-disabled="true">A disabled link item</a>
-                    </div>
-                </template>
+                <template class="language-markup" x-html="ex_list_links.innerHTML"></template>
 
 
                 <h5 class="MT-5">Buttons</h5>
                 <p>
-                    With <code>&lt;button&gt;</code>s, you can also make use of the <code>disabled</code> attribute instead of the
+                    With <code>&lt;button&gt;</code>s, you can also make use of the <code>disabled</code> attribute
+                    instead of the
                     <code>.Disabled</code> class.
                     Sadly, <code>&lt;a&gt;</code>s don’t support the disabled attribute.
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_buttons">
 
                     <div class="List" style="max-width: 400px;">
-                        <button type="button" class="List-item List-item-action Active" aria-current="true">The current button</button>
+                        <button type="button" class="List-item List-item-action Active" aria-current="true">
+                            The current button
+                        </button>
                         <button type="button" class="List-item List-item-action">A second item</button>
                         <button type="button" class="List-item List-item-action">A third button item</button>
                         <button type="button" class="List-item List-item-action">A fourth button item</button>
-                        <button type="button" class="List-item List-item-action" Disabled>A disabled button item</button>
+                        <button type="button" class="List-item List-item-action" Disabled>
+                            A disabled button item
+                        </button>
                     </div>
 
                 </div>
-
-                <template class="language-markup">
-                    <div class="List" style="max-width: 400px;">
-                        <button type="button" class="List-item List-item-action Active" aria-current="true">The current button</button>
-                        <button type="button" class="List-item List-item-action">A second item</button>
-                        <button type="button" class="List-item List-item-action">A third button item</button>
-                        <button type="button" class="List-item List-item-action">A fourth button item</button>
-                        <button type="button" class="List-item List-item-action" Disabled>A disabled button item</button>
-                    </div>
-                </template>
+                <template class="language-markup" x-html="ex_list_buttons.innerHTML"></template>
 
 
                 <h5 class="MT-5">Flush</h5>
                 <p>
-                    Add <code>.List-flush</code> to remove some borders and rounded corners to render list group items edge-to-edge
+                    Add <code>.List-flush</code> to remove some borders and rounded corners to render list group items
+                    edge-to-edge
                     in a parent container (e.g., cards).
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_flush">
 
                     <ul class="List List-flush" style="max-width: 400px;">
                         <li class="List-item">An item</li>
@@ -198,29 +163,23 @@
                     </ul>
 
                 </div>
-
-                <template class="language-markup">
-                    <ul class="List List-flush" style="max-width: 400px;">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                        <li class="List-item">A fourth item</li>
-                        <li class="List-item">And a fifth one</li>
-                    </ul>
-                </template>
+                <template class="language-markup" x-html="ex_list_flush.innerHTML"></template>
 
 
                 <h5 class="MT-5">Numbered</h5>
-                <p>Add the <code>.List-numbered</code> modifier class (and optionally use an <code>&lt;ol&gt;</code> element)
+                <p>Add the <code>.List-numbered</code> modifier class (and optionally use an <code>&lt;ol&gt;</code>
+                    element)
                     to opt into numbered list group items. Numbers are generated via CSS (as opposed to a <code>&lt;ol&gt;</code>s
-                    default browser styling) for better placement inside list group items and to allow for better customization.</p>
+                    default browser styling) for better placement inside list group items and to allow for better
+                    customization.</p>
                 <p>
                     Numbers are generated by <code>counter-reset</code> on the <code>&lt;ol&gt;</code>,
-                    and then styled and placed with a <code>::before</code> pseudo-element on the <code>&lt;li&gt;</code>
+                    and then styled and placed with a <code>::before</code> pseudo-element on the
+                    <code>&lt;li&gt;</code>
                     with <code>counter-increment</code> and <code>content</code>.
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_numbered">
 
                     <ol class="List List-numbered" style="max-width: 400px;">
                         <li class="List-item">An item</li>
@@ -231,20 +190,12 @@
                     </ol>
 
                 </div>
+                <template class="language-markup" x-html="ex_list_numbered.innerHTML"></template>
 
-                <template class="language-markup">
-                    <ol class="List List-numbered" style="max-width: 400px;">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                        <li class="List-item">A fourth item</li>
-                        <li class="List-item">And a fifth one</li>
-                    </ol>
-                </template>
 
                 <p>These work great with custom content as well.</p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_numbered_custom">
 
                     <ol class="List List-numbered" style="max-width: 400px;">
                         <li class="List-item D-flex Justify-content-between Align-items-start">
@@ -252,51 +203,43 @@
                                 <div class="FW-bold">Subheading</div>
                                 Cras justo odio
                             </div>
-                            <span class="Badge Bg-primary Rounded-pill">14</span>
+                            <span class="Badge Badge-primary Badge-rounded">14</span>
                         </li>
                         <li class="List-item D-flex Justify-content-between Align-items-start">
                             <div class="MS-2 ME-auto">
                                 <div class="FW-bold">Subheading</div>
                                 Cras justo odio
                             </div>
-                            <span class="Badge Bg-primary Rounded-pill">14</span>
+                            <span class="Badge Badge-primary Badge-rounded">14</span>
                         </li>
                         <li class="List-item D-flex Justify-content-between Align-items-start">
                             <div class="MS-2 ME-auto">
                                 <div class="FW-bold">Subheading</div>
                                 Cras justo odio
                             </div>
-                            <span class="Badge Bg-primary Rounded-pill">14</span>
+                            <span class="Badge Badge-primary Badge-rounded">14</span>
                         </li>
                     </ol>
 
                 </div>
-
-                <template class="language-markup">
-                    <ol class="List List-numbered" style="max-width: 400px;">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                        <li class="List-item">A fourth item</li>
-                        <li class="List-item">And a fifth one</li>
-                    </ol>
-                </template>
+                <template class="language-markup" x-html="ex_list_numbered_custom.innerHTML"></template>
 
 
                 <h5 class="MT-5">Horizontal</h5>
                 <p>
-                    Add <code>.List-horizontal</code> to change the layout of list group items from vertical to horizontal across all
-                    breakpoints.
-                    Alternatively, choose a responsive variant <code x-text="'.List-horizontal-{sm|md|lg|xl|xxl}'"></code> to make
+                    Add <code>.List-horizontal</code> to change the layout of list group items from vertical to
+                    horizontal across all breakpoints. Alternatively, choose a responsive variant <code
+                        x-text="'.List-horizontal-{sm|md|lg|xl|xxl}'"></code> to make
                     a list group horizontal starting at that breakpoint’s <code>min-width</code>.
-                    Currently <strong>horizontal list groups cannot be combined with flush or light list groups.</strong>
+                    Currently <strong>horizontal list groups cannot be combined with flush or light list
+                    groups.</strong>
                 </p>
                 <p>
-                    <strong>ProTip:</strong> Want equal-width list group items when horizontal? Add <code>.Flex-fill</code> to each list
-                    group item.
+                    <strong>ProTip:</strong> Want equal-width list group items when horizontal? Add
+                    <code>.Flex-fill</code> to each list group item.
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_horizontal">
 
                     <ul class="List List-horizontal">
                         <li class="List-item">An item</li>
@@ -330,48 +273,16 @@
                     </ul>
 
                 </div>
+                <template class="language-markup" x-html="ex_list_horizontal.innerHTML"></template>
 
-                <template class="language-markup">
-                     <ul class="List List-horizontal">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                    </ul>
-                    <ul class="List List-horizontal-sm">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                    </ul>
-                    <ul class="List List-horizontal-md">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                    </ul>
-                    <ul class="List List-horizontal-lg">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                    </ul>
-                    <ul class="List List-horizontal-xl">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                    </ul>
-                    <ul class="List List-horizontal-xxl">
-                        <li class="List-item">An item</li>
-                        <li class="List-item">A second item</li>
-                        <li class="List-item">A third item</li>
-                    </ul>
-                </template>
 
                 <h5 class="MT-5">Contextual classes</h5>
                 <p>Use contextual classes to style list items with a stateful background and color.</p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_contextual_classes">
 
                     <ul class="List" style="max-width: 400px;">
                         <li class="List-item">A simple default list group item</li>
-
                         <li class="List-item List-item-primary">A simple primary list group item</li>
                         <li class="List-item List-item-secondary">A simple secondary list group item</li>
                         <li class="List-item List-item-success">A simple success list group item</li>
@@ -383,36 +294,25 @@
                     </ul>
 
                 </div>
+                <template class="language-markup" x-html="ex_list_contextual_classes.innerHTML"></template>
 
-                <template class="language-markup">
-                    <ul class="List" style="max-width: 400px;">
-                        <li class="List-item">A simple default list group item</li>
-
-                        <li class="List-item List-item-primary">A simple primary list group item</li>
-                        <li class="List-item List-item-secondary">A simple secondary list group item</li>
-                        <li class="List-item List-item-success">A simple success list group item</li>
-                        <li class="List-item List-item-danger">A simple danger list group item</li>
-                        <li class="List-item List-item-warning">A simple warning list group item</li>
-                        <li class="List-item List-item-info">A simple info list group item</li>
-                        <li class="List-item List-item-light">A simple light list group item</li>
-                        <li class="List-item List-item-dark">A simple dark list group item</li>
-                    </ul>
-                </template>
 
                 <p>
                     Contextual classes also work with <code>.List-item-action</code>.
                     Note the addition of the hover styles here not present in the previous example.
-                    Also supported is the <code>.Active</code> state; apply it to indicate an active selection on a contextual list
+                    Also supported is the <code>.Active</code> state; apply it to indicate an active selection on a
+                    contextual list
                     group item.
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_contextual_classes_action">
 
                     <ul class="List" style="max-width: 400px;">
                         <li class="List-item List-item-action">A simple default list group item</li>
-
                         <li class="List-item List-item-action List-item-primary">A simple primary list group item</li>
-                        <li class="List-item List-item-action List-item-secondary">A simple secondary list group item</li>
+                        <li class="List-item List-item-action List-item-secondary">
+                            A simple secondary list group item
+                        </li>
                         <li class="List-item List-item-action List-item-success">A simple success list group item</li>
                         <li class="List-item List-item-action List-item-danger">A simple danger list group item</li>
                         <li class="List-item List-item-action List-item-warning">A simple warning list group item</li>
@@ -422,64 +322,32 @@
                     </ul>
 
                 </div>
-
-                <template class="language-markup">
-                    <ul class="List" style="max-width: 400px;">
-                        <li class="List-item List-item-action">A simple default list group item</li>
-
-                        <li class="List-item List-item-action List-item-primary">A simple primary list group item</li>
-                        <li class="List-item List-item-action List-item-secondary">A simple secondary list group item</li>
-                        <li class="List-item List-item-action List-item-success">A simple success list group item</li>
-                        <li class="List-item List-item-action List-item-danger">A simple danger list group item</li>
-                        <li class="List-item List-item-action List-item-warning">A simple warning list group item</li>
-                        <li class="List-item List-item-action List-item-info">A simple info list group item</li>
-                        <li class="List-item List-item-action List-item-light">A simple light list group item</li>
-                        <li class="List-item List-item-action List-item-dark">A simple dark list group item</li>
-                    </ul>
-                </template>
+                <template class="language-markup" x-html="ex_list_contextual_classes_action.innerHTML"></template>
 
 
                 <h5 class="MT-5">With badges</h5>
                 <p>
                     Add badges to any list group item to show unread counts, activity,
-                    and more with the help of some <a href="https://krsln.github.io/Lootstrap/Utilities/Flex/">utilities</a>.
+                    and more with the help of some <a
+                        href="https://krsln.github.io/Lootstrap/Utilities/Flex/">utilities</a>.
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_with_badges">
 
                     <ul class="List" style="max-width: 400px;">
                         <li class="List-item D-flex Justify-content-between Align-items-center">
-                            A list item
-                            <span class="Badge Bg-primary Rounded-pill">14</span>
+                            A list item <span class="Badge Badge-primary Badge-rounded">14</span>
                         </li>
                         <li class="List-item D-flex Justify-content-between Align-items-center">
-                            A second list item
-                            <span class="Badge Bg-primary Rounded-pill">2</span>
+                            A second list item <span class="Badge Badge-primary Badge-rounded">2</span>
                         </li>
                         <li class="List-item D-flex Justify-content-between Align-items-center">
-                            A third list item
-                            <span class="Badge Bg-primary Rounded-pill">1</span>
+                            A third list item <span class="Badge Badge-primary Badge-rounded">1</span>
                         </li>
                     </ul>
 
                 </div>
-
-                <template class="language-markup">
-                    <ul class="List" style="max-width: 400px;">
-                        <li class="List-item D-flex Justify-content-between Align-items-center">
-                            A list item
-                            <span class="Badge Bg-primary Rounded-pill">14</span>
-                        </li>
-                        <li class="List-item D-flex Justify-content-between Align-items-center">
-                            A second list item
-                            <span class="Badge Bg-primary Rounded-pill">2</span>
-                        </li>
-                        <li class="List-item D-flex Justify-content-between Align-items-center">
-                            A third list item
-                            <span class="Badge Bg-primary Rounded-pill">1</span>
-                        </li>
-                    </ul>
-                </template>
+                <template class="language-markup" x-html="ex_list_with_badges.innerHTML"></template>
 
 
                 <h5 class="MT-5">Custom content</h5>
@@ -488,7 +356,7 @@
                     with the help of <a href="https://krsln.github.io/Lootstrap/Utilities/Flex/">flexbox utilities</a>.
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_with_custom_content">
 
                     <ul class="List" style="max-width: 400px;">
                         <li class="List-item D-flex Justify-content-between Align-items-center">
@@ -496,41 +364,26 @@
                                 <div class="FW-bold">John Doe</div>
                                 <div class="Fg-muted">john.doe&#64;gmail.com</div>
                             </div>
-                            <span class="Badge Rounded-pill Bg-success">Active</span>
+                            <span class="Badge Badge-success Badge-rounded">Active</span>
                         </li>
                         <li class="List-item D-flex Justify-content-between Align-items-center">
                             <div>
                                 <div class="FW-bold">Alex Ray</div>
                                 <div class="Fg-muted">alex.ray&#64;gmail.com</div>
                             </div>
-                            <span class="Badge Rounded-pill Bg-primary">Onboarding</span>
+                            <span class="Badge Badge-primary Badge-rounded">Onboarding</span>
                         </li>
                         <li class="List-item D-flex Justify-content-between Align-items-center">
                             <div>
                                 <div class="FW-bold">Kate Hunington</div>
                                 <div class="Fg-muted">kate.hunington&#64;gmail.com</div>
                             </div>
-                            <span class="Badge Rounded-pill Bg-warning">Awaiting</span>
+                            <span class="Badge Badge-warning Badge-rounded">Awaiting</span>
                         </li>
                     </ul>
 
                 </div>
-
-                <template class="language-markup">
-                    <nav aria-label="Page navigation example">
-                        <ul class="Pagination Pagination-circle Justify-content-end MY-2">
-                            <li class="Page-arrow Disabled"><a class="Page-link">Prev</a></li>
-
-                            <template x-for="i in [1,2,3,4,5]" :key="i">
-                                <li class="Page-item">
-                                    <a class="Page-link" x-text="i"></a>
-                                </li>
-                            </template>
-
-                            <li class="Page-arrow"><a class="Page-link">Next</a></li>
-                        </ul>
-                    </nav>
-                </template>
+                <template class="language-markup" x-html="ex_list_with_custom_content.innerHTML"></template>
 
 
                 <h5 class="MT-5">Checkboxes</h5>
@@ -540,7 +393,7 @@
                     <code>aria-label</code> attribute and value for accessibility.
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_with_checkboxes">
 
                     <ul class="List" style="max-width: 400px;">
                         <li class="List-item">
@@ -566,38 +419,15 @@
                     </ul>
 
                 </div>
+                <template class="language-markup" x-html="ex_list_with_checkboxes.innerHTML"></template>
 
-                <template class="language-markup">
-                    <ul class="List" style="max-width: 400px;">
-                        <li class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="" aria-label="..." />
-                            First checkbox
-                        </li>
-                        <li class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="" aria-label="..." />
-                            Second checkbox
-                        </li>
-                        <li class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="" aria-label="..." />
-                            Third checkbox
-                        </li>
-                        <li class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="" aria-label="..." />
-                            Fourth checkbox
-                        </li>
-                        <li class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="" aria-label="..." />
-                            Fifth checkbox
-                        </li>
-                    </ul>
-                </template>
 
                 <p>
-                    And if you want <code>&lt;label&gt;</code>s as the <code>.List-item</code> for large hit areas, you can do that,
-                    too.
+                    And if you want <code>&lt;label&gt;</code>s as the <code>.List-item</code> for large hit areas, you
+                    can do that, too.
                 </p>
 
-                <div class="Example-content">
+                <div class="Example-content" id="ex_list_with_checkboxes_label">
 
                     <div class="List" style="max-width: 400px;">
                         <label class="List-item">
@@ -623,59 +453,35 @@
                     </div>
 
                 </div>
-
-                <template class="language-markup">
-                    <div class="List" style="max-width: 400px;">
-                        <label class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="">
-                            First checkbox
-                        </label>
-                        <label class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="">
-                            Second checkbox
-                        </label>
-                        <label class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="">
-                            Third checkbox
-                        </label>
-                        <label class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="">
-                            Fourth checkbox
-                        </label>
-                        <label class="List-item">
-                            <input class="Form-check-input ME-1" type="checkbox" value="">
-                            Fifth checkbox
-                        </label>
-                    </div>
-                </template>
+                <template class="language-markup" x-html="ex_list_with_checkboxes_label.innerHTML"></template>
 
 
                 <h5 class="MT-5">Sass - Variables</h5>
                 <template class="language-scss">
-            $List-font-family              : $Font-family-base !default;
+                    $List-font-family : $Font-family-base !default;
 
-            $List-bg                        : $Adaptive-bg-surface !default;
-            $List-color                     : $Adaptive-fg-surface !default;
-            $List-active-color              : $Adaptive-fg-accent !default;
-            $List-active-bg                 : $Adaptive-bg-accent !default;
+                    $List-bg : $Adaptive-bg-surface !default;
+                    $List-color : $Adaptive-fg-surface !default;
+                    $List-active-color : $Adaptive-fg-accent !default;
+                    $List-active-bg : $Adaptive-bg-accent !default;
 
-            $List-border-width              : $Border-width !default;
-            $List-border-color              : $Border-color; //,rgba($Black, .01);
-            $List-border-radius             : $Border-radius !default;
+                    $List-border-width : $Border-width !default;
+                    $List-border-color : $Border-color; //,rgba($Black, .01);
+                    $List-border-radius : $Border-radius !default;
 
-            $List-active-border-color       : $List-active-bg !default;
+                    $List-active-border-color : $List-active-bg !default;
 
-            $List-item-padding-y            : $Spacer * .5 !default;
-            $List-item-padding-x            : $Spacer !default;
+                    $List-item-padding-y : $Spacer * .5 !default;
+                    $List-item-padding-x : $Spacer !default;
 
-            $List-action-color              : $List-color !default;
-            $List-action-hover-color        : $List-action-color !default;
-            $List-action-hover-bg           : hsla($Adaptive-bg-accent-hsl, .08) !default;
-            $List-action-active-color       : $List-active-color !default;
-            $List-action-active-bg          : $List-active-bg !default;
+                    $List-action-color : $List-color !default;
+                    $List-action-hover-color : $List-action-color !default;
+                    $List-action-hover-bg : hsla($Adaptive-bg-accent-hsl, .08) !default;
+                    $List-action-active-color : $List-active-color !default;
+                    $List-action-active-bg : $List-active-bg !default;
 
-            $List-disabled-color            : $Muted !default;
-            $List-disabled-bg               : $List-bg !default;
+                    $List-disabled-color : $Muted !default;
+                    $List-disabled-bg : $List-bg !default;
                 </template>
 
             </div>
