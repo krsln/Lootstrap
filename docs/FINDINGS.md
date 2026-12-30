@@ -13,10 +13,12 @@ repository hygiene are handled through normal changes and are not tracked here.
 
 ## Summary
 
-| ID         | Title                                        | Severity | Area  |
-|------------|----------------------------------------------|----------|-------|
-| F-SCSS-007 | Button focus ring has less than 3:1 contrast | low      | scss/ |
-| F-SCSS-013 | Modal has no backdrop                        | medium   | scss/ |
+| ID         | Title                                             | Severity | Area  |
+|------------|---------------------------------------------------|----------|-------|
+| F-SCSS-007 | Button focus ring has less than 3:1 contrast      | low      | scss/ |
+| F-SCSS-013 | Modal has no backdrop                             | medium   | scss/ |
+| F-SCSS-014 | Vertical alignment utility is commented out       | medium   | scss/ |
+| F-SCSS-015 | Navbar toggler icon is white on light backgrounds | medium   | scss/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
 
@@ -38,6 +40,23 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
   dimmed.
 - Impact: an open modal does not stand out from the page, and there is no class to add a backdrop.
 - Fix: restore `.Modal-backdrop` with its variables, or dim the `.Modal` element itself.
+
+### F-SCSS-014 — Vertical alignment utility is commented out
+
+- Severity: medium
+- Location: `scss/Structure/Utils/_utilities.scss` (`"Align"`)
+- Verified: the compiled CSS has no `.Align-top`, `.Align-middle` or `.Align-bottom`.
+- Impact: tables cannot be aligned with a utility class; `visual-tests/Components/Tables.html` defines them locally.
+- Fix: restore the `Align` entry and remove the page styles.
+
+### F-SCSS-015 — Navbar toggler icon is white on light backgrounds
+
+- Severity: medium
+- Location: `scss/Structure/Components/Nav/_navbar.scss` (`.Navbar-toggler-icon`)
+- Verified: opened `visual-tests/Components/Navbar.html` at 420 px in Chromium; the icon is barely visible on the light
+  navbar. Its SVG stroke is a fixed `rgba(255, 255, 255, 0.55)`.
+- Impact: users on small screens may not find the menu button.
+- Fix: choose the stroke color by theme or navbar variant.
 
 ## javascript/
 

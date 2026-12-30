@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tooltips</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data="{ Themes: ['Adaptive', 'Light', 'Dark', 'Night', 'Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger'] }">
+                <h4 class="Card-title Border-bottom">Tooltip</h4>
+                <p>Tooltips display informative text when users hover over, focus on, or tap an element.</p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-info">Styled by</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Lootstrap/Components/Caret/">LS Caret</a>
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/NgTooltip/Overview">Ng Tooltip</a>
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+
+                <div class="Example-content">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Position-relative Tooltip Tooltip-primary Caret-top">top</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Position-relative Tooltip Tooltip-primary Caret-end">end</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Position-relative Tooltip Tooltip-primary Caret-bottom">bottom</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Position-relative Tooltip Tooltip-primary Caret-start">start</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Position-relative Tooltip Tooltip-primary Caret-top">top</div>
+                </template>
+
+                <p>Rounded Tooltips</p>
+
+                <div class="Example-content">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Position-relative Tooltip Tooltip-primary Tooltip-rounded Caret-top">top</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Position-relative Tooltip Tooltip-primary Tooltip-rounded Caret-end">end</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Position-relative Tooltip Tooltip-primary Tooltip-rounded Caret-bottom">bottom</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Position-relative Tooltip Tooltip-primary Tooltip-rounded Caret-start">start</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Position-relative Tooltip Tooltip-primary Tooltip-rounded Caret-top">top</div>
+                </template>
+
+
+                <h5 class="MT-5">Colors</h5>
+
+                <div class="Example-content">
+
+                    <div class="Row">
+                        <template x-for="color in Themes" :key="color">
+                            <div class="Col-12 Col-lg-3 P-2">
+                                <div class="Position-relative Tooltip Caret-top" :class="'Tooltip-' + color.toLowerCase()" x-text="color"></div>
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Position-relative Tooltip Tooltip-primary Caret-top">top</div>
+                    <div class="Position-relative Tooltip Tooltip-info Caret-top">top</div>
+                    <div class="Position-relative Tooltip Tooltip-danger Caret-top">top</div>
+                </template>
+
+                <p>Outline...</p>
+                <div class="Example-content">
+
+                    <div class="Row">
+                        <template x-for="color in Themes" :key="color">
+                            <div class="Col-12 Col-lg-3 P-2">
+                                <div
+                                    class="Position-relative Tooltip Tooltip-outline Caret-top" :class="'Tooltip-' + color.toLowerCase()" x-text="color"></div>
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Position-relative Tooltip Tooltip-primary Tooltip-outline Caret-top">top</div>
+                    <div class="Position-relative Tooltip Tooltip-info Tooltip-outline Caret-top">top</div>
+                    <div class="Position-relative Tooltip Tooltip-danger Tooltip-outline Caret-top">top</div>
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

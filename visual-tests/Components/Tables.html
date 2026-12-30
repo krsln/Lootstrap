@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tables</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+
+    <style>
+        /* Not in the library yet: the Align utility is commented out in _utilities.scss */
+        .Align-top { vertical-align: top !important; }
+        .Align-middle, .Align-middle > :not(caption) > * > * { vertical-align: middle !important; }
+        .Align-bottom, .Align-bottom > * { vertical-align: bottom !important; }
+    </style>
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Tables</h4>
+                <p>
+                    Add the base class <code>.Table</code> to any <code>&lt;table&gt;</code>, then extend with our optional
+                    modifier classes or custom styles. All table styles are not inherited in Bootstrap, meaning
+                    any nested tables can be styled independently from the parent.
+                </p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Table">Ng Table</a>
+                </p>
+
+                <hr>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    Using the most basic table markup, here’s how <code>.Table</code>-based tables look in Lootstrap.
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>@mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>@fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>@twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </template>
+
+
+                <h5 class="MT-5">Advanced example</h5>
+                <p>An advanced example of the table with images, badges, buttons, and secondary texts.</p>
+                <div class="Example-content">
+
+                    <table class="Table Align-middle">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Position</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                <div class="D-flex Align-items-center">
+                                    <div class='Avatar Sqr F-shadow' style="width: 45px; height: 45px">
+                                        <div class='Centered'>
+                                            <svg role="img" xmlns="http://www.w3.org/2000/svg">
+                                                <title>Jane Doe</title>
+                                                <mask id="circle-ImageAvatar-1">
+                                                    <circle fill="white" r="50%"/>
+                                                    <circle fill="black" r="10%"/>
+                                                </mask>
+                                                <g mask="url(#circle-ImageAvatar-1)">
+                                                    <image xlink:href="https://i.pravatar.cc/501" width="100%" height="100%"></image>
+                                                    <!-- Inner Border -->
+                                                    <circle class="Avatar-border" r="50%"/>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="MS-3">
+                                        <p class="FW-bold MB-1">John Doe</p>
+                                        <p class="Fg-muted MB-0">john.doe&#64;gmail.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="FW-normal MB-1">Software engineer</p>
+                                <p class="Fg-muted MB-0">IT department</p>
+                            </td>
+                            <td>
+                                <span class="Badge Bg-success Rounded-pill D-inline">Active</span>
+                            </td>
+                            <td>Senior</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm Btn-rounded" style="">
+                                    Edit
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="D-flex Align-items-center">
+                                    <div class='Avatar Sqr F-shadow' style="width: 45px; height: 45px">
+                                        <div class='Centered'>
+                                            <svg role="img" xmlns="http://www.w3.org/2000/svg">
+                                                <title>Jane Doe</title>
+                                                <mask id="circle-ImageAvatar-1">
+                                                    <circle fill="white" r="50%"/>
+                                                    <circle fill="black" r="10%"/>
+                                                </mask>
+                                                <g mask="url(#circle-ImageAvatar-1)">
+                                                    <image xlink:href="https://i.pravatar.cc/502" width="100%" height="100%"></image>
+                                                    <!-- Inner Border -->
+                                                    <circle class="Avatar-border" r="50%"/>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <div class="MS-3">
+                                        <p class="FW-bold MB-1">Jane Doe</p>
+                                        <p class="Fg-muted MB-0">jane.doe&#64;gmail.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="FW-normal MB-1">Consultant</p>
+                                <p class="Fg-muted MB-0">Consultant</p>
+                            </td>
+                            <td>
+                                <span class="Badge Bg-primary Rounded-pill D-inline">Onboarding</span>
+                            </td>
+                            <td>Junior</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm Btn-rounded" style="">
+                                    Edit
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="D-flex Align-items-center">
+                                    <div class='Avatar Sqr F-shadow' style="width: 45px; height: 45px">
+                                        <div class='Centered'>
+                                            <svg role="img" xmlns="http://www.w3.org/2000/svg">
+                                                <title>Jane Doe</title>
+                                                <mask id="circle-ImageAvatar-1">
+                                                    <circle fill="white" r="50%"/>
+                                                    <circle fill="black" r="10%"/>
+                                                </mask>
+                                                <g mask="url(#circle-ImageAvatar-1)">
+                                                    <image xlink:href="https://i.pravatar.cc/503" width="100%" height="100%"></image>
+                                                    <!-- Inner Border -->
+                                                    <circle class="Avatar-border" r="50%"/>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="MS-3">
+                                        <p class="FW-bold MB-1">Jack Doe</p>
+                                        <p class="Fg-muted MB-0">jack.doe&#64;gmail.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="FW-normal MB-1">Designer</p>
+                                <p class="Fg-muted MB-0">UI/UX</p>
+                            </td>
+                            <td>
+                                <span class="Badge Bg-warning Rounded-pill D-inline">Awaiting</span>
+                            </td>
+                            <td>Senior</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm Btn-rounded" data-ls-ripple-color="dark">
+                                    Edit
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Align-middle">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Position</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                <div class="D-flex Align-items-center">
+                                    <div class='Avatar Sqr F-shadow' style="width: 45px; height: 45px">
+                                        <div class='Centered'>
+                                            <svg role="img" xmlns="http://www.w3.org/2000/svg">
+                                                <title>Jane Doe</title>
+                                                <mask id="circle-ImageAvatar-1">
+                                                    <circle fill="white" r="50%"/>
+                                                    <circle fill="black" r="10%"/>
+                                                </mask>
+                                                <g mask="url(#circle-ImageAvatar-1)">
+                                                    <image xlink:href="https://i.pravatar.cc/501" width="100%" height="100%"></image>
+                                                    <!-- Inner Border -->
+                                                    <circle class="Avatar-border" r="50%"/>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="MS-3">
+                                        <p class="FW-bold MB-1">John Doe</p>
+                                        <p class="Fg-muted MB-0">john.doe@gmail.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="FW-normal MB-1">Software engineer</p>
+                                <p class="Fg-muted MB-0">IT department</p>
+                            </td>
+                            <td>
+                                <span class="Badge Bg-success Rounded-pill D-inline">Active</span>
+                            </td>
+                            <td>Senior</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm Btn-rounded" style="">
+                                    Edit
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="D-flex Align-items-center">
+                                    <div class='Avatar Sqr F-shadow' style="width: 45px; height: 45px">
+                                        <div class='Centered'>
+                                            <svg role="img" xmlns="http://www.w3.org/2000/svg">
+                                                <title>Jane Doe</title>
+                                                <mask id="circle-ImageAvatar-1">
+                                                    <circle fill="white" r="50%"/>
+                                                    <circle fill="black" r="10%"/>
+                                                </mask>
+                                                <g mask="url(#circle-ImageAvatar-1)">
+                                                    <image xlink:href="https://i.pravatar.cc/502" width="100%" height="100%"></image>
+                                                    <!-- Inner Border -->
+                                                    <circle class="Avatar-border" r="50%"/>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <div class="MS-3">
+                                        <p class="FW-bold MB-1">Jane Doe</p>
+                                        <p class="Fg-muted MB-0">jane.doe@gmail.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="FW-normal MB-1">Consultant</p>
+                                <p class="Fg-muted MB-0">Consultant</p>
+                            </td>
+                            <td>
+                                <span class="Badge Bg-primary Rounded-pill D-inline">Onboarding</span>
+                            </td>
+                            <td>Junior</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm Btn-rounded" style="">
+                                    Edit
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="D-flex Align-items-center">
+                                    <div class='Avatar Sqr F-shadow' style="width: 45px; height: 45px">
+                                        <div class='Centered'>
+                                            <svg role="img" xmlns="http://www.w3.org/2000/svg">
+                                                <title>Jane Doe</title>
+                                                <mask id="circle-ImageAvatar-1">
+                                                    <circle fill="white" r="50%"/>
+                                                    <circle fill="black" r="10%"/>
+                                                </mask>
+                                                <g mask="url(#circle-ImageAvatar-1)">
+                                                    <image xlink:href="https://i.pravatar.cc/503" width="100%" height="100%"></image>
+                                                    <!-- Inner Border -->
+                                                    <circle class="Avatar-border" r="50%"/>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="MS-3">
+                                        <p class="FW-bold MB-1">Jack Doe</p>
+                                        <p class="Fg-muted MB-0">jack.doe@gmail.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="FW-normal MB-1">Designer</p>
+                                <p class="Fg-muted MB-0">UI/UX</p>
+                            </td>
+                            <td>
+                                <span class="Badge Bg-warning Rounded-pill D-inline">Awaiting</span>
+                            </td>
+                            <td>Senior</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm Btn-rounded" data-ls-ripple-color="dark">
+                                    Edit
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </template>
+
+
+                <h5 class="MT-5">Variants</h5>
+                <p>Use contextual classes to color tables, table rows or individual cells.</p>
+                <div class="Example-content">
+
+                    <table class="Table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Class</th>
+                            <th scope="col">Heading</th>
+                            <th scope="col">Heading</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">Default</th>
+                            <td>Cell</td>
+                            <td>Cell</td>
+                        </tr>
+
+                        <tr class="Table-primary">
+                            <th scope="row">Primary</th>
+                            <td>Cell</td>
+                            <td>Cell</td>
+                        </tr>
+                        <tr class="Table-secondary">
+                            <th scope="row">Secondary</th>
+                            <td>Cell</td>
+                            <td>Cell</td>
+                        </tr>
+                        <tr class="Table-success">
+                            <th scope="row">Success</th>
+                            <td>Cell</td>
+                            <td>Cell</td>
+                        </tr>
+                        <tr class="Table-danger">
+                            <th scope="row">Danger</th>
+                            <td>Cell</td>
+                            <td>Cell</td>
+                        </tr>
+                        <tr class="Table-warning">
+                            <th scope="row">Warning</th>
+                            <td>Cell</td>
+                            <td>Cell</td>
+                        </tr>
+                        <tr class="Table-info">
+                            <th scope="row">Info</th>
+                            <td>Cell</td>
+                            <td>Cell</td>
+                        </tr>
+                        <tr class="Table-light">
+                            <th scope="row">Light</th>
+                            <td>Cell</td>
+                            <td>Cell</td>
+                        </tr>
+                        <tr class="Table-dark">
+                            <th scope="row">Dark</th>
+                            <td>Cell</td>
+                            <td>Cell</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+            <!-- On tables -->
+            <table class="Table-primary">...</table>
+            <table class="Table-secondary">...</table>
+            <table class="Table-success">...</table>
+            <table class="Table-danger">...</table>
+            <table class="Table-warning">...</table>
+            <table class="Table-info">...</table>
+            <table class="Table-light">...</table>
+            <table class="Table-dark">...</table>
+
+            <!-- On rows -->
+            <tr class="Table-primary">...</tr>
+            <tr class="Table-secondary">...</tr>
+            <tr class="Table-success">...</tr>
+            <tr class="Table-danger">...</tr>
+            <tr class="Table-warning">...</tr>
+            <tr class="Table-info">...</tr>
+            <tr class="Table-light">...</tr>
+            <tr class="Table-dark">...</tr>
+
+            <!-- On cells (`td` or `th`) -->
+            <tr>
+                <td class="Table-primary">...</td>
+                <td class="Table-secondary">...</td>
+                <td class="Table-success">...</td>
+                <td class="Table-danger">...</td>
+                <td class="Table-warning">...</td>
+                <td class="Table-info">...</td>
+                <td class="Table-light">...</td>
+                <td class="Table-dark">...</td>
+            </tr>
+                </template>
+
+
+                <h4 class="MT-5">Accented tables</h4>
+                <h5 class="MT-5">Striped rows</h5>
+                <p>
+                    Use <code>.Table-striped</code> to add zebra-striping to any table row within the <code>&lt;tbody&gt;</code>.
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table Table-striped">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Table-striped">
+                        ...
+                    </table>
+                </template>
+
+                <p>These classes can also be added to table variants:</p>
+                <div class="Example-content">
+
+                    <table class="Table Table-dark Table-striped">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Table-dark Table-striped">
+                        ...
+                    </table>
+                </template>
+
+                <div class="Example-content">
+
+                    <table class="Table Table-success Table-striped">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Table-success Table-striped">
+                        ...
+                    </table>
+                </template>
+
+
+                <h5 class="MT-5">Hoverable rows</h5>
+                <p>
+                    Add <code>.Table-hover</code> to enable a hover state on table rows within a <code>&lt;tbody&gt;</code>.
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table Table-hover">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Table-hover">
+                        ...
+                    </table>
+                </template>
+
+                <!--Table Table-dark Table-hover-->
+                <div class="Example-content">
+
+                    <table class="Table Table-dark Table-hover">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Table-dark Table-hover">
+                        ...
+                    </table>
+                </template>
+
+                <p>These hoverable rows can also be combined with the striped variant:</p>
+                <div class="Example-content">
+
+                    <table class="Table Table-striped Table-hover">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Table-striped Table-hover">
+                        ...
+                    </table>
+                </template>
+
+
+                <h5 class="MT-5">Active tables</h5>
+                <p>Highlight a table row or cell by adding a <code>.Table-active</code> class.</p>
+                <div class="Example-content">
+
+                    <table class="Table">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr class="Table-active">
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2" class="Table-active">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+             <table class="Table">
+                <thead>
+                    ...
+                </thead>
+                <tbody>
+                    <tr class="Table-active">
+                        ...
+                    </tr>
+                    <tr>
+                        ...
+                    </tr>
+                    <tr>
+                        <th scope="row">3</th>
+                        <td colspan="2" class="Table-active">Larry the Bird</td>
+                        <td>@twitter</td>
+                    </tr>
+                </tbody>
+            </table>
+                </template>
+
+                <div class="Example-content">
+
+                    <table class="Table Table-dark">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr class="Table-active">
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2" class="Table-active">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+             <table class="Table Table-dark">
+                <thead>
+                    ...
+                </thead>
+                <tbody>
+                    <tr class="Table-active">
+                        ...
+                    </tr>
+                    <tr>
+                        ...
+                    </tr>
+                    <tr>
+                        <th scope="row">3</th>
+                        <td colspan="2" class="Table-active">Larry the Bird</td>
+                        <td>@twitter</td>
+                    </tr>
+                </tbody>
+            </table>
+                </template>
+
+
+                <h5 class="MT-5">Bordered</h5>
+                <p>Add <code>.Table-bordered</code> for borders on all sides of the table and cells.</p>
+                <div class="Example-content">
+
+                    <table class="Table Table-bordered">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+            <table class="Table Table-bordered">
+                ...
+            </table>
+                </template>
+
+                <p>
+                    <a href="../Utilities/Borders.html">Border color utilities</a> can be added to change colors:
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table Table-bordered Bc-primary">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+            <table class="Table Table-bordered Bc-primary">
+                ...
+            </table>
+                            </template>
+
+
+                <h5 class="MT-5">Borderless</h5>
+                <p>Add <code>.Table-borderless</code> for a table without borders.</p>
+                <div class="Example-content">
+
+                    <table class="Table Table-borderless">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+            <table class="Table Table-borderless">
+                ...
+            </table>
+                </template>
+
+
+                <h5 class="MT-5">Small</h5>
+                <p>
+                    Add <code>.Table-sm</code> to make any <code>.Table</code> more compact by cutting all cell <code>padding</code> in
+                    half.
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table Table-sm">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+            <table class="Table Table-sm">
+                ...
+            </table>
+                </template>
+
+
+                <h5 class="MT-5">Vertical alignment</h5>
+                <p>
+                    Table cells of <code>&lt;thead&gt;</code> are always vertical aligned to the bottom.
+                    Table cells in <code>&lt;tbody&gt;</code> inherit their alignment from <code>&lt;table&gt;</code> and are aligned to
+                    the the top by default.
+                    Use the vertical align classes to re-align where
+                    needed.
+                </p>
+                <div class="Example-content">
+
+                    <div class="Table-responsive">
+                        <table class="Table Align-middle">
+                            <thead>
+                            <tr>
+                                <th scope="col" class="W-25">Heading 1</th>
+                                <th scope="col" class="W-25">Heading 2</th>
+                                <th scope="col" class="W-25">Heading 3</th>
+                                <th scope="col" class="W-25">Heading 4</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td>
+                                    Nulla vitae elit libero, a pharetra augue. Cras mattis consectetur purus sit amet
+                                    fermentum. Vestibulum id ligula porta felis euismod semper.
+                                </td>
+                            </tr>
+                            <tr class="Align-bottom">
+                                <td>This cell inherits <code>vertical-align: bottom;</code> from the table row</td>
+                                <td>This cell inherits <code>vertical-align: bottom;</code> from the table row</td>
+                                <td>This cell inherits <code>vertical-align: bottom;</code> from the table row</td>
+                                <td>
+                                    Nulla vitae elit libero, a pharetra augue. Cras mattis consectetur purus sit amet
+                                    fermentum. Vestibulum id ligula porta felis euismod semper.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td class="Align-top">This cell is aligned to the top.</td>
+                                <td>
+                                    Nulla vitae elit libero, a pharetra augue. Cras mattis consectetur purus sit amet
+                                    fermentum. Vestibulum id ligula porta felis euismod semper.
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Table-responsive">
+                        <table class="Table Align-middle">
+                            <thead>
+                            <tr>
+                                <th scope="col" class="W-25">Heading 1</th>
+                                <th scope="col" class="W-25">Heading 2</th>
+                                <th scope="col" class="W-25">Heading 3</th>
+                                <th scope="col" class="W-25">Heading 4</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td>
+                                    Nulla vitae elit libero, a pharetra augue. Cras mattis consectetur purus sit amet
+                                    fermentum. Vestibulum id ligula porta felis euismod semper.
+                                </td>
+                            </tr>
+                            <tr class="Align-bottom">
+                                <td>This cell inherits <code>vertical-align: bottom;</code> from the table row</td>
+                                <td>This cell inherits <code>vertical-align: bottom;</code> from the table row</td>
+                                <td>This cell inherits <code>vertical-align: bottom;</code> from the table row</td>
+                                <td>
+                                    Nulla vitae elit libero, a pharetra augue. Cras mattis consectetur purus sit amet
+                                    fermentum. Vestibulum id ligula porta felis euismod semper.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+                                <td class="Align-top">This cell is aligned to the top.</td>
+                                <td>
+                                    Nulla vitae elit libero, a pharetra augue. Cras mattis consectetur purus sit amet
+                                    fermentum. Vestibulum id ligula porta felis euismod semper.
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Nesting</h5>
+                <p>Border styles, active styles, and table variants are not inherited by nested tables. </p>
+                <div class="Example-content">
+
+                    <table class="Table Table-striped Table-bordered">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4">
+                                <table class="Table MB-0">
+                                    <thead>
+                                    <tr>
+                                        <th scope="col">Header</th>
+                                        <th scope="col">Header</th>
+                                        <th scope="col">Header</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr>
+                                        <th scope="row">A</th>
+                                        <td>First</td>
+                                        <td>Last</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">B</th>
+                                        <td>First</td>
+                                        <td>Last</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">C</th>
+                                        <td>First</td>
+                                        <td>Last</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td>Larry</td>
+                            <td>the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Table-striped Table-bordered">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>@mdo</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4">
+                                <table class="Table MB-0">
+                                    <thead>
+                                    <tr>
+                                        <th scope="col">Header</th>
+                                        <th scope="col">Header</th>
+                                        <th scope="col">Header</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr>
+                                        <th scope="row">A</th>
+                                        <td>First</td>
+                                        <td>Last</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">B</th>
+                                        <td>First</td>
+                                        <td>Last</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">C</th>
+                                        <td>First</td>
+                                        <td>Last</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td>Larry</td>
+                            <td>the Bird</td>
+                            <td>@twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </template>
+
+
+                <h5 class="MT-5">How nesting works</h5>
+                <p>
+                    To prevent <em>any</em> styles from leaking to nested tables, we use the child combinator
+                    (<code>&gt;</code>) selector in our CSS. Since we need to target all the <code>td</code>s and
+                    <code>th</code>s in the <code>thead</code>, <code>tbody</code>, and <code>tfoot</code>, our
+                    selector would look pretty long without it. As such, we use the rather odd looking
+                    <code>.Table &gt; :not(caption) &gt; * &gt; *</code> selector to target all <code>td</code>s
+                    and <code>th</code>s of the <code>.Table</code>, but none of any potential nested tables.
+                </p>
+                <p>
+                    Note that if you add <code>&lt;tr&gt;</code>s as direct children of a table, those
+                    <code>&lt;tr&gt;</code> will be wrapped in a <code>&lt;tbody&gt;</code> by default, thus
+                    making our selectors work as intended.
+                </p>
+
+                <h4 class="MT-5">Additional examples</h4>
+                <p>A few practical examples of the use of tables with typical components such as buttons, checkboxes or icons.</p>
+
+                <h5 class="MT-5">Buttons</h5>
+                <p>
+                    To learn more about buttons read
+                    <a href="Buttons.html">Buttons Docs</a>.
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm PX-3">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm PX-3">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm PX-3">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm PX-3">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm PX-3">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>
+                                <button type="button" class="Btn Btn-link Btn-sm PX-3">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </template>
+
+
+                <h5 class="MT-5">Checkboxes</h5>
+                <p>
+                    To learn more about checkboxes read
+                    <a href="https://krsln.github.io/Lootstrap/Forms/ChoiceCheckbox/">Checkbox Docs</a>.
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table">
+                        <thead>
+                        <tr>
+                            <th scope="col">
+                                <div class="Form-check">
+                                    <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault"/>
+                                    <label class="Form-check-label" for="flexCheckDefault"></label>
+                                </div>
+                            </th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">
+                                <div class="Form-check">
+                                    <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault1"/>
+                                    <label class="Form-check-label" for="flexCheckDefault1"></label>
+                                </div>
+                            </th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <div class="Form-check">
+                                    <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault2"/>
+                                    <label class="Form-check-label" for="flexCheckDefault2"></label>
+                                </div>
+                            </th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <div class="Form-check">
+                                    <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault3"/>
+                                    <label class="Form-check-label" for="flexCheckDefault3"></label>
+                                </div>
+                            </th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                     <table class="Table">
+                        <thead>
+                        <tr>
+                            <th scope="col">
+                                <div class="Form-check">
+                                    <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault"/>
+                                    <label class="Form-check-label" for="flexCheckDefault"></label>
+                                </div>
+                            </th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">
+                                <div class="Form-check">
+                                    <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault1"/>
+                                    <label class="Form-check-label" for="flexCheckDefault1"></label>
+                                </div>
+                            </th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>@mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <div class="Form-check">
+                                    <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault2"/>
+                                    <label class="Form-check-label" for="flexCheckDefault2"></label>
+                                </div>
+                            </th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>@fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <div class="Form-check">
+                                    <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault3"/>
+                                    <label class="Form-check-label" for="flexCheckDefault3"></label>
+                                </div>
+                            </th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>@twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </template>
+
+                <h5 class="MT-5">Icons</h5>
+                <p> With Fa Icons </p>
+                <div class="Example-content">
+
+                    <table class="Table Table-hover Text-nowrap">
+                        <thead>
+                        <tr>
+                            <th scope="col"></th>
+                            <th scope="col">Product Detail Views</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Product Revenue</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">Value</th>
+                            <td>18,492</td>
+                            <td>350</td>
+                            <td>$4,787.64</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Percentage change</th>
+                            <td>
+                                <div class="Fg-danger">
+                                    <i class="fas fa-caret-down ME-1"></i><span>-48.8%%</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="Fg-success">
+                                    <i class="fas fa-caret-up ME-1"></i><span>46.4%</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="Fg-success">
+                                    <i class="fas fa-caret-up ME-1"></i><span>29.6%</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Absolute change</th>
+                            <td>
+                                <div class="Fg-danger">
+                                    <i class="fas fa-caret-down ME-1"></i><span>-17,654</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="Fg-success">
+                                    <i class="fas fa-caret-up ME-1"></i><span>111</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="Fg-success">
+                                    <i class="fas fa-caret-up ME-1"></i><span>$1,092.72</span>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Table-hover Text-nowrap">
+                        <thead>
+                        <tr>
+                            <th scope="col"></th>
+                            <th scope="col">Product Detail Views</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Product Revenue</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">Value</th>
+                            <td>18,492</td>
+                            <td>350</td>
+                            <td>$4,787.64</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Percentage change</th>
+                            <td>
+                                <div class="Fg-danger">
+                                    <i class="fas fa-caret-down ME-1"></i><span>-48.8%%</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="Fg-success">
+                                    <i class="fas fa-caret-up ME-1"></i><span>46.4%</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="Fg-success">
+                                    <i class="fas fa-caret-up ME-1"></i><span>29.6%</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Absolute change</th>
+                            <td>
+                                <div class="Fg-danger">
+                                    <i class="fas fa-caret-down ME-1"></i><span>-17,654</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="Fg-success">
+                                    <i class="fas fa-caret-up ME-1"></i><span>111</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="Fg-success">
+                                    <i class="fas fa-caret-up ME-1"></i><span>$1,092.72</span>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </template>
+
+
+                <h4 class="MT-5">Anatomy</h4>
+
+                <h5 class="MT-5">Table head</h5>
+                <p>
+                    Similar to tables and dark tables, use the modifier classes
+                    <code>.Table-light</code> or <code>.Table-dark</code> to make <code>&lt;thead&gt;</code>s appear light or dark gray.
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table">
+                        <thead class="Table-light">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+            <table class="Table">
+                <thead class="Table-light"></thead>
+                <tbody></tbody>
+            </table>
+                </template>
+
+                <div class="Example-content">
+
+                    <table class="Table">
+                        <thead class="Table-dark">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+            <table class="Table">
+                <thead class="Table-dark"></thead>
+                <tbody></tbody>
+            </table>
+                </template>
+
+
+                <h5 class="MT-5">Table foot</h5>
+                <div class="Example-content">
+
+                    <table class="Table">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td>Footer</td>
+                            <td>Footer</td>
+                            <td>Footer</td>
+                            <td>Footer</td>
+                        </tr>
+                        </tfoot>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+            <table class="Table">
+                <thead></thead>
+                <tbody></tbody>
+                <tfoot></tfoot>
+            </table>
+                </template>
+
+
+                <h5 class="MT-5">Captions</h5>
+                <p>
+                    A <code>&lt;caption&gt;</code> functions like a heading for a table. It helps users with
+                    screen readers to find a table and understand what it’s about and decide if they want to
+                    read it.
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table Table-sm">
+                        <caption>
+                            List of users
+                        </caption>
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+            <table class="Table Table-sm">
+                <caption>
+                    List of users
+                </caption>
+                <thead></thead>
+                <tbody></tbody>
+            </table>
+                </template>
+
+                <p>
+                    You can also put the <code>&lt;caption&gt;</code> on the top of the table with <code>.Caption-top</code>.
+                </p>
+                <div class="Example-content">
+
+                    <table class="Table Caption-top">
+                        <caption>
+                            List of users
+                        </caption>
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <template class="language-markup">
+                    <table class="Table Caption-top">
+                        <caption>
+                            List of users
+                        </caption>
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">First</th>
+                            <th scope="col">Last</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>&#64;mdo</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>&#64;fat</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td colspan="2">Larry the Bird</td>
+                            <td>&#64;twitter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </template>
+
+
+                <h5 class="MT-5">Responsive tables</h5>
+                <p>
+                    Responsive tables allow tables to be scrolled horizontally with ease. Make any table
+                    responsive across all viewports by wrapping a <code>.table</code> with
+                    <code>.Table-responsive</code>. Or, pick a maximum breakpoint with which to have a responsive
+                    table up to by using <code x-text="'.Table-responsive{-sm|-md|-lg|-xl|-xxl}'"></code>.
+                </p>
+
+                <h5 class="MT-5">Always responsive</h5>
+                <p>
+                    Across every breakpoint, use <code>.Table-responsive</code> for horizontally scrolling
+                    tables.
+                </p>
+                <div class="Example-content">
+
+                    <div class="Table-responsive">
+                        <table class="Table">
+                            <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Heading</th>
+                                <th scope="col">Heading</th>
+                                <th scope="col">Heading</th>
+                                <th scope="col">Heading</th>
+                                <th scope="col">Heading</th>
+                                <th scope="col">Heading</th>
+                                <th scope="col">Heading</th>
+                                <th scope="col">Heading</th>
+                                <th scope="col">Heading</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <th scope="row">1</th>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">2</th>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">3</th>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+            <div class="Table-responsive">
+                <table class="Table"></table>
+            </div>
+                </template>
+
+
+                <h5 class="MT-5">Breakpoint specific</h5>
+                <p>
+                    Use <code x-text="'.Table-responsive{-sm|-md|-lg|-xl|-xxl}'"></code> as needed to create responsive
+                    tables up to a particular breakpoint. From that breakpoint and up, the table will behave
+                    normally and not scroll horizontally.
+                </p>
+                <p>
+                    <strong>
+                        These tables may appear broken until their responsive styles apply at specific viewport widths.
+                    </strong>
+                </p>
+                <div class="Example-content">
+
+                    <div class="Border P-4 Text-center MB-4 Rounded">
+                        <div class="Table-responsive">
+                            <table class="Table">
+                                <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p>Table-responsive-sm</p>
+                    <div class="Border P-4 Text-center MB-4 Rounded">
+                        <div class="Table-responsive-sm">
+                            <table class="Table">
+                                <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p>Table-responsive-md</p>
+                    <div class="Border P-4 Text-center MB-4 Rounded">
+                        <div class="Table-responsive-md">
+                            <table class="Table">
+                                <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p>Table-responsive-lg</p>
+                    <div class="Border P-4 Text-center MB-4 Rounded">
+                        <div class="Table-responsive-lg">
+                            <table class="Table">
+                                <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p>Table-responsive-xl</p>
+                    <div class="Border P-4 Text-center MB-4 Rounded">
+                        <div class="Table-responsive-xl">
+                            <table class="Table">
+                                <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p>Table-responsive-xxl</p>
+                    <div class="Border P-4 Text-center MB-4 Rounded">
+                        <div class="Table-responsive-xxl">
+                            <table class="Table">
+                                <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                    <th scope="col">Heading</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+            <div class="Table-responsive">
+                <table class="Table"></table>
+            </div>
+
+            <div class="Table-responsive-sm">
+                <table class="Table"></table>
+            </div>
+
+            <div class="Table-responsive-md">
+                <table class="Table"></table>
+            </div>
+
+            <div class="Table-responsive-lg">
+                <table class="Table"></table>
+            </div>
+
+            <div class="Table-responsive-xl">
+                <table class="Table"></table>
+            </div>
+
+            <div class="Table-responsive-xxl">
+                <table class="Table"></table>
+            </div>
+                </template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <template class="language-scss">
+            $Table-font-family               : $Font-family-base !default;
+
+            $Table-accent-bg                 : transparent !default;
+            $Table-bg                        : transparent !default;
+            $Table-color                     : $Adaptive-fg-surface;
+
+            $Table-border-width              : $Border-width !default;
+            $Table-border-factor             : .1 !default;
+            $Table-border-color              : $Adaptive-border-color; //,rgba($Black, .01);
+
+            $Table-striped-color              : $Table-color !default;
+            $Table-striped-bg-factor          : .05 !default;
+            $Table-striped-bg                 : rgba($Black, $Table-striped-bg-factor) !default;
+            $Table-active-color               : $Table-color !default;
+            $Table-active-bg-factor           : .1 !default;
+            $Table-active-bg                  : rgba($Black, $Table-active-bg-factor) !default;
+            $Table-hover-color                : $Table-color !default;
+            $Table-hover-bg-factor            : .075 !default;
+            $Table-hover-bg                   : rgba($Black, $Table-hover-bg-factor) !default;
+
+            $Table-striped-order              : odd !default;
+            $Table-striped-columns-order      : even !default;
+
+            $Card-margin-bottom               : $Spacer;
+
+            $Table-cell-padding-y             : .75rem !default;
+            $Table-cell-padding-x             : 1.0rem !default;
+            $Table-cell-padding-y-sm          : .375rem !default;
+            $Table-cell-padding-x-sm          : 1.00rem !default;
+            $Table-cell-vertical-align        : top !default;
+
+            $Table-bg-scale                   : -80% !default;
+            $Table-variants: (
+                            "primary"   : Shift-color($Primary, $Table-bg-scale),
+                            "secondary" : Shift-color($Secondary, $Table-bg-scale),
+                            "success"   : Shift-color($Success, $Table-bg-scale),
+                            "info"      : Shift-color($Info, $Table-bg-scale),
+                            "warning"   : Shift-color($Warning, $Table-bg-scale),
+                            "danger"    : Shift-color($Danger, $Table-bg-scale),
+                            "light"     : $Light,
+                            "dark"      : $Dark,
+            ) !default;
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
