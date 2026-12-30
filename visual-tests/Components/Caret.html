@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caret</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Caret</h4>
+                <p></p>
+
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="Tooltips.html">Ls Tooltips</a>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/NgTooltip/Overview">Ng Tooltips</a>
+                </p>
+
+                <h5 class="MT-5">Basic examples</h5>
+                <p>
+                    Directions <code>.Caret-top, .Caret-bottom, .Caret-end, .Caret-start</code>.
+                </p>
+                <div class="Example-content" id="ex_caret_1">
+
+                    <div class="Row">
+                        <!--Card-->
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top">top</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-end">end</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-bottom">bottom</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-start">start</div>
+                        </div>
+                        <!--div-->
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="P-2 Caret-top">top</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="P-2 Caret-end">end</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="P-2 Caret-bottom">bottom</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="P-2 Caret-start">start</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_caret_1.innerHTML"></template>
+
+
+                <h5 class="MT-5">Caret size</h5>
+
+                <div class="Example-content" id="ex_caret_2">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-4 MB-4">
+                            <div class="Card Card-body Caret-top Caret-0">Caret-0</div>
+                        </div>
+                        <div class="Col-12 Col-lg-4 MB-4">
+                            <div class="Card Card-body Caret-top Caret-1">Caret-1</div>
+                        </div>
+                        <div class="Col-12 Col-lg-4 MB-4">
+                            <div class="Card Card-body Caret-top Caret-2">Caret-2</div>
+                        </div>
+                        <div class="Col-12 Col-lg-4 MB-4">
+                            <div class="Card Card-body Caret-top Caret-3">Caret-3</div>
+                        </div>
+                        <div class="Col-12 Col-lg-4 MB-4">
+                            <div class="Card Card-body Caret-top Caret-4">Caret-4</div>
+                        </div>
+                        <div class="Col-12 Col-lg-4 MB-4">
+                            <div class="Card Card-body Caret-top Caret-5">Caret-5</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_caret_2.innerHTML"></template>
+
+
+                <h5 class="MT-5">Colors</h5>
+
+                <div class="Example-content" id="ex_caret_3">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Bg-light Caret-top Caret-light Fg-black">
+                                light
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Bg-dark Caret-top Caret-dark Fg-white">
+                                dark
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Bg-night Caret-top Caret-night Fg-white">
+                                night
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Bg-primary Caret-top Caret-primary Fg-white">
+                                primary
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Bg-secondary Caret-top Caret-secondary Fg-black">
+                                secondary
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Bg-success Caret-top Caret-success Fg-white">
+                                success
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Bg-info Caret-top Caret-info Fg-black">
+                                info
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Bg-warning Caret-top Caret-warning Fg-black">
+                                warning
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Bg-danger Caret-top Caret-danger Fg-white">
+                                danger
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-light">
+                                light
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-dark">
+                                dark
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-night">
+                                night
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-primary">
+                                primary
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-secondary">
+                                secondary
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-success">
+                                success
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-info">
+                                info
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-warning">
+                                warning
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-danger">
+                                danger
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_caret_3.innerHTML"></template>
+
+
+                <h5 class="MT-5">Accent Color</h5>
+                <div>
+                    <AccentPicker class="W-25"></AccentPicker>
+                </div>
+
+                <div class="Example-content" id="ex_caret_4">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-top Caret-accent">top</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-end Caret-accent">end</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-bottom Caret-accent">bottom</div>
+                        </div>
+                        <div class="Col-12 Col-lg-3 P-2">
+                            <div class="Card Card-body Caret-start Caret-accent">start</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_caret_4.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <template class="language-scss">
+            $Caret-border-width              : $Border-width !default;
+            $Caret-border-color              : $Border-color;
+
+            $Caret-init-size                 : 8px;
+
+            // :after is bg, :before is border
+            $Caret-accent                    : $Adaptive-bg-accent;
+            $Caret-pseudo-before-bg          : $Border-color;
+            $Caret-pseudo-after-fg           : $Adaptive-bg-surface;
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

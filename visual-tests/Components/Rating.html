@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rating</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Rating</h4>
+                <p>
+                    Rating provides insight into others opinions and experiences with a product.
+                    Use stars or other custom symbols (i.e. smiling faces) :p.
+                </p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Rating">Ng Rating</a>
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>By default it takes accent color of active theme's as background.</p>
+
+                <div class="Example-content" id="ex_rating_1">
+
+                    <div class="W-80 W-lg-50 MX-auto">
+                        <!-- Rating Square -->
+                        <div class="Rating-base MB-2">
+                            <div class="Square">
+                                    <span class="Centered Selected">1</span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Selected">2</span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Fraction">3</span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered">4</span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Rating-value">2.5</span>
+                            </div>
+                        </div>
+                        <!-- Rating Circle -->
+                        <div class="Rating-base MB-2">
+                            <div class="Circle">
+                                    <span class="Centered Selected">1</span>
+                            </div>
+                            <div class="Circle">
+                                    <span class="Centered Selected">2</span>
+                            </div>
+                            <div class="Circle">
+                                    <span class="Centered Fraction">3</span>
+                            </div>
+                            <div class="Circle">
+                                    <span class="Centered">4</span>
+                            </div>
+                            <div class="Circle">
+                                    <span class="Centered Rating-value">2.5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_rating_1.innerHTML"></template>
+
+                <p>Use <code>--ls-rating-active-bg</code> CSS variable to change bg color</p>
+
+                <div class="Example-content" id="ex_rating_2">
+
+                    <div class="W-80 W-lg-50 MX-auto">
+                        <div class="Rating-base MB-2" style="--ls-rating-active-bg: purple">
+                            <div class="Square">
+                                    <span class="Centered Selected"></span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Selected"></span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Fraction"></span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered"></span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Rating-value">2.5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_rating_2.innerHTML"></template>
+
+
+                <h5 class="MT-5">Custom icons</h5>
+                <p>
+                    You can use FA icons easily. Just put inside <code>.Centered</code> div.
+                </p>
+
+                <div class="Example-content" id="ex_rating_3">
+
+                    <div class="W-80 W-lg-50 MX-auto">
+                        <div class="Rating MB-2">
+                            <div class="Square">
+                                    <span class="Centered Selected">
+                                        <i class="fa-solid fa-star fa-spin"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Selected">
+                                        <i class="fa-solid fa-star fa-spin"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Selected">
+                                        <i class="fa-solid fa-star fa-spin"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered">
+                                        <i class="fa-solid fa-star fa-spin"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered">
+                                        <i class="fa-solid fa-star fa-spin"></i>
+                                    </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_rating_3.innerHTML"></template>
+
+                <h6>With Fraction</h6>
+                <p>
+                    For coloring <code>Fraction</code> correctly; you have to put the gradient svg as below. <br>
+                    And set <code>style="--ls-rating-gradient-id: 'url(#FaGradientId)'"</code> like this.
+
+                    <template class="language-markup">
+                <div class="Rating MB-2" style="--ls-rating-gradient-id: 'url(#FaGradientId)'">
+                    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+                        <linearGradient id="FaGradientId" x2="1" y2="1">
+                            <stop offset="0%"/>
+                            <stop offset="100%"/>
+                        </linearGradient>
+                    </svg>
+                        ...
+                </div>
+                    </template>
+                </p>
+
+                <div class="Example-content" id="ex_rating_4">
+
+                    <div class="W-80 W-lg-50 MX-auto">
+                        <div class="Rating MB-2" style="--ls-rating-gradient-id: url(#FaGradientTest1)">
+                            <!--For Fraction Color~-->
+                            <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+                                <linearGradient id="FaGradientTest1" x2="1" y2="1">
+                                    <stop offset="0%"/>
+                                    <stop offset="100%"/>
+                                </linearGradient>
+                            </svg>
+                            <!--~For Fraction Color-->
+                            <div class="Square">
+                                    <span class="Centered Selected">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Selected">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Fraction">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_rating_4.innerHTML"></template>
+
+                <h6>With Custom Color</h6>
+
+                <div class="Example-content" id="ex_rating_5">
+
+                    <div class="W-80 W-lg-50 MX-auto">
+                        <div class="Rating MB-2"
+                                 style="--ls-rating-active-bg: purple; --ls-rating-gradient-id: url(#FaGradientTest2)">
+                            <!--For Fraction Color~-->
+                            <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+                                <linearGradient id="FaGradientTest2" x2="1" y2="1">
+                                    <stop offset="0%"/>
+                                    <stop offset="100%"/>
+                                </linearGradient>
+                            </svg>
+                            <!--~For Fraction Color-->
+                            <div class="Square">
+                                    <span class="Centered Selected">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Selected">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered Fraction">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                            <div class="Square">
+                                    <span class="Centered">
+                                        <i class="fa-solid fa-star"></i>
+                                    </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_rating_5.innerHTML"></template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
