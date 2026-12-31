@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Utility API</h4>
+                <p>The utility API is a Sass-based tool to generate utility classes.</p>
+
+                <table class="Table Text-start">
+                    <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Properties -->
+                    <tr>
+                        <td><code>Properties</code></td>
+                        <td><strong>Required</strong></td>
+                        <td>Name of the property, this can be a string or an array of strings (e.g., horizontal paddings or margins).</td>
+                    </tr>
+                    <!-- Values -->
+                    <tr>
+                        <td><code>Values</code></td>
+                        <td><strong>Required</strong></td>
+                        <td>List of values, or a map if you don’t want the class name to be the same as the value. If <code>null</code> is
+                            used as map key, it isn’t compiled.
+                        </td>
+                    </tr>
+                    <!-- Class -->
+                    <tr>
+                        <td><code>Class</code></td>
+                        <td>Optional</td>
+                        <td>Variable for the class name if you don’t want it to be the same as the property. In case you don’t provide the
+                            <code>Class</code> key and <code>Properties</code> key is an array of strings, the class name will be the
+                            first
+                            element of the <code>Properties</code> array.
+                        </td>
+                    </tr>
+                    <!-- Pseudo -->
+                    <tr>
+                        <td><code>Pseudo</code></td>
+                        <td>Optional</td>
+                        <td>List of pseudo-class variants like <code>:hover</code> or <code>:focus</code> to generate for the utility. No
+                            default value.
+                        </td>
+                    </tr>
+                    <!-- Responsive -->
+                    <tr>
+                        <td><code>Responsive</code></td>
+                        <td>Optional</td>
+                        <td>Boolean indicating if responsive classes need to be generated. <code>false</code> by default.</td>
+                    </tr>
+                    <!-- Print -->
+                    <tr>
+                        <td><code>Print</code></td>
+                        <td>Optional</td>
+                        <td>Boolean indicating if print classes need to be generated. <code>false</code> by default.</td>
+                    </tr>
+                    <!--    <tr>-->
+                    <!--      <td><code>rfs</code></td>-->
+                    <!--      <td>Optional</td>-->
+                    <!--      <td>Boolean to enable fluid rescaling. Have a look at the <a href="/docs/5.0/getting-started/rfs/">RFS</a> page to find out how this works. <code>false</code> by default.</td>-->
+                    <!--    </tr>-->
+                    <!--    <tr>-->
+                    <!--      <td><code>rtl</code></td>-->
+                    <!--      <td>Optional</td>-->
+                    <!--      <td>Boolean indicating if utility should be kept in RTL. <code>true</code> by default.</td>-->
+                    <!--    </tr>-->
+                    </tbody>
+                </table>
+
+                <h5 class="MT-5">API explained</h5>
+                <p>
+                    All utility variables are added to the <code>$utilities</code> variable within our
+                    <code>Utils/_utilities.scss</code>
+                    stylesheet. Each group of utilities looks something like this:
+                </p>
+                <template class="language-scss">
+            $utilities: (
+                            "Opacity": (
+                                            Properties: opacity,
+                                            Values: (0: 0, 25: .25, 50: .5, 75: .75, 100: 1)
+                            ),
+            );
+                </template>
+                <p>Which outputs the following:</p>
+                <template class="language-scss">
+            .opacity-0 { opacity: 0; }
+            .opacity-25 { opacity: .25; }
+            .opacity-50 { opacity: .5; }
+            .opacity-75 { opacity: .75; }
+            .opacity-100 { opacity: 1; }
+                </template>
+
+                <h5 class="MT-5">Custom class prefix</h5>
+                <p>Use the <code>Class</code> option to change the class prefix used in the compiled CSS:</p>
+                <template class="language-scss">
+            $utilities: (
+                            "Opacity": (
+                                            Class: O, Properties: opacity,
+                                            Values: (0: 0, 25: .25, 50: .5, 75: .75, 100: 1)
+                            ),
+            );
+                </template>
+                <p>Output:</p>
+                <template class="language-scss">
+            .O-0 { opacity: 0; }
+            .O-25 { opacity: .25; }
+            .O-50 { opacity: .5; }
+            .O-75 { opacity: .75; }
+            .O-100 { opacity: 1; }
+                </template>
+
+                <h5 class="MT-5">Pseudo classes</h5>
+                <template class="language-scss">
+            $utilities: (
+                            "Bg-before-after": (
+                                            Class: Bg, Properties: background-color, Pseudo: before after, Important: true,
+                                            Values: (null: var(--#{$Prefix}bg-color))
+                            ),
+            );
+                </template>
+                <p>Output:</p>
+                <template class="language-scss">
+            .Bg-before:before {
+                background-color: var(--ls-bg-color) !important;
+            }
+
+            .Bg-after:after {
+                background-color: var(--ls-bg-color) !important;
+            }
+                </template>
+
+                <h5 class="MT-5">CSS variable</h5>
+                <template class="language-scss">
+            $utilities: (
+                            "Border-width": (
+                                            Class: Border, Properties: --#{$Prefix}border-width,
+                                            Values: (0: 0, 1: 1px, 2: 2px, 3: 3px, 4: 4px, 5: 5px)
+                            ),
+            );
+                </template>
+                <p>Output:</p>
+                <template class="language-scss">
+            .Border-0 { --ls-border-width: 0; }
+            .Border-1 { --ls-border-width: 1px; }
+            .Border-2 { --ls-border-width: 2px; }
+            .Border-3 { --ls-border-width: 3px; }
+            .Border-4 { --ls-border-width: 4px; }
+            .Border-5 { --ls-border-width: 5px; }
+                </template>
+
+                <h5 class="MT-5">Local CSS Variables</h5>
+                <template class="language-scss">
+            $utilities: (
+                            "border": (
+                                            Properties: border,
+                                            Local-CSS-Variables: ("border-opacity": 1),
+                                            Values: (
+                                                            null: var(--#{$Prefix}border-width) var(--#{$Prefix}border-style) var(--#{$Prefix}border-color),
+                                                            0: 0,
+                                            )
+                            ),
+            );
+                </template>
+                <p>Output:</p>
+                <template class="language-scss">
+            .border {
+                --ls-border-opacity: 1;
+                border: var(--ls-border-width) var(--ls-border-style) var(--ls-border-color);
+            }
+
+            .border-0 {
+                --ls-border-opacity: 1;
+                border: 0;
+            }
+                </template>
+
+                <h5 class="MT-5">Responsive utilities</h5>
+                <p>
+                    Add the <code>Responsive</code> boolean to generate responsive utilities (e.g., <code>.opacity-md-25</code>) across
+                    <a href="https://krsln.github.io/Lootstrap/Layout/Breakpoints/">all breakpoints</a>.
+                </p>
+                <template class="language-scss">
+            $utilities: (
+                            "Opacity": (
+                                            Properties: opacity, Responsive: true,
+                                            Values: (0: 0, 25: .25, 50: .5, 75: .75, 100: 1)
+                            ),
+            );
+                </template>
+                <p>Output:</p>
+                <template class="language-scss">
+            .opacity-0 { opacity: 0 !important; }
+            .opacity-25 { opacity: .25 !important; }
+            .opacity-50 { opacity: .5 !important; }
+            .opacity-75 { opacity: .75 !important; }
+            .opacity-100 { opacity: 1 !important; }
+
+            @media (min-width: 480px) {
+                .opacity-sm-0 { opacity: 0 !important; }
+                .opacity-sm-25 { opacity: .25 !important; }
+                .opacity-sm-50 { opacity: .5 !important; }
+                .opacity-sm-75 { opacity: .75 !important; }
+                .opacity-sm-100 { opacity: 1 !important; }
+            }
+
+            @media (min-width: 768px) {
+                .opacity-md-0 { opacity: 0 !important; }
+                .opacity-md-25 { opacity: .25 !important; }
+                .opacity-md-50 { opacity: .5 !important; }
+                .opacity-md-75 { opacity: .75 !important; }
+                .opacity-md-100 { opacity: 1 !important; }
+            }
+
+            @media (min-width: 1024px) {
+                .opacity-lg-0 { opacity: 0 !important; }
+                .opacity-lg-25 { opacity: .25 !important; }
+                .opacity-lg-50 { opacity: .5 !important; }
+                .opacity-lg-75 { opacity: .75 !important; }
+                .opacity-lg-100 { opacity: 1 !important; }
+            }
+
+            @media (min-width: 1280px) {
+                .opacity-xl-0 { opacity: 0 !important; }
+                .opacity-xl-25 { opacity: .25 !important; }
+                .opacity-xl-50 { opacity: .5 !important; }
+                .opacity-xl-75 { opacity: .75 !important; }
+                .opacity-xl-100 { opacity: 1 !important; }
+            }
+
+            @media (min-width: 1440px) {
+                .opacity-xxl-0 { opacity: 0 !important; }
+                .opacity-xxl-25 { opacity: .25 !important; }
+                .opacity-xxl-50 { opacity: .5 !important; }
+                .opacity-xxl-75 { opacity: .75 !important; }
+                .opacity-xxl-100 { opacity: 1 !important; }
+            }
+                </template>
+
+                <h5 class="MT-5">Changing utilities</h5>
+                <p>
+                    Override existing utilities by using the same key.
+                    For example, if you want additional responsive overflow utility classes, you can do this:
+                </p>
+                <template class="language-scss">
+            $utilities: (
+                            "Overflow": (
+                                            Properties: overflow, Responsive: true,
+                                            Values: visible hidden scroll auto
+                            ),
+            );
+                </template>
+
+                <h5 class="MT-5">Print utilities</h5>
+                <p>
+                    Enabling the <code>print</code> option will <strong>also</strong> generate utility classes for print, which are
+                    only applied within the <code>@media print / ... }</code> media query.
+                </p>
+                <template class="language-scss">
+            $utilities: (
+                            "Opacity": (
+                                            Properties: opacity, Print: true,
+                                            Values: (0: 0, 25: .25, 50: .5, 75: .75, 100: 1)
+                            ),
+            );
+                </template>
+                <p>Output:</p>
+                <template class="language-scss">
+            .opacity-0 { opacity: 0 !important; }
+            .opacity-25 { opacity: .25 !important; }
+            .opacity-50 { opacity: .5 !important; }
+            .opacity-75 { opacity: .75 !important; }
+            .opacity-100 { opacity: 1 !important; }
+
+            @media print {
+                .opacity-print-0 { opacity: 0 !important; }
+                .opacity-print-25 { opacity: .25 !important; }
+                .opacity-print-50 { opacity: .5 !important; }
+                .opacity-print-75 { opacity: .75 !important; }
+                .opacity-print-100 { opacity: 1 !important; }
+            }
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

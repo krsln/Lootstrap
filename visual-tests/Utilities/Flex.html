@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flex</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Flexbox</h4>
+                <p>
+                    Quickly manage the layout, alignment, and sizing of grid columns, navigation,
+                    components, and more with a full suite of responsive flexbox utilities.
+                    For more complex implementations, custom CSS may be necessary.
+                </p>
+
+                <h5 class="MT-5">Enable flex behaviors</h5>
+                <p>
+                    Apply <code>display</code> utilities to create a flexbox container and transform
+                    <strong>direct children elements</strong> into flex items. Flex containers and items
+                    can be further modified with additional flex properties.
+                </p>
+                <div class="Example-content" id="ex_flex_1">
+
+                    <div class="D-flex P-2 Bg-primary Bg-alpha-10">I'm a flexbox container!</div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_flex_1.innerHTML"></template>
+
+                <div class="Example-content" id="ex_flex_2">
+
+                    <div class="D-inline-flex P-2 Bg-primary Bg-alpha-10">I'm an inline flexbox container!</div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_flex_2.innerHTML"></template>
+
+                <p>
+                    Responsive variations also exist for <code>.D-flex</code> and <code>.D-inline-flex</code>.
+                </p>
+                <ul>
+                    <li><code>.D-flex</code></li>
+                    <li><code>.D-inline-flex</code></li>
+                    <li><code>.D-sm-flex</code></li>
+                    <li><code>.D-sm-inline-flex</code></li>
+                    <li><code>.D-md-flex</code></li>
+                    <li><code>.D-md-inline-flex</code></li>
+                    <li><code>.D-lg-flex</code></li>
+                    <li><code>.D-lg-inline-flex</code></li>
+                    <li><code>.D-xl-flex</code></li>
+                    <li><code>.D-xl-inline-flex</code></li>
+                    <li><code>.D-xxl-flex</code></li>
+                    <li><code>.D-xxl-inline-flex</code></li>
+                </ul>
+
+                <h5 class="MT-5">Direction</h5>
+                <p>
+                    Set the direction of flex items in a flex container with direction utilities. In most cases
+                    you can omit the horizontal class here as the browser default is
+                    <code>row</code>. However, you may encounter situations where you needed to explicitly set
+                    this value (like responsive layouts).
+                </p>
+                <p>
+                    Use <code>.Flex-row</code> to set a horizontal direction (the browser default), or
+                    <code>.Flex-row-reverse</code> to start the horizontal direction from the opposite side.
+                </p>
+                <div class="Example-content Fg-white">
+
+                    <div class="D-flex Flex-row MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item 1</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item 2</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item 3</div>
+                    </div>
+                    <div class="D-flex Flex-row-reverse">
+                        <div class="Bg-primary MS-1 P-2">Flex item 1</div>
+                        <div class="Bg-primary MS-1 P-2">Flex item 2</div>
+                        <div class="Bg-primary MS-1 P-2">Flex item 3</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex Flex-row MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item 1</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item 2</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item 3</div>
+                    </div>
+                    <div class="D-flex Flex-row-reverse">
+                        <div class="Bg-primary MS-1 P-2">Flex item 1</div>
+                        <div class="Bg-primary MS-1 P-2">Flex item 2</div>
+                        <div class="Bg-primary MS-1 P-2">Flex item 3</div>
+                    </div>
+                </template>
+
+                <p>
+                    Use <code>.Flex-column</code> to set a vertical direction, or
+                    <code>.Flex-column-reverse</code> to start the vertical direction from the opposite side.
+                </p>
+                <div class="Example-content Fg-white">
+
+                    <div class="D-flex Flex-column MB-3">
+                        <div class="Bg-primary MB-1 P-2">Flex item 1</div>
+                        <div class="Bg-primary MB-1 P-2">Flex item 2</div>
+                        <div class="Bg-primary MB-1 P-2">Flex item 3</div>
+                    </div>
+                    <div class="D-flex Flex-column-reverse">
+                        <div class="Bg-primary MB-1 P-2">Flex item 1</div>
+                        <div class="Bg-primary MB-1 P-2">Flex item 2</div>
+                        <div class="Bg-primary MB-1 P-2">Flex item 3</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex Flex-column MB-3">
+                        <div class="Bg-primary MB-1 P-2">Flex item 1</div>
+                        <div class="Bg-primary MB-1 P-2">Flex item 2</div>
+                        <div class="Bg-primary MB-1 P-2">Flex item 3</div>
+                    </div>
+                    <div class="D-flex Flex-column-reverse">
+                        <div class="Bg-primary MB-1 P-2">Flex item 1</div>
+                        <div class="Bg-primary MB-1 P-2">Flex item 2</div>
+                        <div class="Bg-primary MB-1 P-2">Flex item 3</div>
+                    </div>
+                </template>
+
+                <p>Responsive variations also exist for <code>flex-direction</code>.</p>
+                <ul>
+                    <li><code>.Flex-row</code></li>
+                    <li><code>.Flex-row-reverse</code></li>
+                    <li><code>.Flex-column</code></li>
+                    <li><code>.Flex-column-reverse</code></li>
+                    <li><code>.Flex-sm-row</code></li>
+                    <li><code>.Flex-sm-row-reverse</code></li>
+                    <li><code>.Flex-sm-column</code></li>
+                    <li><code>.Flex-sm-column-reverse</code></li>
+                    <li><code>.Flex-md-row</code></li>
+                    <li><code>.Flex-md-row-reverse</code></li>
+                    <li><code>.Flex-md-column</code></li>
+                    <li><code>.Flex-md-column-reverse</code></li>
+                    <li><code>.Flex-lg-row</code></li>
+                    <li><code>.Flex-lg-row-reverse</code></li>
+                    <li><code>.Flex-lg-column</code></li>
+                    <li><code>.Flex-lg-column-reverse</code></li>
+                    <li><code>.Flex-xl-row</code></li>
+                    <li><code>.Flex-xl-row-reverse</code></li>
+                    <li><code>.Flex-xl-column</code></li>
+                    <li><code>.Flex-xl-column-reverse</code></li>
+                    <li><code>.Flex-xxl-row</code></li>
+                    <li><code>.Flex-xxl-row-reverse</code></li>
+                    <li><code>.Flex-xxl-column</code></li>
+                    <li><code>.Flex-xxl-column-reverse</code></li>
+                </ul>
+
+                <h5 class="MT-5">Justify content</h5>
+                <div class="Example-content Fg-white">
+
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-start MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-end MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-center MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-between MB-3">
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-around MB-3">
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-evenly">
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+            <div class="D-flex Justify-content-start">...</div>
+            <div class="D-flex Justify-content-end">...</div>
+            <div class="D-flex Justify-content-center">...</div>
+            <div class="D-flex Justify-content-between">...</div>
+            <div class="D-flex Justify-content-around">...</div>
+            <div class="D-flex Justify-content-evenly">...</div>
+                </template>
+                <p>Detailed:</p>
+                <template class="language-markup">
+                 <div class="Bg-light Bg-alpha-50 D-flex Justify-content-start MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-end MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-center MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-between MB-3">
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-around MB-3">
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                    </div>
+                    <div class="Bg-light Bg-alpha-50 D-flex Justify-content-evenly">
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                        <div class="Bg-primary P-2">Flex item</div>
+                    </div>
+                            </template>
+
+                <p>Responsive variations also exist for <code>justify-content</code>.</p>
+                <ul>
+                    <li><code>.Justify-content-start</code></li>
+                    <li><code>.Justify-content-end</code></li>
+                    <li><code>.Justify-content-center</code></li>
+                    <li><code>.Justify-content-between</code></li>
+                    <li><code>.Justify-content-around</code></li>
+                    <li><code>.Justify-content-evenly</code></li>
+                    <li><code>.Justify-content-sm-start</code></li>
+                    <li><code>.Justify-content-sm-end</code></li>
+                    <li><code>.Justify-content-sm-center</code></li>
+                    <li><code>.Justify-content-sm-between</code></li>
+                    <li><code>.Justify-content-sm-around</code></li>
+                    <li><code>.Justify-content-sm-evenly</code></li>
+                    <li><code>.Justify-content-md-start</code></li>
+                    <li><code>.Justify-content-md-end</code></li>
+                    <li><code>.Justify-content-md-center</code></li>
+                    <li><code>.Justify-content-md-between</code></li>
+                    <li><code>.Justify-content-md-around</code></li>
+                    <li><code>.Justify-content-md-evenly</code></li>
+                    <li><code>.Justify-content-lg-start</code></li>
+                    <li><code>.Justify-content-lg-end</code></li>
+                    <li><code>.Justify-content-lg-center</code></li>
+                    <li><code>.Justify-content-lg-between</code></li>
+                    <li><code>.Justify-content-lg-around</code></li>
+                    <li><code>.Justify-content-lg-evenly</code></li>
+                    <li><code>.Justify-content-xl-start</code></li>
+                    <li><code>.Justify-content-xl-end</code></li>
+                    <li><code>.Justify-content-xl-center</code></li>
+                    <li><code>.Justify-content-xl-between</code></li>
+                    <li><code>.Justify-content-xl-around</code></li>
+                    <li><code>.Justify-content-xl-evenly</code></li>
+                    <li><code>.Justify-content-xxl-start</code></li>
+                    <li><code>.Justify-content-xxl-end</code></li>
+                    <li><code>.Justify-content-xxl-center</code></li>
+                    <li><code>.Justify-content-xxl-between</code></li>
+                    <li><code>.Justify-content-xxl-around</code></li>
+                    <li><code>.Justify-content-xxl-evenly</code></li>
+                </ul>
+
+                <h5 class="MT-5">Align items</h5>
+                <p>
+                    Use <code>align-items</code> utilities on flexbox containers to change the alignment of flex
+                    items on the cross axis (the y-axis to start, x-axis if <code>flex-direction: column</code>).
+                    Choose from <code>start</code>, <code>end</code>, <code>center</code>, <code>baseline</code>,
+                    or <code>stretch</code> (browser default).
+                </p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-start MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-end MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-center MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-baseline MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-stretch MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+            <div class="D-flex Align-items-start">...</div>
+            <div class="D-flex Align-items-end">...</div>
+            <div class="D-flex Align-items-center">...</div>
+            <div class="D-flex Align-items-baseline">...</div>
+            <div class="D-flex Align-items-stretch">...</div>
+                </template>
+                <p>Detailed:</p>
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-start MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-end MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-center MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-baseline MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-stretch MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Responsive variations also exist for <code>align-items</code>.</p>
+                <ul>
+                    <li><code>.Align-items-start</code></li>
+                    <li><code>.Align-items-end</code></li>
+                    <li><code>.Align-items-center</code></li>
+                    <li><code>.Align-items-baseline</code></li>
+                    <li><code>.Align-items-stretch</code></li>
+                    <li><code>.Align-items-sm-start</code></li>
+                    <li><code>.Align-items-sm-end</code></li>
+                    <li><code>.Align-items-sm-center</code></li>
+                    <li><code>.Align-items-sm-baseline</code></li>
+                    <li><code>.Align-items-sm-stretch</code></li>
+                    <li><code>.Align-items-md-start</code></li>
+                    <li><code>.Align-items-md-end</code></li>
+                    <li><code>.Align-items-md-center</code></li>
+                    <li><code>.Align-items-md-baseline</code></li>
+                    <li><code>.Align-items-md-stretch</code></li>
+                    <li><code>.Align-items-lg-start</code></li>
+                    <li><code>.Align-items-lg-end</code></li>
+                    <li><code>.Align-items-lg-center</code></li>
+                    <li><code>.Align-items-lg-baseline</code></li>
+                    <li><code>.Align-items-lg-stretch</code></li>
+                    <li><code>.Align-items-xl-start</code></li>
+                    <li><code>.Align-items-xl-end</code></li>
+                    <li><code>.Align-items-xl-center</code></li>
+                    <li><code>.Align-items-xl-baseline</code></li>
+                    <li><code>.Align-items-xl-stretch</code></li>
+                    <li><code>.Align-items-xxl-start</code></li>
+                    <li><code>.Align-items-xxl-end</code></li>
+                    <li><code>.Align-items-xxl-center</code></li>
+                    <li><code>.Align-items-xxl-baseline</code></li>
+                    <li><code>.Align-items-xxl-stretch</code></li>
+                </ul>
+
+                <h5 class="MT-5">Align self</h5>
+                <p>Wrap text with a <code>.Text-wrap</code> class.</p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2 Align-self-start">Aligned flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2 Align-self-end">Aligned flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2 Align-self-center">Aligned flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2 Align-self-baseline">Aligned flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+                    <div class="Border Bg-light Bg-alpha-50 D-flex  MB-3" style="height: 100px">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2 Align-self-stretch">Aligned flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+            <div class="Align-self-start">Aligned flex item</div>
+            <div class="Align-self-end">Aligned flex item</div>
+            <div class="Align-self-center">Aligned flex item</div>
+            <div class="Align-self-baseline">Aligned flex item</div>
+            <div class="Align-self-stretch">Aligned flex item</div>
+                            </template>
+                <p>Detailed:</p>
+                <template class="language-markup">
+                        <div class="Border Bg-light Bg-alpha-50 D-flex MB-3" style="height: 100px">
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                            <div class="Bg-primary ME-1 P-2 Align-self-start">Aligned flex item</div>
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        </div>
+                        <div class="Border Bg-light Bg-alpha-50 D-flex MB-3" style="height: 100px">
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                            <div class="Bg-primary ME-1 P-2 Align-self-end">Aligned flex item</div>
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        </div>
+                        <div class="Border Bg-light Bg-alpha-50 D-flex MB-3" style="height: 100px">
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                            <div class="Bg-primary ME-1 P-2 Align-self-center">Aligned flex item</div>
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        </div>
+                        <div class="Border Bg-light Bg-alpha-50 D-flex MB-3" style="height: 100px">
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                            <div class="Bg-primary ME-1 P-2 Align-self-baseline">Aligned flex item</div>
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        </div>
+                        <div class="Border Bg-light Bg-alpha-50 D-flex  MB-3" style="height: 100px">
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                            <div class="Bg-primary ME-1 P-2 Align-self-stretch">Aligned flex item</div>
+                            <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        </div>
+                </template>
+
+
+                <p>Responsive variations also exist for <code>align-self</code>.</p>
+                <ul>
+                    <li><code>.Align-self-start</code></li>
+                    <li><code>.Align-self-end</code></li>
+                    <li><code>.Align-self-center</code></li>
+                    <li><code>.Align-self-baseline</code></li>
+                    <li><code>.Align-self-stretch</code></li>
+                    <li><code>.Align-self-sm-start</code></li>
+                    <li><code>.Align-self-sm-end</code></li>
+                    <li><code>.Align-self-sm-center</code></li>
+                    <li><code>.Align-self-sm-baseline</code></li>
+                    <li><code>.Align-self-sm-stretch</code></li>
+                    <li><code>.Align-self-md-start</code></li>
+                    <li><code>.Align-self-md-end</code></li>
+                    <li><code>.Align-self-md-center</code></li>
+                    <li><code>.Align-self-md-baseline</code></li>
+                    <li><code>.Align-self-md-stretch</code></li>
+                    <li><code>.Align-self-lg-start</code></li>
+                    <li><code>.Align-self-lg-end</code></li>
+                    <li><code>.Align-self-lg-center</code></li>
+                    <li><code>.Align-self-lg-baseline</code></li>
+                    <li><code>.Align-self-lg-stretch</code></li>
+                    <li><code>.Align-self-xl-start</code></li>
+                    <li><code>.Align-self-xl-end</code></li>
+                    <li><code>.Align-self-xl-center</code></li>
+                    <li><code>.Align-self-xl-baseline</code></li>
+                    <li><code>.Align-self-xl-stretch</code></li>
+                    <li><code>.Align-self-xxl-start</code></li>
+                    <li><code>.Align-self-xxl-end</code></li>
+                    <li><code>.Align-self-xxl-center</code></li>
+                    <li><code>.Align-self-xxl-baseline</code></li>
+                    <li><code>.Align-self-xxl-stretch</code></li>
+                </ul>
+
+                <h5 class="MT-5">Fill</h5>
+                <p>
+                    Use the <code>.Flex-fill</code> class on a series of sibling elements to force them into
+                    widths equal to their content (or equal widths if their content does not surpass their
+                    border-boxes) while taking up all available horizontal space.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <div class="D-flex">
+                        <div class="Border P-2 Flex-fill">Flex item with a lot of content</div>
+                        <div class="Border P-2 Flex-fill">Flex item</div>
+                        <div class="Border P-2 Flex-fill">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex">
+                        <div class="Border P-2 Flex-fill">Flex item with a lot of content</div>
+                        <div class="Border P-2 Flex-fill">Flex item</div>
+                        <div class="Border P-2 Flex-fill">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Responsive variations also exist for <code>Flex-fill</code>.</p>
+                <ul>
+                    <li><code>.Flex-fill</code></li>
+                    <li><code>.Flex-sm-fill</code></li>
+                    <li><code>.Flex-md-fill</code></li>
+                    <li><code>.Flex-lg-fill</code></li>
+                    <li><code>.Flex-xl-fill</code></li>
+                    <li><code>.Flex-xxl-fill</code></li>
+                </ul>
+
+                <h5 class="MT-5">Grow and shrink</h5>
+                <p>
+                    Use <code>.Flex-grow-*</code> utilities to toggle a flex item’s ability to grow to fill
+                    available space. In the example below, the <code>.Flex-grow-1</code> elements uses all
+                    available space it can, while allowing the remaining two flex items their necessary space.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <div class="D-flex">
+                        <div class="Border P-2 Flex-grow-1">Flex item</div>
+                        <div class="Border P-2">Flex item</div>
+                        <div class="Border P-2">Third flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex">
+                        <div class="Border P-2 Flex-grow-1">Flex item</div>
+                        <div class="Border P-2">Flex item</div>
+                        <div class="Border P-2">Third flex item</div>
+                    </div>
+                </template>
+
+                <p>
+                    Use <code>.Flex-shrink-*</code> utilities to toggle a flex item’s ability to shrink if
+                    necessary. In the example below, the second flex item with <code>.Flex-shrink-1</code> is
+                    forced to wrap its contents to a new line, “shrinking” to allow more space for the previous
+                    flex item with <code>.W-100</code>.
+                </p>
+                <div class="Example-content Text-center">
+
+                    <div class="D-flex">
+                        <div class="Border P-2 W-100">Flex item</div>
+                        <div class="Border P-2 Flex-shrink-1">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex">
+                        <div class="Border P-2 W-100">Flex item</div>
+                        <div class="Border P-2 Flex-shrink-1">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Responsive variations also exist for <code>Flex-grow</code> and <code>Flex-shrink</code>.</p>
+                <ul>
+                    <li><code>.Flex-{grow|shrink}-0</code></li>
+                    <li><code>.Flex-{grow|shrink}-1</code></li>
+                    <li><code>.Flex-sm-{grow|shrink}-0</code></li>
+                    <li><code>.Flex-sm-{grow|shrink}-1</code></li>
+                    <li><code>.Flex-md-{grow|shrink}-0</code></li>
+                    <li><code>.Flex-md-{grow|shrink}-1</code></li>
+                    <li><code>.Flex-lg-{grow|shrink}-0</code></li>
+                    <li><code>.Flex-lg-{grow|shrink}-1</code></li>
+                    <li><code>.Flex-xl-{grow|shrink}-0</code></li>
+                    <li><code>.Flex-xl-{grow|shrink}-1</code></li>
+                    <li><code>.Flex-xxl-{grow|shrink}-0</code></li>
+                    <li><code>.Flex-xxl-{grow|shrink}-1</code></li>
+                </ul>
+
+                <h5 class="MT-5">Auto margins</h5>
+                <p>
+                    Flexbox can do some pretty awesome things when you mix flex alignments with auto margins.
+                    Shown below are three examples of controlling flex items via auto margins: default (no auto
+                    margin), pushing two items to the right (<code>.ME-auto</code>), and pushing two items to the
+                    left (<code>.MS-auto</code>).
+                </p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3">
+                        <div class="Bg-primary ME-1 P-2 ME-auto">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2 MS-auto">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3">
+                        <div class="Bg-primary ME-1 P-2 ME-auto">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex MB-3">
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2 MS-auto">Flex item</div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">With align-items</h5>
+                <p>
+                    Vertically move one flex item to the top or bottom of a container by mixing
+                    <code>Align-items</code>, <code>flex-direction: column</code>, and
+                    <code>margin-top: auto</code> or <code>margin-bottom: auto</code>.
+                </p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-start Flex-column MB-3" style="height: 200px;">
+                        <div class="Bg-primary ME-1 P-2 MB-auto">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-end Flex-column MB-3" style="height: 200px;">
+                        <div class="Bg-primary MT-1 P-2">Flex item</div>
+                        <div class="Bg-primary MT-1 P-2">Flex item</div>
+                        <div class="Bg-primary MT-1 P-2 MT-auto">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-start Flex-column MB-3" style="height: 200px;">
+                        <div class="Bg-primary ME-1 P-2 MB-auto">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                        <div class="Bg-primary ME-1 P-2">Flex item</div>
+                    </div>
+
+                    <div class="Border Bg-light Bg-alpha-50 D-flex Align-items-end Flex-column MB-3" style="height: 200px;">
+                        <div class="Bg-primary MT-1 P-2">Flex item</div>
+                        <div class="Bg-primary MT-1 P-2">Flex item</div>
+                        <div class="Bg-primary MT-1 P-2 MT-auto">Flex item</div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Wrap</h5>
+                <p>
+                    Change how flex items wrap in a flex container. Choose from no wrapping at all (the browser
+                    default) with <code>.Flex-nowrap</code>, wrapping with <code>.Flex-wrap</code>, or reverse
+                    wrapping with <code>.Flex-wrap-reverse</code>.
+                </p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-primary P-3 D-flex Flex-nowrap" style="width: 8rem">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Border Bg-primary P-3 D-flex Flex-nowrap" style="width: 8rem">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <!--Flex-wrap-->
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Flex-wrap">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Flex-wrap">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <!--Flex-wrap-reverse-->
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Flex-wrap-reverse">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Flex-wrap-reverse">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Responsive variations also exist for <code>Flex-wrap</code>.</p>
+                <ul>
+                    <li><code>.Flex-nowrap</code></li>
+                    <li><code>.Flex-wrap</code></li>
+                    <li><code>.Flex-wrap-reverse</code></li>
+                    <li><code>.Flex-sm-nowrap</code></li>
+                    <li><code>.Flex-sm-wrap</code></li>
+                    <li><code>.Flex-sm-wrap-reverse</code></li>
+                    <li><code>.Flex-md-nowrap</code></li>
+                    <li><code>.Flex-md-wrap</code></li>
+                    <li><code>.Flex-md-wrap-reverse</code></li>
+                    <li><code>.Flex-lg-nowrap</code></li>
+                    <li><code>.Flex-lg-wrap</code></li>
+                    <li><code>.Flex-lg-wrap-reverse</code></li>
+                    <li><code>.Flex-xl-nowrap</code></li>
+                    <li><code>.Flex-xl-wrap</code></li>
+                    <li><code>.Flex-xl-wrap-reverse</code></li>
+                    <li><code>.Flex-xxl-nowrap</code></li>
+                    <li><code>.Flex-xxl-wrap</code></li>
+                    <li><code>.Flex-xxl-wrap-reverse</code></li>
+                </ul>
+
+                <h5 class="MT-5">Order</h5>
+                <p>
+                    Change the <em>visual</em> order of specific flex items with a handful of
+                    <code>Order</code> utilities. We only provide options for making an item first or last, as
+                    well as a reset to use the DOM order. As <code>Order</code> takes any integer value from 0 to
+                    5, add custom CSS for any additional values needed.
+                </p>
+                <div class="Example-content Fg-white">
+
+                    <div class="D-flex Flex-nowrap">
+                        <div class="Order-3 Bg-primary ME-1 P-2">First flex item</div>
+                        <div class="Order-2 Bg-primary ME-1 P-2">Second flex item</div>
+                        <div class="Order-1 Bg-primary ME-1 P-2">Third flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex Flex-nowrap">
+                        <div class="Order-3 Bg-primary ME-1 P-2">First flex item</div>
+                        <div class="Order-2 Bg-primary ME-1 P-2">Second flex item</div>
+                        <div class="Order-1 Bg-primary ME-1 P-2">Third flex item</div>
+                    </div>
+                </template>
+
+                <p>Responsive variations also exist for <code>Order</code>.</p>
+                <ul>
+                    <li><code>.Order-0</code></li>
+                    <li><code>.Order-1</code></li>
+                    <li><code>.Order-2</code></li>
+                    <li><code>.Order-3</code></li>
+                    <li><code>.Order-4</code></li>
+                    <li><code>.Order-5</code></li>
+                    <li><code>.Order-sm-0</code></li>
+                    <li><code>.Order-sm-1</code></li>
+                    <li><code>.Order-sm-2</code></li>
+                    <li><code>.Order-sm-3</code></li>
+                    <li><code>.Order-sm-4</code></li>
+                    <li><code>.Order-sm-5</code></li>
+                    <li><code>.Order-md-0</code></li>
+                    <li><code>.Order-md-1</code></li>
+                    <li><code>.Order-md-2</code></li>
+                    <li><code>.Order-md-3</code></li>
+                    <li><code>.Order-md-4</code></li>
+                    <li><code>.Order-md-5</code></li>
+                    <li><code>.Order-lg-0</code></li>
+                    <li><code>.Order-lg-1</code></li>
+                    <li><code>.Order-lg-2</code></li>
+                    <li><code>.Order-lg-3</code></li>
+                    <li><code>.Order-lg-4</code></li>
+                    <li><code>.Order-lg-5</code></li>
+                    <li><code>.Order-xl-0</code></li>
+                    <li><code>.Order-xl-1</code></li>
+                    <li><code>.Order-xl-2</code></li>
+                    <li><code>.Order-xl-3</code></li>
+                    <li><code>.Order-xl-4</code></li>
+                    <li><code>.Order-xl-5</code></li>
+                    <li><code>.Order-xxl-0</code></li>
+                    <li><code>.Order-xxl-1</code></li>
+                    <li><code>.Order-xxl-2</code></li>
+                    <li><code>.Order-xxl-3</code></li>
+                    <li><code>.Order-xxl-4</code></li>
+                    <li><code>.Order-xxl-5</code></li>
+                </ul>
+                <p>
+                    Additionally there are also responsive <code>.Order-first</code> and
+                    <code>.Order-last</code> classes that change the <code>Order</code> of an element by applying
+                    <code>order: -1</code> and <code>order: 6</code>, respectively.
+                </p>
+                <ul>
+                    <li><code>.Order-first</code></li>
+                    <li><code>.Order-last</code></li>
+                    <li><code>.Order-sm-first</code></li>
+                    <li><code>.Order-sm-last</code></li>
+                    <li><code>.Order-md-first</code></li>
+                    <li><code>.Order-md-last</code></li>
+                    <li><code>.Order-lg-first</code></li>
+                    <li><code>.Order-lg-last</code></li>
+                    <li><code>.Order-xl-first</code></li>
+                    <li><code>.Order-xl-last</code></li>
+                    <li><code>.Order-xxl-first</code></li>
+                    <li><code>.Order-xxl-last</code></li>
+                </ul>
+
+                <h5 class="MT-5">Align content</h5>
+                <p>
+                    Use <code>Align-content</code> utilities on flexbox containers to align flex items
+                    <em>together</em> on the cross axis. Choose from <code>start</code> (browser default),
+                    <code>end</code>, <code>center</code>, <code>between</code>, <code>around</code>, or
+                    <code>stretch</code>. To demonstrate these utilities, we’ve enforced
+                    <code>flex-wrap: wrap</code> and increased the number of flex items.
+                </p>
+                <p><strong>Heads up!</strong> This property has no effect on single rows of flex items.</p>
+                <p>Align-content-start</p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-start Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex Align-content-start Flex-wrap">
+                        ...
+                    </div>
+                </template>
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-start Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Align-content-end</p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-end Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex Align-content-end Flex-wrap">
+                        ...
+                    </div>
+                </template>
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-end Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Align-content-center</p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-center Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex Align-content-center Flex-wrap">
+                        ...
+                    </div>
+                </template>
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-center Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Align-content-between</p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-between Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex Align-content-between Flex-wrap">
+                        ...
+                    </div>
+                </template>
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-between Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Align-content-around</p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-around Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex Align-content-around Flex-wrap">
+                        ...
+                    </div>
+                </template>
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-around Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Align-content-stretch</p>
+                <div class="Example-content Fg-white">
+
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-stretch Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="D-flex Align-content-stretch Flex-wrap">
+                        ...
+                    </div>
+                </template>
+                <template class="language-markup">
+                    <div class="Border Bg-light Bg-alpha-50 P-3 D-flex Align-content-stretch Flex-wrap" style="height: 200px">
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                        <div class="Border Bg-primary P-2">Flex item</div>
+                    </div>
+                </template>
+
+                <p>Responsive variations also exist for <code>Align-content</code>.</p>
+                <ul>
+                    <li><code>.Align-content-start</code></li>
+                    <li><code>.Align-content-end</code></li>
+                    <li><code>.Align-content-center</code></li>
+                    <li><code>.Align-content-around</code></li>
+                    <li><code>.Align-content-stretch</code></li>
+                    <li><code>.Align-content-sm-start</code></li>
+                    <li><code>.Align-content-sm-end</code></li>
+                    <li><code>.Align-content-sm-center</code></li>
+                    <li><code>.Align-content-sm-around</code></li>
+                    <li><code>.Align-content-sm-stretch</code></li>
+                    <li><code>.Align-content-md-start</code></li>
+                    <li><code>.Align-content-md-end</code></li>
+                    <li><code>.Align-content-md-center</code></li>
+                    <li><code>.Align-content-md-around</code></li>
+                    <li><code>.Align-content-md-stretch</code></li>
+                    <li><code>.Align-content-lg-start</code></li>
+                    <li><code>.Align-content-lg-end</code></li>
+                    <li><code>.Align-content-lg-center</code></li>
+                    <li><code>.Align-content-lg-around</code></li>
+                    <li><code>.Align-content-lg-stretch</code></li>
+                    <li><code>.Align-content-xl-start</code></li>
+                    <li><code>.Align-content-xl-end</code></li>
+                    <li><code>.Align-content-xl-center</code></li>
+                    <li><code>.Align-content-xl-around</code></li>
+                    <li><code>.Align-content-xl-stretch</code></li>
+                    <li><code>.Align-content-xxl-start</code></li>
+                    <li><code>.Align-content-xxl-end</code></li>
+                    <li><code>.Align-content-xxl-center</code></li>
+                    <li><code>.Align-content-xxl-around</code></li>
+                    <li><code>.Align-content-xxl-stretch</code></li>
+                </ul>
+
+                <h5 class="MT-5">Media object</h5>
+                <p>
+                    Looking to replicate the <a href="https://getbootstrap.com/docs/4.6/components/media-object/">media object
+                    component</a> from Bootstrap 4? Recreate it in no time with a few flex utilities that allow even more flexibility
+                    and customization than before.
+                </p>
+                <div class="Example-content" id="ex_flex_3">
+
+                    <div class="D-flex">
+                        <div class="Flex-shrink-0">
+                            <img src="https://source.unsplash.com/random/900x400" alt="Generic placeholder image"
+                                     style="width: 100px; height: 100px">
+                        </div>
+                        <div class="Flex-grow-1 MS-3">
+                            This is some content from a media component. You can replace this with any content and adjust it as needed.
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_flex_3.innerHTML"></template>
+
+                <p>And say you want to vertically center the content next to the image:</p>
+                <div class="Example-content" id="ex_flex_4">
+
+                    <div class="D-flex Align-items-center">
+                        <div class="Flex-shrink-0">
+                            <img src="https://source.unsplash.com/random/900x400" alt="Generic placeholder image"
+                                     style="width: 100px; height: 100px">
+                        </div>
+                        <div class="Flex-grow-1 MS-3">
+                            This is some content from a media component. You can replace this with any content and adjust it as needed.
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_flex_4.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Flexbox utilities are declared in our utilities API in <code>Utils/_utilities.scss</code>.</p>
+
+                <template class="language-scss">
+            $utilities: (
+                         "Flex": (
+                                            Class: Flex, Properties: flex, Important: true, Responsive: true,
+                                            Values: (fill: 1 1 auto)
+                            ),
+                            "Flex-direction": (
+                                            Class: Flex, Properties: flex-direction, Important: true, Responsive: true,
+                                            Values: row column row-reverse column-reverse
+                            ),
+                            "Flex-grow": (
+                                            Class: Flex, Properties: flex-grow, Important: true, Responsive: true,
+                                            Values: (grow-0: 0, grow-1: 1,)
+                            ),
+                            "Flex-shrink": (
+                                            Class: Flex, Properties: flex-shrink, Important: true, Responsive: true,
+                                            Values: (shrink-0: 0, shrink-1: 1,)
+                            ),
+                            "Flex-wrap": (
+                                            Class: Flex, Properties: flex-wrap, Important: true, Responsive: true,
+                                            Values: wrap nowrap wrap-reverse
+                            ),
+                            "Justify-content": (
+                                            Class: Justify-content, Properties: justify-content, Important: true, Responsive: true,
+                                            Values: (
+                                                            start: flex-start, end: flex-end, center: center,
+                                                            between: space-between, around: space-around, evenly: space-evenly,
+                                            )
+                            ),
+                            "Align-items": (
+                                            Class: Align-items, Properties: align-items, Important: true, Responsive: true,
+                                            Values: (start: flex-start, end: flex-end, center: center, baseline: baseline, stretch: stretch,)
+                            ),
+                            "Align-content": (
+                                            Class: Align-content, Properties: align-content, Important: true, Responsive: true,
+                                            Values: (start: flex-start, end: flex-end, center: center, between: space-between, around: space-around, stretch: stretch,)
+                            ),
+                            "Align-self": (
+                                            Class: Align-self, Properties: align-self, Important: true, Responsive: true,
+                                            Values: (auto: auto, start: flex-start, end: flex-end, center: center, baseline: baseline, stretch: stretch,)
+                            ),
+                            "Order": (
+                                            Class: Order, Properties: order, Important: true, Responsive: true,
+                                            Values: (first: -1, 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, last: 6)
+                            ),
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

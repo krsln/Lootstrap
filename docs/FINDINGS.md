@@ -17,6 +17,7 @@ repository hygiene are handled through normal changes and are not tracked here.
 |------------|----------------------------------------------|----------|-------|
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast | low      | scss/ |
 | F-SCSS-016 | There is no Dropdown component               | medium   | scss/ |
+| F-SCSS-017 | No `.Svg-bg` helper and no `F-night` filter  | low      | scss/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
 
@@ -39,6 +40,14 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Impact: dropdown markup renders as a plain, always visible list; `visual-tests/Forms/FormControlGroup.html` styles it
   locally.
 - Fix: add a Dropdown component, then remove the page styles.
+
+### F-SCSS-017 — No `.Svg-bg` helper and no `F-night` filter
+
+- Severity: low
+- Location: `scss/Structure/Utils/_filters.scss`
+- Verified: the compiled CSS has `.F-light` and `.F-dark` but no `.F-night`, and nothing uses `--ls-svg-icon`.
+- Impact: `visual-tests/Utilities/Filters.html` defines `.Svg-bg` locally, and its night sample is shown unfiltered.
+- Fix: add the night color to the filter colors and decide whether an SVG background helper belongs in the library.
 
 ## javascript/
 

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Position</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+
+    <style>
+        /* from position.component.scss */
+        .Position-example {
+            height: 200px;
+        }
+
+        .Position-example .Position-absolute {
+            width: 2em;
+            height: 2em;
+            background-color: #212529;
+            border-radius: 0.25rem;
+            border: 1px solid hsl(var(--ls-border-hsl));
+        }
+    </style>
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Position</h4>
+                <p>
+                    Use these helpers for quickly configuring the position of an element.
+                </p>
+
+                <h5 class="MT-5">Position values</h5>
+                <p>
+                    Quick positioning classes are available, though they are not responsive.
+                </p>
+                <template class="language-markup">
+            <div class="Position-static">...</div>
+            <div class="Position-relative">...</div>
+            <div class="Position-absolute">...</div>
+            <div class="Position-fixed">...</div>
+            <div class="Position-sticky">...</div>
+                </template>
+
+                <h5 class="MT-5">Arrange elements</h5>
+                <p>
+                    Arrange elements easily with the edge positioning utilities. The format is
+                    <code>{property}-{position}</code>.
+                </p>
+
+                <p>Where <em>property</em> is one of:</p>
+                <ul>
+                    <li><code>top</code> - for the vertical <code>top</code> position</li>
+                    <li><code>left</code> - for the horizontal <code>left</code> position</li>
+                    <li><code>bottom</code> - for the vertical <code>bottom</code> position</li>
+                    <li><code>right</code> - for the horizontal <code>right</code> position</li>
+                </ul>
+
+                <p>Where <em>position</em> is one of:</p>
+                <ul>
+                    <li><code>0</code> - for <code>0</code> edge position</li>
+                    <li><code>50</code> - for <code>50%</code> edge position</li>
+                    <li><code>100</code> - for <code>100%</code> edge position</li>
+                </ul>
+
+                <p>
+                    You can add more position values by adding entries to the <code>$position-values</code> Sass
+                    map variable.
+                </p>
+
+                <div class="Example-content" id="ex_position_1">
+
+                    <div class="Position-relative Position-example Bg-secondary Bg-alpha-20">
+                        <div class="Position-absolute Top-0 Start-0"></div>
+                        <div class="Position-absolute Top-0 End-0"></div>
+                        <div class="Position-absolute Top-50 End-50"></div>
+                        <div class="Position-absolute Bottom-50 Start-50"></div>
+                        <div class="Position-absolute Bottom-0 Start-0"></div>
+                        <div class="Position-absolute Bottom-0 End-0"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_position_1.innerHTML"></template>
+
+                <template class="language-scss">
+            .Position-example {
+                height: 200px;
+
+                .Position-absolute {
+                    width: 2em;
+                    height: 2em;
+                    background-color: #212529;
+                    border-radius: 0.25rem;
+                    border: 1px solid var(--ls-border-color);
+                }
+            }
+                </template>
+
+
+                <h5 class="MT-5">Center elements</h5>
+                <p>
+                    In addition, you can also center the elements with the transform utility class
+                    <code>.Translate-middle</code>.
+                </p>
+                <p>
+                    This class applies the transformations <code>translateX(-50%)</code> and
+                    <code>translateY(-50%)</code> to the element which, in combination with the edge positioning
+                    utilities, allows you to absolute center an element.
+                </p>
+
+                <div class="Example-content" id="ex_position_2">
+
+                    <div class="Position-relative Position-example Bg-secondary Bg-alpha-20 M-2">
+                        <div class="Position-absolute Top-0 Start-0 Translate-middle"></div>
+                        <div class="Position-absolute Top-0 Start-50 Translate-middle"></div>
+                        <div class="Position-absolute Top-0 Start-100 Translate-middle"></div>
+                        <div class="Position-absolute Top-50 Start-0 Translate-middle"></div>
+                        <div class="Position-absolute Top-50 Start-50 Translate-middle"></div>
+                        <div class="Position-absolute Top-50 Start-100 Translate-middle"></div>
+                        <div class="Position-absolute Top-100 Start-0 Translate-middle"></div>
+                        <div class="Position-absolute Top-100 Start-50 Translate-middle"></div>
+                        <div class="Position-absolute Top-100 Start-100 Translate-middle"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_position_2.innerHTML"></template>
+
+                <p>
+                    By adding <code>.translate-middle-x</code> or <code>.translate-middle-y</code> classes, elements can be positioned
+                    only in horizontal or vertical direction.
+                </p>
+
+                <div class="Example-content" id="ex_position_3">
+
+                    <div class="Position-relative Position-example Bg-secondary Bg-alpha-20">
+                        <div class="Position-absolute Top-0 Start-0"></div>
+                        <div class="Position-absolute Top-0 Start-50 Translate-middle-x"></div>
+                        <div class="Position-absolute Top-0 End-0"></div>
+                        <div class="Position-absolute Top-50 Start-0 Translate-middle-y"></div>
+                        <div class="Position-absolute Top-50 Start-50 Translate-middle"></div>
+                        <div class="Position-absolute Top-50 End-0 Translate-middle-y"></div>
+                        <div class="Position-absolute Bottom-0 Start-0"></div>
+                        <div class="Position-absolute Bottom-0 Start-50 Translate-middle-x"></div>
+                        <div class="Position-absolute Bottom-0 End-0"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_position_3.innerHTML"></template>
+
+
+                <h5 class="MT-5">Additional examples TODO</h5>
+                <p>Here are some real life examples of these classes:</p>
+
+                <div class="Example-content" id="ex_position_4">
+
+                    <div class="Position-relative D-flex Justify-content-around">
+
+                        <button type="button" class="Btn Btn-primary Position-relative">
+                            Mails <span class="Position-absolute Top-0 Start-100 Translate-middle Badge Rounded-pill Bg-secondary">+99
+                            <!-- <span class="Visually-hidden">unread messages</span>--></span>
+                        </button>
+
+                        <button type="button" class="Btn Btn-dark Position-relative">
+                            Marker
+                            <svg width="1em" height="1em" viewBox="0 0 16 16"
+                                     class="Position-absolute Top-100 Start-50 Translate-middle MT-1" fill="#212529"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
+                            </svg>
+                        </button>
+
+                        <button type="button" class="Btn Btn-primary Position-relative">
+                            Alerts
+                            <div
+                                class="Position-absolute Top-0 Start-100 Translate-middle  Border Bc-light Rounded-circle Bg-danger P-2">
+                                <!--      Badge      <span class="Visually-hidden">unread messages</span>-->
+                            </div>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_position_4.innerHTML"></template>
+
+                <p>
+                    You can use these classes with existing components to create new ones. Remember that you can
+                    extend its functionality by adding entries to the <code>$position-values</code> variable.
+                </p>
+
+                <div class="Example-content" id="ex_position_5">
+
+                    <div class="W-100 P-5 D-flex Justify-content-center PB-4">
+                        <div class="Position-relative" style="width: 100%">
+                            <div class="Progress MB-3" style="height: 3px">
+                                <div class="Progress-bar" style="width: 50%" role="progressbar"
+                                         aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <button type="button" style="width: 3rem; height: 3rem"
+                                            class="Position-absolute Top-0 Start-0 Translate-middle Btn Btn-sm Btn-primary Rounded-pill">
+                                1
+                            </button>
+                            <button type="button" style="width: 3rem; height: 3rem"
+                                            class="Position-absolute Top-0 Start-50 Translate-middle Btn Btn-sm Btn-primary Rounded-pill">
+                                2
+                            </button>
+                            <button type="button" style="width: 3rem; height: 3rem"
+                                            class="Position-absolute Top-0 Start-100 Translate-middle Btn Btn-sm Btn-secondary Rounded-pill">
+                                3
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_position_5.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Position utilities are declared in our utilities API in <code>Utils/_position.scss</code>.</p>
+
+                <template class="language-scss">
+            $utilities: (
+                            "Position": (
+                                            Class: Position, Properties: position, Important: true,
+                                            Values: (static relative absolute fixed sticky)
+                            ),
+                            "Top": (
+                                            Class: Top, Properties: top, Important: true,
+                                            Values: $position-values
+                            ),
+                            "Bottom": (
+                                            Class: Bottom, Properties: bottom, Important: true,
+                                            Values: $position-values
+                            ),
+                            "Start": (
+                                            Class: Start, Properties: left, Important: true,
+                                            Values: $position-values
+                            ),
+                            "End": (
+                                            Class: End, Properties: right, Important: true,
+                                            Values: $position-values
+                            ),
+                            "Translate-middle": (
+                                            Class: Translate-middle, Properties: transform, Important: true,
+                                            Values: (null: translate(-50%, -50%), x: translateX(-50%), y: translateY(-50%),)
+                            ),
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
