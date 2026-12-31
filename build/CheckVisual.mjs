@@ -6,6 +6,7 @@
  *   - every class used in a page is defined in the stylesheet(s) the page links (catches renamed / removed classes)
  *   - local links, scripts, stylesheets and images resolve
  *   - basic page hygiene (charset, lang, viewport, title)
+ *   - closing tags are complete and every <template> is closed
  *   - every page is listed in the sidebar menu, Shared/assets/js/sidebar.js (warning)
  *
  * Usage:
@@ -137,6 +138,17 @@ function analyzePage(file) {
         .replace(/<script\b[\s\S]*?<\/script>/gi, (m) => m.match(/^<script\b[^>]*>/i)[0] + '</script>')
         .replace(/<style\b[\s\S]*?<\/style>/gi, '')
         .replace(/<pre\b[\s\S]*?<\/pre>/gi, '');
+
+    // --- broken tags: a closing tag without ">" swallows the next one, which can hide the rest of the page
+    // Comments, scripts and styles are blanked line by line, so that the reported line numbers stay right.
+    const tags = source.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, (m) => m.replace(/[^\n]/g, ' '));
+    for (const match of tags.matchAll(/<\/([a-zA-Z][\w-]*)(?![\w-])(?!\s*>)/g)) {
+        const line = tags.slice(0, match.index).split('\n').length;
+        errors.push(`line ${line}: closing tag </${match[1]} has no ">"`);
+    }
+    const opened = tags.match(/<template\b/gi)?.length ?? 0;
+    const closed = tags.match(/<\/template\s*>/gi)?.length ?? 0;
+    if (opened !== closed) errors.push(`${opened} <template> tags but ${closed} </template>`);
 
     // --- hygiene
     if (!/<html\b[^>]*\blang=/i.test(markup)) errors.push('missing <html lang>');
