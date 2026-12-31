@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Switch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Toggle Switch</h4>
+                <p>
+                    A switch is a simple component used for activating one of two predefined options. Commonly used as an on/off button.
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    A switch has the markup of a custom checkbox but uses the <code>.Form-switch</code> class to render a toggle switch.
+                    Consider using <code>role="switch"</code> to more accurately convey the nature of the control to assistive
+                    technologies that support this role.
+                    In older assistive technologies, it will simply be announced as a regular checkbox as a fallback.
+                    Switches also support the <code>disabled</code> attribute.
+                </p>
+
+                <div class="Example-content D-flex Justify-content-center">
+
+                    <div>
+                        <!-- Default switch -->
+                        <div class="Form-check Form-switch">
+                            <input class="Form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault"/>
+                            <label class="Form-check-label" for="flexSwitchCheckDefault">Default switch checkbox input</label>
+                        </div>
+
+                        <!-- Checked switch -->
+                        <div class="Form-check Form-switch">
+                            <input class="Form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" checked/>
+                            <label class="Form-check-label" for="flexSwitchCheckChecked">Checked switch checkbox input</label>
+                        </div>
+
+                        <!-- Default disabled switch -->
+                        <div class="Form-check Form-switch">
+                            <input class="Form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDisabled" disabled/>
+                            <label class="Form-check-label" for="flexSwitchCheckDisabled">Disabled switch checkbox input</label>
+                        </div>
+
+                        <!-- Checked disabled switch -->
+                        <div class="Form-check Form-switch">
+                            <input class="Form-check-input" type="checkbox" role="switch" id="flexSwitchCheckCheckedDisabled" checked
+                                         disabled/>
+                            <label class="Form-check-label" for="flexSwitchCheckCheckedDisabled">Disabled checked switch checkbox
+                                input</label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                        <!-- Default switch -->
+                        <div class="Form-check Form-switch">
+                            <input class="Form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault" />
+                            <label class="Form-check-label" for="flexSwitchCheckDefault">Default switch checkbox input</label>
+                        </div>
+
+                        <!-- Checked switch -->
+                        <div class="Form-check Form-switch">
+                            <input class="Form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" checked />
+                            <label class="Form-check-label" for="flexSwitchCheckChecked">Checked switch checkbox input</label>
+                        </div>
+
+                        <!-- Default disabled switch -->
+                        <div class="Form-check Form-switch">
+                            <input class="Form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDisabled" disabled />
+                            <label class="Form-check-label" for="flexSwitchCheckDisabled">Disabled switch checkbox input</label>
+                        </div>
+
+                        <!-- Checked disabled switch -->
+                        <div class="Form-check Form-switch">
+                            <input class="Form-check-input" type="checkbox" role="switch" id="flexSwitchCheckCheckedDisabled" checked disabled />
+                            <label class="Form-check-label" for="flexSwitchCheckCheckedDisabled">Disabled checked switch checkbox input</label>
+                        </div>
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

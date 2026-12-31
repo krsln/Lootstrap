@@ -55,22 +55,22 @@ TreeItems = [
     //         {Data: l.concat('Gutters'), Content: {Text: 'Gutters', Icon: 'fa-regular fa-file',},},
     //     ]
     // },
-    // {
-    //     Content: {Text: 'Forms', Icon: 'fa-solid fa-folder'}, Expanded: false,
-    //     Children: [
-    //         {Data: f.concat('FormControl'), Content: {Text: 'Form Control', Icon: 'fa-regular fa-file',},},
-    //         {Data: f.concat('FormControlGroup'), Content: {Text: 'Input group', Icon: 'fa-regular fa-file',},},
-    //         {Data: f.concat('Select'), Content: {Text: 'Select', Icon: 'fa-regular fa-file',},},
-    //         {
-    //             Data: f.concat('ChoiceCheckbox'),
-    //             Content: {Text: 'Choice | Checkbox', Icon: 'fa-regular fa-file',},
-    //         },
-    //         {Data: f.concat('ChoiceRadio'), Content: {Text: 'Choice | Radio', Icon: 'fa-regular fa-file',},},
-    //         {Data: f.concat('ChoiceSwitch'), Content: {Text: 'Choice | Switch', Icon: 'fa-regular fa-file',},},
-    //         {Data: f.concat('Range'), Content: {Text: 'Range', Icon: 'fa-regular fa-file',},},
-    //         {Data: f.concat('File'), Content: {Text: 'File', Icon: 'fa-regular fa-file',},},
-    //     ]
-    // },
+    {
+        Content: {Text: 'Forms', Icon: 'fa-solid fa-folder'}, Expanded: false,
+        Children: [
+            {Data: f.concat('FormControl'), Content: {Text: 'Form Control', Icon: 'fa-regular fa-file',},},
+            {Data: f.concat('FormControlGroup'), Content: {Text: 'Input group', Icon: 'fa-regular fa-file',},},
+            {Data: f.concat('Select'), Content: {Text: 'Select', Icon: 'fa-regular fa-file',},},
+            {
+                Data: f.concat('ChoiceCheckbox'),
+                Content: {Text: 'Choice | Checkbox', Icon: 'fa-regular fa-file',},
+            },
+            {Data: f.concat('ChoiceRadio'), Content: {Text: 'Choice | Radio', Icon: 'fa-regular fa-file',},},
+            {Data: f.concat('ChoiceSwitch'), Content: {Text: 'Choice | Switch', Icon: 'fa-regular fa-file',},},
+            {Data: f.concat('Range'), Content: {Text: 'Range', Icon: 'fa-regular fa-file',},},
+            {Data: f.concat('File'), Content: {Text: 'File', Icon: 'fa-regular fa-file',},},
+        ]
+    },
     {
         Content: {Text: 'Components', Icon: 'fa-solid fa-folder'}, Expanded: true,
         Children: [
@@ -190,6 +190,7 @@ function GetTreeItemUrl(item, selected) {
             prefix = new URL('playground', ROOT_URL).pathname;
             break;
 
+        case 'Forms':
         case 'Components':
         case 'Utilities':
             prefix = new URL('visual-tests', ROOT_URL).pathname;

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Select</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Select</h4>
+                <p>
+                    Select fields components are used for collecting user provided information from a list of options.
+                </p>
+
+                <h5 class="MT-5">Default</h5>
+                <p>
+                    Custom <code>&lt;select&gt;</code> menus need only a custom class, <code>.Form-select</code> to trigger the custom
+                    styles.
+                    Custom styles are limited to the <code>&lt;select&gt;</code>’s initial appearance and cannot modify the
+                    <code>&lt;option&gt;</code>s due to browser limitations.
+                </p>
+
+                <div class="Example-content" id="ex_select_1">
+
+                    <select class="Form-select" aria-label="Default select example">
+                        <option selected>Open this select menu</option>
+                        <option value="1">One</option>
+                        <option value="2">Two</option>
+                        <option value="3">Three</option>
+                    </select>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_select_1.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sizing</h5>
+                <p>
+                    You may also choose from small and large custom selects to match our similarly sized text inputs.
+                </p>
+
+                <div class="Example-content" id="ex_select_2">
+
+                    <select class="Form-select Form-select-lg MB-3" aria-label=".Form-select-lg example">
+                        <option selected>Open this select menu</option>
+                        <option value="1">One</option>
+                        <option value="2">Two</option>
+                        <option value="3">Three</option>
+                    </select>
+
+                    <select class="Form-select Form-select-sm" aria-label=".Form-select-sm example">
+                        <option selected>Open this select menu</option>
+                        <option value="1">One</option>
+                        <option value="2">Two</option>
+                        <option value="3">Three</option>
+                    </select>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_select_2.innerHTML"></template>
+
+                <p>The <code>multiple</code> attribute is also supported:</p>
+
+                <div class="Example-content" id="ex_select_3">
+
+                    <select class="Form-select" multiple aria-label="multiple select example">
+                        <option selected>Open this select menu</option>
+                        <option value="1">One</option>
+                        <option value="2">Two</option>
+                        <option value="3">Three</option>
+                    </select>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_select_3.innerHTML"></template>
+
+                <p>As is the <code>size</code> attribute:</p>
+
+                <div class="Example-content" id="ex_select_4">
+
+                    <select class="Form-select" size="3" aria-label="size 3 select example">
+                        <option selected>Open this select menu</option>
+                        <option value="1">One</option>
+                        <option value="2">Two</option>
+                        <option value="3">Three</option>
+                    </select>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_select_4.innerHTML"></template>
+
+
+                <h5 class="MT-5">Disabled</h5>
+                <p>Add the <code>disabled</code> boolean attribute on a select to give it a grayed out appearance and remove pointer
+                    events.</p>
+
+                <div class="Example-content" id="ex_select_5">
+
+                    <select class="Form-select" aria-label="Disabled select example" disabled>
+                        <option selected>Open this select menu</option>
+                        <option value="1">One</option>
+                        <option value="2">Two</option>
+                        <option value="3">Three</option>
+                    </select>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_select_5.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <template class="language-scss">
+            $Form-select-font-family              : $Input-font-family !default;
+            $Form-select-font-size                : $Input-font-size !default;
+            $Form-select-font-weight              : $Input-font-weight !default;
+            $Form-select-line-height              : $Input-line-height !default;
+
+            $Form-select-padding-y                : $Input-padding-y !default;
+            $Form-select-padding-x                : $Input-padding-x !default;
+
+            $Form-select-border-width             : $Input-border-width !default;
+            $Form-select-border-color             : $Input-border-color !default;
+            $Form-select-border-radius            : $Input-border-radius !default;
+            $Form-select-box-shadow               : $Input-box-shadow !default;
+
+            $Form-select-padding-y-sm             : $Input-padding-y-sm !default;
+            $Form-select-padding-x-sm             : $Input-padding-x-sm !default;
+            $Form-select-font-size-sm             : $Input-font-size-sm !default;
+            $Form-select-border-radius-sm         : $Input-border-radius-sm !default;
+
+            $Form-select-padding-y-lg             : $Input-padding-y-lg !default;
+            $Form-select-padding-x-lg             : $Input-padding-x-lg !default;
+            $Form-select-font-size-lg             : $Input-font-size-lg !default;
+            $Form-select-border-radius-lg         : $Input-border-radius-lg !default;
+
+            $Form-select-color                    : $Input-color !default;
+            $Form-select-bg                       : $Input-bg !default;
+            $Form-select-bg-position              : right $Form-select-padding-x center !default;
+            $Form-select-bg-size                  : 16px 12px !default; // In pixels because image dimensions
+
+            $Form-select-disabled-color           : null !default;
+            $Form-select-disabled-bg              : $Input-disabled-bg !default;
+            $Form-select-disabled-border-color    : $Input-disabled-border-color !default;
+
+            $Form-select-focus-border-color       : $Input-focus-border-color !default;
+            $Form-select-focus-width              : $Input-focus-width !default;
+            $Form-select-focus-box-shadow         : $Input-focus-box-shadow !default;
+
+            $Form-select-indicator-padding        : $Form-select-padding-x * 3 !default; // Extra padding for background-image
+            $Form-select-indicator-color          : $Form-select-color !default;
+            $Form-select-indicator                : "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#{$Form-select-indicator-color}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>";
+
+            $Form-select-transition               : $Input-transition !default;
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

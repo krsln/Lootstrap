@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Range</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Range</h4>
+                <p>
+                    A Range is an interactive component that lets the user swiftly slide through possible values spread over the desired
+                    range. Use our custom range inputs for consistent cross-browser styling and built-in customization.
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    Create custom <code>&lt;input type="range"&gt;</code> controls with <code>.Form-range</code>.
+                    The track (the background) and thumb (the value) are both styled to appear the same across
+                    browsers. As only Firefox supports “filling” their track from the left or right of the thumb
+                    as a means to visually indicate progress, we do not currently support it.
+                </p>
+
+                <div class="Example-content" id="ex_range_1">
+
+                    <label class="Form-label" for="customRange1">Example range</label>
+                    <input class="Form-range" type="range" id="customRange1">
+
+                </div>
+
+                <template class="language-markup" x-html="ex_range_1.innerHTML"></template>
+
+
+                <h5 class="MT-5">Disabled</h5>
+                <p>
+                    Add the <code>disabled</code> boolean attribute on an input to give it a grayed out appearance and remove pointer
+                    events.
+                </p>
+
+                <div class="Example-content" id="ex_range_2">
+
+                    <label class="Form-label" for="disabledRange">Disabled range</label>
+                    <input class="Form-range" type="range" id="disabledRange" disabled>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_range_2.innerHTML"></template>
+
+                <h5 class="MT-5">Min and max</h5>
+                <p>
+                    Range inputs have implicit values for <code>min</code> and <code>max</code>—<code>0</code> and <code>100</code>,
+                    respectively.
+                    You may specify new values for those using the <code>min</code> and <code>max</code> attributes.
+                </p>
+
+                <div class="Example-content" id="ex_range_3">
+
+                    <label class="Form-label" for="customRange2">Example range</label>
+                    <input class="Form-range" type="range" min="0" max="5" id="customRange2">
+
+                </div>
+
+                <template class="language-markup" x-html="ex_range_3.innerHTML"></template>
+
+
+                <h5 class="MT-5">Steps</h5>
+                <p>
+                    By default, range inputs “snap” to integer values. To change this, you can specify a <code>step</code> value.
+                    In the example below, we double the number of steps by using <code>step="0.5"</code>.
+                </p>
+
+                <div class="Example-content" id="ex_range_4">
+
+                    <label class="Form-label" for="customRange3">Example range</label>
+                    <input class="Form-range" type="range" min="0" max="5" step="0.5" id="customRange3">
+
+                </div>
+
+                <template class="language-markup" x-html="ex_range_4.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <template class="language-scss">
+            $Form-range-track-width                   : 100% !default;
+            $Form-range-track-height                  : .5rem !default;
+            $Form-range-track-cursor                  : pointer !default;
+            $Form-range-track-bg                      : hsla($Adaptive-bg-accent-hsl, .10) !default;
+            $Form-range-track-border-radius           : 1rem !default;
+            $Form-range-track-box-shadow              : $Shadow-inset !default;
+
+            $Form-range-thumb-width                   : 1rem !default;
+            $Form-range-thumb-height                  : $Form-range-thumb-width !default;
+            $Form-range-thumb-bg                      : hsla($Adaptive-bg-accent-hsl, .5) !default;
+            $Form-range-thumb-border                  : 0 !default;
+            $Form-range-thumb-border-radius           : 1rem !default;
+            $Form-range-thumb-box-shadow              : 0 .1rem .25rem rgba($Black, .1) !default;
+
+            $Form-range-thumb-focus-box-shadow        : 0 0 0 1px $Adaptive-bg-surface, $Input-focus-box-shadow !default;
+            $Form-range-thumb-focus-box-shadow-width  : $Input-focus-width !default;
+            $Form-range-thumb-active-bg               : $Adaptive-bg-accent !default;
+            $Form-range-thumb-disabled-bg             : $Muted !default;
+
+            $Form-range-thumb-transition              : background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !default;
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

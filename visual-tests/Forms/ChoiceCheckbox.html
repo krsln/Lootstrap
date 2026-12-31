@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkbox</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Checkbox</h4>
+                <p>
+                    The checkbox is a component used to allow a user to make multiple choices that are broadly used in forms and
+                    surveys.
+                    Checkboxes are used to select one or several options in a list, while radio (option) buttons are for selecting one
+                    option from many.
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    Browser default checkboxes and radios are replaced with the help of <code>.Form-check</code>,
+                    a series of classes for both input types that improves the layout and behavior of their HTML
+                    elements, that provide greater customization and cross browser consistency. Checkboxes are for
+                    selecting one or several options in a list, while radios are for selecting one option from
+                    many.
+                </p>
+                <p>
+                    Structurally, our <code>&lt;input&gt;</code>s and <code>&lt;label&gt;</code>s are sibling
+                    elements as opposed to an <code>&lt;input&gt;</code> within a <code>&lt;label&gt;</code>. This
+                    is slightly more verbose as you must specify <code>id</code> and <code>for</code> attributes
+                    to relate the <code>&lt;input&gt;</code> and <code>&lt;label&gt;</code>.
+                </p>
+                <p>
+                    We use the sibling selector (<code>~</code>) for all our <code>&lt;input&gt;</code> states,
+                    like <code>:checked</code> or <code>:disabled</code>. When combined with the <code>.Form-check-label</code> class,
+                    we can easily style the text for each item based on the <code>&lt;input&gt;</code>'s state.
+                </p>
+
+                <div class="Example-content D-flex Justify-content-center">
+
+                    <div>
+                        <!-- Default checkbox -->
+                        <div class="Form-check">
+                            <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault"/>
+                            <label class="Form-check-label" for="flexCheckDefault">Default checkbox</label>
+                        </div>
+
+                        <!-- Checked checkbox -->
+                        <div class="Form-check">
+                            <input class="Form-check-input" type="checkbox" value="" id="flexCheckChecked" checked/>
+                            <label class="Form-check-label" for="flexCheckChecked">Checked checkbox</label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <!-- Default checkbox -->
+                    <div class="Form-check">
+                        <input class="Form-check-input" type="checkbox" value="" id="flexCheckDefault" />
+                        <label class="Form-check-label" for="flexCheckDefault">Default checkbox</label>
+                    </div>
+
+                    <!-- Checked checkbox -->
+                    <div class="Form-check">
+                        <input class="Form-check-input" type="checkbox" value="" id="flexCheckChecked" checked/>
+                        <label class="Form-check-label" for="flexCheckChecked">Checked checkbox</label>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Disabled</h5>
+                <p>
+                    Add the <code>disabled</code> attribute and the associated <code>&lt;label&gt;</code>s are
+                    automatically styled to match with a lighter color to help indicate the input’s state.
+                </p>
+
+                <div class="Example-content D-flex Justify-content-center">
+
+                    <div>
+                        <div class="Form-check">
+                            <input class="Form-check-input" type="checkbox" value="" id="flexCheckDisabled" disabled/>
+                            <label class="Form-check-label" for="flexCheckDisabled">Disabled checkbox</label>
+                        </div>
+
+                        <div class="Form-check">
+                            <input class="Form-check-input" type="checkbox" value="" id="flexCheckCheckedDisabled" checked disabled/>
+                            <label class="Form-check-label" for="flexCheckCheckedDisabled">Disabled checked checkbox</label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                        <div class="Form-check">
+                            <input class="Form-check-input" type="checkbox" value="" id="flexCheckDisabled" disabled />
+                            <label class="Form-check-label" for="flexCheckDisabled">Disabled checkbox</label>
+                        </div>
+
+                        <div class="Form-check">
+                            <input class="Form-check-input" type="checkbox" value="" id="flexCheckCheckedDisabled" checked disabled/>
+                            <label class="Form-check-label" for="flexCheckCheckedDisabled">Disabled checked checkbox</label>
+                        </div>
+                </template>
+
+
+                <h5 class="MT-5">Inline</h5>
+                <p>
+                    Group checkboxes or radios on the same horizontal row by adding <code>.Form-check-inline</code> to any <code>.Form-check</code>.
+                </p>
+
+                <div class="Example-content Text-center">
+
+                    <div class="Form-check Form-check-inline">
+                        <input class="Form-check-input" type="checkbox" id="inlineCheckbox1" value="option1"/>
+                        <label class="Form-check-label" for="inlineCheckbox1">1</label>
+                    </div>
+
+                    <div class="Form-check Form-check-inline">
+                        <input class="Form-check-input" type="checkbox" id="inlineCheckbox2" value="option2"/>
+                        <label class="Form-check-label" for="inlineCheckbox2">2</label>
+                    </div>
+
+                    <div class="Form-check Form-check-inline">
+                        <input class="Form-check-input" type="checkbox" id="inlineCheckbox3" value="option3" disabled/>
+                        <label class="Form-check-label" for="inlineCheckbox3">3 (disabled)</label>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Form-check Form-check-inline">
+                        <input class="Form-check-input" type="checkbox" id="inlineCheckbox1" value="option1" />
+                        <label class="Form-check-label" for="inlineCheckbox1">1</label>
+                    </div>
+
+                    <div class="Form-check Form-check-inline">
+                        <input class="Form-check-input" type="checkbox" id="inlineCheckbox2" value="option2" />
+                        <label class="Form-check-label" for="inlineCheckbox2">2</label>
+                    </div>
+
+                    <div class="Form-check Form-check-inline">
+                        <input class="Form-check-input" type="checkbox" id="inlineCheckbox3" value="option3" disabled />
+                        <label class="Form-check-label" for="inlineCheckbox3">3 (disabled)</label>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Without labels</h5>
+                <p>
+                    Omit the wrapping <code>.Form-check</code> for checkboxes and radios that have no label text.
+                    Remember to still provide some form of label for assistive technologies (for instance, using <code>aria-label</code>).
+                </p>
+
+                <div class="Example-content D-flex Justify-content-center">
+
+                    <div>
+                        <div>
+                            <input class="Form-check-input" type="checkbox" id="checkboxNoLabel" value="" aria-label="...">
+                        </div>
+
+                        <div>
+                            <input class="Form-check-input" type="checkbox" id="checkboxNoLabel2" value="" aria-label="...">
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                        <div>
+                            <input class="Form-check-input" type="checkbox" id="checkboxNoLabel" value="" aria-label="...">
+                        </div>
+
+                        <div>
+                            <input class="Form-check-input" type="checkbox" id="checkboxNoLabel2" value="" aria-label="...">
+                        </div>
+                </template>
+
+
+                <h5 class="MT-5">Toggle buttons</h5>
+                <p>
+                    <code>.Btn</code> styles can be applied to <code>&lt;label&gt;</code>s, to provide checkbox style button toggling.
+                    Add an input with a <code>.btn-check</code> class as previous sibling to toggle the input state.
+                </p>
+
+                <div class="Example-content D-flex Justify-content-center">
+
+                    <div>
+                        <input type="checkbox" class="Btn-check" id="btn-check-outlined" autocomplete="off">
+                        <label class="Btn Btn-outline Btn-primary" for="btn-check-outlined">Single toggle</label><br>
+
+                        <input type="checkbox" class="Btn-check" id="btn-check-2-outlined" checked autocomplete="off">
+                        <label class="Btn Btn-outline Btn-secondary" for="btn-check-2-outlined">Checked</label><br>
+
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <input type="checkbox" class="Btn-check" id="btn-check" autocomplete="off" />
+                    <label class="Btn Btn-primary" for="btn-check">Checkbox button</label>
+
+                    <input type="checkbox" class="Btn-check" id="btn-check2" checked autocomplete="off" />
+                    <label class="Btn Btn-primary" for="btn-check2">Checkbox button</label>
+
+                    <input type="checkbox" class="Btn-check" id="btn-check3" autocomplete="off" />
+                    <label class="Btn Btn-primary" for="btn-check3">Checkbox button</label>
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
