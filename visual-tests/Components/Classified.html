@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Classified</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data="classified()">
+                <h4 class="Card-title Border-bottom">Classified</h4>
+                <p>
+                    Reference: <a href="https://codepen.io/adamruf/pen/GZwdrY" target="_blank">Blurred, Invisible Ink, and Redacted
+                    text (CSS only)</a>
+                </p>
+
+                <h4 class="MT-5">Basic examples</h4>
+                <div class="Form-switch MB-2">
+                    <input class="Form-check-input" type="checkbox" id="cbClassified"
+                                 x-model="wordBase" @change="reset()"/>
+                    <label class="Form-check-label" for="cbClassified" x-text="wordBase ? 'Words base' : 'Sentence base'"></label>
+                </div>
+
+                <h5 class="MT-5">Redacted (soft)</h5>
+
+                <div class="Example-content">
+
+                    <p class="Classified Redacted-soft" x-html="redacted"></p>
+
+                </div>
+
+                <template class="language-markup">
+                    <p class="Classified Redacted-soft">Readable text <span>hidden text</span> readable text.</p>
+                </template>
+
+                <script type="text/plain" class="language-typescript">
+                ClassifiedWordBase = false;
+
+                LoremIpsum = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vel nulla neque. Fusce pretium quis sapien vel aliquet. Nullam ultrices diam id mattis rhoncus. Sed et enim vel odio tincidunt ultrices vel sit amet turpis. Vivamus et sem et felis porttitor dignissim aliquet id nisi. Aenean tincidunt condimentum sapien ut maximus. In id felis quis nibh facilisis dictum. Praesent vitae nisi mollis, consectetur enim ac, sagittis purus.";
+                RedactedRaw = "";
+                RedactedHtml: SafeHtml = "";
+                regExpPattern = new RegExp(/(.+?([A-Z].)\.(?:['")\\\s][\"]?)+?\s?)/igm);
+
+                constructor(public sanitizer: DomSanitizer) {
+                }
+
+                ngOnInit(): void {
+                    this.Reset();
+                }
+
+                Reset() {
+                    this.RedactedRaw = "";
+                    this.RedactedHtml = "";
+
+                    if (this.ClassifiedWordBase) {
+                        this.ToRedactedHtml_Words();
+                    } else {
+                        this.ToRedactedHtml_Sentences();
+                    }
+                }
+
+                ToRedactedHtml_Words(): void {
+                    let matches = this.LoremIpsum.match(this.regExpPattern);
+                    let sentences = matches?.map(x => x.trim()).slice() || [];
+                    sentences.forEach(sentence => {
+                        const words = sentence.split(' ');
+                        let random1 = this.RandomInt(0, Math.round(words.length));
+                        let random2 = this.RandomInt(0, Math.round(words.length));
+
+                        const results: string[] = [];
+                        words.forEach((x, i) => {
+                            if (random1 === i || random2 === i) {
+                                results.push(x.trim());
+                            } else {
+                                results.push(`<span>${x.trim()}</span>`);
+                            }
+                        });
+
+                        this.RedactedRaw += results.join(' ') + ' ';
+                    });
+                    this.RedactedHtml = this.sanitizer.bypassSecurityTrustHtml(this.RedactedRaw);
+                }
+
+                ToRedactedHtml_Sentences(): void {
+
+                    let matches = this.LoremIpsum.match(this.regExpPattern);
+                    let sentences = matches?.map(x => x.trim()).slice() || [];
+                    // console.log(sentences);
+
+                    sentences.forEach(sentence => {
+                        const words = sentence.split(' ');
+                        let random1 = this.RandomInt(1, Math.round(words.length / 2));
+                        let random2 = this.RandomInt(random1 + 2, words.length);
+                        if (random1 > random2) {
+                            [random1, random2] = [random2, random1];
+                        }
+                        // words.splice(random2, 0, '</span>');
+                        // words.splice(random1, 0, '<span>');
+
+                        words.splice(0, 0, '<span>');
+                        words.splice(random1, 0, '</span>');
+
+                        words.splice(random2, 0, '<span>');
+                        words.push('</span>');
+
+                        let newSentence = words.join(' ');
+                        newSentence = newSentence.replace('<span> </span>', '');
+                        newSentence = newSentence.trim();
+
+                        // console.log(random1, random2, newSentence);
+                        this.RedactedRaw += newSentence + ' ';
+                    });
+                    this.RedactedHtml = this.sanitizer.bypassSecurityTrustHtml(this.RedactedRaw);
+                }
+
+                RandomInt(min: number, max: number): number {
+                    return Math.floor(Math.random() * (max - min)) + min;
+                }
+                </script>
+
+
+                <h5 class="MT-5">Redacted</h5>
+
+                <div class="Example-content">
+
+                    <p class="Classified Redacted" x-html="redacted"></p>
+
+                </div>
+
+                <template class="language-markup">
+                    <p class="Classified Redacted">Readable text <span>hidden text</span> readable text.</p>
+                </template>
+
+
+                <h5 class="MT-5">Blurred</h5>
+
+                <div class="Example-content">
+
+                    <p class="Classified Blurred" x-html="redacted"></p>
+
+                </div>
+
+                <template class="language-markup">
+                    <p class="Classified Blurred">Readable text <span>hidden text</span> readable text.</p>
+                </template>
+
+
+                <h5 class="MT-5">Invisible Ink</h5>
+
+                <div class="Example-content">
+
+                    <p class="Classified Invisible-ink" x-html="redacted"></p>
+
+                </div>
+
+                <template class="language-markup">
+                    <p class="Classified Invisible-ink">Readable text <span>hidden text</span> readable text.</p>
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script>
+    // Redacted text, ported from the component: the <span> parts are the hidden ones.
+    function classified() {
+        const loremIpsum = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vel nulla neque. Fusce pretium quis sapien vel aliquet. Nullam ultrices diam id mattis rhoncus. Sed et enim vel odio tincidunt ultrices vel sit amet turpis. Vivamus et sem et felis porttitor dignissim aliquet id nisi. Aenean tincidunt condimentum sapien ut maximus. In id felis quis nibh facilisis dictum. Praesent vitae nisi mollis, consectetur enim ac, sagittis purus.";
+        const sentencePattern = /(.+?([A-Z].)\.(?:['")\\\s][\"]?)+?\s?)/igm;
+        const randomInt = (min, max) => Math.floor(Math.random() * (max - min)) + min;
+
+        function redactWords(sentence) {
+            const words = sentence.split(' ');
+            const first = randomInt(0, words.length);
+            const second = randomInt(0, words.length);
+
+            return words.map((word, i) => i === first || i === second ? word.trim() : `<span>${word.trim()}</span>`).join(' ');
+        }
+
+        function redactSentence(sentence) {
+            const words = sentence.split(' ');
+            let first = randomInt(1, Math.round(words.length / 2));
+            let second = randomInt(first + 2, words.length);
+            if (first > second) [first, second] = [second, first];
+
+            words.splice(0, 0, '<span>');
+            words.splice(first, 0, '</span>');
+            words.splice(second, 0, '<span>');
+            words.push('</span>');
+
+            return words.join(' ').replace('<span> </span>', '').trim();
+        }
+
+        return {
+            wordBase: false,
+            redacted: '',
+
+            init() {
+                this.reset();
+            },
+
+            reset() {
+                const sentences = (loremIpsum.match(sentencePattern) || []).map(x => x.trim());
+                this.redacted = sentences.map(this.wordBase ? redactWords : redactSentence).join(' ');
+            }
+        };
+    }
+</script>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
