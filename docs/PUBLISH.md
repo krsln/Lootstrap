@@ -46,6 +46,6 @@ After: npm-run-all clean build:*
 
 # diff
 ```shell
-git diff master...feature/from-2026-12-15 > ~/Downloads/lootstrap.diff
+git diff master...feature/from-2027-01-01 > ~/Downloads/lootstrap.diff
 
 ```
