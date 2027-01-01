@@ -87,7 +87,7 @@ TreeItems = [
             {Data: c.concat('Caret'), Content: {Text: 'Caret', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Carousel'), Content: {Text: 'Carousel', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Classified'), Content: {Text: 'Classified', Icon: 'fa-regular fa-file',},},
-            // {Data: c.concat('Dropdowns'), Content: {Text: 'Dropdowns', Icon: 'fa-regular fa-file',},},
+            {Data: c.concat('Dropdowns'), Content: {Text: 'Dropdowns', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('List'), Content: {Text: 'List', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Loader'), Content: {Text: 'Loader', Icon: 'fa-regular fa-file',},},
             {Data: c.concat('Modal'), Content: {Text: 'Modal', Icon: 'fa-regular fa-file',},},
