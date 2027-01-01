@@ -37,8 +37,10 @@ When instructions conflict:
 
 ## Delivery
 
-- In a chat without access to my machine: deliver every modified file in full. If more than one file changed, also provide a zip that keeps repository paths.
-- In my local working tree: the files are already there, so do not reprint them.
+- In a chat without access to my machine: deliver every modified file in full and include its repository-relative path.
+  If more than five files changed, also provide a ZIP archive that preserves the repository directory structure.
+- In my local working tree: the files are already there, so do not reprint them. Provide the repository-relative paths
+  of all modified files.
 - Do not list or describe the changes unless I ask.
 - If something could not be tested or verified, say so in one sentence.
 
