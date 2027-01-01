@@ -513,6 +513,8 @@ $F-Secondary: $F-Blur $F-Shadow invert(49%) sepia(8%) saturate(443%) hue-rotate(
 $F-Light    : $F-Blur $F-Shadow invert(100%) sepia(14%) saturate(445%) hue-rotate(176deg) brightness(100%) contrast(97%) !default; // F9FAFB
 $F-Dark     : $F-Blur $F-Shadow invert(21%) sepia(10%) saturate(581%) hue-rotate(169deg) brightness(96%) contrast(92%) !default; // 353B41
 $F-Night    : $F-Blur $F-Shadow invert(7%) !default; // 121212
+$F-Black    : $F-Blur $F-Shadow brightness(0) !default; // 000000
+$F-None     : $F-Blur $F-Shadow !default; // keeps the colors
 
 $Filter-colors: (
         "red"     : $F-Red,
@@ -545,8 +547,8 @@ $Filter-colors: (
         "dark"      : $F-Dark,
         "night"     : $F-Night,
         // NONE
-        "black"     : $F-Dark,
-        "none"      : $F-Dark,
+        "black"     : $F-Black,
+        "none"      : $F-None,
 );
 
 /*@formatter:on*/

@@ -167,10 +167,16 @@ window.FillTreeItems = () => {
 
         return {
             ...item,
-            Children: children,
-            Expanded: item.Expanded || children.some(child => child.Active)
+            Children: children
         };
     });
+
+    // Open only the folder of the current page; on a page that is in no folder, keep the defaults above.
+    const isCurrent = item => item.Children.some(child => child.Active);
+
+    if (treeItems.some(isCurrent)) {
+        treeItems.forEach(item => item.Expanded = isCurrent(item));
+    }
 
     return { treeItems };
 };

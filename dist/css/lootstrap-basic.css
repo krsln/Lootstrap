@@ -3420,10 +3420,10 @@ progress {
   filter: blur(var(--ls-filter-blur, 0)) var(--ls-drop-shadow, drop-shadow(0 0 rgba(0, 0, 0, 0))) invert(7%)!important
 }
 .F-black {
-  filter: blur(var(--ls-filter-blur, 0)) var(--ls-drop-shadow, drop-shadow(0 0 rgba(0, 0, 0, 0))) invert(21%) sepia(10%) saturate(581%) hue-rotate(169deg) brightness(96%) contrast(92%)!important
+  filter: blur(var(--ls-filter-blur, 0)) var(--ls-drop-shadow, drop-shadow(0 0 rgba(0, 0, 0, 0))) brightness(0)!important
 }
 .F-none {
-  filter: blur(var(--ls-filter-blur, 0)) var(--ls-drop-shadow, drop-shadow(0 0 rgba(0, 0, 0, 0))) invert(21%) sepia(10%) saturate(581%) hue-rotate(169deg) brightness(96%) contrast(92%)!important
+  filter: blur(var(--ls-filter-blur, 0)) var(--ls-drop-shadow, drop-shadow(0 0 rgba(0, 0, 0, 0)))!important
 }
 .F-blur-0 {
   --ls-filter-blur: 0
