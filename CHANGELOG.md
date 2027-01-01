@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [27.01.01] - 2027.01.01
+## [27.1.1] - 2027.01.01
 
 ### Added
 
@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Breaking:** Renamed Sass functions to follow the `Group-Word-Word` naming convention. Old function names are no
   longer supported and may be emitted as literal CSS values without a Sass compilation error.
-- Removed the unused skeleton helper functions `randomMinMax` and `RandomNumbersWithSum`.
+- Removed the skeleton helper functions `randomMinMax` and `RandomNumbersWithSum`.
 - Moved unfinished form partials out of the shipped SCSS source structure.
 - **Visible change:** Darkened muted text in the Light theme (`#5F6A77`) and slightly lightened it in the Dark theme to
   improve readability and contrast.
