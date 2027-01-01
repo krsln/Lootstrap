@@ -1,8 +1,8 @@
 /*!
-  * Compiled on: 2026-12-26
+  * Compiled on: 2027-01-01
   *
-  * Lootstrap v26.12.15 (https://krsln.github.io/Lootstrap/Overview)
-  * Copyright 2019-2026 Qrsln
+  * Lootstrap v27.1.1 (https://krsln.github.io/Lootstrap/Overview)
+  * Copyright 2019-2027 Qrsln
   * Licensed under MIT (https://github.com/krsln/Lootstrap/blob/master/LICENSE)
   */
 (function (global, factory) {
