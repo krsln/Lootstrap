@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spinners</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Spinners</h4>
+                <p></p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Spinner">Ng
+                        Spinner</a>
+                </p>
+
+                <h5 class="MT-5">Vortex</h5>
+                <p>Default usage with <code>.Square</code> component.</p>
+
+                <div class="Example-content D-flex Text-center">
+
+                    <div class="W-50 W-lg-10 MX-auto">
+                        <div class="Square">
+                            <div class="Centered">
+                                <div class="Spinner-vortex">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="W-50 W-lg-10 MX-auto">
+                        <div class="Square">
+                            <div class="Centered">
+                                <div class="Spinner-vortex Quadratic">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Square">
+                        <div class="Centered">
+                            <div class="Spinner-vortex">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <p>With adaptive colors.</p>
+
+                <div class="Example-content D-flex Text-center">
+
+                    <div class="W-50 W-lg-10 MX-auto">
+                        <div class="Square">
+                            <div class="Centered">
+                                <div class="Spinner-vortex Adaptive">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="W-50 W-lg-10 MX-auto">
+                        <div class="Square">
+                            <div class="Centered">
+                                <div class="Spinner-vortex Quadratic Adaptive">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Square">
+                        <div class="Centered">
+                            <div class="Spinner-vortex Quadratic Adaptive">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Border</h5>
+                <p>Use the border spinners for a lightweight loading indicator</p>
+
+                <div class="Example-content Text-center">
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-3 MX-auto">
+
+                            <div class="Spinner-border Fg-accent" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <template class="language-markup">
+                    <div class="Spinner-border Fg-accent" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Colors</h5>
+                <p>
+                    The border spinner uses <code>currentColor</code> for its <code>border-color</code>, meaning
+                    you can customize the color with <a href="../Utilities/Colors.html">text color utilities</a>.
+                    You can use any of our text color utilities on the standard spinner.
+                </p>
+
+                <div class="Example-content Text-center">
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-8 MX-auto">
+                            <div class="Spinner-border Fg-red" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-border Fg-orange" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-border Fg-yellow" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-border Fg-lime" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-border Fg-blue" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-border Fg-purple" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-border Fg-magenta" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-border Fg-pink" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <template class="language-markup">
+                    <div class="Spinner-border Fg-red" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-border Fg-orange" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-border Fg-yellow" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-border Fg-lime" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-border Fg-blue" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-border Fg-purple" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-border Fg-magenta" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-border Fg-pink" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Grow</h5>
+                <p>
+                    If you don’t fancy a border spinner, switch to the grow spinner. While it doesn’t technically spin,
+                    it does
+                    repeatedly grow!
+                </p>
+
+                <div class="Example-content Text-center">
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-3 MX-auto">
+
+                            <div class="Spinner-grow Fg-accent" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <template class="language-markup">
+                    <div class="Spinner-grow Fg-accent" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                </template>
+
+                <p>
+                    Once again, this spinner is built with currentColor, so you can easily change its appearance with <a
+                        href="../Utilities/Colors.html">text color utilities</a>.
+                </p>
+
+                <div class="Example-content Text-center">
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-8 MX-auto">
+                            <div class="Spinner-grow Fg-red" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-grow Fg-orange" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-grow Fg-yellow" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-grow Fg-lime" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-grow Fg-blue" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-grow Fg-purple" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-grow Fg-magenta" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                            <div class="Spinner-grow Fg-pink" role="status">
+                                <span class="Visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <template class="language-markup">
+                    <div class="Spinner-grow Fg-red" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-orange" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-yellow" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-lime" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-blue" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-purple" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-magenta" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-pink" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Text align</h5>
+                <p>Use following code to align spinner center.</p>
+
+                <div class="Example-content">
+
+                    <div class="Text-center">
+                        <div class="Spinner-border Fg-accent" role="status">
+                            <span class="Visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Text-center">
+                        <div class="Spinner-border Fg-accent" role="status">
+                            <span class="Visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Size</h5>
+                <p>
+                    Add <code>.Spinner-sm</code> to make a smaller spinner that can quickly be used within other
+                    components.
+                </p>
+
+                <div class="Example-content Text-center">
+
+                    <div class="Spinner-border Fg-accent Spinner-sm" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-accent Spinner-sm" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Spinner-border Fg-accent Spinner-sm" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-accent Spinner-sm" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                </template>
+
+                <p>Use custom CSS or inline styles to change the dimensions as needed.</p>
+
+                <div class="Example-content">
+
+                    <div class="Text-center">
+                        <div class="Spinner-border Fg-accent" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="Visually-hidden">Loading...</span>
+                        </div>
+                        <div class="Spinner-grow Fg-accent" style="width: 3rem; height: 3rem;" role="status">
+                            <span class="Visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Spinner-border Fg-accent" style="width: 3rem; height: 3rem;" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                    <div class="Spinner-grow Fg-accent" style="width: 3rem; height: 3rem;" role="status">
+                        <span class="Visually-hidden">Loading...</span>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Buttons</h5>
+                <p>
+                    Use spinners within buttons to indicate an action is currently processing or taking place.
+                    You may also swap the text out of the spinner element and utilize button text as needed.
+                </p>
+
+                <div class="Example-content Text-center">
+
+                    <button class="Btn Btn-primary" type="button" disabled>
+                        <span class="Spinner-border Spinner-sm" role="status" aria-hidden="true"></span>
+                        <span class="Visually-hidden">Loading...</span>
+                    </button>
+                    <button class="Btn Btn-primary" type="button" disabled>
+                        <span class="Spinner-border Spinner-sm" role="status" aria-hidden="true"></span>
+                        Loading...
+                    </button>
+                    <button class="Btn Btn-primary" type="button" disabled>
+                        <span class="Spinner-grow Spinner-sm" role="status" aria-hidden="true"></span>
+                        <span class="Visually-hidden">Loading...</span>
+                    </button>
+                    <button class="Btn Btn-primary" type="button" disabled>
+                        <span class="Spinner-grow Spinner-sm" role="status" aria-hidden="true"></span>
+                        Loading...
+                    </button>
+
+                </div>
+
+                <template class="language-markup">
+                    <button class="Btn Btn-primary" type="button" disabled>
+                        <span class="Spinner-border Spinner-sm" role="status" aria-hidden="true"></span>
+                        <span class="Visually-hidden">Loading...</span>
+                    </button>
+                    <button class="Btn Btn-primary" type="button" disabled>
+                        <span class="Spinner-border Spinner-sm" role="status" aria-hidden="true"></span>
+                        Loading...
+                    </button>
+                    <button class="Btn Btn-primary" type="button" disabled>
+                        <span class="Spinner-grow Spinner-sm" role="status" aria-hidden="true"></span>
+                        <span class="Visually-hidden">Loading...</span>
+                    </button>
+                    <button class="Btn Btn-primary" type="button" disabled>
+                        <span class="Spinner-grow Spinner-sm" role="status" aria-hidden="true"></span>
+                        Loading...
+                    </button>
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

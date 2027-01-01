@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>File</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">File</h4>
+                <p>
+                    File Input is a field which the user can use to upload one or more files
+                    (photos, documents or any other file type) from local storage.
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    The file input is the most gnarly of the bunch and requires additional JavaScript if you’d
+                    like to hook them up with functional <em>Choose file…</em> and selected file name text.
+                </p>
+
+                <div class="Example-content" id="ex_file_1">
+
+                    <div class="MX-auto" style="width: 22rem;">
+                        <label class="Form-label" for="customFile">Default file input example</label>
+                        <input class="Form-control" type="file" id="customFile">
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_file_1.innerHTML"></template>
+
+                <p>
+                    Add the <code>disabled</code> attribute to the <code>&lt;input&gt;</code> and the custom
+                    markup will be updated to appear disabled.
+                </p>
+
+                <div class="Example-content" id="ex_file_2">
+
+                    <div class="MX-auto" style="width: 22rem;">
+                        <label class="Form-label" for="formFileDisabled">Disabled file input example</label>
+                        <input class="Form-control" type="file" id="formFileDisabled" disabled/>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_file_2.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sizing</h5>
+                <p>You may also choose from small and large file inputs to match our similarly sized text inputs.</p>
+
+                <div class="Example-content" id="ex_file_3">
+
+                    <div class="MX-auto" style="width: 22rem;">
+                        <label class="Form-label" for="formFileSm">Small file input example</label>
+                        <input class="Form-control Form-control-sm MB-2" id="formFileSm" type="file"/>
+
+                        <label class="Form-label" for="formFileLg">Large file input example</label>
+                        <input class="Form-control Form-control-lg" id="formFileLg" type="file"/>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_file_3.innerHTML"></template>
+
+
+                <h5 class="MT-5">Multiple example</h5>
+                <p>
+                    You can choose multiple files with one input as well.
+                    Just add the <code>multiple</code> attribute to the <code>&lt;input&gt;</code>
+                </p>
+
+                <div class="Example-content" id="ex_file_4">
+
+                    <div class="MX-auto" style="width: 22rem;">
+                        <label class="Form-label" for="formFileMultiple">Multiple files input example</label>
+                        <input class="Form-control" type="file" id="formFileMultiple" multiple/>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_file_4.innerHTML"></template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

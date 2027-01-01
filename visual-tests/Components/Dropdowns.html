@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dropdowns</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data style="margin-bottom: 25rem">
+                <h4 class="Card-title">Dropdowns</h4>
+                <p>Add <code>.Show</code> to <code>.Dropdown-menu</code> to open it. The library has no dropdown JavaScript; a few lines on this page do it.</p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>Wrap the toggle and the menu in <code>.Dropdown</code>.</p>
+                <div class="Example-content" id="ex_dropdown_1" style="min-height: 14rem">
+                    <div class="Dropdown">
+                        <button type="button" class="Btn Btn-primary Dropdown-toggle" aria-expanded="false">
+                            <span class="Label">Dropdown</span>
+                            <i class="fa-solid fa-caret-down MS-2"></i>
+                        </button>
+                        <ul class="Dropdown-menu">
+                            <li><a class="Dropdown-item" href="#">Action</a></li>
+                            <li><a class="Dropdown-item" href="#">Another action</a></li>
+                            <li><a class="Dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <template class="language-markup" x-html="ex_dropdown_1.innerHTML"></template>
+
+                <h5 class="MT-5">Item states</h5>
+                <p><code>.Active</code>, <code>.Disabled</code>, a divider and a button item.</p>
+                <div class="Example-content" id="ex_dropdown_2" style="min-height: 19rem">
+                    <div class="Dropdown">
+                        <button type="button" class="Btn Btn-primary Dropdown-toggle" aria-expanded="false">
+                            <span class="Label">States</span>
+                            <i class="fa-solid fa-caret-down MS-2"></i>
+                        </button>
+                        <ul class="Dropdown-menu">
+                            <li><a class="Dropdown-item" href="#">Regular</a></li>
+                            <li><a class="Dropdown-item Active" href="#" aria-current="true">Active</a></li>
+                            <li><a class="Dropdown-item Disabled" aria-disabled="true">Disabled</a></li>
+                            <li><hr class="Dropdown-divider"></li>
+                            <li><button type="button" class="Dropdown-item">Button item</button></li>
+                        </ul>
+                    </div>
+                </div>
+                <template class="language-markup" x-html="ex_dropdown_2.innerHTML"></template>
+
+                <h5 class="MT-5">End alignment</h5>
+                <p><code>.Dropdown-menu-end</code> lines the menu up with the right edge.</p>
+                <div class="Example-content" id="ex_dropdown_3" style="min-height: 14rem">
+                    <div class="D-flex Justify-content-end">
+                    <div class="Dropdown">
+                        <button type="button" class="Btn Btn-primary Dropdown-toggle" aria-expanded="false">
+                            <span class="Label">End aligned</span>
+                            <i class="fa-solid fa-caret-down MS-2"></i>
+                        </button>
+                        <ul class="Dropdown-menu Dropdown-menu-end">
+                            <li><a class="Dropdown-item" href="#">Action</a></li>
+                            <li><a class="Dropdown-item" href="#">Another action</a></li>
+                            <li><a class="Dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </div>
+                    </div>
+                </div>
+                <template class="language-markup" x-html="ex_dropdown_3.innerHTML"></template>
+
+                <h5 class="MT-5">Split button</h5>
+                <p>A <code>.Btn-group</code> positions the menu itself.</p>
+                <div class="Example-content" id="ex_dropdown_4" style="min-height: 14rem">
+                    <div class="Btn-group">
+                        <button type="button" class="Btn Btn-primary">Save</button>
+                        <button type="button" class="Btn Btn-primary Dropdown-toggle" aria-expanded="false" aria-label="More options">
+                            <i class="fa-solid fa-caret-down"></i>
+                        </button>
+                        <ul class="Dropdown-menu">
+                            <li><a class="Dropdown-item" href="#">Action</a></li>
+                            <li><a class="Dropdown-item" href="#">Another action</a></li>
+                            <li><a class="Dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <template class="language-markup" x-html="ex_dropdown_4.innerHTML"></template>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script>
+    // Opens the menu of a Dropdown-toggle; any other click and Escape close it.
+    function closeDropdowns(except) {
+        document.querySelectorAll('.Dropdown-menu.Show').forEach(menu => {
+            if (menu === except) return;
+            menu.classList.remove('Show');
+            menu.parentElement.querySelector('.Dropdown-toggle')?.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    document.addEventListener('click', event => {
+        const toggle = event.target.closest('.Dropdown-toggle');
+        const menu = toggle && toggle.parentElement.querySelector('.Dropdown-menu');
+        if (event.target.closest('a[href="#"]')) event.preventDefault();
+
+        closeDropdowns(menu);
+        if (menu) toggle.setAttribute('aria-expanded', menu.classList.toggle('Show'));
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeDropdowns();
+    });
+</script>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

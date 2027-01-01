@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overflow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Overflow</h4>
+                <p>Use these shorthand utilities for quickly configuring how content overflows an element.</p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    Adjust the <code>overflow</code> property on the fly with four default values and classes.
+                    These classes are not responsive by default.
+                </p>
+
+                <div class="Example-content" id="ex_overflow_1">
+
+                    <div class="P-4 D-flex Justify-content-center PB-4 W-100">
+                        <div class="Overflow-auto P-3 MB-3 MB-md-0 ME-md-3" style="max-width: 260px; max-height: 100px">
+                            This is an example of using <code>.Overflow-auto</code> on an element with set width and
+                            height dimensions. By design, this content will vertically scroll.
+                        </div>
+
+                        <div class="Overflow-hidden P-3" style="max-width: 260px; max-height: 100px">
+                            This is an example of using <code>.Overflow-hidden</code> on an element with set width and
+                            height dimensions.
+                        </div>
+
+                        <div class="Overflow-visible P-3 MB-3 MB-md-0 ME-md-3" style="max-width: 260px; max-height: 100px">
+                            This is an example of using <code>.Overflow-visible</code> on an element with set width and
+                            height dimensions.
+                        </div>
+
+                        <div class="Overflow-scroll P-3" style="max-width: 260px; max-height: 100px">
+                            This is an example of using <code>.Overflow-scroll</code> on an element with set width and
+                            height dimensions.
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_overflow_1.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Visibility utilities are declared in our utilities API in <code>Utils/_utilities.scss</code>.</p>
+                <template class="language-scss">
+            $utilities: (
+                            "Overflow": (
+                                            Class: Overflow, Properties: overflow, Important: true,
+                                            Values: auto hidden visible scroll
+                            ),
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

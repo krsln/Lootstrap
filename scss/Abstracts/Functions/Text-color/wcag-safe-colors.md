@@ -4,7 +4,7 @@
 @@use 'sass:map';
 
 $base-color: hsl(250, 53%, 54%);
-$colors: wcag-safe-colors($base-color);
+$colors: Color-WCAG-Safe-Set($base-color);
 
 .wcag-safe-base-colors {
   background-color: $base-color ;

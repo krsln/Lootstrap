@@ -1,5 +1,7 @@
+@use "sass:color";
 @use "sass:list";
 @use "sass:math";
+@use "../color" as *;
 
 /**
  * Color-Contrast
@@ -8,63 +10,59 @@
 */
 @use "sass:map";
 
-@function sRGBToLinear($colorValue) {
+@function Color-SRGB-To-Linear($colorValue) {
   $colorValue: calc($colorValue / 255);
   @if $colorValue <= 0.04045 {
     @return calc($colorValue / 12.92);
   } @else {
-    @return math.pow(($colorValue + 0.055), 2.4);
+    @return math.pow(math.div($colorValue + 0.055, 1.055), 2.4);
   }
 }
 
-@function calculate-contrast($value1, $value2) {
-  $luminance1: (0.2126 * sRGBToLinear(red($value1))) + (0.7152 * sRGBToLinear(green($value1))) + (0.0722 * sRGBToLinear(blue($value1)));
-  $luminance2: (0.2126 * sRGBToLinear(red($value2))) + (0.7152 * sRGBToLinear(green($value2))) + (0.0722 * sRGBToLinear(blue($value2)));
+@function Color-WCAG-Ratio($value1, $value2) {
+  $luminance1: (0.2126 * Color-SRGB-To-Linear(math.round(color.channel($value1, "red", $space: rgb)))) + (0.7152 * Color-SRGB-To-Linear(math.round(color.channel($value1, "green", $space: rgb)))) + (0.0722 * Color-SRGB-To-Linear(math.round(color.channel($value1, "blue", $space: rgb))));
+  $luminance2: (0.2126 * Color-SRGB-To-Linear(math.round(color.channel($value2, "red", $space: rgb)))) + (0.7152 * Color-SRGB-To-Linear(math.round(color.channel($value2, "green", $space: rgb)))) + (0.0722 * Color-SRGB-To-Linear(math.round(color.channel($value2, "blue", $space: rgb))));
 
   @return calc((max($luminance1, $luminance2) + 0.05) / (min($luminance1, $luminance2) + 0.05));
 }
 
-@function find-safe-color($color, $ratio: 4.5) {
-  $lightness: lightness($color);
-  $value: $color;
-  $contrast: 0.0;
-  $i: 0;
+// Steps the lightness by 5%: first towards the likelier side, then the other way.
+// If neither side reaches $ratio, it warns and returns the best color found.
+@function Color-WCAG-Find-Safe($color, $ratio: 4.5) {
+  $step: -5%;
+  @if color.channel($color, "lightness", $space: hsl) < 50 {
+    $step: 5%;
+  }
 
-  @if $lightness < 50 {
-    $value: lighten($value, 5%);
-    $contrast: calculate-contrast($color, $value);
-    $i: $i + 1;
+  $best: ($color, 1);
 
-    @while $contrast < $ratio and $i < 20 {
-      $value: lighten($value, 5%);
-      $contrast: calculate-contrast($color, $value);
-      $i: $i + 1;
-    }
-  } @else {
-    $value: darken($value, 5%);
-    $contrast: calculate-contrast($color, $value);
-    $i: $i + 1;
+  @each $direction in ($step, -$step) {
+    $value: $color;
 
-    @while $contrast < $ratio and $i < 20 {
-      $value: darken($value, 5%);
-      $contrast: calculate-contrast($color, $value);
-      $i: $i + 1;
+    @for $i from 1 through 20 {
+      $value: Color-Adjust-Lightness($value, $direction);
+      $contrast: Color-WCAG-Ratio($color, $value);
+
+      @if $contrast >= $ratio {
+        @return ($value, $contrast);
+      }
+      @if $contrast > list.nth($best, 2) {
+        $best: ($value, $contrast);
+      }
     }
   }
 
-  //@if $i >= 20 {
-  //  @debug "Color not safe";
-  //}
+  @warn "Color-WCAG-Find-Safe: #{$color} cannot reach #{$ratio}:1, best is #{list.nth($best, 2)}:1";
 
-  @return ($value, $contrast);
+  @return $best;
 }
 
-@function wcag-safe-colors($base-color) {
+@function Color-WCAG-Safe-Set($base-color) {
   $colors: ();
 
-  $wcag30: find-safe-color($base-color, 3.0);
-  $wcag45: find-safe-color($base-color);
-  $wcag70: find-safe-color($base-color, 7.0);
+  $wcag30: Color-WCAG-Find-Safe($base-color, 3.0);
+  $wcag45: Color-WCAG-Find-Safe($base-color);
+  $wcag70: Color-WCAG-Find-Safe($base-color, 7.0);
 
   $colors: map.merge($colors, (
           'base-color': $base-color,

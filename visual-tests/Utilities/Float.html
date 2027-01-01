@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Float</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Float</h4>
+                <p>
+                    Toggle floats on any element, across any breakpoint, using our responsive float utilities.
+                </p>
+
+                <h5 class="MT-5">Overview</h5>
+                <p>
+                    These utility classes float an element to the left or right, or disable floating, based on the
+                    current viewport size using the
+                    <a rel="nofollow" target="_blank" href="https://developer.mozilla.org/en-US/docs/Web/CSS/float">CSS
+                        <code>float</code> property</a>. <code>!important</code> is included to avoid specificity issues. These use the
+                    same viewport breakpoints as grid system. Note that float utilities have no effect on flex items.
+                </p>
+                <div class="Example-content" id="ex_float_1">
+
+                    <div class="Float-start">Float start on all viewport sizes</div>
+                    <br>
+                    <div class="Float-end">Float end on all viewport sizes</div>
+                    <br>
+                    <div class="Float-none">Don't float on all viewport sizes</div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_float_1.innerHTML"></template>
+
+
+                <h5 class="MT-5">Responsive</h5>
+                <p>Responsive variations also exist for each <code>Float</code> value.</p>
+                <div class="Example-content" id="ex_float_2">
+
+                    <div class="Float-sm-start">Float left on viewports sized SM (small) or wider</div>
+                    <br/>
+                    <div class="Float-md-start">Float left on viewports sized MD (medium) or wider</div>
+                    <br/>
+                    <div class="Float-lg-start">Float left on viewports sized LG (large) or wider</div>
+                    <br/>
+                    <div class="Float-xl-start">Float left on viewports sized XL (extra-large) or wider</div>
+                    <br/>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_float_2.innerHTML"></template>
+
+                <p>Here are all the support classes:</p>
+                <ul>
+                    <li><code>.Float-start</code></li>
+                    <li><code>.Float-end</code></li>
+                    <li><code>.Float-none</code></li>
+                    <li><code>.Float-sm-start</code></li>
+                    <li><code>.Float-sm-end</code></li>
+                    <li><code>.Float-sm-none</code></li>
+                    <li><code>.Float-md-start</code></li>
+                    <li><code>.Float-md-end</code></li>
+                    <li><code>.Float-md-none</code></li>
+                    <li><code>.Float-lg-start</code></li>
+                    <li><code>.Float-lg-end</code></li>
+                    <li><code>.Float-lg-none</code></li>
+                    <li><code>.Float-xl-start</code></li>
+                    <li><code>.Float-xl-end</code></li>
+                    <li><code>.Float-xl-none</code></li>
+                    <li><code>.Float-xxl-start</code></li>
+                    <li><code>.Float-xxl-end</code></li>
+                    <li><code>.Float-xxl-none</code></li>
+                </ul>
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Visibility utilities are declared in our utilities API in <code>Utils/_utilities.scss</code>.</p>
+                <template class="language-scss">
+            $utilities: (
+
+                            "Float": (
+                                            Class: Float, Properties: float, Important: true, Responsive: true,
+                                            Values: (start: left, end: right, none: none,)
+                            ),
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

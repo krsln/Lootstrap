@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carousel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Carousel</h4>
+                <p>
+                    A slideshow component for cycling through elements—images or slides of text—like a Carousel.
+                </p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Carousel">Ng Carousel</a>
+                </p>
+
+                <h5 class="MT-5">Basic examples</h5>
+                <p>
+                    Carousel allows to navigate through a collection of images in a sequential fashion, moving to the previous/next one
+                    through the arrows on the sides.
+                </p>
+
+                <div class="Example-content" id="ex_carousel_1">
+
+                    <!-- Carousel wrapper -->
+                    <div id="CarouselBasicExample" class="Carousel Carousel-fade" data-ls-ride="Carousel">
+                        <!-- Indicators -->
+                        <div class="Carousel-indicators">
+                            <button type="button" class="Active" aria-current="true" aria-label="Slide 1"
+                                            data-ls-target="#CarouselBasicExample" data-ls-slide-to="0"></button>
+                            <button type="button" aria-label="Slide 2"
+                                            data-ls-target="#CarouselBasicExample" data-ls-slide-to="1"></button>
+                            <button type="button" aria-label="Slide 3"
+                                            data-ls-target="#CarouselBasicExample" data-ls-slide-to="2"></button>
+                        </div>
+
+                        <!-- Inner -->
+                        <div class="Carousel-inner">
+                            <!-- Single item -->
+                            <div class="Carousel-item Active">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=0" alt="Random 1"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>First slide label</h5>
+                                    <p>Some representative placeholder content for the first slide.</p>
+                                </div>
+                            </div>
+
+                            <!-- Single item -->
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=1" alt="Random 2"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>Second slide label</h5>
+                                    <p>Some representative placeholder content for the second slide.</p>
+                                </div>
+                            </div>
+
+                            <!-- Single item -->
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=2" alt="Random 3"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>Third slide label</h5>
+                                    <p>Some representative placeholder content for the third slide.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Inner -->
+
+                        <!-- Controls -->
+                        <button class="Carousel-control-prev" type="button" data-ls-target="#CarouselBasicExample" data-ls-slide="prev">
+                            <span class="Carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Previous</span>
+                        </button>
+                        <button class="Carousel-control-next" type="button" data-ls-target="#CarouselBasicExample" data-ls-slide="next">
+                            <span class="Carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <!-- Carousel wrapper -->
+
+                </div>
+
+                <template class="language-markup" x-html="ex_carousel_1.innerHTML"></template>
+
+
+                <h4 class="MT-5">Variations</h4>
+
+                <h5 class="MT-5">Slides only</h5>
+                <p>
+                    Here’s a Carousel with slides only. Note the presence of the
+                    <code>.D-block</code> and <code>.W-100</code> on Carousel images to prevent browser default image alignment.
+                </p>
+
+                <div class="Example-content" id="ex_carousel_2">
+
+                    <div id="CarouselExampleSlidesOnly" class="Carousel" data-ls-ride="Carousel">
+                        <div class="Carousel-inner">
+                            <div class="Carousel-item Active">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=0" alt="Random 1"/>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=1" alt="Random 2"/>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=2" alt="Random 3"/>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_carousel_2.innerHTML"></template>
+
+
+                <h5 class="MT-5">With controls</h5>
+                <p>
+                    Adding in the previous and next controls:
+                </p>
+
+                <div class="Example-content" id="ex_carousel_3">
+
+                    <div id="CarouselExampleControls" class="Carousel" data-ls-ride="Carousel">
+                        <div class="Carousel-inner">
+                            <div class="Carousel-item Active">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=0" alt="Random 1"/>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=1" alt="Random 2"/>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=2" alt="Random 3"/>
+                            </div>
+                        </div>
+                        <button class="Carousel-control-prev" type="button" data-ls-target="#CarouselExampleControls"
+                                        data-ls-slide="prev">
+                            <span class="Carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Previous</span>
+                        </button>
+                        <button class="Carousel-control-next" type="button" data-ls-target="#CarouselExampleControls"
+                                        data-ls-slide="next">
+                            <span class="Carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_carousel_3.innerHTML"></template>
+
+
+                <h5 class="MT-5">With indicators</h5>
+                <p>
+                    You can also add the indicators to the Carousel, alongside the controls, too.
+                </p>
+
+                <div class="Example-content" id="ex_carousel_4">
+
+                    <div id="CarouselExampleIndicators" class="Carousel" data-ls-ride="Carousel">
+                        <div class="Carousel-indicators">
+                            <button type="button" class="Active" aria-current="true" aria-label="Slide 1"
+                                            data-ls-target="#CarouselExampleIndicators" data-ls-slide-to="0"></button>
+                            <button type="button" aria-label="Slide 2"
+                                            data-ls-target="#CarouselExampleIndicators" data-ls-slide-to="1"></button>
+                            <button type="button" aria-label="Slide 3"
+                                            data-ls-target="#CarouselExampleIndicators" data-ls-slide-to="2"></button>
+                        </div>
+                        <div class="Carousel-inner">
+                            <div class="Carousel-item Active">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=0" alt="Random 1"/>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=1" alt="Random 2"/>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=2" alt="Random 3"/>
+                            </div>
+                        </div>
+                        <button class="Carousel-control-prev" type="button"
+                                        data-ls-target="#CarouselExampleIndicators" data-ls-slide="prev">
+                            <span class="Carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Previous</span>
+                        </button>
+                        <button class="Carousel-control-next" type="button"
+                                        data-ls-target="#CarouselExampleIndicators" data-ls-slide="next">
+                            <span class="Carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_carousel_4.innerHTML"></template>
+
+                <h5 class="MT-5">With captions</h5>
+                <p>
+                    Add captions to your slides easily with the
+                    <code>.Carousel-caption</code> element within any <code>.Carousel-item</code>. They can be
+                    easily hidden on smaller viewports, as shown below, with optional
+                    <a href="../Utilities/Display.html">Display utilities</a>. We hide them initially
+                    with <code>.D-none</code> and bring them back on medium-sized devices with
+                    <code>.D-md-block</code>.
+                </p>
+
+                <div class="Example-content" id="ex_carousel_5">
+
+                    <div id="CarouselExampleCaptions" class="Carousel" data-ls-ride="Carousel">
+                        <div class="Carousel-indicators">
+                            <button type="button" class="Active" aria-current="true" aria-label="Slide 1"
+                                            data-ls-target="#CarouselExampleCaptions" data-ls-slide-to="0"></button>
+                            <button type="button" aria-label="Slide 2"
+                                            data-ls-target="#CarouselExampleCaptions" data-ls-slide-to="1"></button>
+                            <button type="button" aria-label="Slide 3"
+                                            data-ls-target="#CarouselExampleCaptions" data-ls-slide-to="2"></button>
+                        </div>
+                        <div class="Carousel-inner">
+                            <div class="Carousel-item Active">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=0" alt="Random 1"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>First slide label</h5>
+                                    <p>Some representative placeholder content for the first slide.</p>
+                                </div>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=1" alt="Random 2"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>Second slide label</h5>
+                                    <p>Some representative placeholder content for the second slide.</p>
+                                </div>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=2" alt="Random 3"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>Third slide label</h5>
+                                    <p>Some representative placeholder content for the third slide.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="Carousel-control-prev" type="button"
+                                        data-ls-target="#CarouselExampleCaptions" data-ls-slide="prev">
+                            <span class="Carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Previous</span>
+                        </button>
+                        <button class="Carousel-control-next" type="button"
+                                        data-ls-target="#CarouselExampleCaptions" data-ls-slide="next">
+                            <span class="Carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_carousel_5.innerHTML"></template>
+
+
+                <h5 class="MT-5">Crossfade</h5>
+                <p>
+                    Use fade transition on your slides easily by adding the <code>.Carousel-fade</code> class to any
+                    <code>.Carousel</code>.
+                </p>
+
+                <div class="Example-content" id="ex_carousel_6">
+
+                    <div id="CarouselExampleCrossfade" class="Carousel Carousel-fade" data-ls-ride="Carousel">
+                        <div class="Carousel-indicators">
+                            <button type="button" class="Active" aria-current="true" aria-label="Slide 1"
+                                            data-ls-target="#CarouselExampleCrossfade" data-ls-slide-to="0"></button>
+                            <button type="button" aria-label="Slide 2"
+                                            data-ls-target="#CarouselExampleCrossfade" data-ls-slide-to="1"></button>
+                            <button type="button" aria-label="Slide 3"
+                                            data-ls-target="#CarouselExampleCrossfade" data-ls-slide-to="2"></button>
+                        </div>
+                        <div class="Carousel-inner">
+                            <div class="Carousel-item Active">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=0" alt="Random 1"/>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=1" alt="Random 2"/>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=2" alt="Random 3"/>
+                            </div>
+                        </div>
+                        <button class="Carousel-control-prev" type="button"
+                                        data-ls-target="#CarouselExampleCrossfade" data-ls-slide="prev">
+                            <span class="Carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Previous</span>
+                        </button>
+                        <button class="Carousel-control-next" type="button"
+                                        data-ls-target="#CarouselExampleCrossfade" data-ls-slide="next">
+                            <span class="Carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_carousel_6.innerHTML"></template>
+
+
+                <h5 class="MT-5">Material style</h5>
+                <p>
+                    If you want to make your carousel look more "material" use the <code>Rounded-*</code> and <code>Shadow-*</code>
+                    classes to add rounded corners and a shadows.
+                </p>
+
+                <div class="Example-content" id="ex_carousel_7">
+
+                    <!-- Carousel wrapper -->
+                    <div id="carouselMaterialStyle" class="Carousel Carousel-fade" data-ls-ride="Carousel">
+                        <!-- Indicators -->
+                        <div class="Carousel-indicators">
+                            <button type="button" class="Active" aria-current="true" aria-label="Slide 1"
+                                            data-ls-target="#carouselMaterialStyle" data-ls-slide-to="0"></button>
+                            <button type="button" aria-label="Slide 2"
+                                            data-ls-target="#carouselMaterialStyle" data-ls-slide-to="1"></button>
+                            <button type="button" aria-label="Slide 3"
+                                            data-ls-target="#carouselMaterialStyle" data-ls-slide-to="2"></button>
+                        </div>
+                        <!-- Inner -->
+                        <div class="Carousel-inner Rounded Rounded-2 Shadow-3">
+                            <div class="Carousel-item Active">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=0" alt="Random 1"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>First slide label</h5>
+                                    <p>Some representative placeholder content for the first slide.</p>
+                                </div>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=1" alt="Random 2"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>Second slide label</h5>
+                                    <p>Some representative placeholder content for the second slide.</p>
+                                </div>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=2" alt="Random 3"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>Third slide label</h5>
+                                    <p>Some representative placeholder content for the third slide.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Controls -->
+                        <button class="Carousel-control-prev" type="button"
+                                        data-ls-target="#carouselMaterialStyle" data-ls-slide="prev">
+                            <span class="Carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Previous</span>
+                        </button>
+                        <button class="Carousel-control-next" type="button"
+                                        data-ls-target="#carouselMaterialStyle" data-ls-slide="next">
+                            <span class="Carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <!-- Carousel wrapper -->
+
+                </div>
+
+                <template class="language-markup" x-html="ex_carousel_7.innerHTML"></template>
+
+
+                <h5 class="MT-5">Dark variant</h5>
+                <p>
+                    Add <code>.Carousel-dark</code> to the <code>.Carousel</code> for darker controls, indicators,
+                    and captions.
+                </p>
+
+                <div class="Example-content" id="ex_carousel_8">
+
+                    <div id="CarouselDarkVariant" class="Carousel Carousel-fade Carousel-dark" data-ls-ride="Carousel">
+                        <div class="Carousel-indicators">
+                            <button type="button" class="Active" aria-current="true" aria-label="Slide 1"
+                                            data-ls-target="#CarouselDarkVariant" data-ls-slide-to="0"></button>
+                            <button type="button" aria-label="Slide 2"
+                                            data-ls-target="#CarouselDarkVariant" data-ls-slide-to="1"></button>
+                            <button type="button" aria-label="Slide 3"
+                                            data-ls-target="#CarouselDarkVariant" data-ls-slide-to="2"></button>
+                        </div>
+                        <div class="Carousel-inner">
+                            <div class="Carousel-item Active">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=0" alt="Random 1"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>First slide label</h5>
+                                    <p>Some representative placeholder content for the first slide.</p>
+                                </div>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=1" alt="Random 2"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>Second slide label</h5>
+                                    <p>Some representative placeholder content for the second slide.</p>
+                                </div>
+                            </div>
+                            <div class="Carousel-item">
+                                <img class="D-block W-100" src="https://picsum.photos/962/400?random=2" alt="Random 3"/>
+                                <div class="Carousel-caption D-none D-md-block">
+                                    <h5>Third slide label</h5>
+                                    <p>Some representative placeholder content for the third slide.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="Carousel-control-prev" type="button"
+                                        data-ls-target="#CarouselDarkVariant" data-ls-slide="prev">
+                            <span class="Carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Previous</span>
+                        </button>
+                        <button class="Carousel-control-next" type="button"
+                                        data-ls-target="#CarouselDarkVariant" data-ls-slide="next">
+                            <span class="Carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="Visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_carousel_8.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <template class="language-scss">
+            $Carousel-transition-duration         : .6s !default;
+            $Carousel-transition                  :  transform $Carousel-transition-duration ease-in-out !default;
+
+            $Carousel-control-width               : 12% !default;
+            $Carousel-control-color               : $White !default;
+            $Carousel-control-opacity             : .5 !default;
+            $Carousel-control-hover-opacity       : .9 !default;
+            $Carousel-control-transition          : opacity .15s ease !default;
+
+            $Carousel-control-icon-width          : 2rem !default;
+            $Carousel-control-next-icon-bg        : "<svg xmlns='http://www.w3.org/2000/svg'><path fill='#{$Carousel-control-color}' d='M18.5,14.52,16.91,13l-1.58-1.57-.64-.63L12.24,8.33,4.76.94a2.91,2.91,0,0,0-4-.23,2.84,2.84,0,0,0,.23,4L8.43,12.1l2.45,2.42a.43.43,0,0,1,0,.63L8.43,17.57,1,25a2.83,2.83,0,0,0-.23,4,2.9,2.9,0,0,0,4-.23l7.48-7.39,2.45-2.42.64-.63,1.58-1.57,1.59-1.56A.43.43,0,0,0,18.5,14.52Z' /></svg>";
+            $Carousel-control-prev-icon-bg        : "<svg xmlns='http://www.w3.org/2000/svg'><path fill='#{$Carousel-control-color}' d='M.13,15.15l1.59,1.56,1.59,1.57.63.63,2.45,2.42,7.48,7.39a2.9,2.9,0,0,0,4,.23,2.82,2.82,0,0,0-.23-4L10.2,17.57,7.75,15.15a.45.45,0,0,1,0-.63L10.2,12.1l7.48-7.39a2.83,2.83,0,0,0,.23-4,2.91,2.91,0,0,0-4,.23L6.39,8.33,3.94,10.75l-.63.63L1.72,13,.13,14.52A.45.45,0,0,0,.13,15.15Z' /></svg>";
+
+            $Carousel-indicator-width             : 30px !default;
+            $Carousel-indicator-height            : 3px !default;
+            $Carousel-indicator-spacer            : 3px !default;
+            $Carousel-indicator-opacity           : .5 !default;
+            $Carousel-indicator-active-bg         : $White !default;
+            $Carousel-indicator-active-opacity    : 1 !default;
+            $Carousel-indicator-transition        : opacity .6s ease !default;
+            $Carousel-indicator-hit-area-height   : 10px !default;
+
+            $Carousel-caption-width               : 70% !default;
+            $Carousel-caption-spacer              : 1.25rem !default;
+            $Carousel-caption-color               : $White !default;
+            $Carousel-caption-padding-y           : 1.25rem !default;
+
+            $Carousel-dark-indicator-active-bg    :  $Black !default;
+            $Carousel-dark-caption-color          :  $Black !default;
+            $Carousel-dark-control-icon-filter    :  invert(1) grayscale(100) !default;
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script>
+    // Slides the carousels on this page; the library ships no carousel JavaScript.
+    function slide(carousel, step, index) {
+        const items = [...carousel.querySelectorAll('.Carousel-inner > .Carousel-item')];
+        const current = items.findIndex(item => item.classList.contains('Active'));
+        const next = (index ?? current + step + items.length) % items.length;
+        if (next === current || carousel.dataset.sliding) return;
+
+        const forward = index === undefined ? step > 0 : next > current;
+        const order = forward ? 'Carousel-item-next' : 'Carousel-item-prev';
+        const side = forward ? 'Carousel-item-start' : 'Carousel-item-end';
+        const from = items[current], to = items[next];
+
+        carousel.dataset.sliding = 'true';
+        to.classList.add(order);
+        to.offsetHeight; // reflow, so that the transition starts from the side
+        from.classList.add(side);
+        to.classList.add(side);
+
+        setTimeout(() => {
+            to.classList.add('Active');
+            to.classList.remove(order, side);
+            from.classList.remove('Active', side);
+            delete carousel.dataset.sliding;
+        }, 600);
+
+        carousel.querySelectorAll('.Carousel-indicators > *').forEach((dot, i) => dot.classList.toggle('Active', i === next));
+    }
+
+    document.addEventListener('click', event => {
+        const button = event.target.closest('[data-ls-slide], [data-ls-slide-to]');
+        const carousel = button && document.querySelector(button.dataset.lsTarget);
+        if (!carousel) return;
+
+        if (button.dataset.lsSlideTo !== undefined) slide(carousel, 0, Number(button.dataset.lsSlideTo));
+        else slide(carousel, button.dataset.lsSlide === 'next' ? 1 : -1);
+    });
+
+    setInterval(() => document.querySelectorAll('.Carousel[data-ls-ride]').forEach(carousel => {
+        if (!carousel.matches(':hover')) slide(carousel, 1);
+    }), 5000);
+</script>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

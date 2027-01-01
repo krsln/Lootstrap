@@ -4,6 +4,7 @@
 @use "sass:map";
 
 @use "../variables" as *;
+@use "../Functions/color" as *;
 
 //
 // Border-radius, Padding, Font-size, Line-height
@@ -28,19 +29,19 @@
 //
 
 //@mixin Buttons-regular($bg, $border) {
-//  $color: Color-contrast($bg);
+//  $color: Color-Contrast($bg);
 //
 //  $hover-bg: if($color == $Color-contrast-white, Shade-color($bg, $Btn-hover-bg-shade-amount), Tint-color($bg, $Btn-hover-bg-tint-amount));
-//  $hover-color: Color-contrast($hover-bg);
+//  $hover-color: Color-Contrast($hover-bg);
 //  $hover-border: if($color == $Color-contrast-white, Shade-color($border, $Btn-hover-border-shade-amount), Tint-color($border, $Btn-hover-border-tint-amount));
 //
 //  $active-bg: if($color == $Color-contrast-white, Shade-color($bg, $Btn-active-bg-shade-amount), Tint-color($bg, $Btn-active-bg-tint-amount));
-//  $active-color: Color-contrast($active-bg);
+//  $active-color: Color-Contrast($active-bg);
 //  $active-border: if($color == $Color-contrast-white, Shade-color($border, $Btn-active-border-shade-amount), Tint-color($border, $Btn-active-border-tint-amount));
 //
 //  $disabled-bg: $bg;
 //  $disabled-border: $border;
-//  $disabled-color: Color-contrast($disabled-bg);
+//  $disabled-color: Color-Contrast($disabled-bg);
 //
 //
 //  --#{$Prefix}btn-bg: #{$bg};
@@ -103,7 +104,10 @@
 
       &:hover, &:focus, &:active,
       &:active:focus &.active {
-        background: linear-gradient(lighten(map.get($value, start), 5%), lighten(map.get($value, end), 5%));
+        background: linear-gradient(
+                Color-Adjust-Lightness(map.get($value, start), 5%),
+                Color-Adjust-Lightness(map.get($value, end), 5%)
+        );
       }
     }
   }

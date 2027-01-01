@@ -140,13 +140,13 @@
 }
 
 .Carousel-control-prev-icon {
-  background-image: SVG-url($Carousel-control-prev-icon-bg);
+  background-image: SVG-URL($Carousel-control-prev-icon-bg);
   //@include SVG-background($Carousel-control-prev-icon-bg);
 
 }
 
 .Carousel-control-next-icon {
-  background-image: SVG-url($Carousel-control-next-icon-bg);
+  background-image: SVG-URL($Carousel-control-next-icon-bg);
   //@include SVG-background($Carousel-control-next-icon-bg);
 }
 

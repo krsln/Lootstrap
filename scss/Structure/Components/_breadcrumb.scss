@@ -126,7 +126,7 @@
         margin-right: var(--#{$Prefix}breadcrumb-item-padding-x);
         //margin-right: 0.30em;
 
-        mask-image: var(--#{$Prefix}breadcrumb-divider, SVG-url($Breadcrumb-preset-default-icon-bg));
+        mask-image: var(--#{$Prefix}breadcrumb-divider, SVG-URL($Breadcrumb-preset-default-icon-bg));
         mask-repeat: no-repeat;
         mask-position: center;
         opacity: $Breadcrumb-preset-icon-opacity;
@@ -139,9 +139,9 @@
 }
 
 .Breadcrumb-larger {
-  --#{$Prefix}breadcrumb-divider: #{SVG-url($Breadcrumb-preset-larger-icon-bg)};
+  --#{$Prefix}breadcrumb-divider: #{SVG-URL($Breadcrumb-preset-larger-icon-bg)};
 }
 
 .Breadcrumb-vertical {
-  --#{$Prefix}breadcrumb-divider: #{SVG-url($Breadcrumb-preset-vertical-icon-bg)};
+  --#{$Prefix}breadcrumb-divider: #{SVG-URL($Breadcrumb-preset-vertical-icon-bg)};
 }

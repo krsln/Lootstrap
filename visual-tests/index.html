@@ -2,13 +2,104 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Main Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Main Page - Themes</title>
 
     <link rel="stylesheet" href="/dist/css/lootstrap.css">
-    <link rel="stylesheet" href="Shared/assets/style.css">
+
+    <style>
+        body {
+            min-height: 1500px;
+        }
+
+        .Div-env {
+            border: 1px dashed black;
+            color: var(--ls-fg-default);
+        }
+
+        /*@formatter:off*/
+        /*Theme Color > Tc*/
+        .Tc-hue {
+            background-color: var(--ls-bg-hue) !important;
+        }
+
+        .Tc-accent {
+            color: var(--ls-fg-accent) !important;
+            background-color: var(--ls-bg-accent) !important;
+        }
+
+        .Tc-Link {
+            color: var(--ls-fg-link) !important;
+            text-decoration: none;
+        }
+
+        .Tc-muted {
+            color: var(--ls-fg-muted) !important;
+        }
+
+        .Tc-body {
+            background-color: var(--ls-bg-body) !important;
+        }
+
+        .Tc-surface {
+            background-color: var(--ls-bg-surface) !important;
+        }
+
+        .Tc-secondary {
+            background-color: var(--ls-bg-secondary) !important;
+        }
+
+        .Tc-foremost {
+            background-color: var(--ls-bg-foremost) !important;
+        }
+
+        .Tc-header {
+            background-color: var(--ls-bg-header) !important;
+        }
+
+        .Tc-sub-header {
+            background-color: var(--ls-bg-sub-header) !important;
+        }
+
+        .Tc-border {
+            border: 1px solid hsla(var(--ls-border-hsl), 1);
+        }
+
+        .Tc-divider {
+            border: 1px solid hsla(var(--ls-border-hsl), .5);
+        }
+        /*@formatter:on*/
+    </style>
 </head>
-<body>
+
+<body x-data="themePreview()">
 <div id="Header"></div>
+
+<script>
+    function themePreview() {
+        return {
+            colors: [
+                {name: 'hue', label: 'Hue'},
+                {name: 'accent', label: 'Accent'},
+                {name: 'body', label: 'Body'},
+                {name: 'surface', label: 'Surface'},
+                {name: 'secondary', label: 'Secondary'},
+                {name: 'foremost', label: 'Foremost'},
+                {name: 'header', label: 'Header'},
+                {name: 'sub-header', label: 'Sub Header'}
+            ],
+            themes: [
+                {label: 'Light', className: 'Theme-light'},
+                {label: 'Dark', className: 'Theme-dark'},
+                {label: 'Night', className: 'Theme-night'}
+            ],
+            isDarkTheme(theme) {
+                return ['Theme-dark', 'Theme-night'].includes(theme.className);
+            }
+        };
+
+    }
+</script>
 
 <div class="Container" style="margin-top: 58px">
     <div class="Row G-1">
@@ -17,15 +108,133 @@
         <div class="Col-12 Col-lg-10 Col-md-9">
 
             <div class="Card Card-body">
-                <h4 class="Card-title Border-bottom">Main</h4>
-                <p></p>
+
+                <h4 class="Card-title">Themes</h4>
+
+                <!-- Theme Color Preview -->
+                <template x-for="theme in themes" :key="theme.className">
+                    <div class="D-flex Bg-white MY-1 P-1 Border" :class="theme.className">
+                        <template x-for="color in colors" :key="color.name">
+                            <div class="Square Border"
+                                 :class="[
+                                         'Tc-' + color.name,
+                                         isDarkTheme(theme) && color.name !== 'accent' ? 'Fg-white' : ''
+                                     ]">
+                                <div class="Centered" x-text="color.label"></div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Theme Layout Preview -->
+                <div class="Row G-0">
+                    <template x-for="theme in themes" :key="theme.className">
+                        <div class="Col-12 Col-lg-4" :class="theme.className">
+                            <div class="Div-env Tc-body P-3">
+                                <div class="Tc-surface Tc-border M-4">
+
+                                    <div class="Tc-header P-2">
+                                        <h4>Header <span class="Tc-muted">Muted</span></h4>
+                                        <div class="P-2 MB-2">
+                                            <span class="Tc-accent P-2">Accent</span>
+                                            <span class="Tc-hue P-2">Hue</span>
+                                        </div>
+                                        <div>
+                                            <button class="Btn Tc-surface">Surface</button>
+                                            <button class="Btn Tc-secondary">Secondary</button>
+                                            <button class="Btn Tc-foremost">Foremost</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="P-2">
+                                        <p>Surface</p>
+                                        <a class="Tc-Link">link button</a>
+                                        <hr class="Tc-divider MB-0">
+                                    </div>
+
+                                    <div class="D-flex Justify-content-center P-3">
+                                        <div class="Tc-secondary Tc-border" style="width: 70%; height: 250px">
+                                            <div class="Tc-sub-header P-2"> Sub Header</div>
+                                            <p class="P-2">Secondary</p>
+                                            <div class="Tc-foremost Tc-border P-2 M-5" style="width: 50%; height: 50px">
+                                                Foremost
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Theme Card Preview -->
+                <div class="Row G-0 MT-3">
+                    <template x-for="theme in themes" :key="theme.className">
+                        <div class="Col-12 Col-lg-4" :class="theme.className">
+                            <div class="Div-env Tc-surface P-3">
+                                <div class="Card">
+                                    <div class="Card-body">
+                                        <h5 class="Card-title">Card title</h5>
+                                        <p class="Card-text">Some quick example text to Card's content.</p>
+                                        <button type="button" class="Btn Btn-primary">Button</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Theme Muted Preview -->
+                <div class="Row G-0 MT-3">
+                    <template x-for="theme in themes" :key="theme.className">
+                        <div class="Col-12 Col-lg-4" :class="theme.className">
+                            <div class="Div-env Tc-surface P-3">
+                                <b x-text="theme.label"></b>
+
+                                <table class="W-100 Caption-top">
+                                    <caption>Table caption</caption>
+                                </table>
+                                <div class="MB-2 Row">
+                                    <label class="Col-sm-1 Col-form-label" for="Placeholder">P</label>
+                                    <div class="Col-sm-11">
+                                        <input class="Form-control" id="Placeholder" placeholder="Placeholder">
+                                    </div>
+                                </div>
+                                <div class="MB-2 Row">
+                                    <label class="Col-sm-1 Col-form-label" for="Plaintext">P</label>
+                                    <div class="Col-sm-11">
+                                        <input class="Form-control-plaintext" id="Plaintext" value="Plaintext" readonly>
+                                    </div>
+                                </div>
+                                <div class="MB-2 Row">
+                                    <label class="Col-sm-1 Col-form-label" for="Readonly">R</label>
+                                    <div class="Col-sm-11">
+                                        <input class="Form-control" id="Readonly" value="Readonly" readonly>
+                                    </div>
+                                </div>
+                                <div class="MB-2 Row">
+                                    <label class="Col-sm-1 Col-form-label" for="Disabled">D</label>
+                                    <div class="Col-sm-11">
+                                        <input class="Form-control" id="Disabled" value="Disabled" Disabled>
+                                    </div>
+                                </div>
+                                <div class="Fg-muted">Fg-muted</div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
             </div>
 
         </div>
+
     </div>
 </div>
+
 <div id="Footer"></div>
 
-<script src="Shared/assets/script.js"></script>
+<script src="./Shared/assets/script.js"></script>
 </body>
 </html>

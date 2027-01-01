@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Close button</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body"
+                 x-data="{ Colors: ['Red', 'Lime', 'Blue', 'Yellow', 'Cyan', 'Magenta', 'Purple', 'Green', 'Maroon', 'Navy', 'Teal', 'Olive', 'Orange', 'Pink', 'Brown', 'Indigo', 'Black', 'White', 'Silver', 'Gray'] }"
+                 style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Close button</h4>
+                <p>
+                    generic close button for dismissing content like modals and alerts.
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>Provide an option to dismiss or close a component with <code>.Btn-close</code>.</p>
+
+                <div class="Example-content Text-center">
+
+                    <button type="button" class="M-2 Btn-close" aria-label="Close"></button>
+
+                </div>
+
+                <template class="language-markup">
+                    <button type="button" class="M-2 Btn-close" aria-label="Close"></button>
+                </template>
+
+                <h5 class="MT-5">Disabled</h5>
+                <p>Add <code>disabled</code> attribute or <code>Disabled</code> class to prevent triggering hover and
+                    active states.
+                </p>
+
+                <div class="Example-content Text-center">
+
+                    <button type="button" class="M-2 Btn-close Disabled" aria-label="Close"></button>
+
+                </div>
+
+                <template class="language-markup">
+                    <button type="button" class="M-2 Btn-close Disabled" aria-label="Close"></button>
+                </template>
+
+
+                <h5 class="MT-5">White variant</h5>
+                <p>Add <code>.F-white</code> class to change color on dark background.</p>
+
+                <div class="Example-content Text-center Bg-dark">
+
+                    <button type="button" class="M-2 F-white Btn-close" aria-label="Close"></button>
+
+                </div>
+
+                <template class="language-markup">
+                    <button type="button" class="M-2 F-white Btn-close" aria-label="Close"></button>
+                </template>
+
+                <h5 class="MT-5">Colors</h5>
+                <p>You can color with filter color <code>.F-*</code> classes.</p>
+                <div class="Example-content Text-center">
+
+                    <template x-for="color in Colors" :key="color">
+                        <button type="button" class="M-2 Btn-close" :class="'F-' + color.toLowerCase()"
+                                aria-label="Close"></button>
+                    </template>
+
+                </div>
+                <template class="language-markup">
+                    <template x-for="color in Colors" :key="color">
+                        <button type="button" class="M-2 F-[color] Btn-close" aria-label="Close"></button>
+                    </template>
+                </template>
+
+
+                <hr>
+
+                <h4 class="MT-5">Pure CSS</h4>
+                <div class="Example-content Text-center">
+
+                    <button type="button" class="M-2 Btn-close-pure" aria-label="Close"></button>
+
+                </div>
+                <template class="language-markup">
+                    <button type="button" class="M-2 Btn-close-pure" aria-label="Close"></button>
+                </template>
+
+                <p>With <code>Fg-*</code> colors</p>
+
+                <div class="Example-content Text-center">
+
+                    <template x-for="color in Colors" :key="color">
+                        <button type="button" class="M-2 Btn-close-pure" :class="'Fg-' + color.toLowerCase()"
+                                aria-label="Close"></button>
+                    </template>
+
+                </div>
+
+                <template class="language-markup">
+                    <template x-for="color in Colors" :key="color">
+                        <button type="button" class="M-2 Fg-[color] Btn-close-pure" aria-label="Close"></button>
+                    </template>
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

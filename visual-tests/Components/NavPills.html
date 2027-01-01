@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pills</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Pills</h4>
+                <p>Pills are quasi-navigation components which can highly improve website clarity and increase user experience.</p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Tabs">Ng Tabs</a>
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    Basic pills are divided into 2 main sections - <strong>Pills navs</strong> (containing <code>Nav-item</code>s) and
+                    <strong>Pills content</strong> (containing <code>Tab-pane</code>s).
+                </p>
+
+                <div class="Example-content">
+                    <!-- Pills navs -->
+                    <ul class="Nav Nav-pills MB-3" id="tabBasic" role="tablist">
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link Active" id="tabBasic-tab-1" href="#tabBasic-pills-1" role="tab"
+                                 aria-controls="tabBasic-pills-1" @click.prevent="showTab($el)" aria-selected="true">Tab 1</a>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link" id="tabBasic-tab-2" href="#tabBasic-pills-2" role="tab" aria-controls="tabBasic-pills-2" @click.prevent="showTab($el)" aria-selected="false">Tab 2</a>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link" id="tabBasic-tab-3" href="#tabBasic-pills-3" role="tab" aria-controls="tabBasic-pills-3" @click.prevent="showTab($el)" aria-selected="false">Tab 3</a>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link Disabled" href="#">Disabled</a>
+                        </li>
+                    </ul>
+                    <!-- Pills navs -->
+                    <!-- Pills content -->
+                    <div class="Tab-content" id="tabBasic-content">
+                        <div class="Tab-pane Fade Active Show" id="tabBasic-pills-1" role="tabpanel" aria-labelledby="tabBasic-tab-1">
+                            Tab 1 content
+                        </div>
+                        <div class="Tab-pane Fade" id="tabBasic-pills-2" role="tabpanel" aria-labelledby="tabBasic-tab-2">
+                            Tab 2 content
+                        </div>
+                        <div class="Tab-pane Fade" id="tabBasic-pills-3" role="tabpanel" aria-labelledby="tabBasic-tab-3">
+                            Tab 3 content
+                        </div>
+                    </div>
+                    <!-- Pills content -->
+                </div>
+
+                <template class="language-markup">
+                <!-- Pills navs -->
+                <ul class="Nav Nav-pills MB-3" id="tabBasic" role="tablist">
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link Active" id="tabBasic-tab-1" href="#tabBasic-pills-1" role="tab" aria-controls="tabBasic-pills-1" aria-selected="true">Tab 1</a>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link" id="tabBasic-tab-2" href="#tabBasic-pills-2" role="tab" aria-controls="tabBasic-pills-2" aria-selected="false">Tab 2</a>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link" id="tabBasic-tab-3" href="#tabBasic-pills-3" role="tab" aria-controls="tabBasic-pills-3" aria-selected="false">Tab 3</a>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link Disabled" href="#">Disabled</a>
+                    </li>
+                </ul>
+                <!-- Pills navs -->
+                <!-- Pills content -->
+                <div class="Tab-content" id="tabBasic-content">
+                    <div class="Tab-pane Fade Active Show" id="tabBasic-pills-1" role="tabpanel" aria-labelledby="tabBasic-tab-1">
+                        Tab 1 content
+                    </div>
+                    <div class="Tab-pane Fade" id="tabBasic-pills-2" role="tabpanel" aria-labelledby="tabBasic-tab-2">
+                        Tab 2 content
+                    </div>
+                    <div class="Tab-pane Fade" id="tabBasic-pills-3" role="tabpanel" aria-labelledby="tabBasic-tab-3">
+                        Tab 3 content
+                    </div>
+                </div>
+                <!-- Pills content -->
+                </template>
+
+
+                <h4 class="MT-5">Fill and justify</h4>
+                <p>Force your <code>.Nav</code>'s contents to extend the full available width one of two modifier classes.</p>
+
+                <h5 class="MT-5">Fill</h5>
+                <p>
+                    To proportionately fill all available space with your <code>.Nav-item</code>s, use <code>.Nav-fill</code>.
+                    Notice that all horizontal space is occupied, but not every nav item has the same width.
+                </p>
+
+                <div class="Example-content">
+                    <!-- Pills navs -->
+                    <ul class="Nav Nav-pills Nav-fill MB-3" id="tabFill" role="tablist">
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link" id="tabFill-tab-1" href="#tabFill-pills-1" role="tab" aria-controls="tabFill-pills-1" @click.prevent="showTab($el)" aria-selected="true">Tab 1</a>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link Active" id="tabFill-tab-2" href="#tabFill-pills-2" role="tab" aria-controls="tabFill-pills-2" @click.prevent="showTab($el)" aria-selected="false">Very very very very long Tab 2</a>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link" id="tabFill-tab-3" href="#tabFill-pills-3" role="tab" aria-controls="tabFill-pills-3" @click.prevent="showTab($el)" aria-selected="false">Tab 3</a>
+                        </li>
+                    </ul>
+                    <!-- Pills navs -->
+                    <!-- Pills content -->
+                    <div class="Tab-content" id="tabFill-content">
+                        <div class="Tab-pane Fade" id="tabFill-pills-1" role="tabpanel" aria-labelledby="tabFill-tab-1">
+                            Tab 1 content
+                        </div>
+                        <div class="Tab-pane Fade Active Show" id="tabFill-pills-2" role="tabpanel" aria-labelledby="tabFill-tab-2">
+                            Tab 2 content
+                        </div>
+                        <div class="Tab-pane Fade" id="tabFill-pills-3" role="tabpanel" aria-labelledby="tabFill-tab-3">
+                            Tab 3 content
+                        </div>
+                    </div>
+                    <!-- Pills content -->
+                </div>
+
+                <template class="language-markup">
+                <!-- Pills navs -->
+                <ul class="Nav Nav-pills Nav-fill MB-3" id="tabFill" role="tablist">
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link" id="tabFill-tab-1" href="#tabFill-pills-1" role="tab" aria-controls="tabFill-pills-1" aria-selected="true">Tab 1</a>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link Active" id="tabFill-tab-2" href="#tabFill-pills-2" role="tab" aria-controls="tabFill-pills-2" aria-selected="false">Very very very very long Tab 2</a>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link" id="tabFill-tab-3" href="#tabFill-pills-3" role="tab" aria-controls="tabFill-pills-3" aria-selected="false">Tab 3</a>
+                    </li>
+                </ul>
+                <!-- Pills navs -->
+                <!-- Pills content -->
+                <div class="Tab-content" id="tabFill-content">
+                    <div class="Tab-pane Fade" id="tabFill-pills-1" role="tabpanel" aria-labelledby="tabFill-tab-1">
+                        Tab 1 content
+                    </div>
+                    <div class="Tab-pane Fade Active Show" id="tabFill-pills-2" role="tabpanel" aria-labelledby="tabFill-tab-2">
+                        Tab 2 content
+                    </div>
+                    <div class="Tab-pane Fade" id="tabFill-pills-3" role="tabpanel" aria-labelledby="tabFill-tab-3">
+                        Tab 3 content
+                    </div>
+                </div>
+                <!-- Pills content -->
+                </template>
+
+
+                <h5 class="MT-5">Justify</h5>
+                <p>
+                    For equal-width elements, use <code>.Nav-justified</code>.
+                    All horizontal space will be occupied by nav links, but unlike the <code>.Nav-fill</code> above, every nav item will
+                    be the same width.
+                </p>
+                <div class="Example-content">
+                    <!-- Pills navs -->
+                    <ul class="Nav Nav-pills Nav-justified MB-3" id="tabJustify" role="tablist">
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link Active" id="tabJustify-tab-1" href="#tabJustify-pills-1" role="tab"
+                                 aria-controls="tabJustify-pills-1" @click.prevent="showTab($el)" aria-selected="true">Tab 1</a>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link" id="tabJustify-tab-2" href="#tabJustify-pills-2" role="tab"
+                                 aria-controls="tabJustify-pills-2" @click.prevent="showTab($el)" aria-selected="false">Very very very
+                                very long Tab 2</a>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link" id="tabJustify-tab-3" href="#tabJustify-pills-3" role="tab"
+                                 aria-controls="tabJustify-pills-3" @click.prevent="showTab($el)" aria-selected="false">Tab 3</a>
+                        </li>
+                    </ul>
+                    <!-- Pills navs -->
+                    <!-- Pills content -->
+                    <div class="Tab-content" id="tabJustify-content">
+                        <div class="Tab-pane Fade Active Show" id="tabJustify-pills-1" role="tabpanel"
+                                 aria-labelledby="tabJustify-tab-1">
+                            Tab 1 content
+                        </div>
+                        <div class="Tab-pane Fade" id="tabJustify-pills-2" role="tabpanel" aria-labelledby="tabJustify-tab-2">
+                            Tab 2 content
+                        </div>
+                        <div class="Tab-pane Fade" id="tabJustify-pills-3" role="tabpanel" aria-labelledby="tabJustify-tab-3">
+                            Tab 3 content
+                        </div>
+                    </div>
+                    <!-- Pills content -->
+                </div>
+
+                <template class="language-markup">
+                <!-- Pills navs -->
+                <ul class="Nav Nav-pills Nav-justified MB-3" id="tabJustify" role="tablist">
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link Active" id="tabJustify-tab-1" href="#tabJustify-pills-1" role="tab"
+                             aria-controls="tabJustify-pills-1" aria-selected="true">Tab 1</a>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link" id="tabJustify-tab-2" href="#tabJustify-pills-2" role="tab"
+                             aria-controls="tabJustify-pills-2" aria-selected="false">Very very very very long Tab 2</a>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link" id="tabJustify-tab-3" href="#tabJustify-pills-3" role="tab"
+                             aria-controls="tabJustify-pills-3" aria-selected="false">Tab 3</a>
+                    </li>
+                </ul>
+                <!-- Pills navs -->
+                <!-- Pills content -->
+                <div class="Tab-content" id="tabJustify-content">
+                    <div class="Tab-pane Fade Active Show" id="tabJustify-pills-1" role="tabpanel" aria-labelledby="tabJustify-tab-1">
+                        Tab 1 content
+                    </div>
+                    <div class="Tab-pane Fade" id="tabJustify-pills-2" role="tabpanel" aria-labelledby="tabJustify-tab-2">
+                        Tab 2 content
+                    </div>
+                    <div class="Tab-pane Fade" id="tabJustify-pills-3" role="tabpanel" aria-labelledby="tabJustify-tab-3">
+                        Tab 3 content
+                    </div>
+                </div>
+                <!-- Pills content -->
+                </template>
+
+
+                <h5 class="MT-5">Vertical</h5>
+                <p>
+                    Stack your navigation by changing the flex item direction with the <code>.Flex-column</code> utility.
+                </p>
+
+                <div class="Example-content">
+                    <div class="Row">
+                        <div class="Col-3">
+                            <!-- Tab navs -->
+                            <div class="Nav Flex-column Nav-pills Text-center" id="v-pills-tab" role="tablist"
+                                     aria-orientation="vertical">
+                                <a class="Nav-link" id="v-pills-home-tab" href="#v-pills-home" role="tab" @click.prevent="showTab($el)"
+                                     aria-controls="v-pills-home" aria-selected="false">Home</a>
+                                <a class="Nav-link Active" id="v-pills-profile-tab" href="#v-pills-profile" role="tab" @click.prevent="showTab($el)"
+                                     aria-controls="v-pills-profile" aria-selected="true">Profile</a>
+                                <a class="Nav-link" id="v-pills-messages-tab" href="#v-pills-messages" role="tab" @click.prevent="showTab($el)"
+                                     aria-controls="v-pills-messages" aria-selected="false">Messages</a>
+                            </div>
+                            <!-- Tab navs -->
+                        </div>
+
+                        <div class="Col-9">
+                            <!-- Tab content -->
+                            <div class="Tab-content" id="v-pills-tabContent">
+                                <div class="Tab-pane Fade" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+                                    Home content
+                                </div>
+                                <div class="Tab-pane Fade Active Show" id="v-pills-profile" role="tabpanel"
+                                         aria-labelledby="v-pills-profile-tab">
+                                    Profile content
+                                </div>
+                                <div class="Tab-pane Fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
+                                    Messages content
+                                </div>
+                            </div>
+                            <!-- Tab content -->
+                        </div>
+                    </div>
+                </div>
+
+                <template class="language-markup">
+                <div class="Row">
+                    <div class="Col-3">
+                        <!-- Tab navs -->
+                        <div class="Nav Flex-column Nav-pills Text-center" id="v-pills-tab" role="tablist"
+                                 aria-orientation="vertical">
+                            <a class="Nav-link" id="v-pills-home-tab" href="#v-pills-home" role="tab"
+                                 aria-controls="v-pills-home" aria-selected="false">Home</a>
+                            <a class="Nav-link Active" id="v-pills-profile-tab" href="#v-pills-profile" role="tab"
+                                 aria-controls="v-pills-profile" aria-selected="true">Profile</a>
+                            <a class="Nav-link" id="v-pills-messages-tab" href="#v-pills-messages" role="tab"
+                                 aria-controls="v-pills-messages" aria-selected="false">Messages</a>
+                        </div>
+                        <!-- Tab navs -->
+                    </div>
+
+                    <div class="Col-9">
+                        <!-- Tab content -->
+                        <div class="Tab-content" id="v-pills-tabContent">
+                            <div class="Tab-pane Fade" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+                                Home content
+                            </div>
+                            <div class="Tab-pane Fade Active Show" id="v-pills-profile" role="tabpanel"
+                                     aria-labelledby="v-pills-profile-tab">
+                                Profile content
+                            </div>
+                            <div class="Tab-pane Fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
+                                Messages content
+                            </div>
+                        </div>
+                        <!-- Tab content -->
+                    </div>
+                </div>
+                </template>
+
+
+                <h5 class="MT-5">Pills with icons</h5>
+                <p>
+                    Testing with FontAwesome Icons.
+                </p>
+
+                <div class="Example-content">
+                    <!-- Pills navs -->
+                    <ul class="Nav Nav-pills MB-3" id="tabWithIcons" role="tablist">
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link Active" id="tabWithIcons-tab-1" href="#tabWithIcons-pills-1" role="tab"
+                                 aria-controls="tabWithIcons-pills-1" @click.prevent="showTab($el)" aria-selected="true">
+                                <i class="fa-solid fa-home ME-2"></i> Home
+                            </a>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link" id="tabWithIcons-tab-2" href="#tabWithIcons-pills-2" role="tab"
+                                 aria-controls="tabWithIcons-pills-2" @click.prevent="showTab($el)" aria-selected="false">
+                                <i class="fa-solid fa-user ME-2"></i> Profile
+                            </a>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <a class="Nav-link" id="tabWithIcons-tab-3" href="#tabWithIcons-pills-3" role="tab"
+                                 aria-controls="tabWithIcons-pills-3" @click.prevent="showTab($el)" aria-selected="false">
+                                <i class="fa-solid fa-message ME-2"></i> Messages
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- Pills navs -->
+                    <!-- Pills content -->
+                    <div class="Tab-content" id="tabWithIcons-content">
+                        <div class="Tab-pane Fade Active Show" id="tabWithIcons-pills-1" role="tabpanel"
+                                 aria-labelledby="tabWithIcons-tab-1">
+                            Tab 1 Home
+                        </div>
+                        <div class="Tab-pane Fade" id="tabWithIcons-pills-2" role="tabpanel" aria-labelledby="tabWithIcons-tab-2">
+                            Tab 2 Profile
+                        </div>
+                        <div class="Tab-pane Fade" id="tabWithIcons-pills-3" role="tabpanel" aria-labelledby="tabWithIcons-tab-3">
+                            Tab 3 Messages
+                        </div>
+                    </div>
+                    <!-- Pills content -->
+                </div>
+
+                <template class="language-markup">
+                <!-- Pills navs -->
+                <ul class="Nav Nav-pills MB-3" id="tabWithIcons" role="tablist">
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link Active" id="tabWithIcons-tab-1" href="#tabWithIcons-pills-1" role="tab"
+                             aria-controls="tabWithIcons-pills-1" aria-selected="true">
+                            <i class="fa-solid fa-home ME-2"></i> Home
+                        </a>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link" id="tabWithIcons-tab-2" href="#tabWithIcons-pills-2" role="tab"
+                             aria-controls="tabWithIcons-pills-2" aria-selected="false">
+                            <i class="fa-solid fa-user ME-2"></i> Profile
+                        </a>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <a class="Nav-link" id="tabWithIcons-tab-3" href="#tabWithIcons-pills-3" role="tab"
+                             aria-controls="tabWithIcons-pills-3" aria-selected="false">
+                            <i class="fa-solid fa-message ME-2"></i> Messages
+                        </a>
+                    </li>
+                </ul>
+                <!-- Pills navs -->
+                <!-- Pills content -->
+                <div class="Tab-content" id="tabWithIcons-content">
+                    <div class="Tab-pane Fade Active Show" id="tabWithIcons-pills-1" role="tabpanel"
+                             aria-labelledby="tabWithIcons-tab-1">
+                        Tab 1 Home
+                    </div>
+                    <div class="Tab-pane Fade" id="tabWithIcons-pills-2" role="tabpanel" aria-labelledby="tabWithIcons-tab-2">
+                        Tab 2 Profile
+                    </div>
+                    <div class="Tab-pane Fade" id="tabWithIcons-pills-3" role="tabpanel" aria-labelledby="tabWithIcons-tab-3">
+                        Tab 3 Messages
+                    </div>
+                </div>
+                <!-- Pills content -->
+                </template>
+
+
+                <h5 class="MT-5">Pills with buttons</h5>
+                <p>
+                    Dynamic tabbed interfaces, as described in the
+                    <a href="https://www.w3.org/TR/wai-aria-practices/#tabpanel" target="_blank">WAI ARIA Authoring Practices</a>,
+                    require <code>role="tablist", role="tab", role="tabpanel"</code>, and additional <code>aria-</code> attributes in
+                    order to convey their structure, functionality and current state to users of assistive technologies (such as
+                    screen
+                    readers).
+                </p>
+
+                <div class="Example-content">
+                    <!-- Pills navs -->
+                    <ul class="Nav Nav-pills MB-3" id="pills-tab" role="tablist">
+                        <li class="Nav-item" role="presentation">
+                            <button class="Nav-link Active" id="pills-home-tab"
+                                            type="button" role="tab" aria-controls="pills-home" aria-selected="true">
+                                Home
+                            </button>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <button class="Nav-link" id="pills-profile-tab"
+                                            type="button" role="tab" aria-controls="pills-profile" aria-selected="false">
+                                Profile
+                            </button>
+                        </li>
+                        <li class="Nav-item" role="presentation">
+                            <button class="Nav-link" id="pills-contact-tab"
+                                            type="button" role="tab" aria-controls="pills-contact" aria-selected="false">
+                                Contact
+                            </button>
+                        </li>
+                    </ul>
+                    <!-- Pills navs -->
+                    <!-- Pills content -->
+                    <div class="Tab-content" id="pills-tabContent">
+                        <div class="Tab-pane Fade Show Active" id="pills-home2" role="tabpanel" aria-labelledby="pills-home-tab">
+                            Tab 1 content
+                        </div>
+                        <div class="Tab-pane Fade" id="pills-profile2" role="tabpanel" aria-labelledby="pills-profile-tab">
+                            Tab 2 content
+                        </div>
+                        <div class="Tab-pane Fade" id="pills-contact2" role="tabpanel" aria-labelledby="pills-contact-tab">
+                            Tab 3 content
+                        </div>
+                    </div>
+                    <!-- Pills content -->
+                </div>
+
+                <template class="language-markup">
+                <!-- Pills navs -->
+                <ul class="Nav Nav-pills MB-3" id="pills-tab" role="tablist">
+                    <li class="Nav-item" role="presentation">
+                        <button class="Nav-link Active" id="pills-home-tab"
+                                        type="button" role="tab" aria-controls="pills-home" aria-selected="true">
+                            Home
+                        </button>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <button class="Nav-link" id="pills-profile-tab"
+                                        type="button" role="tab" aria-controls="pills-profile" aria-selected="false">
+                            Profile
+                        </button>
+                    </li>
+                    <li class="Nav-item" role="presentation">
+                        <button class="Nav-link" id="pills-contact-tab"
+                                        type="button" role="tab" aria-controls="pills-contact" aria-selected="false">
+                            Contact
+                        </button>
+                    </li>
+                </ul>
+                <!-- Pills navs -->
+                <!-- Pills content -->
+                <div class="Tab-content" id="pills-tabContent">
+                    <div class="Tab-pane Fade Show Active" id="pills-home2" role="tabpanel" aria-labelledby="pills-home-tab">
+                        Tab 1 content
+                    </div>
+                    <div class="Tab-pane Fade" id="pills-profile2" role="tabpanel" aria-labelledby="pills-profile-tab">
+                        Tab 2 content
+                    </div>
+                    <div class="Tab-pane Fade" id="pills-contact2" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        Tab 3 content
+                    </div>
+                </div>
+                <!-- Pills content -->
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script>
+    // Moves Active to the clicked link and, when it points to a Tab-pane, shows that pane.
+    function showTab(link) {
+        if (link.classList.contains('Disabled')) return;
+
+        link.closest('.Nav').querySelectorAll('.Nav-link').forEach(other => {
+            other.classList.toggle('Active', other === link);
+            if (other.hasAttribute('aria-selected')) other.setAttribute('aria-selected', other === link);
+        });
+
+        const target = link.getAttribute('href') || '';
+        const pane = target.length > 1 ? document.getElementById(target.slice(1)) : null;
+        if (!pane) return;
+
+        for (const other of pane.parentElement.children) {
+            other.classList.toggle('Active', other === pane);
+            other.classList.toggle('Show', other === pane);
+        }
+    }
+</script>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

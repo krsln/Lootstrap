@@ -23,16 +23,16 @@
 //    /*
 //    // Colors: primary, secondary, success, info, warning, danger
 //    */
-//    $color-body: Color-ByLightness($colorValue, 90%); // 90% - DON'T CHANGE
-//    $color-border: Color-ByLightness($colorValue, 85%); // 80
+//    $color-body: Color-By-Lightness($colorValue, 90%); // 90% - DON'T CHANGE
+//    $color-border: Color-By-Lightness($colorValue, 85%); // 80
 //    $color-shadow-rgb: 0, 0, 0 ; // Has to be this way.. check shadows
 //
 //    $color-primary: $colorValue; // lighten($colorValue, 10%);
-//    $color-surface: Color-ByLightness($colorValue, 96%); // 96% - DON'T CHANGE
+//    $color-surface: Color-By-Lightness($colorValue, 96%); // 96% - DON'T CHANGE
 //
-//    $color-lightest: Color-ByLightness($colorValue, 94%); // 95% - DON'T CHANGE
-//    $color-light: Color-ByLightness($colorValue, ($color-lightness + 36));
-//    $color-dark: Color-ByLightness($colorValue, ($color-lightness + 18));
+//    $color-lightest: Color-By-Lightness($colorValue, 94%); // 95% - DON'T CHANGE
+//    $color-light: Color-By-Lightness($colorValue, ($color-lightness + 36));
+//    $color-dark: Color-By-Lightness($colorValue, ($color-lightness + 18));
 //    $color-darkest: $colorValue;
 //
 //    /*
@@ -45,17 +45,17 @@
 //      - Surface is second darkest
 //      - lightness: $Night 7%, $Dark 18%
 //      */
-//      $color-body: Color-ByLightness($colorValue, ($color-lightness - 6));
-//      $color-border: Color-ByLightness($colorValue, ($color-lightness + 10));
+//      $color-body: Color-By-Lightness($colorValue, ($color-lightness - 6));
+//      $color-border: Color-By-Lightness($colorValue, ($color-lightness + 10));
 //      $color-shadow-rgb: 255, 255, 255;
 //
 //      $color-primary: $dark-Primary;
 //      $color-surface: $colorValue;
 //
-//      $color-lightest: Color-ByLightness($colorValue, ($color-lightness + 16));
-//      $color-light: Color-ByLightness($colorValue, ($color-lightness + 12));
-//      $color-dark: Color-ByLightness($colorValue, ($color-lightness + 8));
-//      $color-darkest: Color-ByLightness($colorValue, ($color-lightness + 4));
+//      $color-lightest: Color-By-Lightness($colorValue, ($color-lightness + 16));
+//      $color-light: Color-By-Lightness($colorValue, ($color-lightness + 12));
+//      $color-dark: Color-By-Lightness($colorValue, ($color-lightness + 8));
+//      $color-darkest: Color-By-Lightness($colorValue, ($color-lightness + 4));
 //    }
 //    @if ($colorKey=='light') {
 //      /*
@@ -63,16 +63,16 @@
 //       - Reversed
 //       - lightness: 98% #fafafa rgb(250, 250, 250)
 //      */
-//      $color-body: Color-ByLightness($colorValue, ($color-lightness - 5));
-//      $color-border: Color-ByLightness($colorValue, ($color-lightness - 10));
+//      $color-body: Color-By-Lightness($colorValue, ($color-lightness - 5));
+//      $color-border: Color-By-Lightness($colorValue, ($color-lightness - 10));
 //
 //      $color-primary: $light-Primary; // #6400f0;
-//      $color-surface: Color-ByLightness($colorValue, ($color-lightness + 2)); // #fff
+//      $color-surface: Color-By-Lightness($colorValue, ($color-lightness + 2)); // #fff
 //
 //      $color-lightest: $colorValue;
-//      $color-light: Color-ByLightness($colorValue, ($color-lightness - 2));
-//      $color-dark: Color-ByLightness($colorValue, ($color-lightness - 4));
-//      $color-darkest: Color-ByLightness($colorValue, ($color-lightness - 8));
+//      $color-light: Color-By-Lightness($colorValue, ($color-lightness - 2));
+//      $color-dark: Color-By-Lightness($colorValue, ($color-lightness - 4));
+//      $color-darkest: Color-By-Lightness($colorValue, ($color-lightness - 8));
 //    }
 //
 //    /*

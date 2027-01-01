@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Toast Basic (css)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../../../visual-tests/Shared/assets/style.css">
+
+    <style>
+        .TToast {
+            --ls-toast-color: var(--ls-fg-default);
+            --ls-toast-bg: var(--ls-bg-surface);
+            --ls-toast-border-color: hsla(var(--ls-bg-accent-hsl), 0.25);
+            --ls-toast-border-width: 1px;
+            --ls-toast-border-radius: 0.25rem;
+            --ls-toast-header-color: var(--ls-fg-hue);
+            --ls-toast-header-bg: var(--ls-bg-hue);
+            --ls-toast-header-icon-color: hsla(var(--ls-bg-accent-hsl), 0.5);
+            --ls-toast-font-size: 0.875rem;
+            --ls-toast-box-shadow: 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12), 0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+        }
+
+        .TToast {
+            position: relative;
+            display: block;
+            overflow: hidden;
+
+            color: var(--ls-toast-color);
+            background-color: var(--ls-toast-bg);
+            background-clip: padding-box;
+
+            text-align: left;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-size: var(--ls-toast-font-size);
+
+            margin-right: auto !important;
+            margin-left: auto !important;
+            margin-bottom: .75rem;
+
+            border-left: 1px solid var(--ls-toast-border-color);
+            border-right: 1px solid var(--ls-toast-border-color);
+            border-radius: .25rem;
+            box-shadow: 0 1px 3px hsla(var(--ls-shadow-hsl), .12), 0 1px 2px hsla(var(--ls-shadow-hsl), .24);
+
+            &:not(.Show) {
+                display: none;
+            }
+
+            .TToast-header {
+                display: flex;
+                align-items: center;
+
+                color: var(--ls-toast-header-color);
+                background-color: var(--ls-toast-header-bg);
+                background-clip: padding-box;
+                /*border-bottom: 1px solid var(--ls-toast-border-color);*/
+
+                padding: .125rem .75rem;
+
+                .TToast-icon {
+                    color: var(--ls-toast-header-icon-color);
+                    font-size: 160%;
+
+                    filter: drop-shadow(0 0 hsla(var(--ls-bg-accent-hsl), .25));
+                    margin-right: .5rem;
+                }
+
+                .Btn-close {
+                    margin-right: -.25rem;
+                    margin-left: .75rem;
+
+                    width: .75em;
+                    height: .75em;
+                }
+
+            }
+
+            .TToast-body {
+                padding: .75rem;
+                word-wrap: break-word;
+            }
+
+            .Progress {
+                position: absolute;
+
+                width: 100%;
+                left: 0;
+                bottom: 0;
+
+                border: none;
+
+                .Progress-bar {
+                    color: var(--ls-toast-bg);
+                    background-color: var(--ls-toast-border-color);
+                }
+            }
+        }
+    </style>
+    <style>
+        /*Themes*/
+
+        .TToast-primary {
+            --ls-toast-bg: #eeebf9;
+            --ls-toast-color: #181332;
+            --ls-toast-border-color: #b0a6e4;
+            --ls-toast-header-bg: #dcd8f3;
+            --ls-toast-header-color: hsl(0, 0%, 0%);
+            --ls-toast-header-icon-color: hsl(250, 53%, 54%)
+        }
+
+        .TToast-secondary {
+            --ls-toast-bg: #f5f6f7;
+            --ls-toast-color: #292b2e;
+            --ls-toast-border-color: #d2d5db;
+            --ls-toast-header-bg: #ebedef;
+            --ls-toast-header-color: hsl(0, 0%, 0%);
+            --ls-toast-header-icon-color: hsl(219, 10%, 68%)
+        }
+
+        .TToast-success {
+            --ls-toast-bg: #e6f0e9;
+            --ls-toast-color: #071e0e;
+            --ls-toast-border-color: #8ebc9c;
+            --ls-toast-header-bg: #cde1d3;
+            --ls-toast-header-color: hsl(0, 0%, 0%);
+            --ls-toast-header-icon-color: hsl(138, 62%, 29%)
+        }
+
+        .TToast-info {
+            --ls-toast-bg: #eaf7fc;
+            --ls-toast-color: #102d39;
+            --ls-toast-border-color: #a0daf1;
+            --ls-toast-header-bg: #d5eff9;
+            --ls-toast-header-color: hsl(0, 0%, 0%);
+            --ls-toast-header-icon-color: hsl(197, 74%, 57%)
+        }
+
+        .TToast-warning {
+            --ls-toast-bg: #fff7e7;
+            --ls-toast-color: #3f2f09;
+            --ls-toast-border-color: #fddd91;
+            --ls-toast-header-bg: #fef0cf;
+            --ls-toast-header-color: hsl(0, 0%, 0%);
+            --ls-toast-header-icon-color: hsl(42, 96%, 56%)
+        }
+
+        .TToast-danger {
+            --ls-toast-bg: #f9e7e9;
+            --ls-toast-color: #320a0d;
+            --ls-toast-border-color: #e39499;
+            --ls-toast-header-bg: #f3d0d2;
+            --ls-toast-header-color: hsl(0, 0%, 0%);
+            --ls-toast-header-icon-color: hsl(356, 66%, 47%)
+        }
+
+        .TToast-light {
+            --ls-toast-bg: #fefeff;
+            --ls-toast-color: #3e3e3f;
+            --ls-toast-border-color: #fcfcfd;
+            --ls-toast-header-bg: #fefefe;
+            --ls-toast-header-color: hsl(0, 0%, 0%);
+            --ls-toast-header-icon-color: hsl(220, 27%, 98%)
+        }
+
+        .TToast-dark {
+            --ls-toast-bg: #e7e7e8;
+            --ls-toast-color: #0a0a0b;
+            --ls-toast-border-color: #939496;
+            --ls-toast-header-bg: #cfd0d1;
+            --ls-toast-header-color: hsl(0, 0%, 0%);
+            --ls-toast-header-icon-color: hsl(214, 8%, 16%)
+        }
+
+        .TToast-night {
+            --ls-toast-bg: #e5e5e5;
+            --ls-toast-color: #050505;
+            --ls-toast-border-color: #898989;
+            --ls-toast-header-bg: #cbcbcb;
+            --ls-toast-header-color: hsl(0, 0%, 0%);
+            --ls-toast-header-icon-color: hsl(0, 0%, 7%)
+        }
+
+        .TToast-night .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%)
+        }
+    </style>
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Border P-3 Bg-white">
+                <h4 class="MB-4 Border-bottom">Toast Basic</h4>
+                <p></p>
+
+                <div class="Row G-1">
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Basic</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TToast Show" role="alert">
+                                <div class="TToast-header">
+                                    <div class="TToast-icon"><i class="fa-solid fa-bell"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a toast message.
+                                </div>
+                            </div>
+
+                            <div class="TToast Show TToast-primary" role="alert">
+                                <div class="TToast-header">
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a primary message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                            <div class="TToast Show TToast-secondary" role="alert">
+                                <div class="TToast-header">
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a secondary message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                            <div class="TToast Show TToast-light" role="alert">
+                                <div class="TToast-header">
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a light message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                            <div class="TToast Show TToast-dark" role="alert">
+                                <div class="TToast-header">
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a dark message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                            <div class="TToast Show TToast-night" role="alert">
+                                <div class="TToast-header">
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a night message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Theme</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TToast Show" role="alert">
+                                <div class="TToast-header">
+                                    <div class="TToast-icon"><i class="fa-solid fa-bell"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>00:00</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a default message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+
+                            <div class="TToast Show TToast-success" role="alert">
+                                <div class="TToast-header">
+                                    <div class="TToast-icon"><i class="fa-solid fa-check"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a success message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                            <div class="TToast Show TToast-info" role="alert">
+                                <div class="TToast-header">
+                                    <div class="TToast-icon"><i class="fa-solid fa-circle-info"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is an info message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                            <div class="TToast Show TToast-warning" role="alert">
+                                <div class="TToast-header">
+                                    <div class="TToast-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a warning message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                            <div class="TToast Show TToast-danger" role="alert">
+                                <div class="TToast-header">
+                                    <div class="TToast-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                                    <strong class="ME-auto">Lootstrap</strong>
+                                    <small>11 min ago</small>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Toast"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="TToast-body">
+                                    Hello, world! This is a danger message.
+                                </div>
+                                <div class="Progress" style="height: 3px;">
+                                    <span class="Progress-bar W-66"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="../../../visual-tests/Shared/assets/script.js"></script>
+</body>
+</html>

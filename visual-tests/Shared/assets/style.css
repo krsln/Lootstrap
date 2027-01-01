@@ -1,3 +1,15 @@
+@import url("./css/prism-custom.css");
+
+@media (min-width: 768px) {
+    .Sidebar-sticky {
+        position: sticky;
+        top: 3.5rem;
+        align-self: flex-start;
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+    }
+}
+
 .Ex-sq, .Ex-rect, .Ex-pseudo {
     position: relative;
     display: inline-flex;

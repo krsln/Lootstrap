@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alert Basic (css)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../../../visual-tests/Shared/assets/style.css">
+
+    <style>
+
+        .TAlert {
+            /*init*/
+            --ls-alert-bg: var(--ls-bg-hue);
+            --ls-alert-color: var(--ls-fg-hue);
+            --ls-alert-icon-color: hsla(var(--ls-bg-accent-hsl), .5);
+
+            --ls-alert-border-color: hsla(var(--ls-bg-accent-hsl), .5);
+            --ls-alert-border: 1px solid var(--ls-alert-border-color);
+        }
+
+        .TAlert {
+            position: relative;
+            display: block;
+            overflow: hidden;
+
+            color: var(--ls-alert-color);
+            background-color: var(--ls-alert-bg);
+
+            text-align: left;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+            margin-right: auto !important;
+            margin-left: auto !important;
+            margin-bottom: .75rem;
+            /*padding: 1.25rem 1.125rem;*/
+            padding: 1.25rem 1.25rem 1.25rem 1rem;
+
+            border: none;
+            border-radius: .5rem;
+            box-shadow: 0 1px 3px hsla(var(--ls-shadow-hsl), .12), 0 1px 2px hsla(var(--ls-shadow-hsl), .24);
+
+
+            .TAlert-text {
+                .TAlert-heading {
+                    display: block;
+                    color: inherit;
+
+                    text-align: left;
+                    margin: 0 0.5rem 0 0;
+                }
+            }
+
+            .TAlert-icon {
+                color: var(--ls-alert-icon-color);
+                font-size: 160%;
+
+                filter: drop-shadow(0 0 hsla(var(--ls-bg-accent-hsl), .25));
+                margin-right: .75rem;
+            }
+        }
+
+        .TAlert-pill {
+            border-radius: 50rem 0 50rem 50rem !important;
+        }
+
+        .TAlert-outline {
+            --ls-alert-outline-bg: inherit;
+            --ls-alert-outline-color: inherit;
+            --ls-alert-outline-border-color: var(--ls-bg-accent);
+
+            color: var(--ls-alert-outline-color);
+            background-color: var(--ls-alert-outline-bg);
+
+            border: var(--ls-alert-border);
+            border-color: var(--ls-alert-outline-border-color);
+
+            padding: 1.188rem 1.120rem;
+
+            .TAlert-icon {
+                color: var(--ls-alert-outline-icon-color);
+            }
+        }
+
+        .TAlert-dismissible {
+            .Countdown {
+                position: absolute;
+                padding: 0.05rem 0.25rem 0.05rem;
+                font-size: 0.75em;
+
+                top: 0;
+                right: 0;
+
+                color: inherit;
+                background-color: inherit;
+
+                border-left: 1px solid var(--ls-alert-border-color);
+                border-bottom: 1px solid var(--ls-alert-border-color);
+            }
+
+            .Btn-close {
+                position: absolute;
+                padding: 0.5rem;
+                font-size: 0.375em;
+
+                top: calc(50% - 12px);
+                right: 0.5rem;
+
+                z-index: auto;
+            }
+
+            .Progress {
+                position: absolute;
+
+                width: 100%;
+                left: 0;
+                bottom: 0;
+
+                border: none;
+
+                .Progress-bar {
+                    color: var(--ls-alert-color);
+                    background-color: var(--ls-alert-border-color);
+                }
+            }
+        }
+
+        .TAlert-blurry {
+            --ls-alert-bg-hsl: 0deg, 0%, 100%;
+
+            background: hsla(var(--ls-alert-bg-hsl), 0.7);
+            backdrop-filter: blur(12px);
+
+            border: solid var(--ls-alert-border-color);
+            border-width: 0 0 0 6px;
+        }
+
+    </style>
+    <style>
+        /*Themes*/
+        .TAlert-primary {
+            --ls-alert-bg-hsl: 250deg, 53%, 66%;
+            --ls-alert-bg: #8879d6;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: #e1def5;
+            --ls-alert-border-color: #8173cb;
+            --ls-alert-outline-bg: #efedfa;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #8879d6;
+            --ls-alert-outline-border-color: #4935ac;
+        }
+
+        .TAlert-primary:not(.TAlert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .TAlert-secondary {
+            --ls-alert-bg-hsl: 220deg, 10%, 76%;
+            --ls-alert-bg: #bcc0c8;
+            --ls-alert-color: hsl(0, 0%, 0%);
+            --ls-alert-icon-color: #eeeff1;
+            --ls-alert-border-color: #b3b6be;
+            --ls-alert-outline-bg: #f6f7f8;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #bcc0c8;
+            --ls-alert-outline-border-color: #89919f;
+        }
+
+        .TAlert-secondary:not(.TAlert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .TAlert-success {
+            --ls-alert-bg-hsl: 138deg, 29%, 47%;
+            --ls-alert-bg: #559a6a;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: #d5e6da;
+            --ls-alert-border-color: #519265;
+            --ls-alert-outline-bg: #e8f2eb;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #559a6a;
+            --ls-alert-outline-border-color: #124e24;
+        }
+
+        .TAlert-success:not(.TAlert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .TAlert-info {
+            --ls-alert-bg-hsl: 196deg, 73%, 68%;
+            --ls-alert-bg: #70c8e9;
+            --ls-alert-color: hsl(0, 0%, 0%);
+            --ls-alert-icon-color: #dbf1fa;
+            --ls-alert-border-color: #6abedd;
+            --ls-alert-outline-bg: #ecf8fc;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #70c8e9;
+            --ls-alert-outline-border-color: #1f9ed1;
+        }
+
+        .TAlert-info:not(.TAlert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .TAlert-warning {
+            --ls-alert-bg-hsl: 42deg, 96%, 67%;
+            --ls-alert-bg: #fccb5a;
+            --ls-alert-color: hsl(0, 0%, 0%);
+            --ls-alert-icon-color: #fef2d6;
+            --ls-alert-border-color: #efc156;
+            --ls-alert-outline-bg: #fff8e9;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #fccb5a;
+            --ls-alert-outline-border-color: #e6a205;
+        }
+
+        .TAlert-warning:not(.TAlert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .TAlert-danger {
+            --ls-alert-bg-hsl: 356deg, 58%, 60%;
+            --ls-alert-bg: #d55f66;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: #f5d7d9;
+            --ls-alert-border-color: #ca5a61;
+            --ls-alert-outline-bg: #f9eaeb;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #d55f66;
+            --ls-alert-outline-border-color: #9d2028;
+        }
+
+        .TAlert-danger:not(.TAlert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .TAlert-light {
+            --ls-alert-bg-hsl: 240deg, 14%, 99%;
+            --ls-alert-bg: #fbfbfc;
+            --ls-alert-color: hsl(0, 0%, 0%);
+            --ls-alert-icon-color: #fefefe;
+            --ls-alert-border-color: #eeeeef;
+            --ls-alert-outline-bg: #fefeff;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #fbfbfc;
+            --ls-alert-outline-border-color: #d8dee9;
+        }
+
+        .TAlert-dark {
+            --ls-alert-bg-hsl: 216deg, 3%, 37%;
+            --ls-alert-bg: #5c5e61;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: #d6d7d8;
+            --ls-alert-border-color: #57595c;
+            --ls-alert-outline-bg: #e9eaea;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #5c5e61;
+            --ls-alert-outline-border-color: #0e0f11;
+        }
+
+        .TAlert-dark:not(.TAlert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .TAlert-night {
+            --ls-alert-bg-hsl: 0deg, 0%, 30%;
+            --ls-alert-bg: #4d4d4d;
+            --ls-alert-color: hsl(0, 0%, 100%);
+            --ls-alert-icon-color: lightgray;
+            --ls-alert-border-color: #494949;
+            --ls-alert-outline-bg: #e7e7e7;
+            --ls-alert-outline-color: hsl(0, 0%, 0%);
+            --ls-alert-outline-icon-color: #4d4d4d;
+            --ls-alert-outline-border-color: black;
+        }
+
+        .TAlert-night:not(.TAlert-outline) .Btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    </style>
+</head>
+<body>
+<div id="Header"></div>
+
+<script>
+    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark'];
+    const Themes = ['Success', 'Info', 'Warning', 'Danger'];
+
+    const IconsFa = {
+        'None': `<i class="fa-solid fa-bell"></i>`,
+        'Success': `<i class="fa-solid fa-check"></i>`,
+        'Info': `<i class="fa-solid fa-circle-info"></i>`,
+        'Warning': `<i class="fa-solid fa-circle-exclamation"></i>`,
+        'Danger': `<i class="fa-solid fa-circle-xmark"></i>`,
+    };
+
+    const IconsHTML = {
+        'None': `<span>🔔</span>`,
+        'Success': `<span>✓</span>`,
+        'Info': `<span>ℹ</span>`,
+        'Warning': `<span>⚠</span>`,
+        'Danger': `<span>✕</span>`,
+    };
+</script>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Border P-3 Bg-white" x-data="{ themes: Themes, colors: Colors }">
+                <h4 class="MB-4 Border-bottom">Alert Basic</h4>
+                <p></p>
+
+                <div class="Row G-1">
+
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Additional Content</h4>
+                        <div class="TAlert TAlert-success" role="alert">
+                            <div class="TAlert-text">
+                                <h5 class="TAlert-heading">Well done!</h5>
+                                <p>Aww yeah, you successfully read this important alert message. This example text is
+                                    going to
+                                    run a bit longer so that you can see how spacing within an alert works with this
+                                    kind of
+                                    content.</p>
+                                <hr>
+                                <p class="MB-0">Whenever you need to, be sure to use margin utilities to keep things
+                                    nice and
+                                    tidy.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Additional Content</h4>
+                        <div class="TAlert TAlert-danger" role="alert">
+                            <div class="TAlert-text">
+                                <h5 class="TAlert-heading">Danger!</h5>
+                                <span>A simple Danger alert—check it out!</span>
+                            </div>
+                        </div>
+                        <div class="TAlert TAlert-danger D-flex Align-items-center" role="alert">
+                            <div class="TAlert-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                            <div class="TAlert-text">
+                                <h5 class="TAlert-heading">Danger!</h5>
+                                <span>A simple Danger alert—check it out!</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Basic</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TAlert" role="alert">
+                                <div class="TAlert-text">A simple alert—check it out!</div>
+                            </div>
+                            <template x-for="color in colors" :key="color">
+                                <div class="TAlert" :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-text" x-text="`A simple ${color} alert—check it out!`"></div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Outline</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TAlert TAlert-outline" role="alert">
+                                <div class="TAlert-text">A simple alert with `.Alert-outline` class.</div>
+                            </div>
+                            <template x-for="color in colors" :key="color">
+                                <div class="TAlert TAlert-outline" :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-text"
+                                         x-text="`A simple ${color} alert with \`.Alert-outline\` class!`"></div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Gradient</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TAlert Bg-gradient" role="alert">
+                                <div class="TAlert-text">A simple alert with `.Bg-gradient` class.</div>
+                            </div>
+                            <template x-for="color in colors" :key="color">
+                                <div class="TAlert Bg-gradient" :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-text"
+                                         x-text="`A simple ${color} alert with \`.Bg-gradient\` class!`"></div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Pill</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TAlert TAlert-pill" role="alert">
+                                <div class="TAlert-text">A simple alert with `.Alert-pill` class.</div>
+                            </div>
+                            <template x-for="color in colors" :key="color">
+                                <div class="TAlert TAlert-pill" :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-text"
+                                         x-text="`A simple ${color} alert with \`.Alert-pill\` class!`"></div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Icon Fa</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TAlert D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><i class="fa-solid fa-bell"></i></div>
+                                <div class="TAlert-text">An example alert with an icon</div>
+                            </div>
+
+                            <template x-for="color in themes" :key="color">
+                                <div>
+                                    <div class="TAlert D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    </div>
+                                    <div class="TAlert TAlert-outline D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    </div>
+                                    <div class="TAlert TAlert-pill D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Icon Html</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TAlert D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><span>🔔</span></div>
+                                <div class="TAlert-text">An example alert with an icon</div>
+                            </div>
+
+                            <template x-for="color in themes" :key="color">
+                                <div>
+                                    <div class="TAlert D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    </div>
+                                    <div class="TAlert Alert-outline D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    </div>
+                                    <div class="TAlert Alert-pill D-flex Align-items-center"
+                                         :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                        <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                        <div class="TAlert-text" x-text="`An example ${color} alert with an icon`"></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <div class="Row G-1">
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Dismissible</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TAlert TAlert-dismissible D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><span>🔔</span></div>
+                                <div class="TAlert-text">A simple alert—check it out!</div>
+                                <div>
+                                    <div class="Countdown">00:00</div>
+                                    <button class="Btn-close"></button>
+                                    <div class="Progress" style="height: 3px;">
+                                        <span class="Progress-bar W-66"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <template x-for="color in themes" :key="color">
+                                <div class="TAlert TAlert-dismissible D-flex Align-items-center"
+                                     :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                    <div class="TAlert-text" x-text="`A simple ${color} alert—check it out!`"></div>
+                                    <div>
+                                        <div class="Countdown">00:00</div>
+                                        <button class="Btn-close"></button>
+                                        <div class="Progress" style="height: 3px;">
+                                            <span class="Progress-bar W-66"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Dismissible With Header</h4>
+                        <div class="Border M-1 P-2 Text-center">
+                            <div class="TAlert TAlert-dismissible D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><span>🔔</span></div>
+                                <div class="TAlert-text">
+                                    <div class="TAlert-heading FW-bolder FS-6">Regular!</div>
+                                    <span>A simple alert—check it out!</span>
+                                </div>
+                                <div>
+                                    <div class="Countdown">00:00</div>
+                                    <button class="Btn-close"></button>
+                                    <div class="Progress" style="height: 3px;">
+                                        <span class="Progress-bar W-66"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <template x-for="color in themes" :key="color">
+                                <div class="TAlert TAlert-dismissible D-flex Align-items-center"
+                                     :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-icon" x-html="`${IconsHTML[color]}`"></div>
+                                    <div class="TAlert-text">
+                                        <div class="TAlert-heading FW-bolder FS-6" x-text="color"></div>
+                                        <span x-text="`A simple ${color} alert—check it out!`"></span>
+                                    </div>
+                                    <div>
+                                        <div class="Countdown">00:00</div>
+                                        <button class="Btn-close"></button>
+                                        <div class="Progress" style="height: 3px;">
+                                            <span class="Progress-bar W-66"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <div class="Row G-1"
+                     style="background: url('https://picsum.photos/1800/1800?random=2')">
+                    <div class="Col-12 Col-lg-6">
+                        <h4 class="Bg-white">Blurry</h4>
+                        <div class="Border M-1 P-5 Text-center">
+                            <div class="TAlert TAlert-blurry D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><i class="fa-solid fa-bell"></i></div>
+                                <div class="TAlert-text">A simple alert with `.Alert-blurry` class.</div>
+                            </div>
+                            <template x-for="color in themes" :key="color">
+                                <div class="TAlert Alert-blurry D-flex Align-items-center"
+                                     :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                    <div class="TAlert-text"
+                                         x-text="`A simple ${color} alert with \`.Alert-blurry\` class.`"></div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4 class="Bg-white">Blurry & Dismissible</h4>
+                        <div class="Border M-1 P-5 Text-center">
+                            <div class="TAlert TAlert-blurry TAlert-dismissible D-flex Align-items-center" role="alert">
+                                <div class="TAlert-icon"><i class="fa-solid fa-bell"></i></div>
+                                <div class="TAlert-text">A simple alert with `.Alert-blurry` class.</div>
+                                <div>
+                                    <div class="Countdown">00:00</div>
+                                    <button class="Btn-close"></button>
+                                    <div class="Progress" style="height: 3px;">
+                                        <span class="Progress-bar W-66"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <template x-for="color in themes" :key="color">
+                                <div class="TAlert TAlert-blurry TAlert-dismissible D-flex Align-items-center"
+                                     :class="`TAlert-${color.toLowerCase()}`" role="alert">
+                                    <div class="TAlert-icon" x-html="`${IconsFa[color]}`"></div>
+                                    <div class="TAlert-text"
+                                         x-text="`A simple ${color} alert with \`.Alert-blurry\` class.`"></div>
+                                    <div>
+                                        <div class="Countdown">00:00</div>
+                                        <button class="Btn-close"></button>
+                                        <div class="Progress" style="height: 3px;">
+                                            <span class="Progress-bar W-66"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="../../../visual-tests/Shared/assets/script.js"></script>
+</body>
+</html>
+
+
+

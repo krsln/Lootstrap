@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Badge Demo (scss)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../../../visual-tests/Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<script>
+    const Themes = ['Success', 'Info', 'Warning', 'Danger'];
+    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark', 'Night'];
+    const Variants = ['Badge-outline', 'Badge-rounded', 'Badge-rounded Badge-outline'];
+</script>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data="{ themes: Themes, colors: Colors, variants: Variants }">
+                <h4 class="Card-title Border-bottom">Badge Demo</h4>
+                <p></p>
+
+                <div class="Row G-1">
+
+                    <div class="Col-12">
+                        Colors
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 Badge">None</span>
+                            <template x-for="color in colors" :key="color">
+                                <span class="M-1 Badge" :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                        With Icon
+                        <div class="Border M-1 P-2 Text-center">
+                            <template x-for="item in variants" :key="item">
+                                <div class="D-inline">
+                                    <div class="M-1 Badge Badge-success" :class="item">
+                                        <span class="ME-2"><i class="fa-solid fa-check"></i></span> Success
+                                    </div>
+                                    <div class="M-1 Badge Badge-success" :class="item">
+                                        Success <span class="MS-2"><i class="fa-solid fa-check"></i></span>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        Themes
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 Badge">None</span>
+                            <template x-for="color in themes" :key="color">
+                                <span class="M-1 Badge" :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        Rounded
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 Badge Badge-rounded">None</span>
+                            <template x-for="color in themes" :key="color">
+                        <span class="M-1 Badge Badge-rounded"
+                              :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        Outline
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 Badge Badge-outline">None</span>
+                            <template x-for="color in themes" :key="color">
+                        <span class="M-1 Badge Badge-outline"
+                              :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        Rounded Outline
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 Badge Badge-rounded Badge-outline">None</span>
+                            <template x-for="color in themes" :key="color">
+                        <span class="M-1 Badge Badge-rounded Badge-outline"
+                              :class="`Badge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="Col-12 Col-lg-6">
+                        <div>
+                            <h4>Icon notifications</h4>
+                            <a class="M-2" href="">
+                                <i class="fas fa-envelope fa-2x"></i>
+                                <span class="Badge Badge-danger Badge-dot"></span>
+                            </a>
+
+                            <a class="M-2" href="">
+                                <i class="fas fa-user fa-2x"></i>
+                                <span class="Badge Badge-danger Badge-rounded Badge-notification">1</span>
+                            </a>
+
+                            <a class="M-2" href="">
+                                <i class="fas fa-bell fa-2x"></i>
+                                <span class="Badge Badge-danger Badge-rounded Badge-notification">999+</span>
+                            </a>
+                        </div>
+
+                        <a class="Btn Btn-outline Btn-primary" role="button">
+                            <span class="MS-n2 ME-2"><i class="fa-solid fa-users"></i></span>
+                            <span class="Label">Messages</span>
+                            <span class="ME-n2 MS-2 Badge Badge-rounded Badge-danger">8</span>
+                        </a>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Sizes</h4>
+                        <h1>Example heading <span class="Badge Badge-primary">New</span></h1>
+                        <h2>Example heading <span class="Badge Badge-primary">New</span></h2>
+                        <h3>Example heading <span class="Badge Badge-primary">New</span></h3>
+                        <h4>Example heading <span class="Badge Badge-primary">New</span></h4>
+                        <h5>Example heading <span class="Badge Badge-primary">New</span></h5>
+                        <h6>Example heading <span class="Badge Badge-primary">New</span></h6>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="../../../visual-tests/Shared/assets/script.js"></script>
+</body>
+</html>

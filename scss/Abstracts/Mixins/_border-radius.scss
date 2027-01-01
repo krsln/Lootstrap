@@ -7,7 +7,7 @@
 // Single side border-radius
 
 // Helper function to replace negative values with 0
-@function valid-radius($radius) {
+@function Radius-Valid($radius) {
   $return: ();
   @each $value in $radius {
     @if meta.type-of($value) == number {
@@ -22,7 +22,7 @@
 //@mixin border-radius($radius: $Border-radius, $fallback-border-radius: false) {
 @mixin Rounded($radius: $Border-radius, $fallback-border-radius: false) {
   @if $Enable-rounded {
-    border-radius: valid-radius($radius);
+    border-radius: Radius-Valid($radius);
   }
   //@else if $fallback-border-radius != false {
   //  border-radius: $fallback-border-radius;
@@ -38,52 +38,52 @@
 
 @mixin Rounded-top($radius: $Border-radius) {
   @if $Enable-rounded {
-    border-top-left-radius: valid-radius($radius);
-    border-top-right-radius: valid-radius($radius);
+    border-top-left-radius: Radius-Valid($radius);
+    border-top-right-radius: Radius-Valid($radius);
   }
 }
 
 @mixin Rounded-end($radius: $Border-radius) {
   @if $Enable-rounded {
-    border-top-right-radius: valid-radius($radius);
-    border-bottom-right-radius: valid-radius($radius);
+    border-top-right-radius: Radius-Valid($radius);
+    border-bottom-right-radius: Radius-Valid($radius);
   }
 }
 
 @mixin Rounded-bottom($radius: $Border-radius) {
   @if $Enable-rounded {
-    border-bottom-right-radius: valid-radius($radius);
-    border-bottom-left-radius: valid-radius($radius);
+    border-bottom-right-radius: Radius-Valid($radius);
+    border-bottom-left-radius: Radius-Valid($radius);
   }
 }
 
 @mixin Rounded-start($radius: $Border-radius) {
   @if $Enable-rounded {
-    border-top-left-radius: valid-radius($radius);
-    border-bottom-left-radius: valid-radius($radius);
+    border-top-left-radius: Radius-Valid($radius);
+    border-bottom-left-radius: Radius-Valid($radius);
   }
 }
 
 @mixin Rounded-top-start($radius: $Border-radius) {
   @if $Enable-rounded {
-    border-top-left-radius: valid-radius($radius);
+    border-top-left-radius: Radius-Valid($radius);
   }
 }
 
 @mixin Rounded-top-end($radius: $Border-radius) {
   @if $Enable-rounded {
-    border-top-right-radius: valid-radius($radius);
+    border-top-right-radius: Radius-Valid($radius);
   }
 }
 
 @mixin Rounded-bottom-end($radius: $Border-radius) {
   @if $Enable-rounded {
-    border-bottom-right-radius: valid-radius($radius);
+    border-bottom-right-radius: Radius-Valid($radius);
   }
 }
 
 @mixin Rounded-bottom-start($radius: $Border-radius) {
   @if $Enable-rounded {
-    border-bottom-left-radius: valid-radius($radius);
+    border-bottom-left-radius: Radius-Valid($radius);
   }
 }

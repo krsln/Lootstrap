@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Placeholders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<script>
+    function placeholdersComponent() {
+        return {
+            list: [],
+
+            TestLoad() {
+                this.list = [];
+                setTimeout(() => {
+
+                    for (let i = 0; i < 3; i++) {
+                        this.list.push({
+                            id: Math.floor(Math.random() * 100) + 1,
+                            title: 'Lorem ipsum',
+                            desc: 'At vero eos et',
+                            text: 'Neque porro quisquam est qui dolorem ipsum quia...',
+                            image: `https://picsum.photos/seed/${Math.random()}/780/520`
+                        });
+                    }
+
+                }, 5000);
+            },
+
+            init() {
+                this.TestLoad();
+            }
+        };
+    }
+</script>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Placeholders</h4>
+                <p>
+                    Placeholders can be used to enhance the experience of your application.
+                    They're built only with HTML and CSS, meaning you don't need any JavaScript to create them.
+                    You will, however, need some custom JavaScript to toggle their visibility.
+                    Their appearance, color, and sizing can be easily customized with our utility classes.
+                </p>
+
+                <p class="M-0 Border-bottom">
+                    <span class="Badge P-2 Bg-danger">Usage</span>
+                    <a class="Btn Btn-link" [routerLink]="['/NgSkeleton/Usage']">Ng Skeleton</a>
+                </p>
+
+                <h5 class="MT-5">Example</h5>
+                <p>
+                    In the example below, we take a typical card component and recreate it with placeholders applied to
+                    create a
+                    "loading card".
+                    Size and proportions are the same between the two.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="D-flex Justify-content-between Flex-wrap P-4 MX-4">
+                        <div class="Card" style="width: 18rem;">
+                            <img src="https://picsum.photos/780/520?random=1" class="Card-img-top"
+                                 alt="Random Image">
+                            <div class="Card-body">
+                                <h5 class="Card-title">Card title</h5>
+                                <p class="Card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the
+                                    card's content.
+                                </p>
+                                <a href="#" class="Btn Btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                        <div class="Card Placeholder-glow Fg-accent" style="width: 18rem;">
+                            <div class="Card-img-top Placeholder Col-12" style="height: 192px"></div>
+                            <div class="Card-body">
+                                <h5 class="Card-title Placeholder Col-5"></h5>
+                                <p class="Card-text Placeholder-textual">
+                                    <span class="Placeholder Col-12"></span>
+                                    <span class="Placeholder Col-12"></span>
+                                    <span class="Placeholder Col-8"></span>
+                                </p>
+                                <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-6"></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div x-data="placeholdersComponent()">
+
+                        <button class="Btn Btn-info MB-1" type="button" @click="TestLoad()">
+                            Reload
+                        </button>
+
+                        <div class="Row G-2">
+                            <template x-if="list.length">
+                                <template x-for="item in list" :key="item.id">
+                                    <div class="Col-12 Col-lg-4">
+                                        <div class="Card">
+                                            <img :src="item.image" class="Card-img-top" alt="Random Image">
+
+                                            <div class="Card-body">
+                                                <h5 class="Card-title" x-text="item.title"></h5>
+                                                <p class="Card-text" x-text="item.text"></p>
+                                                <a href="#" class="Btn Btn-primary" x-text="item.desc"></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template x-if="!list.length">
+                                <template x-for="item in 3" :key="item">
+                                    <div class="Col-12 Col-lg-4">
+                                        <div class="Card Placeholder-glow Fg-accent">
+                                            <div class="Card-img-top Placeholder Col-12" style="height: 169px"></div>
+                                            <div class="Card-body">
+                                                <h5 class="Card-title Placeholder Col-5"></h5>
+                                                <p class="Card-text Placeholder-textual">
+                                                    <span class="Placeholder Col-12"></span>
+                                                    <span class="Placeholder Col-8"></span>
+                                                </p>
+                                                <a href="#" tabindex="-1"
+                                                   class="Btn Btn-primary Disabled Placeholder Col-6"></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+
+                    </div>
+                </div>
+                <template class="language-markup">
+                    <div class="Card Placeholder-glow Fg-accent" style="width: 18rem;">
+                        <div class="Card-img-top Placeholder Col-12" style="height: 192px"></div>
+                        <div class="Card-body">
+                            <h5 class="Card-title Placeholder Col-5"></h5>
+                            <p class="Card-text Placeholder-textual">
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-8"></span>
+                            </p>
+                            <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-6"></a>
+                        </div>
+                    </div>
+                </template>
+                <script type="text/plain" class="language-markup">
+
+                    <div class="Row G-1">
+
+                    <ng-container ngIf="list.length; else elseTemplate">
+
+                      <div class="Col-12 Col-lg-4" ngFor="let item of list">
+                        <div class="Card">
+                          <img src="https://source.unsplash.com/random/780x520?sig=1" class="Card-img-top" alt="Random Image">
+                          <div class="Card-body">
+                            <h5 class="Card-title">{{item.title}}</h5>
+                            <p class="Card-text">{{item.text}}</p>
+                            <a href="#" class="Btn Btn-primary">{{item.desc}}</a>
+                          </div>
+                        </div>
+                      </div>
+
+                    </ng-container>
+                    <ng-template #elseTemplate>
+
+                      <div class="Col-12 Col-lg-4" ngFor="let item of [1,2,3]">
+                        <div class="Card Placeholder-glow Fg-accent">
+                          <div class="Card-img-top Placeholder Col-12" style="height: 192px"></div>
+                          <div class="Card-body">
+                            <h5 class="Card-title Placeholder Col-5"></h5>
+                            <p class="Card-text Placeholder-textual">
+                              <span class="Placeholder Col-12"></span>
+                              <span class="Placeholder Col-12"></span>
+                              <span class="Placeholder Col-8"></span>
+                            </p>
+                            <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-6"></a>
+                          </div>
+                        </div>
+                      </div>
+
+                    </ng-template>
+
+                  </div>
+                </script>
+                <script type="text/plain" class="language-typescript">
+                    list = [];
+
+                    ngOnInit(): void {
+                      this.TestLoad();
+                    }
+
+                    TestLoad(): void {
+                      // https://www.freakyjolly.com/angular-skeleton-loader-gray-animation-effect-like-facebook-on-list-images-etc/
+                      this.list = [];
+                      setTimeout(() => {
+                        for (let i = 0; i < 3; i++) {
+                          this.list.push({
+                            id: Math.floor((Math.random() * 100) + 1),
+                            title: 'Lorem ipsum',
+                            desc: 'At vero eos et',
+                            text: 'Neque porro quisquam est qui dolorem ipsum quia...'
+                          });
+                        }
+                      }, 5 * 1000);
+                    }
+                </script>
+
+                <h5 class="MT-5">How it works</h5>
+                <p>
+                    Create placeholders with the <code>.Placeholder</code> class and a grid column class (e.g.,
+                    <code>.Col-6</code>) to set the <code>width</code>. They can replace the text inside an
+                    element or be added as a modifier class to an existing component.
+                </p>
+                <p>
+                    We apply additional styling to <code>.Btn</code>s via <code>::before</code> to ensure the <code>height</code>
+                    is
+                    respected.
+                    You may extend this pattern for other situations as needed, or add a <code>&nbsp;</code> within
+                    the
+                    element to
+                    reflect
+                    the height when actual text is rendered in its place.
+                </p>
+
+                <div class="Example-content">
+
+                    <p aria-hidden="true">
+                        <span class="Placeholder Col-6"></span>
+                    </p>
+                    <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-4"
+                       aria-hidden="true"></a>
+
+                </div>
+                <template class="language-markup">
+                    <p aria-hidden="true">
+                        <span class="Placeholder Col-6"></span>
+                    </p>
+                    <a href="#" tabindex="-1" class="Btn Btn-primary Disabled Placeholder Col-4"
+                       aria-hidden="true"></a>
+                </template>
+
+                <p class="Fg-muted">
+                    The use of <code>aria-hidden="true"</code> only indicates that the element should be hidden to
+                    screen readers. The *loading* behavior of the placeholder depends on how authors will actually
+                    use the placeholder styles, how they plan to update things, etc. Some JavaScript code may be
+                    needed to *swap* the state of the placeholder and inform AT users of the update.
+                </p>
+
+                <h5 class="MT-5">Width</h5>
+                <p>
+                    You can change the <code>width</code> through grid column classes, width utilities, or inline
+                    styles.
+                </p>
+
+                <div class="Example-content">
+
+                    <span class="Placeholder Col-6"></span>
+                    <span class="Placeholder W-80"></span>
+                    <span class="Placeholder" style="width: 25%;"></span>
+
+                </div>
+                <template class="language-markup">
+                    <span class="Placeholder Col-6"></span>
+                    <span class="Placeholder W-80"></span>
+                    <span class="Placeholder" style="width: 25%;"></span>
+                </template>
+
+
+                <h5 class="MT-5">Color</h5>
+                <p>
+                    By default, the <code>placeholder</code> uses <code>currentColor</code>.
+                    This can be overridden with a custom color or utility class.
+                </p>
+
+                <div class="Example-content">
+
+                    <span class="Placeholder Col-12"></span>
+                    <span class="Placeholder Col-12 Bg-accent"></span>
+                    <span class="Placeholder Col-12 Bg-primary"></span>
+                    <span class="Placeholder Col-12 Bg-secondary"></span>
+                    <span class="Placeholder Col-12 Bg-success"></span>
+                    <span class="Placeholder Col-12 Bg-danger"></span>
+                    <span class="Placeholder Col-12 Bg-warning"></span>
+                    <span class="Placeholder Col-12 Bg-info"></span>
+                    <span class="Placeholder Col-12 Bg-light"></span>
+                    <span class="Placeholder Col-12 Bg-dark"></span>
+
+                </div>
+                <template class="language-markup">
+                    <span class="Placeholder Col-12"></span>
+                    <span class="Placeholder Col-12 Bg-primary"></span>
+                    <span class="Placeholder Col-12 Bg-secondary"></span>
+                    <span class="Placeholder Col-12 Bg-success"></span>
+                    <span class="Placeholder Col-12 Bg-danger"></span>
+                    <span class="Placeholder Col-12 Bg-warning"></span>
+                    <span class="Placeholder Col-12 Bg-info"></span>
+                    <span class="Placeholder Col-12 Bg-light"></span>
+                    <span class="Placeholder Col-12 Bg-dark"></span>
+                </template>
+
+
+                <h5 class="MT-5">Sizing</h5>
+                <p>
+                    The size of <code>.Placeholder</code>s are based on the typographic style of the parent element.
+                    Customize them with sizing modifiers: <code>.Placeholder-lg</code>, <code>.Placeholder-sm</code>,
+                    or
+                    <code>.Placeholder-xs</code>.
+                </p>
+
+                <div class="Example-content">
+
+                    <span class="Placeholder Col-12 Placeholder-lg"></span>
+                    <span class="Placeholder Col-12"></span>
+                    <span class="Placeholder Col-12 Placeholder-sm"></span>
+                    <span class="Placeholder Col-12 Placeholder-xs"></span>
+
+                </div>
+                <template class="language-markup">
+                    <span class="Placeholder Col-12 Placeholder-lg"></span>
+                    <span class="Placeholder Col-12"></span>
+                    <span class="Placeholder Col-12 Placeholder-sm"></span>
+                    <span class="Placeholder Col-12 Placeholder-xs"></span>
+                </template>
+
+
+                <h5 class="MT-5">Animation</h5>
+                <p>
+                    Animate placeholders with <code>.Placeholder-glow</code> or <code>.Placeholder-wave</code>
+                    to better convey the perception of something being <i>actively</i> loaded.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Placeholder-glow">
+                        <span class="Placeholder Col-12"></span>
+                    </div>
+                    <div class="Placeholder-wave">
+                        <span class="Placeholder Col-12"></span>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Placeholder-glow">
+                        <span class="Placeholder Col-12"></span>
+                    </div>
+                    <div class="Placeholder-wave">
+                        <span class="Placeholder Col-12"></span>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Headers</h5>
+
+                <div class="Example-content">
+
+                    <div class="Row G-1 G-lg-0 MB-2 Justify-content-center">
+                        <div class="Col-3 Col-auto">
+
+                            <div class="Placeholder-glow">
+                                <h1 class="Placeholder Col-12"></h1>
+                                <h2 class="Placeholder Col-12"></h2>
+                                <h3 class="Placeholder Col-12"></h3>
+                                <h4 class="Placeholder Col-12"></h4>
+                                <h5 class="Placeholder Col-12"></h5>
+                                <h6 class="Placeholder Col-12"></h6>
+                            </div>
+
+                        </div>
+                        <div class="Col-2 Col-auto">
+                            <h1>h1</h1>
+                            <h2>h2</h2>
+                            <h3>h3</h3>
+                            <h4>h4</h4>
+                            <h5>h5</h5>
+                            <h6>h6</h6>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Placeholder-glow">
+                        <h1 class="Placeholder Col-12"></h1>
+                        <h2 class="Placeholder Col-12"></h2>
+                        <h3 class="Placeholder Col-12"></h3>
+                        <h4 class="Placeholder Col-12"></h4>
+                        <h5 class="Placeholder Col-12"></h5>
+                        <h6 class="Placeholder Col-12"></h6>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Paragraph</h5>
+
+                <div class="Example-content">
+
+                    <div class="Row MB-2">
+                        <div class="Col-12 Col-lg-6">
+
+                            <p class="Placeholder-paragraph Placeholder-glow">
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                            </p>
+
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+
+                            <p class="Placeholder-paragraph Placeholder-wave">
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <p class="Placeholder-paragraph Placeholder-glow">
+                        <span class="Placeholder Col-12"></span>
+                        <span class="Placeholder Col-12"></span>
+                        <span class="Placeholder Col-12"></span>
+                        <span class="Placeholder Col-12"></span>
+                        <span class="Placeholder Col-12"></span>
+                    </p>
+                </template>
+
+
+                <h5 class="MT-5">Textual</h5>
+
+                <div class="Example-content">
+
+                    <div class="Row MB-2">
+                        <div class="Col-12 Col-lg-6">
+
+                            <p class="Placeholder-paragraph Placeholder-textual Placeholder-glow">
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                            </p>
+
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+
+                            <p class="Placeholder-paragraph Placeholder-textual Placeholder-wave">
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                                <span class="Placeholder Col-12"></span>
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <p class="Placeholder-paragraph Placeholder-textual Placeholder-glow">
+                        <span class="Placeholder Col-12"></span>
+                        <span class="Placeholder Col-12"></span>
+                        <span class="Placeholder Col-12"></span>
+                        <span class="Placeholder Col-12"></span>
+                        <span class="Placeholder Col-12"></span>
+                    </p>
+                </template>
+
+
+                <h5 class="MT-5">Shapes</h5>
+
+                <div class="Example-content">
+
+                    <div class="Row G-1 MB-2">
+                        <div class="Col-12 Col-lg-6 MX-auto">
+                            <div class="Placeholder-glow">
+                                <div class="Square W-33 Placeholder"></div>
+                                <div class="Circle W-33 Placeholder"></div>
+                                <div class="Placeholder Col-12" style="height: 120px"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Placeholder-glow">
+                        <div class="Square W-33 Placeholder"></div>
+                        <div class="Circle W-33 Placeholder"></div>
+                        <div class="Placeholder Col-12" style="height: 120px"></div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Tests</h5>
+
+                <div class="Example-content">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-6 MX-auto">
+
+                            <div class="Card Card-body Placeholder-glow Fg-accent">
+                                <div class="D-flex Align-items-center">
+                                    <div class="W-20 ME-1">
+                                        <div class="Circle Placeholder"><span></span></div>
+                                    </div>
+                                    <div class="Flex-fill MX-2">
+                                        <h5 class="Placeholder Col-6"></h5>
+                                        <div class="Placeholder-xs">
+                                            <span class="Placeholder Col-12"></span>
+                                            <span class="Placeholder Col-4"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="Placeholder Col-12 MY-1" style="height: 160px"></span>
+                                <div class="Placeholder-xs">
+                                    <span class="Placeholder Col-12"></span>
+                                    <span class="Placeholder Col-6"></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup">
+                    <div class="Card Card-body Placeholder-glow Fg-accent">
+                        <div class="D-flex Align-items-center">
+                            <div class="W-20 ME-1">
+                                <div class="Circle Placeholder"><span></span></div>
+                            </div>
+                            <div class="Flex-fill MX-2">
+                                <h5 class="Placeholder Col-6"></h5>
+                                <div class="Placeholder-xs">
+                                    <span class="Placeholder Col-12"></span>
+                                    <span class="Placeholder Col-4"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="Placeholder Col-12 MY-1" style="height: 160px"></span>
+                        <div class="Placeholder-xs">
+                            <span class="Placeholder Col-12"></span>
+                            <span class="Placeholder Col-6"></span>
+                        </div>
+                    </div>
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

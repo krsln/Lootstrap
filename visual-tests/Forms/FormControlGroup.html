@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Input group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Input group</h4>
+                <p>
+                    Easily extend form controls by adding text, buttons, or button groups on either side of textual inputs,
+                    custom selects, and custom file inputs.
+                </p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    Place one add-on or button on either side of an input.
+                    You may also place one on both sides of an input.
+                    Remember to place <code>label</code> s outside the input group.
+                </p>
+                <div class="Example-content" id="ex_formcontrolgroup_1">
+
+                    <div class="Input-group MB-3">
+                        <span class="Input-group-text" id="basic-addon1">&#64;</span>
+                        <input type="text" class="Form-control" placeholder="Username" aria-label="Username"
+                                     aria-describedby="basic-addon1">
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <input type="text" class="Form-control" placeholder="Recipient's username" aria-label="Recipient's username"
+                                     aria-describedby="basic-addon2">
+                        <span class="Input-group-text" id="basic-addon2">&#64;example.com</span>
+                    </div>
+
+                    <label for="basic-url" class="Form-label">Your vanity URL</label>
+                    <div class="Input-group MB-3">
+                        <span class="Input-group-text" id="basic-addon3">https://example.com/users/</span>
+                        <input type="text" class="Form-control" id="basic-url" aria-describedby="basic-addon3">
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <span class="Input-group-text">$</span>
+                        <input type="text" class="Form-control" aria-label="Amount (to the nearest dollar)">
+                        <span class="Input-group-text">.00</span>
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <input type="text" class="Form-control" placeholder="Username" aria-label="Username">
+                        <span class="Input-group-text">&#64;</span>
+                        <input type="text" class="Form-control" placeholder="Server" aria-label="Server">
+                    </div>
+
+                    <div class="Input-group">
+                        <span class="Input-group-text">With textarea</span>
+                        <textarea class="Form-control" aria-label="With textarea"></textarea>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrolgroup_1.innerHTML"></template>
+
+                <h5 class="MT-5">Wrapping</h5>
+                <p>
+                    Input groups wrap by default via <code>flex-wrap: wrap</code> in order to accommodate custom
+                    form field validation within an input group. You may disable this with <code>.Flex-nowrap</code>.
+                </p>
+
+                <div class="Example-content" id="ex_formcontrolgroup_2">
+
+                    <div class="Input-group Flex-nowrap">
+                        <span class="Input-group-text" id="addon-wrapping">&#64;</span>
+                        <input type="text" class="Form-control" placeholder="Username" aria-label="Username"
+                                     aria-describedby="addon-wrapping"/>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrolgroup_2.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sizing</h5>
+                <p>
+                    Add the relative form sizing classes to the <code>.Input-group</code> itself and contents
+                    within will automatically resize—no need for repeating the form control size classes on each element.
+                </p>
+                <strong>Sizing on the individual input group elements isn’t supported.</strong>
+
+                <div class="Example-content" id="ex_formcontrolgroup_3">
+
+                    <div class="Input-group Input-group-sm MB-3">
+                        <span class="Input-group-text" id="inputGroup-sizing-sm">Small</span>
+                        <input type="text" class="Form-control" aria-label="Sizing example input"
+                                     aria-describedby="inputGroup-sizing-sm"/>
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <span class="Input-group-text" id="inputGroup-sizing-default">Default</span>
+                        <input type="text" class="Form-control" aria-label="Sizing example input"
+                                     aria-describedby="inputGroup-sizing-default"/>
+                    </div>
+
+                    <div class="Input-group Input-group-lg">
+                        <span class="Input-group-text" id="inputGroup-sizing-lg">Large</span>
+                        <input type="text" class="Form-control" aria-label="Sizing example input"
+                                     aria-describedby="inputGroup-sizing-lg"/>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrolgroup_3.innerHTML"></template>
+
+
+                <h5 class="MT-5">No border</h5>
+                <p>
+                    Add <code>.Border-0</code> class to the <code>.Input-group-text</code> to remove the border.
+                </p>
+
+                <div class="Example-content" id="ex_formcontrolgroup_4">
+
+                    <div class="Input-group MB-3">
+                        <span class="Input-group-text Border-0" id="search-addon"><i class="fas fa-search"></i></span>
+                        <input type="search" class="Form-control Rounded" placeholder="Search" aria-label="Search"
+                                     aria-describedby="search-addon">
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <span class="Input-group-text Border-0" id="basic-addonNo1">&#64;</span>
+                        <input type="text" class="Form-control Rounded" placeholder="Username" aria-label="Username"
+                                     aria-describedby="basic-addonNo1">
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <input type="text" class="Form-control Rounded" placeholder="Recipient's username"
+                                     aria-label="Recipient's username" aria-describedby="basic-addonNo2">
+                        <span class="Input-group-text Border-0" id="basic-addonNo2">&#64;example.com</span>
+                    </div>
+
+                    <label for="basic-ur2l" class="Form-label">Your vanity URL</label>
+                    <div class="Input-group MB-3">
+                        <span class="Input-group-text Border-0" id="basic-addonNo3">https://example.com/users/</span>
+                        <input type="text" class="Form-control Rounded" id="basic-ur2l" aria-describedby="basic-addonNo3">
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <span class="Input-group-text Border-0">$</span>
+                        <input type="text" class="Form-control Rounded" aria-label="Amount (to the nearest dollar)">
+                        <span class="Input-group-text Border-0">.00</span>
+                    </div>
+
+                    <div class="Input-group">
+                        <span class="Input-group-text Border-0">With textarea</span>
+                        <textarea class="Form-control Rounded" aria-label="With textarea"></textarea>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrolgroup_4.innerHTML"></template>
+
+
+                <h5 class="MT-5">Checkboxes and radios</h5>
+                <p>
+                    Place any checkbox or radio option within an input group’s addon instead of text.
+                </p>
+
+                <div class="Example-content" id="ex_formcontrolgroup_5">
+
+                    <div class="Input-group MB-3">
+                        <div class="Input-group-text">
+                            <input class="Form-check-input MT-0" type="checkbox" value="" aria-label="Checkbox for following text input"/>
+                        </div>
+                        <input type="text" class="Form-control" aria-label="Text input with checkbox"/>
+                    </div>
+
+                    <div class="Input-group">
+                        <div class="Input-group-text">
+                            <input class="Form-check-input MT-0" type="radio" value=""
+                                         aria-label="Radio button for following text input"/>
+                        </div>
+                        <input type="text" class="Form-control" aria-label="Text input with radio button"/>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrolgroup_5.innerHTML"></template>
+
+
+                <h5 class="MT-5">Multiple inputs</h5>
+                <p>
+                    While multiple <code>&lt;input&gt;</code>s are supported visually, validation styles are only
+                    available for input groups with a single <code>&lt;input&gt;</code>.
+                </p>
+
+                <div class="Example-content" id="ex_formcontrolgroup_6">
+
+                    <div class="Input-group">
+                        <span class="Input-group-text">First and last name</span>
+                        <input type="text" aria-label="First name" class="Form-control"/>
+                        <input type="text" aria-label="Last name" class="Form-control"/>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrolgroup_6.innerHTML"></template>
+
+
+                <h5 class="MT-5">Multiple addons</h5>
+                <p>
+                    Multiple add-ons are supported and can be mixed with checkbox and radio input versions.
+                </p>
+
+                <div class="Example-content" id="ex_formcontrolgroup_7">
+
+                    <div class="Input-group MB-3">
+                        <span class="Input-group-text">$</span>
+                        <span class="Input-group-text">0.00</span>
+                        <input type="text" class="Form-control" aria-label="Dollar amount (with dot and two decimal places)"/>
+                    </div>
+
+                    <div class="Input-group">
+                        <input type="text" class="Form-control" aria-label="Dollar amount (with dot and two decimal places)"/>
+                        <span class="Input-group-text">$</span>
+                        <span class="Input-group-text">0.00</span>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrolgroup_7.innerHTML"></template>
+
+                <h5 class="MT-5">Button addons</h5>
+                <p>
+                    Use button addons to place button on either side of an input.
+                </p>
+
+                <div class="Example-content" id="ex_formcontrolgroup_8">
+
+                    <div class="Input-group MB-3">
+                        <button class="Btn Btn-outline Btn-secondary" type="button" id="button-addon1">Button</button>
+                        <input type="text" class="Form-control" placeholder="" aria-label="Example text with button addon"
+                                     aria-describedby="button-addon1">
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <input type="text" class="Form-control" placeholder="Recipient's username" aria-label="Recipient's username"
+                                     aria-describedby="button-addon2">
+                        <button class="Btn Btn-outline Btn-secondary" type="button" id="button-addon2">Button</button>
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <button class="Btn Btn-outline Btn-secondary" type="button">Button</button>
+                        <button class="Btn Btn-outline Btn-secondary" type="button">Button</button>
+                        <input type="text" class="Form-control" placeholder="" aria-label="Example text with two button addons">
+                    </div>
+
+                    <div class="Input-group">
+                        <input type="text" class="Form-control" placeholder="Recipient's username"
+                                     aria-label="Recipient's username with two button addons">
+                        <button class="Btn Btn-outline Btn-secondary" type="button">Button</button>
+                        <button class="Btn Btn-outline Btn-secondary" type="button">Button</button>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrolgroup_8.innerHTML"></template>
+
+
+                <h5 class="MT-5">Buttons with Dropdowns</h5>
+
+                <div class="Example-content" id="ex_formcontrolgroup_9">
+
+                    <div class="Input-group MB-3">
+                        <button class="Btn Btn-outline Btn-secondary Dropdown-toggle" type="button" data-bs-toggle="Dropdown"
+                                        aria-expanded="false">Dropdown
+                        </button>
+                        <ul class="Dropdown-menu">
+                            <li><a class="Dropdown-item" href="#">Action</a></li>
+                            <li><a class="Dropdown-item" href="#">Another action</a></li>
+                            <li><a class="Dropdown-item" href="#">Something else here</a></li>
+                            <li>
+                                <hr class="Dropdown-divider">
+                            </li>
+                            <li><a class="Dropdown-item" href="#">Separated link</a></li>
+                        </ul>
+                        <input type="text" class="Form-control" aria-label="Text input with Dropdown button">
+                    </div>
+
+                    <div class="Input-group MB-3">
+                        <input type="text" class="Form-control" aria-label="Text input with Dropdown button">
+                        <button class="Btn Btn-outline Btn-secondary Dropdown-toggle" type="button" data-bs-toggle="Dropdown"
+                                        aria-expanded="false">Dropdown
+                        </button>
+                        <ul class="Dropdown-menu Dropdown-menu-end">
+                            <li><a class="Dropdown-item" href="#">Action</a></li>
+                            <li><a class="Dropdown-item" href="#">Another action</a></li>
+                            <li><a class="Dropdown-item" href="#">Something else here</a></li>
+                            <li>
+                                <hr class="Dropdown-divider">
+                            </li>
+                            <li><a class="Dropdown-item" href="#">Separated link</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="Input-group">
+                        <button class="Btn Btn-outline Btn-secondary Dropdown-toggle" type="button" data-bs-toggle="Dropdown"
+                                        aria-expanded="false">Dropdown
+                        </button>
+                        <ul class="Dropdown-menu">
+                            <li><a class="Dropdown-item" href="#">Action before</a></li>
+                            <li><a class="Dropdown-item" href="#">Another action before</a></li>
+                            <li><a class="Dropdown-item" href="#">Something else here</a></li>
+                            <li>
+                                <hr class="Dropdown-divider">
+                            </li>
+                            <li><a class="Dropdown-item" href="#">Separated link</a></li>
+                        </ul>
+                        <input type="text" class="Form-control" aria-label="Text input with 2 Dropdown buttons">
+                        <button class="Btn Btn-outline Btn-secondary Dropdown-toggle" type="button" data-bs-toggle="Dropdown"
+                                        aria-expanded="false">Dropdown
+                        </button>
+                        <ul class="Dropdown-menu Dropdown-menu-end">
+                            <li><a class="Dropdown-item" href="#">Action</a></li>
+                            <li><a class="Dropdown-item" href="#">Another action</a></li>
+                            <li><a class="Dropdown-item" href="#">Something else here</a></li>
+                            <li>
+                                <hr class="Dropdown-divider">
+                            </li>
+                            <li><a class="Dropdown-item" href="#">Separated link</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrolgroup_9.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <template class="language-scss">
+            $Input-group-addon-padding-y            : $Input-padding-y !default;
+            $Input-group-addon-padding-x            : $Input-padding-x !default;
+            $Input-group-addon-font-weight          : $Input-font-weight !default;
+            $Input-group-addon-color                : $Input-color !default;
+            $Input-group-addon-bg                   : $Adaptive-bg-surface !default;
+            $Input-group-addon-border-color         : $Input-border-color !default;
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script>
+    // Opens the menu next to a Dropdown-toggle and closes the others.
+    document.addEventListener('click', event => {
+        const toggle = event.target.closest('.Dropdown-toggle');
+        const menu = toggle && toggle.parentElement.querySelector('.Dropdown-menu');
+        document.querySelectorAll('.Dropdown-menu.Show').forEach(open => open !== menu && open.classList.remove('Show'));
+        if (menu) toggle.setAttribute('aria-expanded', menu.classList.toggle('Show'));
+    });
+</script>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

@@ -17,6 +17,7 @@ $Form-label-color                     : $Adaptive-fg-default !default;
 /*@formatter:on*/
 
 .Form-label {
+  width: 100%;
   margin-bottom: $Form-label-margin-bottom;
 
   font-size: $Form-label-font-size;

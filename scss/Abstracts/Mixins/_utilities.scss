@@ -150,9 +150,9 @@
 
     // Generate media query if needed
     @include media-breakpoint-up($breakpoint) {
-      //$infix: if(breakpoint-min($breakpoint, $breakpoints) == null, "", "-#{$breakpoint}");
+      //$infix: if(Breakpoint-Min($breakpoint, $breakpoints) == null, "", "-#{$breakpoint}");
       $infix: "-#{$breakpoint}";
-      @if breakpoint-min($breakpoint, $breakpoints) == null {
+      @if Breakpoint-Min($breakpoint, $breakpoints) == null {
         $infix: "";
       }
 

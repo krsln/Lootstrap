@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Progress</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data style="margin-bottom: 25rem">
+                <h4 class="Card-title Border-bottom">Progress</h4>
+                <p>
+                    Documentation and examples for using custom progress bars featuring support for stacked bars,
+                    animated backgrounds, and text labels.
+                </p>
+
+                <h5 class="MT-5">Basic examples</h5>
+                <p>
+                    Use a progress bar element to display a percentage completion rate by using an inline style and the
+                    utility classes.
+                </p>
+                <div class="Example-content">
+
+                    <div class="Progress">
+                        <div class="Progress-bar" role="progressbar" style="width: 75%;"
+                             aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Progress">
+                        <div class="Progress-bar" role="progressbar" style="width: 75%;"
+                             aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">How it works</h5>
+                <p>
+                    Progress components are built with two HTML elements, some CSS to set the width, and a few
+                    attributes. We don’t use <a rel="nofollow" target="_blank"
+                                                href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress">the
+                    HTML5 <code>&lt;progress&gt;</code> element</a>, ensuring you can stack progress bars, animate
+                    them, and place text labels over them.
+                </p>
+                <ul>
+                    <li>
+                        We use the <code>.Progress</code> as a wrapper to indicate the max value of the progress bar.
+                    </li>
+                    <li>We use the inner <code>.Progress-bar</code> to indicate the progress so far.</li>
+                    <li>
+                        The <code>.Progress-bar</code> requires an inline style, utility class, or custom CSS to set
+                        their width.
+                    </li>
+                    <li>
+                        The <code>.progress-bar</code> also requires some <code>role</code> and <code>aria</code>
+                        attributes to make it accessible.
+                    </li>
+                </ul>
+                <p>Put that all together, and you have the following examples.</p>
+
+                <div class="Example-content">
+
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                             aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" style="width: 50%;" aria-valuenow="50"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                             aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" style="width: 50%;" aria-valuenow="50"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </template>
+
+                <p>
+                    MDB provides a handful of <a href="../Utilities/Sizing.html">utilities for setting width</a>.
+                    Depending on your needs, these may help with quickly configuring progress.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Progress">
+                        <div class="Progress-bar W-75" role="progressbar" aria-valuenow="75" aria-valuemin="0"
+                             aria-valuemax="100"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Progress">
+                        <div class="Progress-bar W-75" role="progressbar" aria-valuenow="75" aria-valuemin="0"
+                             aria-valuemax="100"></div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Labels</h5>
+                <p>
+                    Add labels to your progress bars by placing text within the <code>.Progress-bar</code>.
+                    To make the label visible you need to set a proper height to the bar.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Progress" style="height: 20px;">
+                        <div class="Progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25"
+                             aria-valuemin="0"
+                             aria-valuemax="100">25%
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Progress" style="height: 20px;">
+                        <div class="Progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100">25%
+                        </div>
+                    </div>
+                </template>
+
+                <h5 class="MT-5">Height</h5>
+                <p>
+                    We only set a <code>height</code> value on the <code>.Progress</code>, so if you change that
+                    value the inner <code>.Progress-bar</code> will automatically resize accordingly.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Progress MB-3" style="height: 1px;">
+                        <div class="Progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress" style="height: 20px;">
+                        <div class="Progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Progress MB-3" style="height: 1px;">
+                        <div class="Progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress" style="height: 20px;">
+                        <div class="Progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Colors</h5>
+                <p>Use background utility classes to change the appearance of individual progress bars.</p>
+
+                <div class="Example-content">
+
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Bg-success" role="progressbar" style="width: 25%" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Bg-info" role="progressbar" style="width: 50%" aria-valuenow="50"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Bg-warning" role="progressbar" style="width: 75%" aria-valuenow="75"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Bg-danger" role="progressbar" style="width: 100%" aria-valuenow="100"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Bg-success" role="progressbar" style="width: 25%" aria-valuenow="25"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Bg-info" role="progressbar" style="width: 50%" aria-valuenow="50"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Bg-warning" role="progressbar" style="width: 75%" aria-valuenow="75"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Bg-danger" role="progressbar" style="width: 100%" aria-valuenow="100"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Multiple bars</h5>
+                <p>Include multiple progress bars in a progress component if you need.</p>
+
+                <div class="Example-content">
+
+                    <div class="Progress">
+                        <div class="Progress-bar" role="progressbar" style="width: 15%" aria-valuenow="15"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="Progress-bar Bg-success" role="progressbar" style="width: 30%" aria-valuenow="30"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="Progress-bar Bg-info" role="progressbar" style="width: 20%" aria-valuenow="20"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Progress">
+                        <div class="Progress-bar" role="progressbar" style="width: 15%" aria-valuenow="15"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="Progress-bar Bg-success" role="progressbar" style="width: 30%" aria-valuenow="30"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="Progress-bar Bg-info" role="progressbar" style="width: 20%" aria-valuenow="20"
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Striped</h5>
+                <p>
+                    Add <code>.Progress-bar-striped</code> to any <code>.Progress-bar</code> to apply a stripe via
+                    CSS gradient over the progress bar’s background color.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped" role="progressbar" style="width: 10%"
+                             aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped Bg-success" role="progressbar" style="width: 25%"
+                             aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped Bg-info" role="progressbar" style="width: 50%"
+                             aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped Bg-warning" role="progressbar" style="width: 75%"
+                             aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped Bg-danger" role="progressbar" style="width: 100%"
+                             aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped" role="progressbar" style="width: 10%"
+                             aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped Bg-success" role="progressbar" style="width: 25%"
+                             aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped Bg-info" role="progressbar" style="width: 50%"
+                             aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped Bg-warning" role="progressbar" style="width: 75%"
+                             aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="Progress MB-3">
+                        <div class="Progress-bar Progress-bar-striped Bg-danger" role="progressbar" style="width: 100%"
+                             aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Animated stripes</h5>
+                <p>
+                    The striped gradient can also be animated. Add
+                    <code>.Progress-bar-animated</code> to <code>.Progress-bar</code> to animate the stripes right to
+                    left via CSS3 animations.
+                </p>
+
+                <div class="Example-content">
+
+                    <div class="Progress">
+                        <div class="Progress-bar Progress-bar-striped Progress-bar-animated" role="progressbar"
+                             aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%"></div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Progress">
+                        <div class="Progress-bar Progress-bar-striped Progress-bar-animated" role="progressbar"
+                             aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%"></div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <template class="language-scss">
+                    $Progress-height : .75rem !default;
+                    $Progress-font-size : $Font-size-base * .75 !default;
+
+                    $Progress-bg : #eee !default;
+                    $Progress-border-radius : $Border-radius !default;
+                    $Progress-box-shadow : $Shadow-inner !default;
+
+                    $Progress-bar-color : $Adaptive-fg-accent !default;
+                    $Progress-bar-bg : $Adaptive-bg-accent !default;
+
+                    $Progress-bar-anim-timing : 1s linear infinite !default;
+                    $Progress-bar-transition : width .6s ease !default;
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

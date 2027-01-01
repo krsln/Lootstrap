@@ -144,7 +144,7 @@ $Navbar-nav-link-padding-x            : 1rem !default;
   font-size: 1.25rem;
   line-height: 1;
   //color: var(--#{$prefix}navbar-color);
-  color: red;
+  color: inherit;
   background-color: transparent;
   border: 1px solid transparent;
   border-radius: 0.25rem;
@@ -176,10 +176,9 @@ $Navbar-nav-link-padding-x            : 1rem !default;
   vertical-align: middle;
   //background-image: var(--#{$prefix}navbar-toggler-icon-bg);
 
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100%;
+  // drawn as a mask, so the icon takes the text color of the navbar
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center / 100% no-repeat;
 }
 
 .Navbar-nav-scroll {
@@ -191,10 +190,10 @@ $Navbar-nav-link-padding-x            : 1rem !default;
 // where your navbar collapses.
 .Navbar-expand {
   @each $breakpoint in map.keys($Grid-breakpoints) {
-    $next: breakpoint-next($breakpoint, $Grid-breakpoints);
-    //$infix: if(breakpoint-min($breakpoint, $Grid-breakpoints) == null, "", "-#{$breakpoint}");
+    $next: Breakpoint-Next($breakpoint, $Grid-breakpoints);
+    //$infix: if(Breakpoint-Min($breakpoint, $Grid-breakpoints) == null, "", "-#{$breakpoint}");
     $infix: "-#{$breakpoint}";
-    @if breakpoint-min($breakpoint, $Grid-breakpoints) == null {
+    @if Breakpoint-Min($breakpoint, $Grid-breakpoints) == null {
       $infix: "";
     }
 

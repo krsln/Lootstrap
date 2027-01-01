@@ -122,7 +122,7 @@
 
 @each $colorKey, $colorValue in $Theme-colors {
   .Badge-#{$colorKey} {
-    //$color: Color-contrast($colorValue);
+    //$color: Color-Contrast($colorValue);
     $fg-color: map.get($Theme-fg-colors, $colorKey);
 
     //$opaque: Opaque(#fff, hsla(round(hue($colorValue)), round(saturation($colorValue)), round(lightness($colorValue)), .75));

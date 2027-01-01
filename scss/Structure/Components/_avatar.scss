@@ -87,7 +87,7 @@
       rect[fill="white"] {
         width: 85%;
         height: 85%;
-        cy: 18;
+        cy: 18%;
         x: 7.5%;
         y: 7.5%;
 
@@ -95,8 +95,8 @@
         ry: 0;
 
         &.Round {
-          rx: 8;
-          ry: 8;
+          rx: 8%;
+          ry: 8%;
         }
       }
     }
@@ -108,7 +108,6 @@
 
         x: 0;
         y: 0;
-        preserveAspectRatio: "xMidYMid slice";
       }
 
       text {
@@ -133,7 +132,7 @@
       rect {
         width: 85%;
         height: 85%;
-        cy: 18;
+        cy: 18%;
         x: 7.5%;
         y: 7.5%;
 
@@ -141,8 +140,8 @@
         ry: 0;
 
         &.Round {
-          rx: 8;
-          ry: 8;
+          rx: 8%;
+          ry: 8%;
         }
       }
     }

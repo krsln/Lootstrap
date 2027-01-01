@@ -1,9 +1,9 @@
 @charset "UTF-8";
 /*!
-  * Compiled on: 2026-12-15
+  * Compiled on: 2027-01-01
   *
-  * Lootstrap v26.12.15 (https://krsln.github.io/Lootstrap/Overview)
-  * Copyright 2019-2026 Qrsln
+  * Lootstrap v27.1.1 (https://krsln.github.io/Lootstrap/Overview)
+  * Copyright 2019-2027 Qrsln
   * Licensed under MIT (https://github.com/krsln/Lootstrap/blob/master/LICENSE)
   */
 :root {
@@ -229,7 +229,7 @@ table {
 caption {
   padding-top: .5rem;
   padding-bottom: .5rem;
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   text-align: left
 }
 th {
@@ -749,14 +749,14 @@ progress {
   --ls-bg-accent: hsl(250, 53%, 54%);
   --ls-fg-accent: hsl(0, 0%, 100%);
   --ls-fg-default: hsl(0, 0%, 0%);
-  --ls-fg-muted: hsl(213, 11%, 69%);
+  --ls-fg-muted: hsl(213, 11%, 42%);
   --ls-fg-link: hsl(250, 53%, 54%);
   --ls-bg-body: #f9fafb;
   --ls-bg-surface: hsl(0, 0%, 100%);
   --ls-bg-secondary: hsl(220, 27%, 99%);
-  --ls-bg-foremost: hsl(220, 27%, 99%);
-  --ls-bg-header: hsl(220, 27%, 101%);
-  --ls-bg-sub-header: hsl(220, 27%, 103%);
+  --ls-bg-foremost: hsl(220, 27%, 97%);
+  --ls-bg-header: hsl(220, 27%, 95%);
+  --ls-bg-sub-header: hsl(220, 27%, 93%);
   --ls-border-hsl: 220deg,27%,88%;
   --ls-shadow-hsl: 240deg,7%,18%;
   --ls-gradient: linear-gradient(180deg, hsla(0, 0%, 100%, 0.15), hsla(0, 0%, 100%, 0));
@@ -774,12 +774,12 @@ progress {
   --ls-bg-accent: rgb(175.627, 165.2655, 227.4345);
   --ls-fg-accent: hsl(0, 0%, 0%);
   --ls-fg-default: hsl(0, 0%, 100%);
-  --ls-fg-muted: hsl(213, 11%, 69%);
+  --ls-fg-muted: hsl(213, 11%, 72%);
   --ls-fg-link: rgb(175.627, 165.2655, 227.4345);
-  --ls-bg-body: hsl(214, 8%, 22%);
+  --ls-bg-body: hsl(214, 8%, 10%);
   --ls-bg-surface: hsl(214, 8%, 16%);
-  --ls-bg-secondary: hsl(214, 8%, 18%);
-  --ls-bg-foremost: hsl(214, 8%, 20%);
+  --ls-bg-secondary: hsl(214, 8%, 14%);
+  --ls-bg-foremost: hsl(214, 8%, 12%);
   --ls-bg-header: hsl(214, 8%, 24%);
   --ls-bg-sub-header: hsl(214, 8%, 28%);
   --ls-border-hsl: 214deg,8%,26%;
@@ -801,10 +801,10 @@ progress {
   --ls-fg-default: hsl(0, 0%, 100%);
   --ls-fg-muted: hsl(213, 11%, 69%);
   --ls-fg-link: rgb(175.627, 165.2655, 227.4345);
-  --ls-bg-body: hsl(0, 0%, 13%);
+  --ls-bg-body: hsl(0, 0%, 1%);
   --ls-bg-surface: hsl(0, 0%, 7%);
-  --ls-bg-secondary: hsl(0, 0%, 9%);
-  --ls-bg-foremost: hsl(0, 0%, 11%);
+  --ls-bg-secondary: hsl(0, 0%, 5%);
+  --ls-bg-foremost: hsl(0, 0%, 3%);
   --ls-bg-header: hsl(0, 0%, 15%);
   --ls-bg-sub-header: hsl(0, 0%, 19%);
   --ls-border-hsl: 0deg,0%,17%;
@@ -1223,7 +1223,7 @@ progress {
 .Avatar-group svg mask rect[fill=white] {
   width: 85%;
   height: 85%;
-  cy: 18;
+  cy: 18%;
   x: 7.5%;
   y: 7.5%;
   rx: 0;
@@ -1231,16 +1231,15 @@ progress {
 }
 .Avatar svg mask rect[fill=white].Round,
 .Avatar-group svg mask rect[fill=white].Round {
-  rx: 8;
-  ry: 8
+  rx: 8%;
+  ry: 8%
 }
 .Avatar svg g image,
 .Avatar-group svg g image {
   width: 100%;
   height: 100%;
   x: 0;
-  y: 0;
-  preserveAspectRatio: "xMidYMid slice"
+  y: 0
 }
 .Avatar svg g text,
 .Avatar-group svg g text {
@@ -1266,7 +1265,7 @@ progress {
 .Avatar-group svg g rect {
   width: 85%;
   height: 85%;
-  cy: 18;
+  cy: 18%;
   x: 7.5%;
   y: 7.5%;
   rx: 0;
@@ -1274,8 +1273,8 @@ progress {
 }
 .Avatar svg g rect.Round,
 .Avatar-group svg g rect.Round {
-  rx: 8;
-  ry: 8
+  rx: 8%;
+  ry: 8%
 }
 .Avatar-group {
   position: relative;
@@ -1799,6 +1798,9 @@ progress {
   outline: 0;
   opacity: 1
 }
+.Btn-close:focus-visible {
+  box-shadow: 0 0 0 .2rem hsla(var(--ls-bg-accent-hsl),.5)
+}
 .Btn-close.Disabled,
 .Btn-close:disabled {
   pointer-events: none;
@@ -2224,30 +2226,43 @@ progress {
 .Card-horizontal {
   flex-direction: row
 }
-.Card-horizontal .Card-img:not(:empty) {
-  width: 40%
+.Card-horizontal > .Card-img {
+  width: 40%;
+  -o-object-fit: cover;
+  object-fit: cover
 }
-.Card-horizontal .Card-img {
-  border-top-right-radius: 0;
-  border-bottom-left-radius: .25rem
+.Card-horizontal > .Card-img > img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  border-radius: inherit
+}
+.Card-horizontal > .Card-img:first-child {
+  border-radius: calc(.25rem - 1px) 0 0 calc(.25rem - 1px)
+}
+.Card-horizontal > .Card-img:last-child {
+  border-radius: 0 calc(.25rem - 1px) calc(.25rem - 1px) 0
 }
 .Card-horizontal .Card-body {
   width: 60%;
   padding: .5rem 1rem
 }
 @media (min-width:320px) and (max-width:480px) {
-  .Card-horizontal .Card-horizontal {
+  .Card-horizontal {
     flex-direction: column
   }
-  .Card-horizontal .Card-horizontal .Card-body {
+  .Card-horizontal .Card-body {
     width: 100%
   }
-  .Card-horizontal .Card-horizontal .Card-img {
-    border-bottom-left-radius: 0;
-    border-top-right-radius: .25rem
-  }
-  .Card-horizontal .Card-horizontal .Card-img:not(:empty) {
+  .Card-horizontal > .Card-img {
     width: 100%
+  }
+  .Card-horizontal > .Card-img:first-child {
+    border-radius: calc(.25rem - 1px) calc(.25rem - 1px) 0 0
+  }
+  .Card-horizontal > .Card-img:last-child {
+    border-radius: 0 0 calc(.25rem - 1px) calc(.25rem - 1px)
   }
 }
 .Caret-bottom,
@@ -2633,6 +2648,77 @@ progress {
   background: var(--ls-bg-accent);
   height: 1.2em;
   white-space: break-spaces
+}
+.Dropdown {
+  position: relative
+}
+.Dropdown-menu {
+  --ls-dropdown-zindex: 1000;
+  --ls-dropdown-min-width: 10rem;
+  --ls-dropdown-padding-y: 0.5rem;
+  --ls-dropdown-bg: var(--ls-bg-surface);
+  --ls-dropdown-color: var(--ls-fg-default);
+  --ls-dropdown-border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+  --ls-dropdown-border-radius: 0.25rem;
+  --ls-dropdown-box-shadow: 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12),0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--ls-dropdown-zindex);
+  display: none;
+  min-width: var(--ls-dropdown-min-width);
+  margin: .125rem 0 0;
+  padding: var(--ls-dropdown-padding-y) 0;
+  color: var(--ls-dropdown-color);
+  text-align: left;
+  list-style: none;
+  background-color: var(--ls-dropdown-bg);
+  background-clip: padding-box;
+  border: 1px solid var(--ls-dropdown-border-color);
+  box-shadow: var(--ls-dropdown-box-shadow);
+  border-radius: var(--ls-dropdown-border-radius)
+}
+.Dropdown-menu.Show {
+  display: block
+}
+.Dropdown-menu-end {
+  right: 0;
+  left: auto
+}
+.Dropdown-item {
+  display: block;
+  width: 100%;
+  padding: .25rem 1rem;
+  color: var(--ls-dropdown-color);
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer
+}
+.Dropdown-item:focus-visible,
+.Dropdown-item:hover {
+  color: var(--ls-dropdown-color);
+  background-color: hsla(var(--ls-bg-accent-hsl),.12)
+}
+.Dropdown-item.Active,
+.Dropdown-item:active {
+  color: var(--ls-fg-accent);
+  background-color: var(--ls-bg-accent)
+}
+.Dropdown-item.Disabled,
+.Dropdown-item:disabled {
+  color: var(--ls-fg-muted);
+  background-color: transparent;
+  pointer-events: none
+}
+.Dropdown-divider {
+  height: 0;
+  margin: .5rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ls-dropdown-border-color);
+  opacity: 1
 }
 .Img-fluid {
   max-width: 100%;
@@ -3099,6 +3185,16 @@ progress {
   box-shadow: var(--ls-modal-box-shadow);
   outline: 0
 }
+.Modal-backdrop {
+  --ls-backdrop-zindex: 1050;
+  --ls-backdrop-bg: hsl(0, 0%, 0%);
+  --ls-backdrop-opacity: 0.5;
+  position: fixed;
+  inset: 0;
+  z-index: var(--ls-backdrop-zindex);
+  background-color: var(--ls-backdrop-bg);
+  opacity: var(--ls-backdrop-opacity)
+}
 .Modal-header {
   display: flex;
   flex-shrink: 0;
@@ -3307,7 +3403,7 @@ progress {
   padding: .25rem .75rem;
   font-size: 1.25rem;
   line-height: 1;
-  color: red;
+  color: inherit;
   background-color: transparent;
   border: 1px solid transparent;
   border-radius: .25rem;
@@ -3328,10 +3424,9 @@ progress {
   width: 1.5em;
   height: 1.5em;
   vertical-align: middle;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100%
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center/100% no-repeat;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center/100% no-repeat
 }
 .Navbar-nav-scroll {
   overflow-y: auto
@@ -3796,7 +3891,7 @@ progress {
   clear: both
 }
 .Placeholder-paragraph .Placeholder:last-child {
-  width: 60%
+  width: 49%
 }
 .Placeholder-paragraph .Placeholder:nth-child(1n) {
   animation-delay: .7s
@@ -3832,16 +3927,16 @@ progress {
   background-color: transparent
 }
 .Placeholder-textual .Placeholder:nth-child(1n) {
-  background-image: linear-gradient(90deg,currentColor 28%,transparent calc(28% + 1px),transparent calc(28% + 6px),currentColor calc(28% + 6px),currentColor 62%,transparent calc(62% + 1px),transparent calc(62% + 6px),currentColor calc(62% + 6px),currentColor 81%,transparent calc(81% + 1px),transparent calc(81% + 6px),currentColor calc(81% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 21%,transparent calc(21% + 1px),transparent calc(21% + 6px),currentColor calc(21% + 6px),currentColor 57%,transparent calc(57% + 1px),transparent calc(57% + 6px),currentColor calc(57% + 6px),currentColor 80%,transparent calc(80% + 1px),transparent calc(80% + 6px),currentColor calc(80% + 6px),currentColor)
 }
 .Placeholder-textual .Placeholder:nth-child(2n) {
-  background-image: linear-gradient(90deg,currentColor 9%,transparent calc(9% + 1px),transparent calc(9% + 6px),currentColor calc(9% + 6px),currentColor 70%,transparent calc(70% + 1px),transparent calc(70% + 6px),currentColor calc(70% + 6px),currentColor 86%,transparent calc(86% + 1px),transparent calc(86% + 6px),currentColor calc(86% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 7%,transparent calc(7% + 1px),transparent calc(7% + 6px),currentColor calc(7% + 6px),currentColor 71%,transparent calc(71% + 1px),transparent calc(71% + 6px),currentColor calc(71% + 6px),currentColor 89%,transparent calc(89% + 1px),transparent calc(89% + 6px),currentColor calc(89% + 6px),currentColor)
 }
 .Placeholder-textual .Placeholder:nth-child(3n) {
-  background-image: linear-gradient(90deg,currentColor 29%,transparent calc(29% + 1px),transparent calc(29% + 6px),currentColor calc(29% + 6px),currentColor 54%,transparent calc(54% + 1px),transparent calc(54% + 6px),currentColor calc(54% + 6px),currentColor 76%,transparent calc(76% + 1px),transparent calc(76% + 6px),currentColor calc(76% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 26%,transparent calc(26% + 1px),transparent calc(26% + 6px),currentColor calc(26% + 6px),currentColor 46%,transparent calc(46% + 1px),transparent calc(46% + 6px),currentColor calc(46% + 6px),currentColor 80%,transparent calc(80% + 1px),transparent calc(80% + 6px),currentColor calc(80% + 6px),currentColor)
 }
 .Placeholder-textual .Placeholder:nth-child(4n) {
-  background-image: linear-gradient(90deg,currentColor 17%,transparent calc(17% + 1px),transparent calc(17% + 6px),currentColor calc(17% + 6px),currentColor 55%,transparent calc(55% + 1px),transparent calc(55% + 6px),currentColor calc(55% + 6px),currentColor 75%,transparent calc(75% + 1px),transparent calc(75% + 6px),currentColor calc(75% + 6px),currentColor)
+  background-image: linear-gradient(90deg,currentColor 15%,transparent calc(15% + 1px),transparent calc(15% + 6px),currentColor calc(15% + 6px),currentColor 59%,transparent calc(59% + 1px),transparent calc(59% + 6px),currentColor calc(59% + 6px),currentColor 80%,transparent calc(80% + 1px),transparent calc(80% + 6px),currentColor calc(80% + 6px),currentColor)
 }
 .Placeholder-xs,
 .Placeholder-xs .Placeholder {
@@ -5099,15 +5194,15 @@ progress {
   height: 1.5em
 }
 .Form-control::-webkit-input-placeholder {
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   opacity: 1
 }
 .Form-control::-moz-placeholder {
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   opacity: 1
 }
 .Form-control::placeholder {
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   opacity: 1
 }
 .Form-control:disabled,
@@ -5115,6 +5210,9 @@ progress {
   color: #a7afb8;
   background-color: hsla(213,11%,69%,.25);
   opacity: 1
+}
+.Form-control[readonly]:not(:disabled) {
+  color: var(--ls-fg-default)
 }
 .Form-control::-webkit-file-upload-button {
   padding: .375rem .75rem;
@@ -5168,10 +5266,22 @@ progress {
   padding: .375rem 0;
   margin-bottom: 0;
   line-height: 1.5;
-  color: #a7afb8;
+  color: var(--ls-fg-muted);
   background-color: transparent;
   border: solid transparent;
   border-width: 1px 0
+}
+.Form-control-plaintext::-webkit-input-placeholder {
+  color: var(--ls-fg-muted);
+  opacity: 1
+}
+.Form-control-plaintext::-moz-placeholder {
+  color: var(--ls-fg-muted);
+  opacity: 1
+}
+.Form-control-plaintext::placeholder {
+  color: var(--ls-fg-muted);
+  opacity: 1
 }
 .Form-control-plaintext.Form-control-lg,
 .Form-control-plaintext.Form-control-sm {
@@ -5586,6 +5696,7 @@ textarea.Form-control-lg {
   border-bottom-left-radius: 0
 }
 .Form-label {
+  width: 100%;
   margin-bottom: .5rem;
   color: var(--ls-fg-default)
 }
@@ -7307,7 +7418,7 @@ textarea.Form-control-lg {
   color: hsla(0deg,0%,7%,var(--ls-text-alpha,1))!important
 }
 .Fg-muted {
-  color: #a7afb8!important
+  color: var(--ls-fg-muted)!important
 }
 .Fg-reset {
   color: inherit!important
@@ -11086,6 +11197,24 @@ textarea.Form-control-lg {
 .Cursor-zoom-out {
   cursor: zoom-out!important
 }
+.Align-baseline {
+  vertical-align: baseline!important
+}
+.Align-top {
+  vertical-align: top!important
+}
+.Align-middle {
+  vertical-align: middle!important
+}
+.Align-bottom {
+  vertical-align: bottom!important
+}
+.Align-text-bottom {
+  vertical-align: text-bottom!important
+}
+.Align-text-top {
+  vertical-align: text-top!important
+}
 .Float-start {
   float: left!important
 }
@@ -11522,6 +11651,24 @@ textarea.Form-control-lg {
   .Opacity-sm-100 {
     opacity: 1!important
   }
+  .Align-sm-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-sm-top {
+    vertical-align: top!important
+  }
+  .Align-sm-middle {
+    vertical-align: middle!important
+  }
+  .Align-sm-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-sm-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-sm-text-top {
+    vertical-align: text-top!important
+  }
   .Float-sm-start {
     float: left!important
   }
@@ -11823,6 +11970,24 @@ textarea.Form-control-lg {
   }
   .Opacity-md-100 {
     opacity: 1!important
+  }
+  .Align-md-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-md-top {
+    vertical-align: top!important
+  }
+  .Align-md-middle {
+    vertical-align: middle!important
+  }
+  .Align-md-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-md-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-md-text-top {
+    vertical-align: text-top!important
   }
   .Float-md-start {
     float: left!important
@@ -12126,6 +12291,24 @@ textarea.Form-control-lg {
   .Opacity-lg-100 {
     opacity: 1!important
   }
+  .Align-lg-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-lg-top {
+    vertical-align: top!important
+  }
+  .Align-lg-middle {
+    vertical-align: middle!important
+  }
+  .Align-lg-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-lg-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-lg-text-top {
+    vertical-align: text-top!important
+  }
   .Float-lg-start {
     float: left!important
   }
@@ -12428,6 +12611,24 @@ textarea.Form-control-lg {
   .Opacity-xl-100 {
     opacity: 1!important
   }
+  .Align-xl-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-xl-top {
+    vertical-align: top!important
+  }
+  .Align-xl-middle {
+    vertical-align: middle!important
+  }
+  .Align-xl-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-xl-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-xl-text-top {
+    vertical-align: text-top!important
+  }
   .Float-xl-start {
     float: left!important
   }
@@ -12729,6 +12930,24 @@ textarea.Form-control-lg {
   }
   .Opacity-xxl-100 {
     opacity: 1!important
+  }
+  .Align-xxl-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-xxl-top {
+    vertical-align: top!important
+  }
+  .Align-xxl-middle {
+    vertical-align: middle!important
+  }
+  .Align-xxl-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-xxl-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-xxl-text-top {
+    vertical-align: text-top!important
   }
   .Float-xxl-start {
     float: left!important

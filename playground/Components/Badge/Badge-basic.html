@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Badge Basic (css)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../../../visual-tests/Shared/assets/style.css">
+
+    <style>
+        :root {
+            --ls-border-alpha: 1;
+        }
+
+        .TBadge {
+            --ls-badge-font-size: .75em;
+            --ls-badge-font-weight: 700;
+            --ls-badge-line-height: 1;
+
+            --ls-badge-bg: var(--ls-bg-hue);
+            --ls-badge-color: var(--ls-fg-hue);
+            --ls-badge-border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+            --ls-badge-border-radius: 0;
+
+            --ls-badge-margin: 0rem;
+            --ls-badge-padding: 0.35rem .65rem;
+
+            position: relative;
+            display: inline-block;
+
+            align-items: center;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+
+            font-size: var(--ls-badge-font-size);
+            font-weight: var(--ls-badge-font-weight);
+            line-height: var(--ls-badge-line-height);
+
+            color: var(--ls-badge-color);
+            background-color: var(--ls-badge-bg);
+            border: 1px solid var(--ls-badge-border-color);
+            border-radius: var(--ls-badge-border-radius);
+
+            margin: var(--ls-badge-margin);
+            padding: var(--ls-badge-padding);
+
+            &:empty {
+                display: none; /*Empty badges collapse automatically*/
+            }
+        }
+
+
+        /*
+         * Badge-outline
+         */
+        .TBadge-outline {
+            --ls-badge-bg: inherit;
+            --ls-badge-color: inherit;
+
+            background-color: transparent;
+            color: var(--ls-badge-bg);
+            border: 1px solid var(--ls-badge-border-color);
+        }
+
+        /*
+         * Badge-rounded
+         */
+        .TBadge-rounded {
+            --ls-badge-border-radius: 2rem;
+            /*border-radius: 2rem;*/
+        }
+
+
+    </style>
+
+    <style>
+        .TBadge-primary {
+            --ls-badge-bg: #8879d6;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #5644b4;
+        }
+
+        .TBadge-secondary {
+            --ls-badge-bg: #bcc0c8;
+            --ls-badge-color: hsl(0, 0%, 0%);
+            --ls-badge-border-color: #aeb3bd;
+        }
+
+        .TBadge-success {
+            --ls-badge-bg: #559a6a;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #196c32;
+        }
+
+        .TBadge-info {
+            --ls-badge-bg: #70c8e9;
+            --ls-badge-color: hsl(0, 0%, 0%);
+            --ls-badge-border-color: #53bce5;
+        }
+
+        .TBadge-warning {
+            --ls-badge-bg: #fccb5a;
+            --ls-badge-color: hsl(0, 0%, 0%);
+            --ls-badge-border-color: #fbc139;
+        }
+
+        .TBadge-danger {
+            --ls-badge-bg: #d55f66;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #b3252e;
+        }
+
+        .TBadge-light {
+            --ls-badge-bg: #fbfbfc;
+            --ls-badge-color: hsl(0, 0%, 0%);
+            --ls-badge-border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+        }
+
+        .TBadge-dark {
+            --ls-badge-bg: #5c5e61;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #222428;
+        }
+
+        .TBadge-night {
+            --ls-badge-bg: #4d4d4d;
+            --ls-badge-color: hsl(0, 0%, 100%);
+            --ls-badge-border-color: #101010;
+        }
+
+    </style>
+</head>
+<body>
+<div id="Header"></div>
+
+<script>
+    const Themes = ['Success', 'Info', 'Warning', 'Danger'];
+    const Colors = ['Primary', 'Secondary', 'Success', 'Info', 'Warning', 'Danger', 'Light', 'Dark', 'Night'];
+    const Variants = ['TBadge-outline', 'TBadge-rounded', 'TBadge-rounded TBadge-outline'];
+</script>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Border P-3 Bg-white" x-data="{ themes: Themes, colors: Colors, variants: Variants }">
+                <h4 class="MB-4 Border-bottom">Badge Basic</h4>
+                <p></p>
+
+                <div class="Row G-1">
+
+                    <div class="Col-12">
+                        Colors
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 TBadge">None</span>
+                            <template x-for="color in colors" :key="color">
+                                <span class="M-1 TBadge" :class="`TBadge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                        With Icon
+                        <div class="Border M-1 P-2 Text-center">
+                            <template x-for="item in variants" :key="item">
+                                <div class="D-inline">
+                                    <div class="M-1 TBadge TBadge-success" :class="item">
+                                        <span class="ME-2"><i class="fa-solid fa-check"></i></span> Success
+                                    </div>
+                                    <div class="M-1 TBadge TBadge-success" :class="item">
+                                        Success <span class="MS-2"><i class="fa-solid fa-check"></i></span>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        Themes
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 TBadge">None</span>
+                            <template x-for="color in themes" :key="color">
+                                <span class="M-1 TBadge" :class="`TBadge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        Rounded
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 TBadge TBadge-rounded">None</span>
+                            <template x-for="color in themes" :key="color">
+                        <span class="M-1 TBadge TBadge-rounded"
+                              :class="`TBadge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        Outline
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 TBadge TBadge-outline">None</span>
+                            <template x-for="color in themes" :key="color">
+                        <span class="M-1 TBadge TBadge-outline"
+                              :class="`TBadge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        Rounded Outline
+                        <div class="Border M-1 P-2 Text-center">
+                            <span class="M-1 TBadge TBadge-rounded TBadge-outline">None</span>
+                            <template x-for="color in themes" :key="color">
+                        <span class="M-1 TBadge TBadge-rounded TBadge-outline"
+                              :class="`TBadge-${color.toLowerCase()}`" x-text="color"></span>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="Col-12 Col-lg-6">
+                        <div>
+                            <h4>Icon notifications</h4>
+
+                        </div>
+                    </div>
+                    <div class="Col-12 Col-lg-6">
+                        <h4>Sizes</h4>
+                        <h1>Example heading <span class="TBadge TBadge-primary">New</span></h1>
+                        <h2>Example heading <span class="TBadge TBadge-primary">New</span></h2>
+                        <h3>Example heading <span class="TBadge TBadge-primary">New</span></h3>
+                        <h4>Example heading <span class="TBadge TBadge-primary">New</span></h4>
+                        <h5>Example heading <span class="TBadge TBadge-primary">New</span></h5>
+                        <h6>Example heading <span class="TBadge TBadge-primary">New</span></h6>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="../../../visual-tests/Shared/assets/script.js"></script>
+</body>
+</html>

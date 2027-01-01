@@ -15,7 +15,7 @@
   height: $Btn-close-size;
 
   color: $Btn-close-color;
-  background: SVG-url($Btn-close-default-icon-bg) no-repeat center;
+  background: SVG-URL($Btn-close-default-icon-bg) no-repeat center;
   background-size: contain;
   background-clip: inherit;
 
@@ -36,6 +36,11 @@
     outline: 0;
     //box-shadow: $btn-close-focus-shadow;
     opacity: $Btn-close-opacity-focus;
+  }
+
+  // keyboard focus only, mouse clicks show no ring
+  &:focus-visible {
+    box-shadow: $Btn-link-focus-box-shadow;
   }
 
   &:disabled,

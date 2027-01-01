@@ -171,19 +171,31 @@
 
 //
 // Horizontal
-// TODO: ...
 //
 
 .Card-horizontal {
   flex-direction: row;
 
-  .Card-img:not(:empty) {
+  // the image can be a direct child, or an <img> inside a .Card-img wrapper
+  > .Card-img {
     width: 40%;
+    object-fit: cover; // fills the column without distorting the image
+
+    > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
   }
 
-  .Card-img {
-    border-top-right-radius: 0;
-    border-bottom-left-radius: $Card-border-radius;
+  // round only the outer corners, on whichever side the image is
+  > .Card-img:first-child {
+    border-radius: $Card-inner-border-radius 0 0 $Card-inner-border-radius;
+  }
+
+  > .Card-img:last-child {
+    border-radius: 0 $Card-inner-border-radius $Card-inner-border-radius 0;
   }
 
   .Card-body {
@@ -198,22 +210,22 @@
    * https://gist.github.com/gokulkrishh/242e68d1ee94ad05f488
    */
   @media (min-width: 320px) and (max-width: 480px) {
+    flex-direction: column;
 
-    .Card-horizontal {
-      flex-direction: column;
+    .Card-body {
+      width: 100%;
+    }
 
-      .Card-body {
-        width: 100%;
-      }
+    > .Card-img {
+      width: 100%;
+    }
 
-      .Card-img {
-        border-bottom-left-radius: 0;
-        border-top-right-radius: $Card-border-radius;
+    > .Card-img:first-child {
+      border-radius: $Card-inner-border-radius $Card-inner-border-radius 0 0;
+    }
 
-        &:not(:empty) {
-          width: 100%;
-        }
-      }
+    > .Card-img:last-child {
+      border-radius: 0 0 $Card-inner-border-radius $Card-inner-border-radius;
     }
   }
 }

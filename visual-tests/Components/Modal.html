@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Modal</h4>
+                <p>
+                    Modal is a responsive popup used to display extra content.
+                    That includes prompts, configurations, cookie consents, etc.
+                </p>
+                <p class="M-0 Border-bottom">
+                    <span class="Badge Badge-danger">Usage</span>
+                    <a class="Btn Btn-link" href="https://krsln.github.io/Showcase/Lootstrap-angular/Dialog">Ng
+                        Dialog</a>
+                </p>
+
+                <h4 class="MT-5">Basic example</h4>
+                <h5 class="MT-5">Modal components</h5>
+                <p>
+                    Below is a <em>static</em> modal example (meaning its <code>position</code> and <code>display</code>
+                    have been overridden).
+                    Included are the modal header, modal body (required for <code>padding</code>), and modal footer
+                    (optional).
+                    We ask that you include modal headers with dismiss actions whenever possible, or provide another
+                    explicit dismiss action.
+                </p>
+                <div class="Example-content" id="ex_modal_basic">
+
+                    <div class="Modal" tabindex="-1" style="position: static; display: block; height: auto;">
+                        <div class="Modal-dialog">
+                            <div class="Modal-content">
+                                <div class="Modal-header">
+                                    <h5 class="Modal-title">Modal title</h5>
+                                    <button type="button" class="Btn-close" data-ls-dismiss="Modal"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="Modal-body">
+                                    <p>Modal body text goes here.</p>
+                                </div>
+                                <div class="Modal-footer">
+                                    <button type="button" class="Btn Btn-sm Btn-secondary" data-ls-dismiss="Modal">
+                                        Close
+                                    </button>
+                                    <button type="button" class="Btn Btn-sm Btn-primary">Save changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <template class="language-markup" x-html="ex_modal_basic.innerHTML"></template>
+
+
+                <h5 class="MT-5">Live demo</h5>
+                <p>Open and close the modal. Alpine toggles the <code>.Show</code> class.</p>
+                <div class="Example-content" x-data="{ open: false }" @keydown.escape.window="open = false">
+                    <button type="button" class="Btn Btn-primary" @click="open = true">Open modal</button>
+
+                    <div class="Modal-backdrop" x-show="open" style="display: none"></div>
+
+                    <div class="Modal Fade" tabindex="-1" role="dialog" aria-modal="true"
+                         aria-labelledby="LiveModalTitle"
+                         :class="{ 'Show': open }" :style="{ display: open ? 'block' : 'none' }"
+                         @click.self="open = false">
+                        <div class="Modal-dialog">
+                            <div class="Modal-content">
+                                <div class="Modal-header">
+                                    <h5 class="Modal-title" id="LiveModalTitle">Modal title</h5>
+                                    <button type="button" class="Btn-close" aria-label="Close"
+                                            @click="open = false"></button>
+                                </div>
+                                <div class="Modal-body">
+                                    <p>Modal body text goes here.</p>
+                                </div>
+                                <div class="Modal-footer">
+                                    <button type="button" class="Btn Btn-sm Btn-secondary" @click="open = false">Close
+                                    </button>
+                                    <button type="button" class="Btn Btn-sm Btn-primary">Save changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

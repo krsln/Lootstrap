@@ -157,7 +157,7 @@
 
 @each $colorKey, $colorValue in $Table-variants {
   .Table-#{$colorKey} {
-    $color: Color-contrast($colorValue);
+    $color: Color-Contrast($colorValue);
     $hover-bg: color.mix($color, $colorValue, math.percentage($Table-hover-bg-factor));
     $striped-bg: color.mix($color, $colorValue, math.percentage($Table-striped-bg-factor));
     $active-bg: color.mix($color, $colorValue, math.percentage($Table-active-bg-factor));
@@ -167,11 +167,11 @@
     --#{$Prefix}table-bg: #{$colorValue};
     --#{$Prefix}table-border-color: #{$border-color};
     --#{$Prefix}table-striped-bg: #{$striped-bg};
-    --#{$Prefix}table-striped-color: #{Color-contrast($striped-bg)};
+    --#{$Prefix}table-striped-color: #{Color-Contrast($striped-bg)};
     --#{$Prefix}table-active-bg: #{$active-bg};
-    --#{$Prefix}table-active-color: #{Color-contrast($active-bg)};
+    --#{$Prefix}table-active-color: #{Color-Contrast($active-bg)};
     --#{$Prefix}table-hover-bg: #{$hover-bg};
-    --#{$Prefix}table-hover-color: #{Color-contrast($hover-bg)};
+    --#{$Prefix}table-hover-color: #{Color-Contrast($hover-bg)};
 
     color: var(--#{$Prefix}table-color);
     border-color: var(--#{$Prefix}table-border-color);
@@ -184,7 +184,7 @@
 // size of where your table will overflow.
 
 @each $breakpoint in map.keys($Grid-breakpoints) {
-  $infix: breakpoint-infix($breakpoint, $Grid-breakpoints);
+  $infix: Breakpoint-Infix($breakpoint, $Grid-breakpoints);
 
   @include media-breakpoint-down($breakpoint) {
     .Table-responsive#{$infix} {

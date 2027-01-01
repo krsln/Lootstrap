@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calendar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Calendar</h4>
+                <p></p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <div class="Example-content" id="ex_calendar_1">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Calendar">
+                                <div class="Calendar-header">
+                                    <div class="Calendar-arrow MS-4 ME-auto"><i class="fas fa-angle-left"></i></div>
+                                    <div class="Calendar-arrow MS-auto"><i class="fas fa-angle-right"></i></div>
+                                    <button class="Btn-close MS-4 P-1"></button>
+                                </div>
+                                <div class="Calendar-body Text-center Row">
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2021</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2022</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2023</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2024</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2025</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2026</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2027</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2028</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2029</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2030</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2031</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2032</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2033</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2034</div>
+                                    <div class="Col-4 Rounded-pill Cursor-pointer PY-2 PX-3">2035</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <div class="Calendar">
+                                <div class="Calendar-header">
+                                    <div class="Calendar-arrow ME-auto"><i class="fas fa-angle-left"></i></div>
+                                    <span class="MX-2">August</span>
+                                    <span class="MX-2">2071</span>
+                                    <div class="Calendar-arrow MS-auto"><i class="fas fa-angle-right"></i></div>
+                                </div>
+                                <div class="Calendar-body">
+                                    <div class="Row G-0">
+                                        <div class="Col Square"><span class="Centered">Mon</span></div>
+                                        <div class="Col Square"><span class="Centered">Tue</span></div>
+                                        <div class="Col Square"><span class="Centered">Wed</span></div>
+                                        <div class="Col Square"><span class="Centered">Thu</span></div>
+                                        <div class="Col Square"><span class="Centered">Fri</span></div>
+                                        <div class="Col Square"><span class="Centered">Sat</span></div>
+                                        <div class="Col Square"><span class="Centered">Sun</span></div>
+                                    </div>
+                                    <div class="Row G-0">
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">26</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">27</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">28</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">29</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">30</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">31</div>
+                                            </div>
+                                            <div class="Col Square Cal-available Cal-weekend">
+                                                    <div class="Centered">01</div>
+                                            </div>
+                                    </div>
+                                    <div class="Row G-0">
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">02</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">03</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">04</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">05</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">06</div>
+                                            </div>
+                                            <div class="Col Square Cal-available Cal-weekend Cal-today">
+                                                    <div class="Centered">07</div>
+                                            </div>
+                                            <div class="Col Square Cal-available Cal-weekend">
+                                                    <div class="Centered">08</div>
+                                            </div>
+                                    </div>
+                                    <div class="Row G-0">
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">09</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">10</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">11</div>
+                                            </div>
+                                            <div class="Col Square Cal-ranged Cal-range-start Cal-available">
+                                                    <div class="Centered">12</div>
+                                            </div>
+                                            <div class="Col Square Cal-ranged Cal-available">
+                                                    <div class="Centered">13</div>
+                                            </div>
+                                            <div class="Col Square Cal-ranged Cal-available Cal-weekend">
+                                                    <div class="Centered">14</div>
+                                            </div>
+                                            <div class="Col Square Cal-ranged Cal-available Cal-weekend">
+                                                    <div class="Centered">15</div>
+                                            </div>
+                                    </div>
+                                    <div class="Row G-0">
+                                            <div class="Col Square Cal-ranged Cal-available">
+                                                    <div class="Centered">16</div>
+                                            </div>
+                                            <div class="Col Square Cal-ranged Cal-available">
+                                                    <div class="Centered">17</div>
+                                            </div>
+                                            <div class="Col Square Cal-ranged Cal-available">
+                                                    <div class="Centered">18</div>
+                                            </div>
+                                            <div class="Col Square Cal-ranged Cal-available">
+                                                    <div class="Centered">19</div>
+                                            </div>
+                                            <div class="Col Square Cal-ranged Cal-range-end Cal-available">
+                                                    <div class="Centered">20</div>
+                                            </div>
+                                            <div class="Col Square Cal-available Cal-weekend">
+                                                    <div class="Centered">21</div>
+                                            </div>
+                                            <div class="Col Square Cal-available Cal-weekend">
+                                                    <div class="Centered">22</div>
+                                            </div>
+                                    </div>
+                                    <div class="Row G-0">
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">23</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">24</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">25</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">26</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">27</div>
+                                            </div>
+                                            <div class="Col Square Cal-available Cal-weekend">
+                                                    <div class="Centered">28</div>
+                                            </div>
+                                            <div class="Col Square Cal-available Cal-weekend">
+                                                    <div class="Centered">29</div>
+                                            </div>
+                                    </div>
+                                    <div class="Row G-0">
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">30</div>
+                                            </div>
+                                            <div class="Col Square Cal-available">
+                                                    <div class="Centered">31</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">01</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">02</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">03</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">04</div>
+                                            </div>
+                                            <div class="Col Square Cal-disabled">
+                                                    <div class="Centered">05</div>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_calendar_1.innerHTML"></template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

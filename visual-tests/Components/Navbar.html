@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+
+    <style>
+        /* Not in the library: heading size classes */
+        .H1 { font-size: 2.5rem; }
+    </style>
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Navbar</h4>
+                <p></p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p></p>
+
+                <div class="Example-content">
+
+                    <!-- Navbar -->
+                    TODO
+                    <!-- Navbar -->
+
+                </div>
+
+                <template class="language-markup">
+
+                </template>
+
+
+                <h4 class="MT-5">Brand</h4>
+
+                <h5 class="MT-5">Text</h5>
+                <p>The <code>.Navbar-brand</code> can be applied to most elements, but an anchor works best, as some elements might
+                    require utility classes or custom styles.</p>
+
+                <div class="Example-content">
+
+                    <!-- As a link -->
+                    <nav class="Navbar Navbar-light Bg-light">
+                        <div class="Container-fluid">
+                            <a class="Navbar-brand" href="#">Navbar</a>
+                        </div>
+                    </nav>
+
+                    <br>
+
+                    <!-- As a heading -->
+                    <nav class="Navbar Navbar-light Bg-light">
+                        <div class="Container-fluid">
+                            <span class="Navbar-brand MB-0 H1">Navbar</span>
+                        </div>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+
+                </template>
+
+
+                <h5 class="MT-5">Image</h5>
+                <p>You can replace the text within the <code>.Navbar-brand</code> with an <code>img</code>.</p>
+
+                <div class="Example-content">
+
+                    <nav class="Navbar Navbar-light Bg-light">
+                        <div class="Container">
+                            <a class="Navbar-brand" href="#">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Crect width='30' height='24' rx='4' fill='%237460ee'/%3E%3C/svg%3E" alt="" width="30" height="24">
+                            </a>
+                        </div>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+
+                </template>
+
+
+                <h5 class="MT-5">Image and text</h5>
+                <p>You can also make use of some additional utilities to add an image and text at the same time.</p>
+
+                <div class="Example-content">
+
+                    <nav class="Navbar Navbar-light Bg-light">
+                        <div class="Container-fluid">
+                            <a class="Navbar-brand" href="#">
+                                <img class="D-inline-block ME-2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Crect width='30' height='24' rx='4' fill='%237460ee'/%3E%3C/svg%3E" alt="" width="30" height="24">
+                                <small>Lootstrap</small>
+                            </a>
+                        </div>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+
+                </template>
+
+
+                <h5 class="MT-5">Nav</h5>
+                <p>
+                    Navbar navigation links build on our <code>.nav</code> options with their own modifier class and require the use of
+                    <a href="#subsection-toggler">toggler classes</a> for proper responsive styling.
+                    <strong>Navigation in navbars will also grow to occupy as much horizontal space as possible</strong> to keep your
+                    navbar contents securely aligned.
+                </p>
+                <p>
+                    Active states—with <code>.Active</code>—to indicate the current page can be applied directly to
+                    <code>.Nav-link</code>s or their immediate parent <code>.Nav-item</code>s.
+                </p>
+                <p>
+                    Please note that you should also add the <code>aria-current</code> attribute on the <code>.Nav-link</code> itself.
+                </p>
+
+                <div class="Example-content">
+
+                    <nav class="Navbar Navbar-expand-lg Navbar-light Bg-light">
+                        <div class="Container-fluid">
+                            <a class="Navbar-brand" href="#">Navbar</a>
+                            <button class="Navbar-toggler" type="button"
+                                            @click="toggleCollapse($el)" data-ls-toggle="collapse" data-ls-target="#navbarNav"
+                                            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="Navbar-toggler-icon"></span>
+                            </button>
+                            <div class="Collapse Navbar-collapse" id="navbarNav">
+                                <ul class="Navbar-nav">
+                                    <li class="Nav-item">
+                                        <a class="Nav-link Active" aria-current="page" href="#">Home</a>
+                                    </li>
+                                    <li class="Nav-item">
+                                        <a class="Nav-link" href="#">Features</a>
+                                    </li>
+                                    <li class="Nav-item">
+                                        <a class="Nav-link" href="#">Pricing</a>
+                                    </li>
+                                    <li class="Nav-item">
+                                        <a class="Nav-link Disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+
+                </template>
+
+                <p>And because we use classes for our navs, you can avoid the list-based approach entirely if you like.</p>
+
+                <div class="Example-content">
+
+                    <nav class="Navbar Navbar-expand-lg Navbar-light Bg-light">
+                        <div class="Container-fluid">
+                            <a class="Navbar-brand" href="#">Navbar</a>
+                            <button class="Navbar-toggler" type="button"
+                                            @click="toggleCollapse($el)" data-ls-toggle="collapse" data-ls-target="#navbarNavAltMarkup"
+                                            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="Navbar-toggler-icon"></span>
+                            </button>
+                            <div class="Collapse Navbar-collapse" id="navbarNavAltMarkup">
+                                <div class="Navbar-nav">
+                                    <a class="Nav-link Active" aria-current="page" href="#">Home</a>
+                                    <a class="Nav-link" href="#">Features</a>
+                                    <a class="Nav-link" href="#">Pricing</a>
+                                    <a class="Nav-link Disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                </div>
+
+                <template class="language-markup">
+
+                </template>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script>
+    // Opens or closes the element named by data-ls-target.
+    function toggleCollapse(button) {
+        const target = document.querySelector(button.dataset.lsTarget);
+        button.setAttribute('aria-expanded', target.classList.toggle('Show'));
+    }
+</script>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

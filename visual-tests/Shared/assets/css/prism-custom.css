@@ -1,0 +1,26 @@
+/* Prism Theme */
+@import url("https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-okaidia.min.css");
+
+/* Prism Plugins */
+@import url("https://cdn.jsdelivr.net/npm/prismjs@1/plugins/toolbar/prism-toolbar.min.css");
+@import url("https://cdn.jsdelivr.net/npm/prismjs@1/plugins/line-numbers/prism-line-numbers.min.css");
+
+
+/* Prism Code Block */
+pre[class*="language-"] {
+    max-height: 400px;
+    overflow: auto;
+}
+
+/* Keep line numbers and code aligned */
+pre[class*="language-"].line-numbers {
+    padding-left: 3.8em;
+}
+
+/* Customization */
+/*.code-toolbar > .toolbar > .toolbar-item > .code-language-label {*/
+/*    font-size: 11px !important;*/
+/*    font-weight: 600;*/
+/*    padding: 0.4rem 0.6rem;*/
+/*    color: #adb5bd;*/
+/*}*/

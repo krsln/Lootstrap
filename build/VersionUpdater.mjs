@@ -10,6 +10,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgJson = path.join(__dirname, '../package.json');
 const pkg = JSON.parse(await fs.readFile(pkgJson, 'utf8'));
 
+// --beta: beta version. Without it: release version.
+const isBeta = process.argv.includes('--beta');
+
 
 //
 // OLD Version
@@ -44,16 +47,10 @@ if (newVer !== oldVer) {
 }
 
 const newBeta = `-beta.${(oldBeta + 1)}`;
-console.log('New Version \t', newVer, '\t', newBeta);
+const version = isBeta ? newVer + newBeta : newVer;
+console.log('New Version \t', newVer, '\t', isBeta ? newBeta : '(live)');
 
 
-// # this sets the version
-// # in package.json to 1.0.2
-// npm version 1.0.2
-// execSync("npm version " + newVer); // for npm live
-// execSync("npm version " + newVer + newBeta); // for npm beta
-
-// # beta
-// execSync("npm version " + newVer + newBeta + " --no-git-tag-version");
-// # live
-execSync("npm version " + newVer + " --no-git-tag-version");
+// # this sets the version in package.json
+// --allow-same-version: a failed publish can be retried on the same day
+execSync(`npm version ${version} --no-git-tag-version --allow-same-version`);

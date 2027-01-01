@@ -57,7 +57,7 @@
 
 @each $key, $color in $Theme-colors {
   $variant-bg: $color;
-  $variant-color: Color-contrast($variant-bg);
+  $variant-color: Color-Contrast($variant-bg);
   $variant-border-color: $color;
 
   //$variant-outline-bg: Opaque(#fff, hsla(round(hue($color)), round(saturation($color)), round(lightness($color)), .70));
@@ -66,7 +66,7 @@
                   math.round(color.channel($color, "saturation", $space: hsl)),
                   math.round(color.channel($color, "lightness", $space: hsl)), .70
   ));
-  $variant-outline-color: Color-contrast($variant-bg);
+  $variant-outline-color: Color-Contrast($variant-bg);
   $variant-outline-border-color: color.adjust($color, $lightness: -10%);
 
   .Tooltip-#{$key} {

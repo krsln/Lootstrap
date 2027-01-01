@@ -56,8 +56,8 @@ $Modal-width-lg:                          800px !default;
 $Modal-width-xl:                          1140px !default;
 
 
-//$modal-backdrop-bg:                 $Black !default;
-//$modal-backdrop-opacity:            .5 !default;
+$Modal-backdrop-bg                    : $Black !default;
+$Modal-backdrop-opacity               : .5 !default;
 
 /*@formatter:on*/
 
@@ -168,16 +168,18 @@ $Modal-width-xl:                          1140px !default;
   outline: 0;
 }
 
-//// Modal background
-//.Modal-backdrop {
-//  // scss-docs-start modal-backdrop-css-vars
-//  --#{$Prefix}backdrop-zindex: #{$zindex-modal-backdrop};
-//  --#{$Prefix}backdrop-bg: #{$modal-backdrop-bg};
-//  --#{$Prefix}backdrop-opacity: #{$modal-backdrop-opacity};
-//  // scss-docs-end modal-backdrop-css-vars
-//
-//  //@include overlay-backdrop(var(--#{$Prefix}backdrop-zindex), var(--#{$Prefix}backdrop-bg), var(--#{$Prefix}backdrop-opacity));
-//}
+// Modal background: an optional element placed next to .Modal
+.Modal-backdrop {
+  --#{$Prefix}backdrop-zindex: #{$zindex-modal-backdrop};
+  --#{$Prefix}backdrop-bg: #{$Modal-backdrop-bg};
+  --#{$Prefix}backdrop-opacity: #{$Modal-backdrop-opacity};
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--#{$Prefix}backdrop-zindex);
+  background-color: var(--#{$Prefix}backdrop-bg);
+  opacity: var(--#{$Prefix}backdrop-opacity);
+}
 
 // Modal header
 // Top section of the modal w/ title and dismiss
@@ -228,7 +230,7 @@ $Modal-width-xl:                          1140px !default;
   // This solution is far from ideal because of the universal selector usage,
   // but is needed to fix https://github.com/twbs/bootstrap/issues/24800
   > * {
-    margin: calc(var(--#{$Prefix}modal-footer-gap) * .5); // Todo in v6: replace with gap on parent class
+    margin: calc(var(--#{$Prefix}modal-footer-gap) * .5); // Todo: replace with gap on parent class
   }
 }
 
@@ -265,7 +267,7 @@ $Modal-width-xl:                          1140px !default;
 }
 
 //@each $breakpoint in map.keys($Grid-breakpoints) {
-//  $infix: breakpoint-infix($breakpoint, $Grid-breakpoints);
+//  $infix: Breakpoint-Infix($breakpoint, $Grid-breakpoints);
 //  $postfix: if($infix != "", $infix + "-down", "");
 //
 //  @include media-breakpoint-down($breakpoint) {

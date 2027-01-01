@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form control</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Form controls</h4>
+                <p>
+                    Give textual form controls like <code>&lt;input&gt;</code>s and <code>&lt;textarea&gt;</code>s an upgrade with
+                    custom styles, sizing, focus states, and more.
+                </p>
+
+                <h5 class="MT-5">Example</h5>
+
+                <div class="Example-content" id="ex_formcontrol_1">
+
+                    <div class="MB-3">
+                        <label class="Form-label" for="exampleFormControlInput1">Email address</label>
+                        <input class="Form-control" type="email" id="exampleFormControlInput1" placeholder="name@example.com">
+                    </div>
+                    <div class="MB-3">
+                        <label class="Form-label" for="exampleFormControlTextarea1">Example textarea</label>
+                        <textarea class="Form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrol_1.innerHTML"></template>
+
+                <h5 class="MT-5">Sizing</h5>
+                <p>Set heights using classes like <code>.Form-control-lg</code> and <code>.Form-control-sm</code>.</p>
+
+                <div class="Example-content" id="ex_formcontrol_2">
+
+                    <input class="Form-control Form-control-lg" type="text"
+                                 placeholder=".Form-control-lg" aria-label=".Form-control-lg example">
+                    <input class="Form-control MT-2" type="text"
+                                 placeholder="Default input" aria-label="default input example">
+                    <input class="Form-control Form-control-sm MT-2" type="text"
+                                 placeholder=".Form-control-sm" aria-label=".Form-control-sm example">
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrol_2.innerHTML"></template>
+
+
+                <h5 class="MT-5">Disabled</h5>
+                <p>
+                    Add the <code>disabled</code> boolean attribute on a select to give it a grayed out appearance and remove pointer
+                    events.
+                </p>
+
+                <div class="Example-content" id="ex_formcontrol_3">
+
+                    <input class="Form-control" type="text" placeholder="Disabled input" aria-label="Disabled input example" disabled>
+                    <input class="Form-control MT-2" type="text" value="Disabled readonly input" aria-label="Disabled input example"
+                                 disabled readonly>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrol_3.innerHTML"></template>
+
+                <h5 class="MT-5">Readonly</h5>
+                <p>Add the <code>readonly</code> boolean attribute on an input to prevent modification of the input’s value.</p>
+
+                <div class="Example-content" id="ex_formcontrol_4">
+
+                    <input class="Form-control" type="text" value="Readonly input here..."
+                                 aria-label="readonly input example" readonly>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrol_4.innerHTML"></template>
+
+
+                <h5 class="MT-5">Readonly plain text</h5>
+                <p>
+                    If you want to have <code>&lt;input readonly&gt;</code> elements in your form styled as plain text,
+                    use the <code>.Form-control-plaintext</code> class to remove the default form field styling
+                    and preserve the correct margin and padding.
+                </p>
+
+                <div class="Example-content" id="ex_formcontrol_5">
+
+                    <div class="MB-3 Row">
+                        <label class="Col-sm-2 Col-form-label" for="staticEmail">Email</label>
+                        <div class="Col-sm-10">
+                            <input class="Form-control-plaintext" type="text" readonly id="staticEmail" value="email@example.com">
+                        </div>
+                    </div>
+                    <div class="MB-3 Row">
+                        <label class="Col-sm-2 Col-form-label" for="inputPassword">Password</label>
+                        <div class="Col-sm-10">
+                            <input class="Form-control" type="password" id="inputPassword">
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrol_5.innerHTML"></template>
+
+                <div class="Example-content" id="ex_formcontrol_6">
+
+                    <form class="Row G-3">
+                        <div class="Col-auto">
+                            <label class="Visually-hidden" for="staticEmail2">Email</label>
+                            <input class="Form-control-plaintext" type="text" readonly id="staticEmail2" value="email@example.com">
+                        </div>
+                        <div class="Col-auto">
+                            <label class="Visually-hidden" for="inputPassword2">Password</label>
+                            <input class="Form-control" type="password" id="inputPassword2" placeholder="Password">
+                        </div>
+                        <div class="Col-auto">
+                            <button class="Btn Btn-primary M-0" type="submit">Confirm identity</button>
+                        </div>
+                    </form>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrol_6.innerHTML"></template>
+
+
+                <h5 class="MT-5">Color</h5>
+
+                <div class="Example-content" id="ex_formcontrol_7">
+
+                    <label class="Form-label" for="exampleColorInput">Color picker</label>
+                    <input class="Form-control Form-control-color" type="color" id="exampleColorInput" value="#563d7c"
+                                 title="Choose your color">
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrol_7.innerHTML"></template>
+
+
+                <h5 class="MT-5">Datalists</h5>
+                <p>
+                    Datalists allow you to create a group of <code>&lt;option&gt;</code>s that can be accessed (and autocompleted) from
+                    within an <code>&lt;input&gt;</code>.
+                    These are similar to <code>&lt;select&gt;</code> elements, but come with more menu styling limitations and
+                    differences.
+                    While most browsers and operating systems include some support for <code>&lt;datalist&gt;</code> elements, their
+                    styling is inconsistent at best.
+                </p>
+                <p>Learn more about <a href="https://caniuse.com/datalist">support for datalist elements</a>.</p>
+
+                <div class="Example-content" id="ex_formcontrol_8">
+
+                    <label class="Form-label" for="exampleDataList">Datalist example</label>
+                    <input class="Form-control" list="datalistOptions" id="exampleDataList" placeholder="Type to search...">
+                    <datalist id="datalistOptions">
+                        <option value="San Francisco">
+                        <option value="New York">
+                        <option value="Seattle">
+                        <option value="Los Angeles">
+                        <option value="Chicago">
+                    </datalist>
+
+                </div>
+
+                <template class="language-markup" x-html="ex_formcontrol_8.innerHTML"></template>
+
+
+                <h5 class="MT-5">Sass - Variables</h5>
+                <template class="language-scss">
+            $Input-padding-y                      : .375rem !default;
+            $Input-padding-x                      : .75rem !default;
+
+            $Input-font-family                    : $Font-family-base !default;
+            $Input-font-size                      : $Font-size-base !default;
+            $Input-font-weight                    : $Font-weight-normal !default;
+            $Input-line-height                    : $Line-height-base !default;
+
+            $Input-padding-y-sm                   : .25rem !default;
+            $Input-padding-x-sm                   : .5rem !default;
+            $Input-font-size-sm                   : $Font-size-sm !default;
+
+            $Input-padding-y-lg                   : .5rem !default;
+            $Input-padding-x-lg                   : 1rem !default;
+            $Input-font-size-lg                   : $Font-size-lg !default;
+
+            $Input-bg                             : $Adaptive-bg-surface !default;
+            $Input-disabled-color                 : null !default;
+            $Input-disabled-bg                    : $Muted !default;
+            $Input-disabled-border-color          : null !default;
+
+            $Input-color                          : $Adaptive-fg-surface !default;
+            $Input-border-color                   : $Border-color !default;
+            $Input-border-width                   : $Border-width !default;
+            $Input-box-shadow                     : $Shadow-inset !default;
+
+            $Input-border-radius                  : .375rem !default;
+            $Input-border-radius-sm               : .25rem !default;
+            $Input-border-radius-lg               : .50rem !default;
+
+            $Input-focus-bg                       : $Input-bg !default;
+            $Input-focus-border-color             : $Border-color !default;
+            $Input-focus-color                    : $Input-color !default;
+            $Input-focus-width                    : .25rem !default;
+            $Input-focus-box-shadow               : 0 0 0 $Input-focus-width hsla($Adaptive-bg-accent-hsl, .25) !default;
+
+            $Input-placeholder-color              : $Muted !default;
+            $Input-plaintext-color                : $Muted !default;
+
+            $Input-height-border                  : $Input-border-width * 2 !default;
+
+            $Input-height                         : calc(#{$Input-line-height} * 1em + calc(#{$Input-padding-y} * 2 + #{$Input-height-border})) !default;
+            $Input-height-sm                      : calc(#{$Input-line-height} * 1em + calc(#{$Input-padding-y-sm} * 2 + #{$Input-height-border})) !default;
+            $Input-height-lg                      : calc(#{$Input-line-height} * 1em + calc(#{$Input-padding-y-lg} * 2 + #{$Input-height-border})) !default;
+
+            $Input-transition                     : border-color .15s ease-in-out, box-shadow .15s ease-in-out !default;
+            $Input-group-addon-bg                 : $Adaptive-bg-surface !default;
+
+            $Form-file-button-color               : $Input-color !default;
+            $Form-file-button-bg                  : $Input-group-addon-bg !default;
+            $Form-file-button-hover-bg            : Shade-color($Form-file-button-bg, 5%) !default;
+
+            $Form-color-width                     : 3rem !default;
+                </template>
+
+                <template class="language-scss">
+            $Form-label-font-size                 : null !default;
+            $Form-label-font-style                : null !default;
+            $Form-label-font-weight               : null !default;
+
+            $Form-label-margin-bottom             : .5rem !default;
+            $Form-label-color                     : $Adaptive-fg-surface !default;
+                </template>
+
+                <template class="language-scss">
+            $Form-file-button-color               : $Input-color !default;
+            $Form-file-button-bg                  : $Input-group-addon-bg !default;
+            $Form-file-button-hover-bg            : $Form-file-button-bg !default;
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

@@ -51,8 +51,8 @@ $Input-focus-color                    : $Input-color !default;
 $Input-focus-width                    : .25rem !default;
 $Input-focus-box-shadow               : 0 0 0 $Input-focus-width hsla($Adaptive-bg-accent-hsl, .25) !default;
 
-$Input-placeholder-color              : $Muted !default;
-$Input-plaintext-color                : $Muted !default;
+$Input-placeholder-color              : $Adaptive-fg-muted !default;
+$Input-plaintext-color                : $Adaptive-fg-muted !default;
 
 $Input-height-border                  : $Input-border-width * 2 !default;
 
@@ -149,6 +149,11 @@ $Form-color-width                     : 3rem !default;
     opacity: 1;
   }
 
+  // readonly values are content to be read, so they keep the normal text color
+  &[readonly]:not(:disabled) {
+    color: $Input-color;
+  }
+
   // File input buttons theming
   &::file-selector-button {
     padding: $Input-padding-y $Input-padding-x;
@@ -186,6 +191,12 @@ $Form-color-width                     : 3rem !default;
   background-color: transparent;
   border: solid transparent;
   border-width: $Input-border-width 0;
+
+  // same as .Form-control, so the placeholder follows the theme
+  &::placeholder {
+    color: $Input-placeholder-color;
+    opacity: 1;
+  }
 
   &.Form-control-sm,
   &.Form-control-lg {

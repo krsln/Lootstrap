@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visibility</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Visibility</h4>
+                <p>Control the visibility, without modifying the display, of elements with visibility utilities.</p>
+
+                <h5 class="MT-5">Basic example</h5>
+                <p>
+                    Set the <code>visibility</code> of elements with our visibility utilities. These utility
+                    classes do not modify the <code>display</code> value at all and do not affect layout –
+                    <code>.Invisible</code> elements still take up space in the page. Content will be hidden both
+                    visually and for assistive technology/screen reader users.
+                </p>
+                <p>Apply <code>.Visible</code> or <code>.Invisible</code> as needed.</p>
+                <template class="language-markup">
+                        <div class="Visible">...</div>
+                        <div class="Invisible">...</div>
+                </template>
+                <template class="language-css">
+            .Visible {
+                visibility: visible !important;
+            }
+            .Invisible {
+                visibility: hidden !important;
+            }
+                </template>
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Visibility utilities are declared in our utilities API in <code>Utils/_utilities.scss</code>.</p>
+                <template class="language-scss">
+            $utilities: (
+                            "Visibility": (
+                                            Class: null, Properties: visibility, Important: true,
+                                            Values: (Visible: visible, Invisible: hidden, Hidden: hidden,)
+                            ),
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>

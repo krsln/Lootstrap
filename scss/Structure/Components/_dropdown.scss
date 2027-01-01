@@ -1,0 +1,113 @@
+/**
+ * Components - Dropdown
+ *
+ * Styles only: add `.Show` to `.Dropdown-menu` to open it.
+*/
+
+
+@use "../../Abstracts/config" as *;
+@use "../../Abstracts/variables" as *;
+@use "../../Abstracts/structural-variables" as *;
+
+@use "../../Abstracts/Mixins/border-radius" as *;
+
+
+$zindex-dropdown: 1000 !default;
+
+/*@formatter:off*/
+$Dropdown-min-width                   : 10rem !default;
+$Dropdown-padding-y                   : .5rem !default;
+$Dropdown-spacer                      : .125rem !default;
+$Dropdown-bg                          : $Adaptive-bg-surface !default;
+$Dropdown-color                       : $Adaptive-fg-default !default;
+$Dropdown-border-color                : $Border-color !default;
+$Dropdown-box-shadow                  : $Shadow-1 !default;
+$Dropdown-item-padding-y              : .25rem !default;
+$Dropdown-item-padding-x              : 1rem !default;
+$Dropdown-item-hover-bg               : hsla(var(--#{$Prefix}bg-accent-hsl), .12) !default;
+$Dropdown-item-active-bg              : var(--#{$Prefix}bg-accent) !default;
+$Dropdown-item-active-color           : var(--#{$Prefix}fg-accent) !default;
+$Dropdown-item-disabled-color         : var(--#{$Prefix}fg-muted) !default;
+/*@formatter:on*/
+
+
+.Dropdown {
+  position: relative;
+}
+
+.Dropdown-menu {
+  --#{$Prefix}dropdown-zindex: #{$zindex-dropdown};
+  --#{$Prefix}dropdown-min-width: #{$Dropdown-min-width};
+  --#{$Prefix}dropdown-padding-y: #{$Dropdown-padding-y};
+  --#{$Prefix}dropdown-bg: #{$Dropdown-bg};
+  --#{$Prefix}dropdown-color: #{$Dropdown-color};
+  --#{$Prefix}dropdown-border-color: #{$Dropdown-border-color};
+  --#{$Prefix}dropdown-border-radius: #{$Border-radius};
+  --#{$Prefix}dropdown-box-shadow: #{$Dropdown-box-shadow};
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--#{$Prefix}dropdown-zindex);
+  display: none;
+  min-width: var(--#{$Prefix}dropdown-min-width);
+  margin: $Dropdown-spacer 0 0;
+  padding: var(--#{$Prefix}dropdown-padding-y) 0;
+  color: var(--#{$Prefix}dropdown-color);
+  text-align: left;
+  list-style: none;
+  background-color: var(--#{$Prefix}dropdown-bg);
+  background-clip: padding-box;
+  border: $Border-width solid var(--#{$Prefix}dropdown-border-color);
+  box-shadow: var(--#{$Prefix}dropdown-box-shadow);
+  @include Rounded(var(--#{$Prefix}dropdown-border-radius));
+
+  &.Show {
+    display: block;
+  }
+}
+
+.Dropdown-menu-end {
+  right: 0;
+  left: auto;
+}
+
+.Dropdown-item {
+  display: block;
+  width: 100%;
+  padding: $Dropdown-item-padding-y $Dropdown-item-padding-x;
+  color: var(--#{$Prefix}dropdown-color);
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--#{$Prefix}dropdown-color);
+    background-color: $Dropdown-item-hover-bg;
+  }
+
+  &.Active,
+  &:active {
+    color: $Dropdown-item-active-color;
+    background-color: $Dropdown-item-active-bg;
+  }
+
+  &.Disabled,
+  &:disabled {
+    color: $Dropdown-item-disabled-color;
+    background-color: transparent;
+    pointer-events: none;
+  }
+}
+
+.Dropdown-divider {
+  height: 0;
+  margin: $Dropdown-padding-y 0;
+  overflow: hidden;
+  border-top: $Border-width solid var(--#{$Prefix}dropdown-border-color);
+  opacity: 1;
+}

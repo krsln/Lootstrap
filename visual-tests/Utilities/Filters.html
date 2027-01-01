@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filters</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="/dist/css/lootstrap.css">
+    <link rel="stylesheet" href="../Shared/assets/style.css">
+
+    <style>
+        /* from filters.component.scss */
+        .Test-icon {
+            --ls-svg-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PHN0eWxlPi5he2ZpbGw6IzAxMDEwMTt9PC9zdHlsZT48L2RlZnM+PHBhdGggY2xhc3M9ImEiIGQ9Ik01OS42ODQsNi4xMzJjMS4zNzYtMSw0LjUtMy4yMjIsNC4zMDgtMy42NjFDNjMuMDU2LjI5LDQ5LjM3MSw2Ljc2OCwzNC45LDE2LjUsMjIuODQ0LDMuNzIxLDkuNzYyLTQuODE1LDEuNDUyLDIuOTgzLTMuNzIyLDgsNS4xNyw4LjU3MywyNC4zMTksMjEuNjY5Yy41NjUuMzg2LDEuMTI1Ljc4MSwxLjY4MiwxLjE4QzguMzk0LDM2LjItNi42OTUsNTIuODA5LDMuMDc5LDYyLjU5MmM1LjE3NCw1LjAxNiw1Ljc2OC0zLjYsMTkuMjc5LTIyLjE2MkExMDkuNDksMTA5LjQ5LDAsMCwxLDMyLjg0NCwyOC4yQzQ3LjYxNCw0MC43MjYsNTguMTEsNTUuNzkzLDU5LjcwNiw1Ny44NDZjMS4wMzUsMS4zMzQsMy4zMjQsNC4zNTgsMy43NzcsNC4xNzYsMi45LTEuMTY5LTkuMDM0LTIyLjg1OC0yMy44NzYtNDAuMjYyQTIwMS43NTgsMjAxLjc1OCwwLDAsMSw1OS42ODQsNi4xMzJaIi8+PC9zdmc+");
+            width: 64px;
+            height: 64px;
+            margin: .25rem;
+        }
+
+        /* Not in the library: an icon drawn from --ls-svg-icon, and a night filter */
+        .Svg-bg {
+            display: inline-block;
+            background: var(--ls-svg-icon) center / contain no-repeat;
+        }
+
+        .F-night {
+        }
+    </style>
+</head>
+<body>
+<div id="Header"></div>
+
+<div class="Container" style="margin-top: 58px">
+    <div class="Row G-1">
+
+        <div class="Col-12 Col-lg-2 Col-md-3" id="Sidebar"></div>
+        <div class="Col-12 Col-lg-10 Col-md-9">
+
+            <div class="Card Card-body" x-data>
+                <h4 class="Card-title Border-bottom">Filters</h4>
+                <p>
+                    The filter CSS property applies graphical effects like blur or color shift to an element.
+                    Filters are commonly used to adjust the rendering of images, backgrounds, and borders.
+                </p>
+
+                <h5 class="MT-5">Colors</h5>
+                <p>
+                    Black images could be turned into white images with filter: <code>invert(100%)</code>, then the colorize feature
+                    will work here too: <code>.F-*</code>
+                </p>
+
+                <div class="Example-content Text-center Fg-white">
+
+                    <span class="Svg-bg Test-icon F-light"></span>
+                    <span class="Svg-bg Test-icon F-dark"></span>
+                    <span class="Svg-bg Test-icon F-night"></span>
+                    <span class="Svg-bg Test-icon F-primary"></span>
+                    <span class="Svg-bg Test-icon F-secondary"></span>
+                    <span class="Svg-bg Test-icon F-success"></span>
+                    <span class="Svg-bg Test-icon F-info"></span>
+                    <span class="Svg-bg Test-icon F-warning"></span>
+                    <span class="Svg-bg Test-icon F-danger"></span>
+
+                </div>
+
+                <template class="language-markup">
+                    <span class="Svg-bg Test-icon F-light"></span>
+                    <span class="Svg-bg Test-icon F-dark"></span>
+                    <span class="Svg-bg Test-icon F-night"></span>
+                    <span class="Svg-bg Test-icon F-primary"></span>
+                    <span class="Svg-bg Test-icon F-secondary"></span>
+                    <span class="Svg-bg Test-icon F-success"></span>
+                    <span class="Svg-bg Test-icon F-info"></span>
+                    <span class="Svg-bg Test-icon F-warning"></span>
+                    <span class="Svg-bg Test-icon F-danger"></span>
+                </template>
+
+                <p>Other colors:</p>
+
+                <div class="Example-content Text-center Fg-white">
+
+                    <span class="Svg-bg Test-icon F-red"></span>
+                    <span class="Svg-bg Test-icon F-lime"></span>
+                    <span class="Svg-bg Test-icon F-blue"></span>
+                    <span class="Svg-bg Test-icon F-yellow"></span>
+                    <span class="Svg-bg Test-icon F-cyan"></span>
+                    <span class="Svg-bg Test-icon F-magenta"></span>
+                    <span class="Svg-bg Test-icon F-purple"></span>
+                    <span class="Svg-bg Test-icon F-green"></span>
+                    <span class="Svg-bg Test-icon F-maroon"></span>
+                    <span class="Svg-bg Test-icon F-navy"></span>
+                    <span class="Svg-bg Test-icon F-teal"></span>
+                    <span class="Svg-bg Test-icon F-olive"></span>
+                    <span class="Svg-bg Test-icon F-orange"></span>
+                    <span class="Svg-bg Test-icon F-pink"></span>
+                    <span class="Svg-bg Test-icon F-brown"></span>
+                    <span class="Svg-bg Test-icon F-indigo"></span>
+                    <span class="Svg-bg Test-icon F-white"></span>
+                    <span class="Svg-bg Test-icon F-silver"></span>
+                    <span class="Svg-bg Test-icon F-gray"></span>
+
+                </div>
+
+                <template class="language-markup">
+                    <span class="Svg-bg Test-icon F-red"></span>
+                    <span class="Svg-bg Test-icon F-lime"></span>
+                    <span class="Svg-bg Test-icon F-blue"></span>
+                    <span class="Svg-bg Test-icon F-yellow"></span>
+                    <span class="Svg-bg Test-icon F-cyan"></span>
+                    <span class="Svg-bg Test-icon F-magenta"></span>
+                    <span class="Svg-bg Test-icon F-purple"></span>
+                    <span class="Svg-bg Test-icon F-green"></span>
+                    <span class="Svg-bg Test-icon F-maroon"></span>
+                    <span class="Svg-bg Test-icon F-navy"></span>
+                    <span class="Svg-bg Test-icon F-teal"></span>
+                    <span class="Svg-bg Test-icon F-olive"></span>
+                    <span class="Svg-bg Test-icon F-orange"></span>
+                    <span class="Svg-bg Test-icon F-pink"></span>
+                    <span class="Svg-bg Test-icon F-brown"></span>
+                    <span class="Svg-bg Test-icon F-indigo"></span>
+                    <span class="Svg-bg Test-icon F-white"></span>
+                    <span class="Svg-bg Test-icon F-silver"></span>
+                    <span class="Svg-bg Test-icon F-gray"></span>
+                </template>
+
+
+                <h5 class="MT-5">Blur</h5>
+
+                <div class="Example-content Text-center Fg-white">
+
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-6">
+                            <img class="W-100 F-blur F-blur-1" height="300"
+                                     src="https://source.unsplash.com/random/960x400?image=1" alt="Random Image"/>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <img class="W-100 F-blur F-blur-4" height="300"
+                                     src="https://source.unsplash.com/random/960x400?image=1" alt="Random Image"/>
+                        </div>
+                    </div>
+
+                </div>
+
+                <template class="language-markup">
+                    <div class="Row">
+                        <div class="Col-12 Col-lg-6">
+                            <img class="W-100 F-blur F-blur-1" height="300"
+                                     src="https://source.unsplash.com/random/960x400?image=1" alt="Random Image"/>
+                        </div>
+                        <div class="Col-12 Col-lg-6">
+                            <img class="W-100 F-blur F-blur-4" height="300"
+                                     src="https://source.unsplash.com/random/960x400?image=1" alt="Random Image"/>
+                        </div>
+                    </div>
+                </template>
+
+
+                <h5 class="MT-5">Drop-shadow</h5>
+
+                <div class="Example-content Text-center Fg-white">
+
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-0"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-2"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-3"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-4"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-5"></span>
+
+                </div>
+
+                <template class="language-markup">
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-0"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-2"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-3"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-4"></span>
+                    <span class="Svg-bg Test-icon MX-3 F-blue F-shadow-5"></span>
+                </template>
+
+
+                <h5 class="MT-5">Sass - Utilities API</h5>
+                <p>Opacity utilities are declared in our utilities API in <code>Utils/_filters.scss</code>.</p>
+                <template class="language-scss">
+            $utilities: (
+                            "F-<colors>": (
+                                            Class: F, Properties: filter, Important: true, Values: $Filter-colors,
+                            ),
+                            "F-blur": (
+                                            Class: F-blur, Properties: --#{$Prefix}filter-blur, Important: false,
+                                            Values: (0:0, 1:2px, 2:4px, 3: 6px, 4: 8px),
+                            ),
+                            "F-shadow": (
+                                            Class: F-shadow, Properties: --#{$Prefix}drop-shadow, Important: false, Values: $Drop-shadow-map,
+                            ),
+                </template>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="Footer"></div>
+
+<script src="../Shared/assets/script.js"></script>
+</body>
+</html>
