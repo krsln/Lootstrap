@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added the F-night filter.
+
 ## [27.1.1] - 2027.01.01
 
 ### Added

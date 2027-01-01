@@ -16,7 +16,8 @@ repository hygiene are handled through normal changes and are not tracked here.
 | ID         | Title                                        | Severity | Area  |
 |------------|----------------------------------------------|----------|-------|
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast | low      | scss/ |
-| F-SCSS-017 | No `.Svg-bg` helper and no `F-night` filter  | low      | scss/ |
+| F-SCSS-017 | No `.Svg-bg` helper                          | low      | scss/ |
+| F-SCSS-018 | `F-black` and `F-none` apply the dark filter | low      | scss/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
 
@@ -30,13 +31,22 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Impact: keyboard users may miss the focus position.
 - Fix: raise the ring opacity or use a solid ring color.
 
-### F-SCSS-017 — No `.Svg-bg` helper and no `F-night` filter
+### F-SCSS-017 — No `.Svg-bg` helper
 
 - Severity: low
 - Location: `scss/Structure/Utils/_filters.scss`
-- Verified: the compiled CSS has `.F-light` and `.F-dark` but no `.F-night`, and nothing uses `--ls-svg-icon`.
-- Impact: `visual-tests/Utilities/Filters.html` defines `.Svg-bg` locally, and its night sample is shown unfiltered.
-- Fix: add the night color to the filter colors and decide whether an SVG background helper belongs in the library.
+- Verified: nothing in the compiled CSS uses `--ls-svg-icon`.
+- Impact: `visual-tests/Utilities/Filters.html` defines `.Svg-bg` locally.
+- Fix: decide whether an SVG background helper belongs in the library.
+
+### F-SCSS-018 — `F-black` and `F-none` apply the dark filter
+
+- Severity: low
+- Location: `scss/Abstracts/_variables.scss` (`$Filter-colors`, `"black"` and `"none"`)
+- Verified: in Chromium, a black square with `.F-black` renders as `#353B41`, the same as `.F-dark`; `"none"` points to
+  the same value.
+- Impact: `.F-black` is not black, and `.F-none` recolors the element.
+- Fix: give `black` its own filter, and let `none` apply no color filter.
 
 ## javascript/
 
