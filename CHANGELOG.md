@@ -8,11 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added the Dropdown component: `.Dropdown`, `.Dropdown-menu` (open with `.Show`), `.Dropdown-item`, `.Dropdown-divider`
+  and `.Dropdown-menu-end`. It is styles only.
+- Added the `.Modal-backdrop` class.
+- Added the `Align-*` vertical alignment utilities, with responsive variants.
 - Added a `:focus-visible` ring to `.Btn-close` for keyboard users.
 - Added the `Color-Adjust-Lightness` Sass function.
 - Added `Btn-ripple` usage to the README, including `install` / `destroy` for buttons rendered later.
+- Added installation, SCSS usage and theme sections to the README.
+- Added visual test pages for components, forms and utilities, with a tree menu.
 
 ### Changed
+- **Breaking:** Sass functions were renamed to the `Group-Word-Word` style. Sass does not report the old names; they end up
+  as literal text in the CSS.
+- Removed the skeleton helpers `randomMinMax` and `RandomNumbersWithSum`.
+- The unfinished form partials are no longer shipped in the package.
 - **Visible change:** muted text is darker in the Light theme (`#5F6A77`) and slightly lighter in the Dark theme.
 - Table captions, input placeholders, plaintext inputs and `.Fg-muted` now follow `--ls-fg-muted`.
 - Readonly `.Form-control` values use the default text color; disabled inputs stay muted.
@@ -31,8 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `preserveAspectRatio="xMidYMid slice"` on the `<image>` element.
 - Fixed the sRGB formula in `wcag-safe-colors`.
 - The JavaScript banner now shows the version being released.
-- .Card-horizontal now sizes its image correctly, rounds the outer corners and stacks on small screens.
-- Added .Modal-backdrop and the Align utilities; the navbar toggler icon is visible on light backgrounds.
+- `.Card-horizontal` now sizes its image correctly, rounds the outer corners and stacks on small screens.
+- The navbar toggler icon follows the text color, so it is visible on light backgrounds.
+- `Color-WCAG-Find-Safe` (was `find-safe-color`) searches both directions and warns when the ratio cannot be reached.
 
 ## [26.12.15] - 2026.12.15
 
