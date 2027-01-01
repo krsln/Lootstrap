@@ -6365,6 +6365,24 @@ progress {
 .Cursor-zoom-out {
   cursor: zoom-out!important
 }
+.Align-baseline {
+  vertical-align: baseline!important
+}
+.Align-top {
+  vertical-align: top!important
+}
+.Align-middle {
+  vertical-align: middle!important
+}
+.Align-bottom {
+  vertical-align: bottom!important
+}
+.Align-text-bottom {
+  vertical-align: text-bottom!important
+}
+.Align-text-top {
+  vertical-align: text-top!important
+}
 .Float-start {
   float: left!important
 }
@@ -6801,6 +6819,24 @@ progress {
   .Opacity-sm-100 {
     opacity: 1!important
   }
+  .Align-sm-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-sm-top {
+    vertical-align: top!important
+  }
+  .Align-sm-middle {
+    vertical-align: middle!important
+  }
+  .Align-sm-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-sm-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-sm-text-top {
+    vertical-align: text-top!important
+  }
   .Float-sm-start {
     float: left!important
   }
@@ -7102,6 +7138,24 @@ progress {
   }
   .Opacity-md-100 {
     opacity: 1!important
+  }
+  .Align-md-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-md-top {
+    vertical-align: top!important
+  }
+  .Align-md-middle {
+    vertical-align: middle!important
+  }
+  .Align-md-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-md-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-md-text-top {
+    vertical-align: text-top!important
   }
   .Float-md-start {
     float: left!important
@@ -7405,6 +7459,24 @@ progress {
   .Opacity-lg-100 {
     opacity: 1!important
   }
+  .Align-lg-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-lg-top {
+    vertical-align: top!important
+  }
+  .Align-lg-middle {
+    vertical-align: middle!important
+  }
+  .Align-lg-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-lg-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-lg-text-top {
+    vertical-align: text-top!important
+  }
   .Float-lg-start {
     float: left!important
   }
@@ -7707,6 +7779,24 @@ progress {
   .Opacity-xl-100 {
     opacity: 1!important
   }
+  .Align-xl-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-xl-top {
+    vertical-align: top!important
+  }
+  .Align-xl-middle {
+    vertical-align: middle!important
+  }
+  .Align-xl-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-xl-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-xl-text-top {
+    vertical-align: text-top!important
+  }
   .Float-xl-start {
     float: left!important
   }
@@ -8008,6 +8098,24 @@ progress {
   }
   .Opacity-xxl-100 {
     opacity: 1!important
+  }
+  .Align-xxl-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-xxl-top {
+    vertical-align: top!important
+  }
+  .Align-xxl-middle {
+    vertical-align: middle!important
+  }
+  .Align-xxl-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-xxl-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-xxl-text-top {
+    vertical-align: text-top!important
   }
   .Float-xxl-start {
     float: left!important

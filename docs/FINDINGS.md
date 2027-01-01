@@ -16,7 +16,6 @@ repository hygiene are handled through normal changes and are not tracked here.
 | ID         | Title                                        | Severity | Area  |
 |------------|----------------------------------------------|----------|-------|
 | F-SCSS-007 | Button focus ring has less than 3:1 contrast | low      | scss/ |
-| F-SCSS-016 | There is no Dropdown component               | medium   | scss/ |
 | F-SCSS-017 | No `.Svg-bg` helper and no `F-night` filter  | low      | scss/ |
 
 Severity: **high** breaks output or a supported use, **medium** degrades quality or will break later, **low** is cleanup.
@@ -30,16 +29,6 @@ Severity: **high** breaks output or a supported use, **medium** degrades quality
 - Verified: measured on a focused `.Btn-close` in Chromium: about 2.3:1 in Light and 2.6:1 in Dark.
 - Impact: keyboard users may miss the focus position.
 - Fix: raise the ring opacity or use a solid ring color.
-
-### F-SCSS-016 — There is no Dropdown component
-
-- Severity: medium
-- Location: `scss/Structure/Components/` (no dropdown partial)
-- Verified: the compiled CSS only positions `.Dropdown-menu` inside `.Navbar-nav` and `.Nav-tabs`; `.Dropdown-item` and
-  `.Dropdown-divider` have no rules.
-- Impact: dropdown markup renders as a plain, always visible list; `visual-tests/Forms/FormControlGroup.html` styles it
-  locally.
-- Fix: add a Dropdown component, then remove the page styles.
 
 ### F-SCSS-017 — No `.Svg-bg` helper and no `F-night` filter
 

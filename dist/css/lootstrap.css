@@ -2649,6 +2649,77 @@ progress {
   height: 1.2em;
   white-space: break-spaces
 }
+.Dropdown {
+  position: relative
+}
+.Dropdown-menu {
+  --ls-dropdown-zindex: 1000;
+  --ls-dropdown-min-width: 10rem;
+  --ls-dropdown-padding-y: 0.5rem;
+  --ls-dropdown-bg: var(--ls-bg-surface);
+  --ls-dropdown-color: var(--ls-fg-default);
+  --ls-dropdown-border-color: hsla(var(--ls-border-hsl), var(--ls-border-alpha));
+  --ls-dropdown-border-radius: 0.25rem;
+  --ls-dropdown-box-shadow: 0 1px 3px hsla(var(--ls-shadow-hsl), 0.12),0 1px 2px hsla(var(--ls-shadow-hsl), 0.24);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--ls-dropdown-zindex);
+  display: none;
+  min-width: var(--ls-dropdown-min-width);
+  margin: .125rem 0 0;
+  padding: var(--ls-dropdown-padding-y) 0;
+  color: var(--ls-dropdown-color);
+  text-align: left;
+  list-style: none;
+  background-color: var(--ls-dropdown-bg);
+  background-clip: padding-box;
+  border: 1px solid var(--ls-dropdown-border-color);
+  box-shadow: var(--ls-dropdown-box-shadow);
+  border-radius: var(--ls-dropdown-border-radius)
+}
+.Dropdown-menu.Show {
+  display: block
+}
+.Dropdown-menu-end {
+  right: 0;
+  left: auto
+}
+.Dropdown-item {
+  display: block;
+  width: 100%;
+  padding: .25rem 1rem;
+  color: var(--ls-dropdown-color);
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer
+}
+.Dropdown-item:focus-visible,
+.Dropdown-item:hover {
+  color: var(--ls-dropdown-color);
+  background-color: hsla(var(--ls-bg-accent-hsl),.12)
+}
+.Dropdown-item.Active,
+.Dropdown-item:active {
+  color: var(--ls-fg-accent);
+  background-color: var(--ls-bg-accent)
+}
+.Dropdown-item.Disabled,
+.Dropdown-item:disabled {
+  color: var(--ls-fg-muted);
+  background-color: transparent;
+  pointer-events: none
+}
+.Dropdown-divider {
+  height: 0;
+  margin: .5rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ls-dropdown-border-color);
+  opacity: 1
+}
 .Img-fluid {
   max-width: 100%;
   height: auto
@@ -3114,6 +3185,16 @@ progress {
   box-shadow: var(--ls-modal-box-shadow);
   outline: 0
 }
+.Modal-backdrop {
+  --ls-backdrop-zindex: 1050;
+  --ls-backdrop-bg: hsl(0, 0%, 0%);
+  --ls-backdrop-opacity: 0.5;
+  position: fixed;
+  inset: 0;
+  z-index: var(--ls-backdrop-zindex);
+  background-color: var(--ls-backdrop-bg);
+  opacity: var(--ls-backdrop-opacity)
+}
 .Modal-header {
   display: flex;
   flex-shrink: 0;
@@ -3322,7 +3403,7 @@ progress {
   padding: .25rem .75rem;
   font-size: 1.25rem;
   line-height: 1;
-  color: red;
+  color: inherit;
   background-color: transparent;
   border: 1px solid transparent;
   border-radius: .25rem;
@@ -3343,10 +3424,9 @@ progress {
   width: 1.5em;
   height: 1.5em;
   vertical-align: middle;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100%
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center/100% no-repeat;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center/100% no-repeat
 }
 .Navbar-nav-scroll {
   overflow-y: auto
@@ -11117,6 +11197,24 @@ textarea.Form-control-lg {
 .Cursor-zoom-out {
   cursor: zoom-out!important
 }
+.Align-baseline {
+  vertical-align: baseline!important
+}
+.Align-top {
+  vertical-align: top!important
+}
+.Align-middle {
+  vertical-align: middle!important
+}
+.Align-bottom {
+  vertical-align: bottom!important
+}
+.Align-text-bottom {
+  vertical-align: text-bottom!important
+}
+.Align-text-top {
+  vertical-align: text-top!important
+}
 .Float-start {
   float: left!important
 }
@@ -11553,6 +11651,24 @@ textarea.Form-control-lg {
   .Opacity-sm-100 {
     opacity: 1!important
   }
+  .Align-sm-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-sm-top {
+    vertical-align: top!important
+  }
+  .Align-sm-middle {
+    vertical-align: middle!important
+  }
+  .Align-sm-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-sm-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-sm-text-top {
+    vertical-align: text-top!important
+  }
   .Float-sm-start {
     float: left!important
   }
@@ -11854,6 +11970,24 @@ textarea.Form-control-lg {
   }
   .Opacity-md-100 {
     opacity: 1!important
+  }
+  .Align-md-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-md-top {
+    vertical-align: top!important
+  }
+  .Align-md-middle {
+    vertical-align: middle!important
+  }
+  .Align-md-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-md-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-md-text-top {
+    vertical-align: text-top!important
   }
   .Float-md-start {
     float: left!important
@@ -12157,6 +12291,24 @@ textarea.Form-control-lg {
   .Opacity-lg-100 {
     opacity: 1!important
   }
+  .Align-lg-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-lg-top {
+    vertical-align: top!important
+  }
+  .Align-lg-middle {
+    vertical-align: middle!important
+  }
+  .Align-lg-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-lg-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-lg-text-top {
+    vertical-align: text-top!important
+  }
   .Float-lg-start {
     float: left!important
   }
@@ -12459,6 +12611,24 @@ textarea.Form-control-lg {
   .Opacity-xl-100 {
     opacity: 1!important
   }
+  .Align-xl-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-xl-top {
+    vertical-align: top!important
+  }
+  .Align-xl-middle {
+    vertical-align: middle!important
+  }
+  .Align-xl-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-xl-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-xl-text-top {
+    vertical-align: text-top!important
+  }
   .Float-xl-start {
     float: left!important
   }
@@ -12760,6 +12930,24 @@ textarea.Form-control-lg {
   }
   .Opacity-xxl-100 {
     opacity: 1!important
+  }
+  .Align-xxl-baseline {
+    vertical-align: baseline!important
+  }
+  .Align-xxl-top {
+    vertical-align: top!important
+  }
+  .Align-xxl-middle {
+    vertical-align: middle!important
+  }
+  .Align-xxl-bottom {
+    vertical-align: bottom!important
+  }
+  .Align-xxl-text-bottom {
+    vertical-align: text-bottom!important
+  }
+  .Align-xxl-text-top {
+    vertical-align: text-top!important
   }
   .Float-xxl-start {
     float: left!important
