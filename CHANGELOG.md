@@ -94,10 +94,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Theme Colors
-- _Utils_
-    - Spacing (Right and Left removed)
-    - All utility classes
+- Updated theme colors.
+- Updated *Utils*:
+    - Removed the right and left spacing utilities.
+    - Updated all utility classes.
 
 ### Fixed
 
@@ -105,18 +105,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- _Components_
+- Added *Components*:
     - Badge
     - Themed
     - Tooltip
     - TreeView
-
-- _Utils_
+- Added *Utils*:
     - Position
 
 ### Changed
 
-- _Components_
+- Updated *Components*:
     - Alert
     - Caret
     - Pagination
@@ -124,5 +123,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- _Components_
-    - **Pagination**; scale issue fixed when there is only 1 page 
+- Fixed the scaling issue in *Pagination* when only one page is available.
